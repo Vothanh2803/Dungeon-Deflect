@@ -1,24 +1,22 @@
 using UnityEngine;
 
+[RequireComponent(typeof(EnemyTurnManager))]
 public class GameStateManager : MonoBehaviour
 {
     [SerializeField] private EnemyTurnManager enemyTurnManager;
-    [SerializeField] private Health enemyHealth;
     [SerializeField] private Health playerHealth;
     private GameState currentState;
     public GameState CurrentState => currentState;
 
+    void Awake()
+    {
+        if (enemyTurnManager == null) enemyTurnManager = GetComponent<EnemyTurnManager>();
+    }
+
     void OnEnable()
     {
-        if (enemyTurnManager != null)
-        {
-            enemyTurnManager.EnemyTurnFinished += EndEnemyTurn;    
-        }
-
-        if (enemyHealth != null)
-        {
-            enemyHealth.Died += SetWin;
-        }
+        enemyTurnManager.EnemyTurnFinished += EndEnemyTurn;    
+        enemyTurnManager.EnemyDied += SetWin;
 
         if (playerHealth != null)
         {
@@ -28,15 +26,8 @@ public class GameStateManager : MonoBehaviour
 
     void OnDisable()
     {
-        if (enemyTurnManager != null)
-        {
-            enemyTurnManager.EnemyTurnFinished -= EndEnemyTurn;
-        }
-
-        if (enemyHealth != null)
-        {
-            enemyHealth.Died -= SetWin;
-        }
+        enemyTurnManager.EnemyTurnFinished -= EndEnemyTurn;
+        enemyTurnManager.EnemyDied -= SetWin;
 
         if (playerHealth != null)
         {
@@ -116,17 +107,22 @@ public class GameStateManager : MonoBehaviour
     private void EnterEnemyTurn()
     {
         Debug.Log("Enemy turn");
+
         enemyTurnManager.StartEnemyTurn();
     }
 
     private void EnterWinState()
     {
         Debug.Log("Win");
+
+        enemyTurnManager.StopEnemyTurn();
     }
 
     private void EnterLoseState()
     {
         Debug.Log("Lose");
+
+        enemyTurnManager.StopEnemyTurn();
     }
 
 

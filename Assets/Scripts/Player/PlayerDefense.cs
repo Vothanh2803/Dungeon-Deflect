@@ -11,7 +11,7 @@ public class PlayerDefense : MonoBehaviour
         if (playerHealth == null) playerHealth = GetComponent<Health>();
 
         if (enemyTurnManager == null) enemyTurnManager = FindAnyObjectByType<EnemyTurnManager>();
-        if (enemyTurnManager == null) Debug.LogError($"Player Defense can't find Enemy Turn Manager", this);
+        if (enemyTurnManager == null) Debug.LogError($"PlayerDefense can't find EnemyTurnManager", this);
     }
 
     void OnEnable()

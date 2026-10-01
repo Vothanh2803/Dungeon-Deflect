@@ -780,6 +780,7 @@ GameObject:
   - component: {fileID: 1653817491}
   - component: {fileID: 1653817490}
   - component: {fileID: 1653817489}
+  - component: {fileID: 2100000011}
   - component: {fileID: 2100000008}
   - component: {fileID: 2100000010}
   m_Layer: 0
@@ -1075,7 +1076,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GameStateManager
   enemyTurnManager: {fileID: 1908888804}
-  enemyHealth: {fileID: 2100000010}
   playerHealth: {fileID: 1752919968}
 --- !u!114 &1908888804
 MonoBehaviour:
@@ -1089,7 +1089,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b17296492961bd84e895f40766d7ee7e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTurnManager
-  currentEnemy: {fileID: 2100000008}
+  currentEnemy: {fileID: 0}
 --- !u!114 &2100000008
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1119,6 +1119,20 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   maxHP: 500
+--- !u!114 &2100000011
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1653817488}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e64b4231c3f0cba429971379383312a9, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyController
+  enemyAttackController: {fileID: 0}
+  enemyHealth: {fileID: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
