@@ -3,33 +3,74 @@ using UnityEngine;
 
 public class EnemyTurnManager : MonoBehaviour
 {
-    [SerializeField] private EnemyAttackController currentEnemy;
+    private EnemyController currentEnemy;
+    private EnemyAttackController attackController;
+    private Health health;
+
+    public event Action<AttackDataSO> EnemyAttackHit; 
     public event Action EnemyTurnFinished;
+    public event Action EnemyDied;
 
-    void OnEnable()
+    public void SignIn(EnemyController newEnemy)
     {
-        if (currentEnemy == null) return;
+        if (newEnemy == currentEnemy) return;
 
-        currentEnemy.EnemyComboFinished += HandleComboFinished;
+        UnsignEvent();
+
+        currentEnemy = newEnemy;
+        attackController = currentEnemy.EnemyAttackController;
+        health = currentEnemy.EnemyHealth;
+
+        attackController.EnemyComboFinished += HandleComboFinished;
+        attackController.AttackHit += HandleAttackHit;
+        health.Died += HandleEnemyDied;
+    }
+
+    void UnsignEvent()
+    {
+        if (attackController != null)
+        {
+            attackController.EnemyComboFinished -= HandleComboFinished;
+            attackController.AttackHit -= HandleAttackHit; 
+        }  
+
+        if (health != null) health.Died -= HandleEnemyDied;
     }
 
     void OnDisable()
     {
-        if (currentEnemy == null) return;
-
-        currentEnemy.EnemyComboFinished -= HandleComboFinished;       
+        UnsignEvent();
     }
 
     public void StartEnemyTurn()
     {
-        if (currentEnemy == null) return;
+        if (attackController == null) {
+            Debug.LogError("EnemyTurnManager can't find attackController", this);
+            return;
+        }
         
-        currentEnemy.PlayRandomCombo();
+        attackController.PlayRandomCombo();
+    }
+
+    public void StopEnemyTurn()
+    {
+        if (attackController != null) attackController.StopCombo();
+    }
+
+    private void HandleAttackHit(AttackDataSO attackData)
+    {
+        Debug.Log($"Enemy Attack hit: {attackData.AttackType} | Damage: {attackData.Damage}");
+        EnemyAttackHit?.Invoke(attackData);
     }
 
     private void HandleComboFinished()
     {
         Debug.Log("Enemy combo finished");
         EnemyTurnFinished?.Invoke();
+    }
+
+    private void HandleEnemyDied()
+    {
+        EnemyDied?.Invoke();
     }
 }

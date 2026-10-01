@@ -9,7 +9,9 @@ public class EnemyAttackController : MonoBehaviour
     [SerializeField] private Animator animator;
 
     private Coroutine comboCoroutine;
+    private bool stopRequested = false;
 
+    public event Action<AttackDataSO> AttackHit;
     public event Action EnemyComboFinished;
 
     private void Awake()
@@ -37,7 +39,13 @@ public class EnemyAttackController : MonoBehaviour
         }
 
         currentComboData = ChooseRandomCombo();
+        stopRequested = false;
         comboCoroutine = StartCoroutine(PlayComboRoutine(currentComboData));
+    }
+
+    public void StopCombo()
+    {
+        stopRequested = true;
     }
 
     private IEnumerator PlayComboRoutine(ComboDataSO comboData) {
@@ -45,18 +53,24 @@ public class EnemyAttackController : MonoBehaviour
 
         foreach (ComboStep step in comboData.ComboSteps)
         {
+            if (stopRequested) break;
+
             AttackDataSO attackData = step.AttackData;
             AnimationClip animClip = attackData.AnimClip;
             string animName = animClip.name;
             animator.Play(animName);
 
-            yield return new WaitForSeconds(animClip.length);
+            float hitTime = Mathf.Clamp(attackData.HitTime, 0f, animClip.length);
+            yield return new WaitForSeconds(hitTime);
+            if (!stopRequested) AttackHit?.Invoke(attackData);
+
+            yield return new WaitForSeconds(animClip.length - hitTime);
             yield return new WaitForSeconds(step.RecoveryAfterAttack);
         }
 
         animator.Play("Idle");
         comboCoroutine = null;
 
-        EnemyComboFinished?.Invoke();
+        if (!stopRequested) EnemyComboFinished?.Invoke();
     }
 }

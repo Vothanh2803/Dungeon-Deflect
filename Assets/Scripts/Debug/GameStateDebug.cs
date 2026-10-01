@@ -1,9 +1,37 @@
-using System.Collections;
 using UnityEngine;
 
 public class GameStateDebug : MonoBehaviour
 {
     [SerializeField] private GameStateManager gameStateManager;
+
+    [Header("Health Debug")]
+    [SerializeField] private Health playerHealth;
+
+    private void OnEnable()
+    {
+        if (playerHealth == null) return;
+
+        playerHealth.HealthChanged += LogHealthChanged;
+        playerHealth.Died += LogDied;
+    }
+
+    private void OnDisable()
+    {
+        if (playerHealth == null) return;
+
+        playerHealth.HealthChanged -= LogHealthChanged;
+        playerHealth.Died -= LogDied;
+    }
+
+    private void LogHealthChanged()
+    {
+        Debug.Log($"[HealthDebug] HealthChanged -> HP = {playerHealth.CurrentHP}");
+    }
+
+    private void LogDied()
+    {
+        Debug.Log("[HealthDebug] Died fired");
+    }
 
     public void SimulatePlayerAttack()
     {
@@ -18,13 +46,7 @@ public class GameStateDebug : MonoBehaviour
             return;
         }
 
+        // Chi ket thuc Player Turn; Enemy Turn do EnemyTurnManager tu ket thuc qua event
         gameStateManager.EndPlayerTurn();
-        StartCoroutine(ReturnToPlayerTurnAfterDelay());
-    }
-
-    private IEnumerator ReturnToPlayerTurnAfterDelay()
-    {
-        yield return new WaitForSeconds(2f);
-        gameStateManager.EndEnemyTurn();
     }
 }
