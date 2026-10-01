@@ -3,6 +3,8 @@ using UnityEngine;
 public class GameStateManager : MonoBehaviour
 {
     [SerializeField] private EnemyTurnManager enemyTurnManager;
+    [SerializeField] private Health enemyHealth;
+    [SerializeField] private Health playerHealth;
     private GameState currentState;
     public GameState CurrentState => currentState;
 
@@ -12,6 +14,16 @@ public class GameStateManager : MonoBehaviour
         {
             enemyTurnManager.EnemyTurnFinished += EndEnemyTurn;    
         }
+
+        if (enemyHealth != null)
+        {
+            enemyHealth.Died += SetWin;
+        }
+
+        if (playerHealth != null)
+        {
+            playerHealth.Died += SetLose;
+        }
     }
 
     void OnDisable()
@@ -19,6 +31,16 @@ public class GameStateManager : MonoBehaviour
         if (enemyTurnManager != null)
         {
             enemyTurnManager.EnemyTurnFinished -= EndEnemyTurn;
+        }
+
+        if (enemyHealth != null)
+        {
+            enemyHealth.Died -= SetWin;
+        }
+
+        if (playerHealth != null)
+        {
+            playerHealth.Died -= SetLose;
         }
     }
 

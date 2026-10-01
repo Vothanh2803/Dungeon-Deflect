@@ -10,6 +10,7 @@ public class EnemyAttackController : MonoBehaviour
 
     private Coroutine comboCoroutine;
 
+    public event Action<AttackDataSO> AttackHit;
     public event Action EnemyComboFinished;
 
     private void Awake()
@@ -50,7 +51,11 @@ public class EnemyAttackController : MonoBehaviour
             string animName = animClip.name;
             animator.Play(animName);
 
-            yield return new WaitForSeconds(animClip.length);
+            float hitTime = Mathf.Clamp(attackData.HitTime, 0f, animClip.length);
+            yield return new WaitForSeconds(hitTime);
+            AttackHit?.Invoke(attackData);
+
+            yield return new WaitForSeconds(animClip.length - hitTime);
             yield return new WaitForSeconds(step.RecoveryAfterAttack);
         }
 
