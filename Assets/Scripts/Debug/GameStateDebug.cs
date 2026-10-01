@@ -6,7 +6,6 @@ public class GameStateDebug : MonoBehaviour
 
     [Header("Health Debug")]
     [SerializeField] private Health playerHealth;
-    [SerializeField] private float debugDamage = 5f;
 
     private void OnEnable()
     {
@@ -22,20 +21,6 @@ public class GameStateDebug : MonoBehaviour
 
         playerHealth.HealthChanged -= LogHealthChanged;
         playerHealth.Died -= LogDied;
-    }
-
-    // Gan vao OnClick cua Button, hoac chuot phai component > Deal Debug Damage
-    [ContextMenu("Deal Debug Damage")]
-    public void DealDebugDamage()
-    {
-        if (playerHealth == null)
-        {
-            Debug.LogError("GameStateDebug is missing a Health reference.", this);
-            return;
-        }
-
-        Debug.Log($"[HealthDebug] TakeDamage({debugDamage})");
-        playerHealth.TakeDamage(debugDamage);
     }
 
     private void LogHealthChanged()
