@@ -2,8 +2,25 @@ using UnityEngine;
 
 public class GameStateManager : MonoBehaviour
 {
+    [SerializeField] private EnemyTurnManager enemyTurnManager;
     private GameState currentState;
     public GameState CurrentState => currentState;
+
+    void OnEnable()
+    {
+        if (enemyTurnManager != null)
+        {
+            enemyTurnManager.EnemyTurnFinished += EndEnemyTurn;    
+        }
+    }
+
+    void OnDisable()
+    {
+        if (enemyTurnManager != null)
+        {
+            enemyTurnManager.EnemyTurnFinished -= EndEnemyTurn;
+        }
+    }
 
     void Start()
     {
@@ -77,6 +94,7 @@ public class GameStateManager : MonoBehaviour
     private void EnterEnemyTurn()
     {
         Debug.Log("Enemy turn");
+        enemyTurnManager.StartEnemyTurn();
     }
 
     private void EnterWinState()

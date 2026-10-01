@@ -190,7 +190,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -271,12 +271,12 @@ TextureImporter:
       name: Attacks_0
       rect:
         serializedVersion: 2
-        x: 48
-        y: 255
-        width: 29
-        height: 49
+        x: 0
+        y: 256
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -293,12 +293,12 @@ TextureImporter:
       name: Attacks_1
       rect:
         serializedVersion: 2
-        x: 171
-        y: 255
-        width: 35
-        height: 49
+        x: 128
+        y: 256
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -315,12 +315,12 @@ TextureImporter:
       name: Attacks_2
       rect:
         serializedVersion: 2
-        x: 297
-        y: 255
-        width: 39
-        height: 49
+        x: 256
+        y: 256
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -337,12 +337,12 @@ TextureImporter:
       name: Attacks_3
       rect:
         serializedVersion: 2
-        x: 437
-        y: 255
-        width: 45
-        height: 48
+        x: 384
+        y: 256
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -359,12 +359,12 @@ TextureImporter:
       name: Attacks_4
       rect:
         serializedVersion: 2
-        x: 559
-        y: 255
-        width: 47
-        height: 49
+        x: 512
+        y: 256
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -381,12 +381,12 @@ TextureImporter:
       name: Attacks_5
       rect:
         serializedVersion: 2
-        x: 686
-        y: 255
-        width: 34
-        height: 49
+        x: 640
+        y: 256
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -403,12 +403,12 @@ TextureImporter:
       name: Attacks_6
       rect:
         serializedVersion: 2
-        x: 816
-        y: 255
-        width: 32
-        height: 49
+        x: 768
+        y: 256
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -425,12 +425,12 @@ TextureImporter:
       name: Attacks_7
       rect:
         serializedVersion: 2
-        x: 941
-        y: 255
-        width: 53
-        height: 46
+        x: 896
+        y: 256
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -447,12 +447,12 @@ TextureImporter:
       name: Attacks_8
       rect:
         serializedVersion: 2
-        x: 44
-        y: 191
-        width: 54
-        height: 46
+        x: 0
+        y: 192
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -469,12 +469,12 @@ TextureImporter:
       name: Attacks_9
       rect:
         serializedVersion: 2
-        x: 171
-        y: 191
-        width: 40
-        height: 46
+        x: 128
+        y: 192
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -491,12 +491,12 @@ TextureImporter:
       name: Attacks_10
       rect:
         serializedVersion: 2
-        x: 307
-        y: 191
-        width: 57
-        height: 45
+        x: 256
+        y: 192
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -513,12 +513,12 @@ TextureImporter:
       name: Attacks_11
       rect:
         serializedVersion: 2
-        x: 437
-        y: 129
-        width: 76
-        height: 107
+        x: 384
+        y: 192
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -535,12 +535,12 @@ TextureImporter:
       name: Attacks_12
       rect:
         serializedVersion: 2
-        x: 565
-        y: 191
-        width: 55
-        height: 45
+        x: 512
+        y: 192
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -557,12 +557,12 @@ TextureImporter:
       name: Attacks_13
       rect:
         serializedVersion: 2
-        x: 693
-        y: 191
-        width: 55
-        height: 45
+        x: 640
+        y: 192
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -579,12 +579,12 @@ TextureImporter:
       name: Attacks_14
       rect:
         serializedVersion: 2
-        x: 816
-        y: 191
-        width: 32
-        height: 49
+        x: 768
+        y: 192
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -601,12 +601,12 @@ TextureImporter:
       name: Attacks_15
       rect:
         serializedVersion: 2
-        x: 949
-        y: 191
-        width: 31
-        height: 48
+        x: 896
+        y: 192
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -623,12 +623,12 @@ TextureImporter:
       name: Attacks_16
       rect:
         serializedVersion: 2
-        x: 46
-        y: 127
-        width: 58
-        height: 46
+        x: 0
+        y: 128
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -645,12 +645,12 @@ TextureImporter:
       name: Attacks_17
       rect:
         serializedVersion: 2
-        x: 86
-        y: 127
-        width: 37
-        height: 15
+        x: 128
+        y: 128
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -667,12 +667,12 @@ TextureImporter:
       name: Attacks_18
       rect:
         serializedVersion: 2
-        x: 105
-        y: 130
-        width: 6
-        height: 9
+        x: 256
+        y: 128
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -689,12 +689,12 @@ TextureImporter:
       name: Attacks_19
       rect:
         serializedVersion: 2
-        x: 174
-        y: 127
-        width: 32
-        height: 44
+        x: 384
+        y: 128
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -711,12 +711,12 @@ TextureImporter:
       name: Attacks_20
       rect:
         serializedVersion: 2
-        x: 215
-        y: 127
-        width: 27
-        height: 45
+        x: 512
+        y: 128
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -733,12 +733,12 @@ TextureImporter:
       name: Attacks_21
       rect:
         serializedVersion: 2
-        x: 239
-        y: 126
-        width: 16
-        height: 12
+        x: 640
+        y: 128
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -755,12 +755,12 @@ TextureImporter:
       name: Attacks_22
       rect:
         serializedVersion: 2
-        x: 302
-        y: 127
-        width: 32
-        height: 44
+        x: 768
+        y: 128
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -777,12 +777,12 @@ TextureImporter:
       name: Attacks_23
       rect:
         serializedVersion: 2
-        x: 349
-        y: 137
-        width: 24
-        height: 31
+        x: 896
+        y: 128
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -799,12 +799,12 @@ TextureImporter:
       name: Attacks_24
       rect:
         serializedVersion: 2
-        x: 365
-        y: 127
-        width: 20
-        height: 10
+        x: 0
+        y: 64
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -821,12 +821,12 @@ TextureImporter:
       name: Attacks_25
       rect:
         serializedVersion: 2
-        x: 430
-        y: 127
-        width: 32
-        height: 44
+        x: 128
+        y: 64
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -843,12 +843,12 @@ TextureImporter:
       name: Attacks_26
       rect:
         serializedVersion: 2
-        x: 563
-        y: 127
-        width: 29
-        height: 49
+        x: 256
+        y: 64
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -865,12 +865,12 @@ TextureImporter:
       name: Attacks_27
       rect:
         serializedVersion: 2
-        x: 690
-        y: 127
-        width: 35
-        height: 49
+        x: 384
+        y: 64
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -887,12 +887,12 @@ TextureImporter:
       name: Attacks_28
       rect:
         serializedVersion: 2
-        x: 816
-        y: 127
-        width: 39
-        height: 49
+        x: 512
+        y: 64
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -909,12 +909,12 @@ TextureImporter:
       name: Attacks_29
       rect:
         serializedVersion: 2
-        x: 926
-        y: 127
-        width: 45
-        height: 48
+        x: 640
+        y: 64
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -931,12 +931,12 @@ TextureImporter:
       name: Attacks_30
       rect:
         serializedVersion: 2
-        x: 20
-        y: 0
-        width: 55
-        height: 44
+        x: 768
+        y: 64
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -953,12 +953,12 @@ TextureImporter:
       name: Attacks_31
       rect:
         serializedVersion: 2
-        x: 34
-        y: 63
-        width: 47
-        height: 49
+        x: 896
+        y: 64
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -975,12 +975,12 @@ TextureImporter:
       name: Attacks_32
       rect:
         serializedVersion: 2
-        x: 148
+        x: 0
         y: 0
-        width: 55
-        height: 44
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -997,12 +997,12 @@ TextureImporter:
       name: Attacks_33
       rect:
         serializedVersion: 2
-        x: 176
-        y: 63
-        width: 34
-        height: 49
+        x: 128
+        y: 0
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1019,12 +1019,12 @@ TextureImporter:
       name: Attacks_34
       rect:
         serializedVersion: 2
-        x: 304
-        y: 63
-        width: 32
-        height: 49
+        x: 256
+        y: 0
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1041,12 +1041,12 @@ TextureImporter:
       name: Attacks_35
       rect:
         serializedVersion: 2
-        x: 304
+        x: 384
         y: 0
-        width: 32
-        height: 48
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1063,12 +1063,12 @@ TextureImporter:
       name: Attacks_36
       rect:
         serializedVersion: 2
-        x: 414
-        y: 63
-        width: 53
-        height: 46
+        x: 512
+        y: 0
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1085,12 +1085,12 @@ TextureImporter:
       name: Attacks_37
       rect:
         serializedVersion: 2
-        x: 428
+        x: 640
         y: 0
-        width: 31
-        height: 47
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1107,12 +1107,12 @@ TextureImporter:
       name: Attacks_38
       rect:
         serializedVersion: 2
-        x: 517
+        x: 768
         y: 0
-        width: 37
-        height: 14
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1129,12 +1129,12 @@ TextureImporter:
       name: Attacks_39
       rect:
         serializedVersion: 2
-        x: 529
-        y: 2
-        width: 6
-        height: 9
+        x: 896
+        y: 0
+        width: 128
+        height: 64
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -1147,275 +1147,11 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
-    - serializedVersion: 2
-      name: Attacks_40
-      rect:
-        serializedVersion: 2
-        x: 536
-        y: 0
-        width: 58
-        height: 45
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9dc4c68f328830840800000000000000
-      internalID: 5189140883734023385
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Attacks_41
-      rect:
-        serializedVersion: 2
-        x: 542
-        y: 63
-        width: 54
-        height: 46
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c1004542e1ba6ee20800000000000000
-      internalID: 3379576716334989340
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Attacks_42
-      rect:
-        serializedVersion: 2
-        x: 642
-        y: 0
-        width: 15
-        height: 10
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: abd89d0c61c288ff0800000000000000
-      internalID: -33728520968892998
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Attacks_43
-      rect:
-        serializedVersion: 2
-        x: 654
-        y: 0
-        width: 27
-        height: 44
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 47f456d890749b6c0800000000000000
-      internalID: -4127189477155844236
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Attacks_44
-      rect:
-        serializedVersion: 2
-        x: 685
-        y: 63
-        width: 40
-        height: 46
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e6930b5d3c7d6af40800000000000000
-      internalID: 5739512011233966446
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Attacks_45
-      rect:
-        serializedVersion: 2
-        x: 690
-        y: 0
-        width: 32
-        height: 43
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 912bd359eb2874460800000000000000
-      internalID: 7225887882198495769
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Attacks_46
-      rect:
-        serializedVersion: 2
-        x: 767
-        y: 0
-        width: 20
-        height: 9
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: ff04ddd91d2414f20800000000000000
-      internalID: 3405076261332926719
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Attacks_47
-      rect:
-        serializedVersion: 2
-        x: 779
-        y: 9
-        width: 24
-        height: 31
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 27eac0ed3e651d4c0800000000000000
-      internalID: -4264531835460211086
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Attacks_48
-      rect:
-        serializedVersion: 2
-        x: 788
-        y: 63
-        width: 57
-        height: 45
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: d9f765db91bcee270800000000000000
-      internalID: 8281780076192104349
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Attacks_49
-      rect:
-        serializedVersion: 2
-        x: 818
-        y: 0
-        width: 32
-        height: 43
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6bb04971c3eff2d50800000000000000
-      internalID: 6714865103479770038
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Attacks_50
-      rect:
-        serializedVersion: 2
-        x: 895
-        y: 1
-        width: 76
-        height: 107
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cf28224342f018a40800000000000000
-      internalID: 5368588878970258172
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Attacks_51
-      rect:
-        serializedVersion: 2
-        x: 946
-        y: 0
-        width: 32
-        height: 43
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a522a3d8050f96680800000000000000
-      internalID: -8761207371315142054
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 22e2ee9daa425514ab21c8c9abb32754
     internalID: 0
     vertices: []
     indices: 
@@ -1423,7 +1159,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":8.0,"y":5.0},"gridSpriteSize":{"x":128.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Attacks_0: 6095532798768231063
       Attacks_1: -4666927688053034149
@@ -1460,19 +1198,7 @@ TextureImporter:
       Attacks_38: -6596482981981619478
       Attacks_39: 897458074936004019
       Attacks_4: -2170152249056553037
-      Attacks_40: 5189140883734023385
-      Attacks_41: 3379576716334989340
-      Attacks_42: -33728520968892998
-      Attacks_43: -4127189477155844236
-      Attacks_44: 5739512011233966446
-      Attacks_45: 7225887882198495769
-      Attacks_46: 3405076261332926719
-      Attacks_47: -4264531835460211086
-      Attacks_48: 8281780076192104349
-      Attacks_49: 6714865103479770038
       Attacks_5: -2680212052074382635
-      Attacks_50: 5368588878970258172
-      Attacks_51: -8761207371315142054
       Attacks_6: -6931215245725216204
       Attacks_7: -1368667520356147063
       Attacks_8: -2487155654839665781
