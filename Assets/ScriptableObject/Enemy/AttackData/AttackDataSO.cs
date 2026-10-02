@@ -11,6 +11,4 @@ public class AttackDataSO : ScriptableObject {
     public AttackType AttackType => attackType;
     public float Damage => damage;
     public float HitTime => hitTime;
-
-    
 }

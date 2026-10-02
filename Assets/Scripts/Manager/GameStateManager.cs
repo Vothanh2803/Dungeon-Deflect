@@ -3,14 +3,32 @@ using UnityEngine;
 [RequireComponent(typeof(EnemyTurnManager))]
 public class GameStateManager : MonoBehaviour
 {
+    public static GameStateManager Instance { get; private set; }
     [SerializeField] private EnemyTurnManager enemyTurnManager;
-    [SerializeField] private Health playerHealth;
+    [SerializeField] private PlayerController playerController;
     private GameState currentState;
     public GameState CurrentState => currentState;
 
     void Awake()
     {
+        if (Instance != null && Instance != this)
+        {
+            Debug.LogError($"Duplicate GameStateManager on '{gameObject.name}', destroying this one.", this);
+            Destroy(this);
+            return;  
+        }
+
+        Instance = this;
+
         if (enemyTurnManager == null) enemyTurnManager = GetComponent<EnemyTurnManager>();
+        
+        if (playerController == null) playerController = FindAnyObjectByType<PlayerController>();
+        if (playerController == null) Debug.LogError("GameStateManager can't find PlayerController", this);
+    }
+
+     void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
     }
 
     void OnEnable()
@@ -18,9 +36,9 @@ public class GameStateManager : MonoBehaviour
         enemyTurnManager.EnemyTurnFinished += EndEnemyTurn;    
         enemyTurnManager.EnemyDied += SetWin;
 
-        if (playerHealth != null)
+        if (playerController != null)
         {
-            playerHealth.Died += SetLose;
+            playerController.PlayerHealth.Died += SetLose;
         }
     }
 
@@ -29,9 +47,9 @@ public class GameStateManager : MonoBehaviour
         enemyTurnManager.EnemyTurnFinished -= EndEnemyTurn;
         enemyTurnManager.EnemyDied -= SetWin;
 
-        if (playerHealth != null)
+        if (playerController != null)
         {
-            playerHealth.Died -= SetLose;
+            playerController.PlayerHealth.Died -= SetLose;
         }
     }
 
