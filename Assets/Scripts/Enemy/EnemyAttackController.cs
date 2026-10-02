@@ -65,10 +65,10 @@ public class EnemyAttackController : MonoBehaviour
             if (!stopRequested) AttackHit?.Invoke(attackData);
 
             yield return new WaitForSeconds(animClip.length - hitTime);
+            animator.Play("Idle");
             yield return new WaitForSeconds(step.RecoveryAfterAttack);
         }
 
-        animator.Play("Idle");
         comboCoroutine = null;
 
         if (!stopRequested) EnemyComboFinished?.Invoke();
