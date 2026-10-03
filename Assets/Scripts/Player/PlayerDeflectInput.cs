@@ -37,22 +37,7 @@ public class PlayerDeflectInput : MonoBehaviour
 
     void Update()
     {
-        if (isPressed)
-        {
-            float heldTime = Time.time - pressTime;
-
-            if (heldTime >= chargeTime && !chargeCompletedNotified)
-            {
-                ChargeCompleted?.Invoke();
-                chargeCompletedNotified = true;
-            }
-
-            if (heldTime > chargeTime + chargeTolerance)
-            {
-                ChargeCanceled?.Invoke();
-                isPressed = false;
-            }
-        }
+        UpdateIsPressed();
     }
 
     private void OnEnable() {
@@ -108,5 +93,38 @@ public class PlayerDeflectInput : MonoBehaviour
         }
 
         DeflectReleased?.Invoke(heldTime);
+    }
+
+    void CancelHold()
+    {
+        if (!isPressed) return;
+    
+        isPressed = false;
+        ChargeCanceled?.Invoke();
+    }
+
+    void UpdateIsPressed()
+    {
+        if (isPressed)
+        {
+            if (GameStateManager.Instance == null || GameStateManager.Instance.CurrentState != GameState.Enemy)
+            {
+                CancelHold();
+                return;
+            }
+
+            float heldTime = Time.time - pressTime;
+
+            if (heldTime >= chargeTime && !chargeCompletedNotified)
+            {
+                ChargeCompleted?.Invoke();
+                chargeCompletedNotified = true;
+            }
+
+            if (heldTime > chargeTime + chargeTolerance)
+            {
+                CancelHold();
+            }
+        }
     }
 }
