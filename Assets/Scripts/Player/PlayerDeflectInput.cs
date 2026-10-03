@@ -5,7 +5,14 @@ using UnityEngine.InputSystem;
 public class PlayerDeflectInput : MonoBehaviour
 {
     [SerializeField] private InputActionReference deflectAction;
-    [SerializeField] private float baseTapWindow = 0.35f;
+
+    [Header("Deflect Setting")]
+    [SerializeField, Min(0f)] private float baseTapWindow = 0.35f;
+    [SerializeField, Min(0f)] private float minTapWindow = 0.05f;
+    [SerializeField, Min(0f)] private float reducePerSpam = 0.05f;
+    [SerializeField, Min(0f)] private float spamResetTime = 0.35f;
+
+    
     
     private float pressTime = -999f;
     private bool isPressed = false;
@@ -42,6 +49,15 @@ public class PlayerDeflectInput : MonoBehaviour
     void OnTapped(InputAction.CallbackContext ctx)
     {
         if (GameStateManager.Instance == null || GameStateManager.Instance.CurrentState != GameState.Enemy) return;
+
+        if (Time.time - pressTime < spamResetTime)
+        {
+            currentTapWindow = Mathf.Max(currentTapWindow - reducePerSpam, minTapWindow);
+        }
+        else
+        {
+            currentTapWindow = baseTapWindow;
+        }
 
         pressTime = Time.time;
         isPressed = true;

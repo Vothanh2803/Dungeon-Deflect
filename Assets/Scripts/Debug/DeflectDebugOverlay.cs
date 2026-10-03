@@ -1,13 +1,20 @@
 using System.Collections.Generic;
+using System.Reflection;
 using UnityEngine;
 
 // DEBUG ONLY - shows deflect timing results on screen (IMGUI, no Canvas needed).
-// Add this component to any object in the scene (e.g. Manager), then press Play.
+// Top-left : result log of each enemy hit (DEFLECT / HIT, early / late in ms).
+// Top-right: live tap-window settings read from PlayerDeflectInput (via reflection,
+//            so PlayerDeflectInput does not need extra public getters).
 public class DeflectDebugOverlay : MonoBehaviour
 {
+    [Header("Layout")]
     [SerializeField] private Vector2 screenOffset = new Vector2(10f, 10f);
+    [SerializeField] private float settingsPanelWidth = 420f;
     [SerializeField] private int fontSize = 20;
     [SerializeField] private int maxEntries = 8;
+
+    [Header("Result log")]
     [Tooltip("A press within this time AFTER a missed hit is reported as LATE.")]
     [SerializeField] private float lateCheckTime = 0.5f;
     [Tooltip("A press older than this before the hit is treated as 'no press'.")]
@@ -27,6 +34,10 @@ public class DeflectDebugOverlay : MonoBehaviour
 
     private readonly List<Entry> entries = new List<Entry>();
     private GUIStyle style;
+    private GUIStyle boxStyle;
+
+    // Private fields of PlayerDeflectInput. Several names are tried so renames don't break the overlay.
+    private FieldInfo baseWindowField, minWindowField, reduceField, resetTimeField, currentWindowField, pressTimeField;
 
     private void OnEnable()
     {
@@ -43,6 +54,8 @@ public class DeflectDebugOverlay : MonoBehaviour
         deflectInput.DeflectTapped += HandleDeflectTapped;
         defense.Deflected += HandleDeflected;
         defense.HitTaken += HandleHitTaken;
+
+        CacheInputFields();
     }
 
     private void OnDisable()
@@ -54,6 +67,8 @@ public class DeflectDebugOverlay : MonoBehaviour
             defense.HitTaken -= HandleHitTaken;
         }
     }
+
+    // ---------- Result log ----------
 
     private void HandleDeflectTapped(float pressTime, float window)
     {
@@ -113,6 +128,71 @@ public class DeflectDebugOverlay : MonoBehaviour
         return entry;
     }
 
+    // ---------- Window settings (reflection) ----------
+
+    private void CacheInputFields()
+    {
+        baseWindowField    = FindField("baseTapWindow");
+        minWindowField     = FindField("minTapWindow");
+        reduceField        = FindField("reducePerSpam", "shrinkPerSpam", "reducePerSpawn");
+        resetTimeField     = FindField("spamResetTime", "spawnResetTime");
+        currentWindowField = FindField("currentTapWindow");
+        pressTimeField     = FindField("pressTime");
+    }
+
+    private static FieldInfo FindField(params string[] names)
+    {
+        foreach (string name in names)
+        {
+            FieldInfo field = typeof(PlayerDeflectInput).GetField(name, BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
+            if (field != null && field.FieldType == typeof(float)) return field;
+        }
+        return null;
+    }
+
+    private float? Read(FieldInfo field)
+    {
+        if (field == null || deflectInput == null) return null;
+        return (float)field.GetValue(deflectInput);
+    }
+
+    private static string MsText(float? seconds) => seconds.HasValue ? $"{Ms(seconds.Value)}ms" : "<color=grey>n/a</color>";
+
+    private string BuildSettingsText()
+    {
+        float? baseWindow = Read(baseWindowField);
+        float? minWindow = Read(minWindowField);
+        float? reduce = Read(reduceField);
+        float? resetTime = Read(resetTimeField);
+        float? current = Read(currentWindowField);
+        float? pressTime = Read(pressTimeField);
+
+        string text = "<b>[Tap Window]</b>\n";
+        text += $"current : <b>{MsText(current)}</b>\n";
+        text += $"base    : {MsText(baseWindow)}\n";
+        text += $"min     : {MsText(minWindow)}\n";
+        text += $"reduce  : {MsText(reduce)} / spam\n";
+        text += $"reset   : {MsText(resetTime)}\n";
+
+        if (pressTime.HasValue && resetTime.HasValue)
+        {
+            float sincePress = Time.time - pressTime.Value;
+            float remaining = resetTime.Value - sincePress;
+            text += remaining > 0f
+                ? $"<color=orange>SPAM ZONE</color>: next press shrinks ({Ms(remaining)}ms left)"
+                : "<color=lime>READY</color>: next press = base";
+        }
+
+        if (baseWindow.HasValue && minWindow.HasValue && minWindow.Value > baseWindow.Value)
+        {
+            text += "\n<color=red>WARNING: min > base</color>";
+        }
+
+        return text;
+    }
+
+    // ---------- Drawing ----------
+
     private static int Ms(float seconds) => Mathf.RoundToInt(seconds * 1000f);
 
     private void OnGUI()
@@ -121,11 +201,22 @@ public class DeflectDebugOverlay : MonoBehaviour
         {
             style = new GUIStyle(GUI.skin.label) { fontSize = fontSize, richText = true };
             style.normal.textColor = Color.white;
+            boxStyle = new GUIStyle(GUI.skin.box) { fontSize = fontSize, richText = true, alignment = TextAnchor.UpperLeft };
+            boxStyle.normal.textColor = Color.white;
+            boxStyle.padding = new RectOffset(10, 10, 8, 8);
         }
 
-        GUILayout.BeginArea(new Rect(screenOffset.x, screenOffset.y, Screen.width - screenOffset.x, Screen.height - screenOffset.y));
-        GUILayout.Label("<b>[Deflect Debug]</b> newest at bottom", style);
+        // Top-left: result log
+        GUILayout.BeginArea(new Rect(screenOffset.x, screenOffset.y, Screen.width - settingsPanelWidth - screenOffset.x * 3f, Screen.height - screenOffset.y));
+        GUILayout.Label($"<b>[Deflect Debug]</b> last press window: <b>{Ms(lastWindow)}ms</b>  (newest at bottom)", style);
         foreach (Entry entry in entries) GUILayout.Label(entry.Text, style);
         GUILayout.EndArea();
+
+        // Top-right: window settings
+        if (deflectInput == null) return;
+        GUIContent content = new GUIContent(BuildSettingsText());
+        float height = boxStyle.CalcHeight(content, settingsPanelWidth);
+        Rect rect = new Rect(Screen.width - settingsPanelWidth - screenOffset.x, screenOffset.y, settingsPanelWidth, height);
+        GUI.Box(rect, content, boxStyle);
     }
 }
