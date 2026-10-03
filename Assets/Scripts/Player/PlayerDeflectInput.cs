@@ -12,8 +12,11 @@ public class PlayerDeflectInput : MonoBehaviour
     [SerializeField, Min(0f)] private float reducePerSpam = 0.05f;
     [SerializeField, Min(0f)] private float spamResetTime = 0.35f;
 
-    
-    
+    [Header("Charge Setting")]
+    [SerializeField, Min(0f)] private float chargeTime = 0.4f;
+    [SerializeField, Min(0f)] private float chargeTolerance = 0.15f;
+    [SerializeField, Min(0f)] private float chargedWindow = 0.18f;
+
     private float pressTime = -999f;
     private bool isPressed = false;
     private float currentTapWindow;
@@ -21,9 +24,35 @@ public class PlayerDeflectInput : MonoBehaviour
     public event Action<float, float> DeflectTapped;
     public event Action<float> DeflectReleased;
 
+    public event Action ChargeCompleted;
+    public event Action ChargeCanceled;
+    public event Action<float, float> ChargeReleased;
+
+    private bool chargeCompletedNotified = false;
+
     void Awake()
     {
         currentTapWindow = baseTapWindow;
+    }
+
+    void Update()
+    {
+        if (isPressed)
+        {
+            float heldTime = Time.time - pressTime;
+
+            if (heldTime >= chargeTime && !chargeCompletedNotified)
+            {
+                ChargeCompleted?.Invoke();
+                chargeCompletedNotified = true;
+            }
+
+            if (heldTime > chargeTime + chargeTolerance)
+            {
+                ChargeCanceled?.Invoke();
+                isPressed = false;
+            }
+        }
     }
 
     private void OnEnable() {
@@ -50,6 +79,8 @@ public class PlayerDeflectInput : MonoBehaviour
     {
         if (GameStateManager.Instance == null || GameStateManager.Instance.CurrentState != GameState.Enemy) return;
 
+        chargeCompletedNotified = false;
+
         if (Time.time - pressTime < spamResetTime)
         {
             currentTapWindow = Mathf.Max(currentTapWindow - reducePerSpam, minTapWindow);
@@ -62,8 +93,6 @@ public class PlayerDeflectInput : MonoBehaviour
         pressTime = Time.time;
         isPressed = true;
         DeflectTapped?.Invoke(pressTime, currentTapWindow);
-
-        Debug.Log($"Player [Deflect] Press at {pressTime:F2}s");
     }
 
     void OnReleased(InputAction.CallbackContext ctx)
@@ -72,8 +101,12 @@ public class PlayerDeflectInput : MonoBehaviour
 
         float heldTime = Time.time - pressTime;
         isPressed = false;
-        DeflectReleased?.Invoke(heldTime);
 
-        Debug.Log($"Player [Deflect] Release, held {heldTime:F2}s");
+        if (heldTime >= chargeTime && heldTime <= chargeTime + chargeTolerance)
+        {
+            ChargeReleased?.Invoke(Time.time, chargedWindow);
+        }
+
+        DeflectReleased?.Invoke(heldTime);
     }
 }

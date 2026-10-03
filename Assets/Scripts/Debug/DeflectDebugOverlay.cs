@@ -29,7 +29,12 @@ public class DeflectDebugOverlay : MonoBehaviour
     private float lastWindow;
     private bool pressUsed = true;
 
+    private float lastChargedReleaseTime = -999f;
+    private float lastChargedWindow;
+    private bool chargedUsed = true;
+
     private float lastHitTime = -999f;
+    private Entry lastEntry;
     private Entry lateCandidate;
 
     private readonly List<Entry> entries = new List<Entry>();
@@ -38,6 +43,7 @@ public class DeflectDebugOverlay : MonoBehaviour
 
     // Private fields of PlayerDeflectInput. Several names are tried so renames don't break the overlay.
     private FieldInfo baseWindowField, minWindowField, reduceField, resetTimeField, currentWindowField, pressTimeField;
+    private FieldInfo chargeTimeField, chargeToleranceField, chargedWindowField, isPressedField;
 
     private void OnEnable()
     {
@@ -52,19 +58,26 @@ public class DeflectDebugOverlay : MonoBehaviour
         defense = player.PlayerDefense;
 
         deflectInput.DeflectTapped += HandleDeflectTapped;
+        deflectInput.ChargeReleased += HandleChargeReleased;
         defense.Deflected += HandleDeflected;
         defense.HitTaken += HandleHitTaken;
+        defense.CounterTriggered += HandleCounterTriggered;
 
         CacheInputFields();
     }
 
     private void OnDisable()
     {
-        if (deflectInput != null) deflectInput.DeflectTapped -= HandleDeflectTapped;
+        if (deflectInput != null)
+        {
+            deflectInput.DeflectTapped -= HandleDeflectTapped;
+            deflectInput.ChargeReleased -= HandleChargeReleased;
+        }
         if (defense != null)
         {
             defense.Deflected -= HandleDeflected;
             defense.HitTaken -= HandleHitTaken;
+            defense.CounterTriggered -= HandleCounterTriggered;
         }
     }
 
@@ -85,39 +98,74 @@ public class DeflectDebugOverlay : MonoBehaviour
         pressUsed = false;
     }
 
+    private void HandleChargeReleased(float releaseTime, float window)
+    {
+        lastChargedReleaseTime = releaseTime;
+        lastChargedWindow = window;
+        chargedUsed = false;
+    }
+
     private void HandleDeflected(AttackDataSO attack)
     {
-        float before = Time.time - lastPressTime;
-        AddEntry($"<color=lime>{attack.AttackType,-5} DEFLECT</color>  pressed {Ms(before)}ms before hit (window {Ms(lastWindow)}ms)");
+        float now = Time.time;
+        float tapBefore = now - lastPressTime;
+        float chargedBefore = now - lastChargedReleaseTime;
+        bool tapOk = !pressUsed && tapBefore <= lastWindow;
 
-        pressUsed = true;
+        // Mirrors PlayerDefense: Light prefers the tap, otherwise the charged release was used.
+        if (attack.AttackType == AttackType.Light && tapOk)
+        {
+            lastEntry = AddEntry($"<color=lime>{attack.AttackType,-5} DEFLECT (tap)</color>  pressed {Ms(tapBefore)}ms before hit (window {Ms(lastWindow)}ms)");
+            pressUsed = true;
+        }
+        else
+        {
+            lastEntry = AddEntry($"<color=cyan>{attack.AttackType,-5} DEFLECT (charged)</color>  released {Ms(chargedBefore)}ms before hit (window {Ms(lastChargedWindow)}ms)");
+            chargedUsed = true;
+        }
+
         lateCandidate = null;
-        lastHitTime = Time.time;
+        lastHitTime = now;
+    }
+
+    private void HandleCounterTriggered(AttackDataSO attack)
+    {
+        if (lastEntry != null) lastEntry.Text += "  <color=yellow><b>COUNTER!</b></color>";
     }
 
     private void HandleHitTaken(AttackDataSO attack)
     {
-        float before = Time.time - lastPressTime;
+        float now = Time.time;
+        float tapBefore = now - lastPressTime;
+        float chargedBefore = now - lastChargedReleaseTime;
+        bool hasTap = !pressUsed && tapBefore <= unrelatedPressTime;
+        bool hasCharged = !chargedUsed && chargedBefore <= unrelatedPressTime;
+
         string text = $"<color=red>{attack.AttackType,-5} HIT</color>  ";
         bool canBeLate = true;
 
-        if (pressUsed || before > unrelatedPressTime)
+        if (attack.AttackType == AttackType.Heavy && hasCharged)
         {
-            text += "no press";
+            text += $"charged released {Ms(chargedBefore - lastChargedWindow)}ms TOO EARLY ({Ms(chargedBefore)}ms before hit, window {Ms(lastChargedWindow)}ms)";
         }
-        else if (attack.AttackType == AttackType.Heavy && before <= lastWindow)
+        else if (attack.AttackType == AttackType.Heavy && hasTap && tapBefore <= lastWindow)
         {
-            text += $"timing OK ({Ms(before)}ms before hit) but Tap can't deflect Heavy";
+            text += $"tap timing OK ({Ms(tapBefore)}ms before hit) but Heavy needs Charged (hold & release)";
             canBeLate = false;
+        }
+        else if (hasTap)
+        {
+            text += $"pressed {Ms(tapBefore - lastWindow)}ms TOO EARLY ({Ms(tapBefore)}ms before hit, window {Ms(lastWindow)}ms)";
         }
         else
         {
-            text += $"pressed {Ms(before - lastWindow)}ms TOO EARLY ({Ms(before)}ms before hit, window {Ms(lastWindow)}ms)";
+            text += "no press";
         }
 
         Entry entry = AddEntry(text);
+        lastEntry = entry;
         lateCandidate = canBeLate ? entry : null;
-        lastHitTime = Time.time;
+        lastHitTime = now;
     }
 
     private Entry AddEntry(string text)
@@ -138,6 +186,10 @@ public class DeflectDebugOverlay : MonoBehaviour
         resetTimeField     = FindField("spamResetTime", "spawnResetTime");
         currentWindowField = FindField("currentTapWindow");
         pressTimeField     = FindField("pressTime");
+        chargeTimeField      = FindField("chargeTime");
+        chargeToleranceField = FindField("chargeTolerance");
+        chargedWindowField   = FindField("chargedWindow");
+        isPressedField = typeof(PlayerDeflectInput).GetField("isPressed", BindingFlags.Instance | BindingFlags.NonPublic | BindingFlags.Public);
     }
 
     private static FieldInfo FindField(params string[] names)
@@ -181,6 +233,20 @@ public class DeflectDebugOverlay : MonoBehaviour
             text += remaining > 0f
                 ? $"<color=orange>SPAM ZONE</color>: next press shrinks ({Ms(remaining)}ms left)"
                 : "<color=lime>READY</color>: next press = base";
+        }
+
+        float? chargeTime = Read(chargeTimeField);
+        float? tolerance = Read(chargeToleranceField);
+        float? chargedWindow = Read(chargedWindowField);
+        text += "\n<b>[Charge]</b>\n";
+        text += $"hold    : {MsText(chargeTime)} – {MsText(chargeTime + tolerance)}\n";
+        text += $"window  : {MsText(chargedWindow)}";
+        bool isPressed = isPressedField != null && deflectInput != null && (bool)isPressedField.GetValue(deflectInput);
+        if (isPressed && pressTime.HasValue)
+        {
+            float held = Time.time - pressTime.Value;
+            string state = chargeTime.HasValue && held >= chargeTime.Value ? "<color=red>READY</color>" : "<color=#4da6ff>charging</color>";
+            text += $"\nholding : {Ms(held)}ms  {state}";
         }
 
         if (baseWindow.HasValue && minWindow.HasValue && minWindow.Value > baseWindow.Value)

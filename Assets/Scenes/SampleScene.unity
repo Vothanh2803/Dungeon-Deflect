@@ -493,6 +493,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GameStateDebug
   gameStateManager: {fileID: 1908888803}
   playerHealth: {fileID: 1752919968}
+  playerAttackButton: {fileID: 0}
 --- !u!114 &1169086903
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -902,6 +903,7 @@ GameObject:
   - component: {fileID: 1752919969}
   - component: {fileID: 1752919970}
   - component: {fileID: 1752919971}
+  - component: {fileID: 1752919972}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1031,7 +1033,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 42c6458d5b7f4ca44bfc800895f44c5c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDefense
-  playerController: {fileID: 0}
+  playerController: {fileID: 1752919971}
   enemyTurnManager: {fileID: 1908888804}
 --- !u!114 &1752919970
 MonoBehaviour:
@@ -1046,7 +1048,13 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeflectInput
   deflectAction: {fileID: -2527394279158121986, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  baseTapWindow: 0.3
+  baseTapWindow: 0.28
+  minTapWindow: 0.1
+  reducePerSpam: 0.06
+  spamResetTime: 0.45
+  chargeTime: 0.35
+  chargeTolerance: 0.5
+  chargedWindow: 0.2
 --- !u!114 &1752919971
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1062,6 +1070,29 @@ MonoBehaviour:
   playerHealth: {fileID: 1752919968}
   playerDefense: {fileID: 1752919969}
   playerDeflectInput: {fileID: 1752919970}
+--- !u!114 &1752919972
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1752919964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b8620850f3d9da94e81b083f22681ba2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ChargeBar
+  deflectInput: {fileID: 0}
+  offset: {x: 0, y: 1.6, z: 0}
+  size: {x: 1.2, y: 0.15}
+  border: 0.03
+  sortingOrder: 100
+  backgroundColor: {r: 0.25, g: 0.25, b: 0.25, a: 0.9}
+  chargingColor: {r: 0.2, g: 0.6, b: 1, a: 1}
+  readyColor: {r: 1, g: 0.25, b: 0.2, a: 1}
+  showDelay: 0.08
+  shakeAmount: 0.04
+  shakeSpeed: 60
 --- !u!1 &1908888801
 GameObject:
   m_ObjectHideFlags: 0
@@ -1135,6 +1166,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::DeflectDebugOverlay
   screenOffset: {x: 10, y: 10}
+  settingsPanelWidth: 420
   fontSize: 15
   maxEntries: 8
   lateCheckTime: 0.5

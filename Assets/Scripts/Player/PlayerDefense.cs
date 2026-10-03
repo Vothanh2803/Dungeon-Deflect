@@ -8,9 +8,12 @@ public class PlayerDefense : MonoBehaviour
 
     private float tapTime = -9999f;
     private float tapWindow;
+    private float chargedReleaseTime;
+    private float chargeWindow;
 
     public event Action<AttackDataSO> Deflected;
     public event Action<AttackDataSO> HitTaken;
+    public event Action<AttackDataSO> CounterTriggered;
 
     void Awake()
     {
@@ -23,31 +26,41 @@ public class PlayerDefense : MonoBehaviour
     void OnEnable()
     {
         if (enemyTurnManager != null) enemyTurnManager.EnemyAttackHit += HandleEnemyAttackHit;
-        if (playerController != null) playerController.PlayerDeflectInput.DeflectTapped += HandleDeflectTapped; 
+        if (playerController != null) {
+            playerController.PlayerDeflectInput.DeflectTapped += HandleDeflectTapped; 
+            playerController.PlayerDeflectInput.ChargeReleased += HandleDeflectCharged;
+        }
     }
 
     void OnDisable()
     {
         if (enemyTurnManager != null) enemyTurnManager.EnemyAttackHit -= HandleEnemyAttackHit;
-        if (playerController != null) playerController.PlayerDeflectInput.DeflectTapped -= HandleDeflectTapped; 
+        if (playerController != null) {
+            playerController.PlayerDeflectInput.DeflectTapped -= HandleDeflectTapped; 
+            playerController.PlayerDeflectInput.ChargeReleased -= HandleDeflectCharged;
+        }
     }
 
     void HandleEnemyAttackHit(AttackDataSO enemyAttackData)
     {
-        float elapsed = Time.time - tapTime;
-        if (enemyAttackData.AttackType == AttackType.Light && elapsed <= tapWindow)
+        float tapElapsed = Time.time - tapTime;
+        float chargeElapsed = Time.time - chargedReleaseTime;
+
+        if (enemyAttackData.AttackType == AttackType.Light && tapElapsed <= tapWindow)
         {
             tapTime = -9999f;
             Deflected?.Invoke(enemyAttackData);
-
-            Debug.Log($"DEFLECT SUCCED | {enemyAttackData.AttackType} | elapsed {elapsed:F3}s / window {tapWindow:F3}s");
+        }
+        else if (chargeElapsed <= chargeWindow)
+        {
+            chargedReleaseTime = -9999f;
+            Deflected?.Invoke(enemyAttackData);
+            if (enemyAttackData.AttackType == AttackType.Heavy) CounterTriggered?.Invoke(enemyAttackData);
         }
         else
         {
             playerController.PlayerHealth.TakeDamage(enemyAttackData.Damage);
             HitTaken?.Invoke(enemyAttackData);
-
-            Debug.Log($"DEFLECT FAILED | {enemyAttackData.AttackType} | elapsed {elapsed:F3}s / window {tapWindow:F3}s");
         }
     }
 
@@ -55,5 +68,11 @@ public class PlayerDefense : MonoBehaviour
     {
         this.tapTime = tapTime;
         this.tapWindow = tapWindow;
+    }
+
+    void HandleDeflectCharged(float chargedReleaseTime, float chargeWindow)
+    {
+        this.chargedReleaseTime = chargedReleaseTime;
+        this.chargeWindow = chargeWindow;
     }
 }
