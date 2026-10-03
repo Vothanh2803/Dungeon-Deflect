@@ -15,5 +15,13 @@ MonoBehaviour:
   comboSteps:
   - attackData: {fileID: 11400000, guid: 54aa6a1e6e4f083469d5ef3968b16beb, type: 2}
     recoveryAfterAttack: 0.2
+  - attackData: {fileID: 11400000, guid: 54aa6a1e6e4f083469d5ef3968b16beb, type: 2}
+    recoveryAfterAttack: 0.2
+  - attackData: {fileID: 11400000, guid: 54aa6a1e6e4f083469d5ef3968b16beb, type: 2}
+    recoveryAfterAttack: 0.2
+  - attackData: {fileID: 11400000, guid: aa72873573718994a9be32f81dbe5662, type: 2}
+    recoveryAfterAttack: 0.2
+  - attackData: {fileID: 11400000, guid: aa72873573718994a9be32f81dbe5662, type: 2}
+    recoveryAfterAttack: 0.2
   - attackData: {fileID: 11400000, guid: aa72873573718994a9be32f81dbe5662, type: 2}
     recoveryAfterAttack: 0.2

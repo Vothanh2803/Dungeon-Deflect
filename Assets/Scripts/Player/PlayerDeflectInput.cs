@@ -1,0 +1,130 @@
+using System;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+public class PlayerDeflectInput : MonoBehaviour
+{
+    [SerializeField] private InputActionReference deflectAction;
+
+    [Header("Deflect Setting")]
+    [SerializeField, Min(0f)] private float baseTapWindow = 0.35f;
+    [SerializeField, Min(0f)] private float minTapWindow = 0.05f;
+    [SerializeField, Min(0f)] private float reducePerSpam = 0.05f;
+    [SerializeField, Min(0f)] private float spamResetTime = 0.35f;
+
+    [Header("Charge Setting")]
+    [SerializeField, Min(0f)] private float chargeTime = 0.4f;
+    [SerializeField, Min(0f)] private float chargeTolerance = 0.15f;
+    [SerializeField, Min(0f)] private float chargedWindow = 0.18f;
+
+    private float pressTime = -999f;
+    private bool isPressed = false;
+    private float currentTapWindow;
+
+    public event Action<float, float> DeflectTapped;
+    public event Action<float> DeflectReleased;
+
+    public event Action ChargeCompleted;
+    public event Action ChargeCanceled;
+    public event Action<float, float> ChargeReleased;
+
+    private bool chargeCompletedNotified = false;
+
+    void Awake()
+    {
+        currentTapWindow = baseTapWindow;
+    }
+
+    void Update()
+    {
+        UpdateIsPressed();
+    }
+
+    private void OnEnable() {
+        if (deflectAction != null)
+        {
+            deflectAction.action.started += OnTapped;
+            deflectAction.action.canceled += OnReleased;
+        }
+        else
+        {
+            Debug.LogError("PlayerDeflectInput can't find deflectAction", this);
+        }
+    }
+
+    private void OnDisable() {
+        if (deflectAction != null)
+        {
+            deflectAction.action.started -= OnTapped;
+            deflectAction.action.canceled -= OnReleased;
+        }
+    }
+
+    void OnTapped(InputAction.CallbackContext ctx)
+    {
+        if (GameStateManager.Instance == null || GameStateManager.Instance.CurrentState != GameState.Enemy) return;
+
+        chargeCompletedNotified = false;
+
+        if (Time.time - pressTime < spamResetTime)
+        {
+            currentTapWindow = Mathf.Max(currentTapWindow - reducePerSpam, minTapWindow);
+        }
+        else
+        {
+            currentTapWindow = baseTapWindow;
+        }
+
+        pressTime = Time.time;
+        isPressed = true;
+        DeflectTapped?.Invoke(pressTime, currentTapWindow);
+    }
+
+    void OnReleased(InputAction.CallbackContext ctx)
+    {
+        if (isPressed == false) return; 
+
+        float heldTime = Time.time - pressTime;
+        isPressed = false;
+
+        if (heldTime >= chargeTime && heldTime <= chargeTime + chargeTolerance)
+        {
+            ChargeReleased?.Invoke(Time.time, chargedWindow);
+        }
+
+        DeflectReleased?.Invoke(heldTime);
+    }
+
+    void CancelHold()
+    {
+        if (!isPressed) return;
+    
+        isPressed = false;
+        ChargeCanceled?.Invoke();
+    }
+
+    void UpdateIsPressed()
+    {
+        if (isPressed)
+        {
+            if (GameStateManager.Instance == null || GameStateManager.Instance.CurrentState != GameState.Enemy)
+            {
+                CancelHold();
+                return;
+            }
+
+            float heldTime = Time.time - pressTime;
+
+            if (heldTime >= chargeTime && !chargeCompletedNotified)
+            {
+                ChargeCompleted?.Invoke();
+                chargeCompletedNotified = true;
+            }
+
+            if (heldTime > chargeTime + chargeTolerance)
+            {
+                CancelHold();
+            }
+        }
+    }
+}
