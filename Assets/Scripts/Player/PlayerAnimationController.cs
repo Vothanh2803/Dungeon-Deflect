@@ -1,7 +1,15 @@
+using System;
 using UnityEngine;
 
 // Plays player animations by listening to deflect / defense / health events.
 // Visual only: it never decides whether a deflect succeeds (PlayerDefense does that with Time.time).
+//
+// Charge flow:
+//   DeflectTap -> (hold) ChargeStart -> ChargeHold (loop) -> release -> ChargeRelease
+//     no counter : ChargeRelease -> ChargeReleaseEnd -> Idle
+//     counter    : ChargeRelease holds its last frame (counter window)
+//                    -> PlayCounterAttack() -> CounterAttack -> Idle
+//                    -> CancelCounter()     -> ChargeReleaseEnd -> Idle
 [RequireComponent(typeof(Animator))]
 public class PlayerAnimationController : MonoBehaviour
 {
@@ -11,19 +19,36 @@ public class PlayerAnimationController : MonoBehaviour
     private const string ChargeStartState = "ChargeStart";
     private const string ChargeHoldState = "ChargeHold";
     private const string ChargedReleaseState = "ChargeRelease";
+    private const string ChargeReleaseEndState = "ChargeReleaseEnd";
     private const string ParrySuccessState = "DeflectSuccess";
     private const string HurtState = "Hurt";
     private const string CounterAttackState = "CounterAttack";
     private const string DeathState = "Death";
 
     // Higher number = higher priority. A lower-priority animation can't interrupt a higher one.
-    private enum Priority { Idle = 0, DeflectTap = 1, Charge = 2, ChargedRelease = 3, Hurt = 4, ParrySuccess = 5, CounterAttack = 6, Death = 7 }
+    // Recovery (ChargeReleaseEnd) is low on purpose: a new deflect or a hit may cut it.
+    private enum Priority { Idle = 0, Recovery = 1, DeflectTap = 2, Charge = 3, ChargedRelease = 4, Hurt = 5, ParrySuccess = 6, CounterAttack = 7, Death = 8 }
 
     [SerializeField] private Animator animator;
     [SerializeField] private PlayerController playerController;
 
     [Tooltip("Hold the deflect button this long before switching from DeflectTap to the charge pose.")]
     [SerializeField, Min(0f)] private float holdAnimDelay = 0.1f;
+
+    [Header("Counter window (temporary until the counter QTE exists)")]
+    [Tooltip("If nothing calls PlayCounterAttack()/CancelCounter(), resolve the counter by itself after the delay below.")]
+    [SerializeField] private bool autoResolveCounter = true;
+    [Tooltip("Seconds the ChargeRelease last frame is held before auto-resolving.")]
+    [SerializeField, Min(0f)] private float counterAutoResolveDelay = 0.3f;
+    [Tooltip("Auto-resolve result: true = play CounterAttack, false = play ChargeReleaseEnd (missed).")]
+    [SerializeField] private bool autoResolveExecutes = true;
+
+    // Raised when ChargeRelease reaches its last frame with a counter pending (QTE can open here).
+    public event Action CounterWindowOpened;
+    // Raised from an Animation Event on the CounterAttack HIT frame (F5). Damage/VFX can listen here.
+    public event Action CounterHitFrame;
+
+    public bool IsWaitingForCounter => isCounterPending && counterHoldStart >= 0f;
 
     private PlayerDeflectInput deflectInput;
     private PlayerDefense defense;
@@ -35,8 +60,10 @@ public class PlayerAnimationController : MonoBehaviour
     private bool isHolding;
     private bool isCharging;
     private float pressTime = -999f;
-    private bool isCounterQueued;
     private bool isDead;
+
+    private bool isCounterPending;       // CounterTriggered received, waiting to be resolved
+    private float counterHoldStart = -1f; // Time ChargeRelease reached its last frame (-1 = not holding yet)
 
     private void Awake()
     {
@@ -99,18 +126,47 @@ public class PlayerAnimationController : MonoBehaviour
             if (TryPlay(ChargeStartState, Priority.Charge)) isCharging = true;
         }
 
-        // 2. A one-shot animation finished -> decide what comes next.
+        // 2. ChargeStart finished -> loop ChargeHold.
+        if (currentState == ChargeStartState && IsCurrentFinished())
+        {
+            ForcePlay(ChargeHoldState, Priority.Charge);
+            return;
+        }
+
+        // 3. ChargeRelease with a counter pending: hold the last frame until resolved.
+        if (currentState == ChargedReleaseState && isCounterPending)
+        {
+            UpdateCounterWindow();
+            return;
+        }
+
+        // 4. A one-shot animation finished -> decide what comes next.
         if (currentPriority != Priority.Idle && currentPriority != Priority.Charge && IsCurrentFinished())
         {
             OnOneShotFinished();
         }
-
-        // 3. ChargeStart finished -> loop ChargeHold.
-        if (currentState == ChargeStartState && IsCurrentFinished())
-        {
-            ForcePlay(ChargeHoldState, Priority.Charge);
-        }
     }
+
+    // ---------- Public API (for the future counter QTE / CounterSystem) ----------
+
+    // Counter succeeded: play the thrust. Works while holding the release pose or right after a parry.
+    public void PlayCounterAttack()
+    {
+        if (isDead || !isCounterPending) return;
+        ClearCounter();
+        ForcePlay(CounterAttackState, Priority.CounterAttack);
+    }
+
+    // Counter missed / skipped: recover from the release pose.
+    public void CancelCounter()
+    {
+        if (isDead || !isCounterPending) return;
+        ClearCounter();
+        if (currentState == ChargedReleaseState) ForcePlay(ChargeReleaseEndState, Priority.Recovery);
+    }
+
+    // Animation Event: add it on the CounterAttack clip at the HIT frame (F5 = 0.4167s at 12 FPS).
+    public void AnimEvent_CounterHit() => CounterHitFrame?.Invoke();
 
     // ---------- Event handlers ----------
 
@@ -129,52 +185,85 @@ public class PlayerAnimationController : MonoBehaviour
     {
         isHolding = false;
         isCharging = false;
+        ClearCounter();
         TryPlay(ChargedReleaseState, Priority.ChargedRelease);
     }
 
     private void HandleDeflected(AttackDataSO attack)
     {
         // Deflected by the charged release: the shield push IS the deflect animation, don't interrupt it.
-        if (currentState == ChargedReleaseState && !IsCurrentFinished()) return;
+        if (currentState == ChargedReleaseState) return;
 
         TryPlay(ParrySuccessState, Priority.ParrySuccess);
     }
 
-    // Fires in the same frame as Deflected: let ParrySuccess finish first, then counter.
-    private void HandleCounterTriggered(AttackDataSO attack) => isCounterQueued = true;
+    // Fires in the same frame as Deflected. Resolved when ChargeRelease (or ParrySuccess) ends.
+    private void HandleCounterTriggered(AttackDataSO attack)
+    {
+        isCounterPending = true;
+        counterHoldStart = -1f;
+    }
 
     private void HandleHitTaken(AttackDataSO attack) => TryPlay(HurtState, Priority.Hurt);
 
     private void HandleDied()
     {
         isDead = true;
-        isCounterQueued = false;
         isHolding = false;
         isCharging = false;
+        ClearCounter();
         ForcePlay(DeathState, Priority.Death);
     }
 
     // ---------- Helpers ----------
+
+    private void UpdateCounterWindow()
+    {
+        if (!IsCurrentFinished()) return;   // release still playing
+
+        // First frame on the held pose: open the window.
+        if (counterHoldStart < 0f)
+        {
+            counterHoldStart = Time.time;
+            CounterWindowOpened?.Invoke();
+            if (!isCounterPending) return;  // a listener already resolved it
+        }
+
+        if (autoResolveCounter && Time.time - counterHoldStart >= counterAutoResolveDelay)
+        {
+            if (autoResolveExecutes) PlayCounterAttack();
+            else CancelCounter();
+        }
+    }
+
+    private void ClearCounter()
+    {
+        isCounterPending = false;
+        counterHoldStart = -1f;
+    }
 
     private void StopHolding()
     {
         isHolding = false;
 
         // Only leave the charge pose; let one-shots (DeflectTap, Parry, Hurt...) finish on their own.
-        if (currentPriority == Priority.Charge)
-        {
-            isCharging = false;
-            ForcePlay(IdleState, Priority.Idle);
-        }
+        if (currentPriority == Priority.Charge) ForcePlay(IdleState, Priority.Idle);
         isCharging = false;
     }
 
     private void OnOneShotFinished()
     {
-        if (isCounterQueued && (currentState == ParrySuccessState || currentState == ChargedReleaseState))
+        // Counter after a normal parry (no release pose to hold): go straight to the thrust.
+        if (isCounterPending && currentState == ParrySuccessState)
         {
-            isCounterQueued = false;
-            ForcePlay(CounterAttackState, Priority.CounterAttack);
+            PlayCounterAttack();
+            return;
+        }
+
+        // Charged release without counter -> recovery clip.
+        if (currentState == ChargedReleaseState)
+        {
+            ForcePlay(ChargeReleaseEndState, Priority.Recovery);
             return;
         }
 
@@ -204,6 +293,9 @@ public class PlayerAnimationController : MonoBehaviour
             Debug.LogError($"PlayerAnimationController: Animator has no state named '{state}' (layer 0). Check the state name in the Animator window.", this);
             return;
         }
+
+        // Anything that interrupts the release pose (Hurt, Death...) drops the pending counter.
+        if (state != ChargedReleaseState && state != ParrySuccessState && state != CounterAttackState) ClearCounter();
 
         animator.Play(state, 0, 0f);   // 0f = restart from the first frame, even if already in this state
         currentState = state;
