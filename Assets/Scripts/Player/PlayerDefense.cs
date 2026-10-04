@@ -14,6 +14,7 @@ public class PlayerDefense : MonoBehaviour
     public event Action<AttackDataSO> Deflected;
     public event Action<AttackDataSO> HitTaken;
     public event Action<AttackDataSO> CounterTriggered;
+    public event Action<AttackDataSO> ChargedDeflected;   // any attack deflected by a charged release (Light or Heavy)
 
     void Awake()
     {
@@ -55,6 +56,7 @@ public class PlayerDefense : MonoBehaviour
         {
             chargedReleaseTime = -9999f;
             Deflected?.Invoke(enemyAttackData);
+            ChargedDeflected?.Invoke(enemyAttackData);
             if (enemyAttackData.AttackType == AttackType.Heavy) CounterTriggered?.Invoke(enemyAttackData);
         }
         else

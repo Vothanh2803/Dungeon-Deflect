@@ -1007,6 +1007,7 @@ GameObject:
   - component: {fileID: 1752919970}
   - component: {fileID: 1752919971}
   - component: {fileID: 1752919972}
+  - component: {fileID: 1752919973}
   m_Layer: 0
   m_Name: Player
   m_TagString: Untagged
@@ -1085,7 +1086,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 815424164945274260, guid: 50d61dd6099cf2a49b381fd0b5bd7740, type: 3}
+  m_Sprite: {fileID: 815424164945274260, guid: 359f98e211a2676488c0894ec2c940d9, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1151,7 +1152,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerDeflectInput
   deflectAction: {fileID: -2527394279158121986, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
-  baseTapWindow: 0.28
+  baseTapWindow: 0.2
   minTapWindow: 0.1
   reducePerSpam: 0.06
   spamResetTime: 0.45
@@ -1196,6 +1197,21 @@ MonoBehaviour:
   showDelay: 0.08
   shakeAmount: 0.04
   shakeSpeed: 60
+--- !u!114 &1752919973
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1752919964}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cda7cf339b52b254090ebffaef877cfd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerAnimationController
+  animator: {fileID: 1752919965}
+  playerController: {fileID: 1752919971}
+  holdAnimDelay: 0.1
 --- !u!1 &1807366286
 GameObject:
   m_ObjectHideFlags: 0
@@ -1460,6 +1476,7 @@ GameObject:
   - component: {fileID: 1908888803}
   - component: {fileID: 1908888804}
   - component: {fileID: 1908888805}
+  - component: {fileID: 1908888806}
   m_Layer: 0
   m_Name: Manager
   m_TagString: Untagged
@@ -1526,6 +1543,37 @@ MonoBehaviour:
   maxEntries: 8
   lateCheckTime: 0.5
   unrelatedPressTime: 1.5
+--- !u!114 &1908888806
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1908888801}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 41d894c90fa923c47974ea0fdc5c036c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::SlowMotionController
+  heavyImpact:
+    hitstopTimeScale: 0.05
+    hitstopDuration: 0.1
+    slowTimeScale: 0.2
+    slowDuration: 1
+    recoverDuration: 0.2
+    recoverEasePower: 2
+    shakeIntensity: 0.25
+    shakeDuration: 0.15
+  lightChargedImpact:
+    hitstopTimeScale: 0.05
+    hitstopDuration: 0.1
+    slowTimeScale: 0.2
+    slowDuration: 1
+    recoverDuration: 0.2
+    recoverEasePower: 2
+    shakeIntensity: 0.25
+    shakeDuration: 0.15
+  targetCamera: {fileID: 519420031}
 --- !u!114 &2100000008
 MonoBehaviour:
   m_ObjectHideFlags: 0
