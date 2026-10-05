@@ -1,32 +1,46 @@
 using System;
 using System.Collections;
+using Unity.Cinemachine;
 using UnityEngine;
+using UnityEngine.Serialization;
 
-// Impact effects for charged deflects — based on the developer's ParryEffectManager.
-//   Phase 1  HITSTOP : near-freeze for a few REAL frames + camera shake  → the "KENG!"
-//   Phase 2  SLOW-MO : slower time for a while (REAL seconds)              → Heavy only: window to click / tap Counter
-//   Phase 3  RECOVER : ease back to 1 with a power curve
+// Impact feedback (hitstop + slow motion + camera shake) for every hit / deflect.
+//   Phase 1  HITSTOP : near-freeze for a few REAL seconds
+//   Phase 2  SLOW-MO : slower time for a while (REAL seconds, 0 = skip)
+//   Phase 3  RECOVER : ease back to timeScale 1 with a power curve
+//   + Cinemachine Impulse shake (each profile has its own force / duration / shape)
 //
-// Two profiles (tweak in the Inspector):
-//   - Heavy charged deflect (PlayerDefense.CounterTriggered)  → full hitstop + slow-mo + recover + strong shake
-//   - Light charged deflect (PlayerDefense.ChargedDeflected)  → short hitstop + small shake, no slow-mo
-// Tap deflects have no time effect on purpose (they happen often; the button / animation feedback is enough).
+// One profile per situation (tweak in the Inspector):
+//   Tap Deflect            - Light deflected by a tap
+//   Charged Deflect Light  - Light deflected by a charged release
+//   Charged Deflect Heavy  - Heavy deflected by a charged release WITHOUT counter
+//   Counter                - Heavy deflected by a charged release -> counter chance
+//   Hit Light / Hit Heavy  - enemy attack hits the player
 //
-// Notes:
-// - Never sets timeScale to 0 (would freeze Animator, coroutines and WaitForSeconds).
-// - All durations use unscaled time.
-// - Domain Reload is off: timeScale + camera are restored in OnDisable / OnDestroy.
-// - Not a singleton on purpose: it lives on the Manager object, and Destroy(gameObject) on a duplicate would delete the Manager.
+// Rules:
+// - Several PlayerDefense events fire in the same frame (Deflected + ChargedDeflected + CounterTriggered).
+//   They are collected and resolved ONCE in LateUpdate, so only the most specific effect plays.
+// - A running time effect is only replaced by a profile with priority >= its own.
+//   A lower-priority impact still shakes the camera, but doesn't touch time.
+// - Never sets timeScale to 0 (would freeze Animator, coroutines and WaitForSeconds). All durations are unscaled.
+//
+// Scene setup: Main Camera has a CinemachineBrain, a CinemachineCamera with the
+// "Cinemachine Impulse Listener" extension. No Impulse Source component is needed.
 public class SlowMotionController : MonoBehaviour
 {
+    public enum ImpactType { TapDeflect, ChargedDeflectLight, ChargedDeflectHeavy, Counter, HitLight, HitHeavy }
+
     [Serializable]
     private class ImpactProfile
     {
-        [Header("Phase 1 - Hitstop")]
+        [Tooltip("A running time effect is only replaced by a profile with priority >= its own.")]
+        public int priority;
+
+        [Header("Phase 1 - Hitstop (0 duration = skip)")]
         [Range(0.01f, 1f)] public float hitstopTimeScale = 0.05f;
         [Min(0f)] public float hitstopDuration = 0.1f;
 
-        [Header("Phase 2 - Slow motion (0 = skip)")]
+        [Header("Phase 2 - Slow motion (0 duration = skip)")]
         [Range(0.05f, 1f)] public float slowTimeScale = 0.2f;
         [Min(0f)] public float slowDuration = 1.0f;
 
@@ -34,35 +48,81 @@ public class SlowMotionController : MonoBehaviour
         [Min(0f)] public float recoverDuration = 0.2f;
         [Min(0.1f)] public float recoverEasePower = 2f;
 
-        [Header("Camera shake")]
-        [Min(0f)] public float shakeIntensity = 0.25f;
-        [Min(0f)] public float shakeDuration = 0.15f;
+        [Header("Camera shake (Cinemachine Impulse, 0 force = none)")]
+        [FormerlySerializedAs("shakeIntensity")]
+        [Min(0f)] public float shakeForce = 0.25f;
+        [Min(0.01f)] public float shakeDuration = 0.15f;
+        public CinemachineImpulseDefinition.ImpulseShapes shakeShape = CinemachineImpulseDefinition.ImpulseShapes.Explosion;
+
+        [NonSerialized] public CinemachineImpulseDefinition impulse;
     }
 
-    [SerializeField] private ImpactProfile heavyImpact = new ImpactProfile();
-
-    [SerializeField] private ImpactProfile lightChargedImpact = new ImpactProfile
+    [SerializeField] private ImpactProfile tapDeflect = new ImpactProfile
     {
-        hitstopTimeScale = 0.1f,
-        hitstopDuration = 0.06f,
-        slowTimeScale = 1f,
-        slowDuration = 0f,
-        recoverDuration = 0.08f,
-        recoverEasePower = 2f,
-        shakeIntensity = 0.1f,
-        shakeDuration = 0.1f,
+        priority = 0,
+        hitstopTimeScale = 0.1f, hitstopDuration = 0.04f,
+        slowTimeScale = 1f, slowDuration = 0f,
+        recoverDuration = 0.05f, recoverEasePower = 2f,
+        shakeForce = 0.06f, shakeDuration = 0.1f, shakeShape = CinemachineImpulseDefinition.ImpulseShapes.Recoil,
     };
 
-    [SerializeField] private Camera targetCamera;
+    [FormerlySerializedAs("lightChargedImpact")]
+    [SerializeField] private ImpactProfile chargedDeflectLight = new ImpactProfile
+    {
+        priority = 2,
+        hitstopTimeScale = 0.1f, hitstopDuration = 0.06f,
+        slowTimeScale = 1f, slowDuration = 0f,
+        recoverDuration = 0.08f, recoverEasePower = 2f,
+        shakeForce = 0.1f, shakeDuration = 0.1f, shakeShape = CinemachineImpulseDefinition.ImpulseShapes.Recoil,
+    };
+
+    [SerializeField] private ImpactProfile chargedDeflectHeavy = new ImpactProfile
+    {
+        priority = 4,
+        hitstopTimeScale = 0.05f, hitstopDuration = 0.1f,
+        slowTimeScale = 0.4f, slowDuration = 0.25f,
+        recoverDuration = 0.15f, recoverEasePower = 2f,
+        shakeForce = 0.2f, shakeDuration = 0.15f, shakeShape = CinemachineImpulseDefinition.ImpulseShapes.Explosion,
+    };
+
+    [FormerlySerializedAs("heavyImpact")]
+    [SerializeField] private ImpactProfile counter = new ImpactProfile
+    {
+        priority = 5,
+        hitstopTimeScale = 0.05f, hitstopDuration = 0.1f,
+        slowTimeScale = 0.2f, slowDuration = 1.0f,
+        recoverDuration = 0.2f, recoverEasePower = 2f,
+        shakeForce = 0.25f, shakeDuration = 0.15f, shakeShape = CinemachineImpulseDefinition.ImpulseShapes.Explosion,
+    };
+
+    [SerializeField] private ImpactProfile hitLight = new ImpactProfile
+    {
+        priority = 1,
+        hitstopTimeScale = 0.1f, hitstopDuration = 0.05f,
+        slowTimeScale = 1f, slowDuration = 0f,
+        recoverDuration = 0.05f, recoverEasePower = 2f,
+        shakeForce = 0.12f, shakeDuration = 0.12f, shakeShape = CinemachineImpulseDefinition.ImpulseShapes.Bump,
+    };
+
+    [SerializeField] private ImpactProfile hitHeavy = new ImpactProfile
+    {
+        priority = 3,
+        hitstopTimeScale = 0.05f, hitstopDuration = 0.1f,
+        slowTimeScale = 0.5f, slowDuration = 0.2f,
+        recoverDuration = 0.15f, recoverEasePower = 2f,
+        shakeForce = 0.3f, shakeDuration = 0.2f, shakeShape = CinemachineImpulseDefinition.ImpulseShapes.Explosion,
+    };
 
     private const float NormalTimeScale = 1f;
     private float defaultFixedDeltaTime;
 
     private PlayerDefense defense;
     private Coroutine slowRoutine;
-    private Coroutine shakeRoutine;
-    private Vector3 cameraRestPosition;
-    private bool isShaking;
+    private int runningPriority = int.MinValue;
+
+    // Events collected this frame, resolved in LateUpdate.
+    private bool pendingDeflect, pendingCharged, pendingCounter, pendingHit;
+    private AttackType pendingAttackType;
 
     public bool IsSlowMotionActive => slowRoutine != null;
 
@@ -70,7 +130,19 @@ public class SlowMotionController : MonoBehaviour
     {
         defaultFixedDeltaTime = Time.fixedDeltaTime;
         SetTimeScale(NormalTimeScale);
-        if (targetCamera == null) targetCamera = Camera.main;
+
+        foreach (ImpactType type in Enum.GetValues(typeof(ImpactType)))
+            BuildImpulse(GetProfile(type));
+
+        // Shake must keep running during hitstop / slow motion.
+        CinemachineImpulseManager.Instance.IgnoreTimeScale = true;
+    }
+
+    private void OnValidate()
+    {
+        if (!Application.isPlaying) return;
+        foreach (ImpactType type in Enum.GetValues(typeof(ImpactType)))
+            BuildImpulse(GetProfile(type));
     }
 
     private void OnEnable()
@@ -83,19 +155,23 @@ public class SlowMotionController : MonoBehaviour
         }
 
         defense = player.PlayerDefense;
-        defense.CounterTriggered += HandleCounterTriggered;
+        defense.Deflected += HandleDeflected;
         defense.ChargedDeflected += HandleChargedDeflected;
+        defense.CounterTriggered += HandleCounterTriggered;
+        defense.HitTaken += HandleHitTaken;
     }
 
     private void OnDisable()
     {
         if (defense != null)
         {
-            defense.CounterTriggered -= HandleCounterTriggered;
+            defense.Deflected -= HandleDeflected;
             defense.ChargedDeflected -= HandleChargedDeflected;
+            defense.CounterTriggered -= HandleCounterTriggered;
+            defense.HitTaken -= HandleHitTaken;
         }
+        ClearPending();
         StopSlowMotion();
-        StopShake();
     }
 
     private void OnDestroy()
@@ -103,20 +179,50 @@ public class SlowMotionController : MonoBehaviour
         SetTimeScale(NormalTimeScale);
     }
 
-    private void HandleCounterTriggered(AttackDataSO attack) => PlayImpact(heavyImpact);
+    // ---------- Event collection ----------
 
-    private void HandleChargedDeflected(AttackDataSO attack)
+    private void HandleDeflected(AttackDataSO attack) { pendingDeflect = true; pendingAttackType = attack.AttackType; }
+    private void HandleChargedDeflected(AttackDataSO attack) { pendingCharged = true; pendingAttackType = attack.AttackType; }
+    private void HandleCounterTriggered(AttackDataSO attack) { pendingCounter = true; pendingAttackType = attack.AttackType; }
+    private void HandleHitTaken(AttackDataSO attack) { pendingHit = true; pendingAttackType = attack.AttackType; }
+
+    private void LateUpdate()
     {
-        // Heavy is handled by CounterTriggered (same frame) — don't play two effects.
-        if (attack.AttackType == AttackType.Heavy) return;
-        PlayImpact(lightChargedImpact);
+        if (!pendingDeflect && !pendingCharged && !pendingCounter && !pendingHit) return;
+
+        bool heavy = pendingAttackType == AttackType.Heavy;
+        ImpactType type;
+        if (pendingHit) type = heavy ? ImpactType.HitHeavy : ImpactType.HitLight;
+        else if (pendingCounter) type = ImpactType.Counter;
+        else if (pendingCharged) type = heavy ? ImpactType.ChargedDeflectHeavy : ImpactType.ChargedDeflectLight;
+        else type = ImpactType.TapDeflect;
+
+        ClearPending();
+        PlayImpact(type);
+    }
+
+    private void ClearPending()
+    {
+        pendingDeflect = pendingCharged = pendingCounter = pendingHit = false;
     }
 
     // ---------- Public API (CounterSystem / finishers can reuse) ----------
 
-    public void PlayHeavyImpact() => PlayImpact(heavyImpact);
+    public void PlayImpact(ImpactType type)
+    {
+        ImpactProfile p = GetProfile(type);
 
-    // Ends slow motion immediately (e.g. the player pressed Counter).
+        Shake(p);
+
+        if (IsMatchOver()) return;
+        if (slowRoutine != null && p.priority < runningPriority) return;   // don't cut a stronger effect
+
+        if (slowRoutine != null) StopCoroutine(slowRoutine);
+        runningPriority = p.priority;
+        slowRoutine = StartCoroutine(ImpactRoutine(p));
+    }
+
+    // Ends hitstop / slow motion immediately (e.g. the counter QTE resolved).
     public void StopSlowMotion()
     {
         if (slowRoutine != null)
@@ -124,32 +230,49 @@ public class SlowMotionController : MonoBehaviour
             StopCoroutine(slowRoutine);
             slowRoutine = null;
         }
+        runningPriority = int.MinValue;
         SetTimeScale(NormalTimeScale);
-    }
-
-    public void Shake(float intensity, float duration)
-    {
-        if (targetCamera == null) targetCamera = Camera.main;
-        if (targetCamera == null || duration <= 0f || intensity <= 0f) return;
-
-        StopShake();
-        shakeRoutine = StartCoroutine(ShakeRoutine(intensity, duration));
     }
 
     // ---------- Internals ----------
 
-    private void PlayImpact(ImpactProfile profile)
+    private ImpactProfile GetProfile(ImpactType type) => type switch
     {
-        if (slowRoutine != null) StopCoroutine(slowRoutine);
-        slowRoutine = StartCoroutine(ImpactRoutine(profile));
-        Shake(profile.shakeIntensity, profile.shakeDuration);
+        ImpactType.TapDeflect => tapDeflect,
+        ImpactType.ChargedDeflectLight => chargedDeflectLight,
+        ImpactType.ChargedDeflectHeavy => chargedDeflectHeavy,
+        ImpactType.Counter => counter,
+        ImpactType.HitLight => hitLight,
+        _ => hitHeavy,
+    };
+
+    private static void BuildImpulse(ImpactProfile p)
+    {
+        p.impulse ??= new CinemachineImpulseDefinition();
+        p.impulse.ImpulseType = CinemachineImpulseDefinition.ImpulseTypes.Uniform;   // same strength everywhere (2D, no distance falloff)
+        p.impulse.ImpulseShape = p.shakeShape == CinemachineImpulseDefinition.ImpulseShapes.Custom
+            ? CinemachineImpulseDefinition.ImpulseShapes.Explosion                      // Custom needs a curve -> not supported here
+            : p.shakeShape;
+        p.impulse.ImpulseDuration = Mathf.Max(0.01f, p.shakeDuration);
+    }
+
+    private void Shake(ImpactProfile p)
+    {
+        if (p.shakeForce <= 0f) return;
+
+        Vector2 dir = UnityEngine.Random.insideUnitCircle.normalized;
+        if (dir == Vector2.zero) dir = Vector2.right;
+        p.impulse.CreateEvent(transform.position, dir * p.shakeForce);
     }
 
     private IEnumerator ImpactRoutine(ImpactProfile p)
     {
         // Phase 1: hitstop
-        SetTimeScale(p.hitstopTimeScale);
-        if (p.hitstopDuration > 0f) yield return new WaitForSecondsRealtime(p.hitstopDuration);
+        if (p.hitstopDuration > 0f)
+        {
+            SetTimeScale(p.hitstopTimeScale);
+            yield return new WaitForSecondsRealtime(p.hitstopDuration);
+        }
 
         // Phase 2: slow motion
         if (p.slowDuration > 0f && !IsMatchOver())
@@ -174,40 +297,8 @@ public class SlowMotionController : MonoBehaviour
         }
 
         SetTimeScale(NormalTimeScale);
+        runningPriority = int.MinValue;
         slowRoutine = null;
-    }
-
-    private IEnumerator ShakeRoutine(float intensity, float duration)
-    {
-        Transform cam = targetCamera.transform;
-        cameraRestPosition = cam.localPosition;
-        isShaking = true;
-
-        float elapsed = 0f;
-        while (elapsed < duration)
-        {
-            float strength = intensity * (1f - elapsed / duration);   // fades out
-            Vector3 offset = UnityEngine.Random.insideUnitCircle * strength;
-            cam.localPosition = cameraRestPosition + offset;
-
-            elapsed += Time.unscaledDeltaTime;
-            yield return null;
-        }
-
-        cam.localPosition = cameraRestPosition;
-        isShaking = false;
-        shakeRoutine = null;
-    }
-
-    private void StopShake()
-    {
-        if (shakeRoutine != null)
-        {
-            StopCoroutine(shakeRoutine);
-            shakeRoutine = null;
-        }
-        if (isShaking && targetCamera != null) targetCamera.transform.localPosition = cameraRestPosition;
-        isShaking = false;
     }
 
     private static bool IsMatchOver()
