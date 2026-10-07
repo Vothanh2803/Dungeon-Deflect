@@ -7,7 +7,7 @@ public class EnemyTurnManager : MonoBehaviour
     private EnemyAttackController attackController;
     private Health health;
 
-    public event Action<AttackDataSO> EnemyAttackHit; 
+    public event Action<ComboStep> EnemyAttackHit;
     public event Action EnemyTurnFinished;
     public event Action EnemyDied;
 
@@ -57,10 +57,11 @@ public class EnemyTurnManager : MonoBehaviour
         if (attackController != null) attackController.StopCombo();
     }
 
-    private void HandleAttackHit(AttackDataSO attackData)
+    private void HandleAttackHit(ComboStep step)
     {
-        Debug.Log($"Enemy Attack hit: {attackData.AttackType} | Damage: {attackData.Damage}");
-        EnemyAttackHit?.Invoke(attackData);
+        AttackDataSO attackData = step.AttackData;
+        Debug.Log($"Enemy Attack hit: {attackData.AttackType} | Damage: {attackData.Damage} | CanCounter: {step.CanCounter}");
+        EnemyAttackHit?.Invoke(step);
     }
 
     private void HandleComboFinished()

@@ -95,6 +95,19 @@ public class PlayerDeflectInput : MonoBehaviour
         DeflectReleased?.Invoke(heldTime);
     }
 
+    // Called when the player gets hit: drop the current hold / charge and forget the last press,
+    // so the next tap starts fresh (no spam penalty on the tap window).
+    public void InterruptHold()
+    {
+        pressTime = -999f;
+        currentTapWindow = baseTapWindow;
+        chargeCompletedNotified = false;
+
+        if (!isPressed) return;
+        isPressed = false;
+        ChargeCanceled?.Invoke();
+    }
+
     void CancelHold()
     {
         if (!isPressed) return;

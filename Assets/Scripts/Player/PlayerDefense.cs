@@ -14,6 +14,7 @@ public class PlayerDefense : MonoBehaviour
     public event Action<AttackDataSO> Deflected;
     public event Action<AttackDataSO> HitTaken;
     public event Action<AttackDataSO> CounterTriggered;
+    public event Action<AttackDataSO> ChargedDeflected;   // any attack deflected by a charged release (Light or Heavy)
 
     void Awake()
     {
@@ -41,8 +42,9 @@ public class PlayerDefense : MonoBehaviour
         }
     }
 
-    void HandleEnemyAttackHit(AttackDataSO enemyAttackData)
+    void HandleEnemyAttackHit(ComboStep step)
     {
+        AttackDataSO enemyAttackData = step.AttackData;
         float tapElapsed = Time.time - tapTime;
         float chargeElapsed = Time.time - chargedReleaseTime;
 
@@ -55,10 +57,14 @@ public class PlayerDefense : MonoBehaviour
         {
             chargedReleaseTime = -9999f;
             Deflected?.Invoke(enemyAttackData);
-            if (enemyAttackData.AttackType == AttackType.Heavy) CounterTriggered?.Invoke(enemyAttackData);
+            ChargedDeflected?.Invoke(enemyAttackData);
+            // Counter only on Heavy steps ticked "Can Counter" in the ComboData.
+            if (enemyAttackData.AttackType == AttackType.Heavy && step.CanCounter) CounterTriggered?.Invoke(enemyAttackData);
         }
         else
         {
+            // Getting hit cancels any hold / charge and clears the tap spam penalty (before Hurt plays).
+            playerController.PlayerDeflectInput.InterruptHold();
             playerController.PlayerHealth.TakeDamage(enemyAttackData.Damage);
             HitTaken?.Invoke(enemyAttackData);
         }
