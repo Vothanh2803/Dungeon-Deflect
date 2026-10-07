@@ -15,7 +15,10 @@ MonoBehaviour:
   comboSteps:
   - attackData: {fileID: 11400000, guid: 23c1051255a62f8439eb89a9a19a9756, type: 2}
     recoveryAfterAttack: 0.2
+    canCounter: 0
   - attackData: {fileID: 11400000, guid: 648a18d18810775419550f5bf3e2d27d, type: 2}
     recoveryAfterAttack: 0.5
+    canCounter: 0
   - attackData: {fileID: 11400000, guid: 6e697996597169f4db4cb0559335fb4f, type: 2}
     recoveryAfterAttack: 0.2
+    canCounter: 1

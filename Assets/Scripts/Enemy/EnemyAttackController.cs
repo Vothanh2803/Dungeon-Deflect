@@ -20,7 +20,7 @@ public class EnemyAttackController : MonoBehaviour
     private Coroutine comboCoroutine;
     private bool stopRequested = false;
 
-    public event Action<AttackDataSO> AttackHit;
+    public event Action<ComboStep> AttackHit;   // the step carries AttackData + CanCounter
     public event Action EnemyComboFinished;
 
     private void Awake()
@@ -103,7 +103,7 @@ public class EnemyAttackController : MonoBehaviour
 
             float hitTime = Mathf.Clamp(attackData.HitTime, 0f, animClip.length);
             yield return new WaitForSeconds(hitTime);
-            if (!stopRequested) AttackHit?.Invoke(attackData);
+            if (!stopRequested) AttackHit?.Invoke(step);
 
             yield return new WaitForSeconds(animClip.length - hitTime);
             animator.Play($"Idle_{enemyName}");
