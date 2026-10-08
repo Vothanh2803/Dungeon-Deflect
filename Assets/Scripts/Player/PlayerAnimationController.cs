@@ -7,9 +7,9 @@ using UnityEngine;
 // Charge flow:
 //   DeflectTap -> (hold) ChargeStart -> ChargeHold (loop) -> release -> ChargeRelease
 //     no counter : ChargeRelease -> ChargeReleaseEnd -> Idle
-//     counter    : ChargeRelease holds its last frame (counter window)
-//                    -> PlayCounterAttack() -> CounterAttack -> Idle
-//                    -> CancelCounter()     -> ChargeReleaseEnd -> Idle
+//     counter    : ChargeRelease holds its last frame while the Counter QTE runs (PlayerCounterSystem)
+//                    -> CounterExecuted -> PlayCounterAttack() -> CounterAttack -> Idle
+//                    -> CounterMissed   -> CancelCounter()     -> ChargeReleaseEnd -> Idle
 [RequireComponent(typeof(Animator))]
 public class PlayerAnimationController : MonoBehaviour
 {
@@ -35,14 +35,6 @@ public class PlayerAnimationController : MonoBehaviour
     [Tooltip("Hold the deflect button this long before switching from DeflectTap to the charge pose.")]
     [SerializeField, Min(0f)] private float holdAnimDelay = 0.1f;
 
-    [Header("Counter window (temporary until the counter QTE exists)")]
-    [Tooltip("If nothing calls PlayCounterAttack()/CancelCounter(), resolve the counter by itself after the delay below.")]
-    [SerializeField] private bool autoResolveCounter = true;
-    [Tooltip("Seconds the ChargeRelease last frame is held before auto-resolving.")]
-    [SerializeField, Min(0f)] private float counterAutoResolveDelay = 0.3f;
-    [Tooltip("Auto-resolve result: true = play CounterAttack, false = play ChargeReleaseEnd (missed).")]
-    [SerializeField] private bool autoResolveExecutes = true;
-
     // Raised when ChargeRelease reaches its last frame with a counter pending (QTE can open here).
     public event Action CounterWindowOpened;
     // Raised from an Animation Event on the CounterAttack HIT frame (F5). Damage/VFX can listen here.
@@ -53,6 +45,7 @@ public class PlayerAnimationController : MonoBehaviour
     private PlayerDeflectInput deflectInput;
     private PlayerDefense defense;
     private Health health;
+    private PlayerCounterSystem counterSystem;   // QTE result -> CounterAttack / ChargeReleaseEnd
 
     private Priority currentPriority = Priority.Idle;
     private string currentState = IdleState;
@@ -78,6 +71,7 @@ public class PlayerAnimationController : MonoBehaviour
         deflectInput = playerController.PlayerDeflectInput;
         defense = playerController.PlayerDefense;
         health = playerController.PlayerHealth;
+        counterSystem = playerController.PlayerCounterSystem;
     }
 
     private void OnEnable()
@@ -96,6 +90,11 @@ public class PlayerAnimationController : MonoBehaviour
             defense.CounterTriggered += HandleCounterTriggered;
         }
         if (health != null) health.Died += HandleDied;
+        if (counterSystem != null)
+        {
+            counterSystem.CounterExecuted += PlayCounterAttack;
+            counterSystem.CounterMissed += CancelCounter;
+        }
     }
 
     private void OnDisable()
@@ -114,6 +113,11 @@ public class PlayerAnimationController : MonoBehaviour
             defense.CounterTriggered -= HandleCounterTriggered;
         }
         if (health != null) health.Died -= HandleDied;
+        if (counterSystem != null)
+        {
+            counterSystem.CounterExecuted -= PlayCounterAttack;
+            counterSystem.CounterMissed -= CancelCounter;
+        }
     }
 
     private void Update()
@@ -147,9 +151,9 @@ public class PlayerAnimationController : MonoBehaviour
         }
     }
 
-    // ---------- Public API (for the future counter QTE / CounterSystem) ----------
+    // ---------- Counter QTE result (PlayerCounterSystem.CounterExecuted / CounterMissed) ----------
 
-    // Counter succeeded: play the thrust. Works while holding the release pose or right after a parry.
+    // QTE success: thrust right away, even if ChargeRelease hasn't reached its last frame yet.
     public void PlayCounterAttack()
     {
         if (isDead || !isCounterPending) return;
@@ -157,12 +161,13 @@ public class PlayerAnimationController : MonoBehaviour
         ForcePlay(CounterAttackState, Priority.CounterAttack);
     }
 
-    // Counter missed / skipped: recover from the release pose.
+    // QTE fail: recover from the release pose.
+    // If ChargeRelease is still playing, let it finish: OnOneShotFinished then plays ChargeReleaseEnd by itself.
     public void CancelCounter()
     {
         if (isDead || !isCounterPending) return;
         ClearCounter();
-        if (currentState == ChargedReleaseState) ForcePlay(ChargeReleaseEndState, Priority.Recovery);
+        if (currentState == ChargedReleaseState && IsCurrentFinished()) ForcePlay(ChargeReleaseEndState, Priority.Recovery);
     }
 
     // Animation Event: add it on the CounterAttack clip at the HIT frame (F5 = 0.4167s at 12 FPS).
@@ -226,14 +231,8 @@ public class PlayerAnimationController : MonoBehaviour
         {
             counterHoldStart = Time.time;
             CounterWindowOpened?.Invoke();
-            if (!isCounterPending) return;  // a listener already resolved it
         }
-
-        if (autoResolveCounter && Time.time - counterHoldStart >= counterAutoResolveDelay)
-        {
-            if (autoResolveExecutes) PlayCounterAttack();
-            else CancelCounter();
-        }
+        // Keep holding the last frame until PlayerCounterSystem resolves the QTE.
     }
 
     private void ClearCounter()
@@ -253,13 +252,6 @@ public class PlayerAnimationController : MonoBehaviour
 
     private void OnOneShotFinished()
     {
-        // Counter after a normal parry (no release pose to hold): go straight to the thrust.
-        if (isCounterPending && currentState == ParrySuccessState)
-        {
-            PlayCounterAttack();
-            return;
-        }
-
         // Charged release without counter -> recovery clip.
         if (currentState == ChargedReleaseState)
         {

@@ -7,6 +7,12 @@ public class EnemyTurnManager : MonoBehaviour
     private EnemyAttackController attackController;
     private Health health;
 
+    [Tooltip("Optional. Found in the scene when empty.")]
+    [SerializeField] private PlayerController playerController;
+    private PlayerCounterSystem counterSystem;
+    private PlayerAnimationController playerAnimation;
+    private bool isCounterHitPending;   // QTE succeeded, waiting for the CounterAttack hit frame
+
     public event Action<ComboStep> EnemyAttackHit;
     public event Action EnemyTurnFinished;
     public event Action EnemyDied;
@@ -37,9 +43,68 @@ public class EnemyTurnManager : MonoBehaviour
         if (health != null) health.Died -= HandleEnemyDied;
     }
 
+    void OnEnable()
+    {
+        if (playerController == null) playerController = FindAnyObjectByType<PlayerController>();
+        if (playerController == null)
+        {
+            Debug.LogError("EnemyTurnManager can't find PlayerController", this);
+            return;
+        }
+
+        counterSystem = playerController.PlayerCounterSystem;
+        playerAnimation = playerController.PlayerAnimationController;
+
+        if (counterSystem != null)
+        {
+            counterSystem.CounterStarted += HandleCounterStarted;
+            counterSystem.CounterExecuted += HandleCounterExecuted;
+            counterSystem.CounterMissed += HandleCounterMissed;
+        }
+        if (playerAnimation != null) playerAnimation.CounterHitFrame += HandleCounterHitFrame;
+    }
+
     void OnDisable()
     {
         UnsignEvent();
+
+        if (counterSystem != null)
+        {
+            counterSystem.CounterStarted -= HandleCounterStarted;
+            counterSystem.CounterExecuted -= HandleCounterExecuted;
+            counterSystem.CounterMissed -= HandleCounterMissed;
+        }
+        if (playerAnimation != null) playerAnimation.CounterHitFrame -= HandleCounterHitFrame;
+    }
+
+    // ---------- Counter QTE ----------
+
+    private void HandleCounterStarted(float approachDuration, float successWindow)
+    {
+        isCounterHitPending = false;
+        if (attackController != null) attackController.HoldForCounter();
+    }
+
+    private void HandleCounterMissed()
+    {
+        isCounterHitPending = false;
+        if (attackController != null) attackController.ResumeAfterCounterMissed();
+    }
+
+    private void HandleCounterExecuted()
+    {
+        isCounterHitPending = true;
+        if (attackController != null) attackController.EndComboByCounter();
+    }
+
+    // Animation Event on the player's CounterAttack clip (hit frame).
+    private void HandleCounterHitFrame()
+    {
+        if (!isCounterHitPending || health == null || health.IsDead) return;
+        isCounterHitPending = false;
+
+        health.TakeDamage(counterSystem.CounterDamage);
+        attackController.PlayHurt(health.IsDead);
     }
 
     public void StartEnemyTurn()

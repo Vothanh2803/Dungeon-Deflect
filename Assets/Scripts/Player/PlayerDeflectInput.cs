@@ -5,6 +5,7 @@ using UnityEngine.InputSystem;
 public class PlayerDeflectInput : MonoBehaviour
 {
     [SerializeField] private InputActionReference deflectAction;
+    [SerializeField] private PlayerController playerController;
 
     [Header("Deflect Setting")]
     [SerializeField, Min(0f)] private float baseTapWindow = 0.35f;
@@ -33,6 +34,7 @@ public class PlayerDeflectInput : MonoBehaviour
     void Awake()
     {
         currentTapWindow = baseTapWindow;
+        if (playerController == null) playerController = GetComponent<PlayerController>();
     }
 
     void Update()
@@ -63,6 +65,7 @@ public class PlayerDeflectInput : MonoBehaviour
     void OnTapped(InputAction.CallbackContext ctx)
     {
         if (GameStateManager.Instance == null || GameStateManager.Instance.CurrentState != GameState.Enemy) return;
+        if (playerController.PlayerCounterSystem.IsActive) return;
 
         chargeCompletedNotified = false;
 

@@ -16,6 +16,10 @@ using UnityEngine.Serialization;
 //   Charged Deflect Heavy  - Heavy deflected by a charged release WITHOUT counter
 //   Counter                - Heavy deflected by a charged release -> counter chance
 //   Hit Light / Hit Heavy  - enemy attack hits the player
+//   Counter Hit            - the player's counter thrust lands (CounterAttack hit frame)
+//
+// Counter QTE: the "Counter" slow motion ends as soon as the QTE is resolved (success or fail),
+// so the thrust / recovery plays at normal speed and the Counter Hit hitstop stands out.
 //
 // Rules:
 // - Several PlayerDefense events fire in the same frame (Deflected + ChargedDeflected + CounterTriggered).
@@ -28,7 +32,7 @@ using UnityEngine.Serialization;
 // "Cinemachine Impulse Listener" extension. No Impulse Source component is needed.
 public class SlowMotionController : MonoBehaviour
 {
-    public enum ImpactType { TapDeflect, ChargedDeflectLight, ChargedDeflectHeavy, Counter, HitLight, HitHeavy }
+    public enum ImpactType { TapDeflect, ChargedDeflectLight, ChargedDeflectHeavy, Counter, HitLight, HitHeavy, CounterHit }
 
     [Serializable]
     private class ImpactProfile
@@ -113,10 +117,25 @@ public class SlowMotionController : MonoBehaviour
         shakeForce = 0.3f, shakeDuration = 0.2f, shakeShape = CinemachineImpulseDefinition.ImpulseShapes.Explosion,
     };
 
+    [SerializeField] private ImpactProfile counterHit = new ImpactProfile
+    {
+        priority = 6,
+        hitstopTimeScale = 0.02f, hitstopDuration = 0.12f,
+        slowTimeScale = 1f, slowDuration = 0f,
+        recoverDuration = 0.1f, recoverEasePower = 2f,
+        shakeForce = 0.35f, shakeDuration = 0.2f, shakeShape = CinemachineImpulseDefinition.ImpulseShapes.Explosion,
+    };
+
+    [Header("Counter QTE")]
+    [Tooltip("When the Counter QTE is resolved, ease time back to normal over this many real seconds (0 = instant).")]
+    [SerializeField, Min(0f)] private float counterResolveRecoverDuration = 0.05f;
+
     private const float NormalTimeScale = 1f;
     private float defaultFixedDeltaTime;
 
     private PlayerDefense defense;
+    private PlayerCounterSystem counterSystem;
+    private PlayerAnimationController playerAnimation;
     private Coroutine slowRoutine;
     private int runningPriority = int.MinValue;
 
@@ -159,6 +178,15 @@ public class SlowMotionController : MonoBehaviour
         defense.ChargedDeflected += HandleChargedDeflected;
         defense.CounterTriggered += HandleCounterTriggered;
         defense.HitTaken += HandleHitTaken;
+
+        counterSystem = player.PlayerCounterSystem;
+        playerAnimation = player.PlayerAnimationController;
+        if (counterSystem != null)
+        {
+            counterSystem.CounterExecuted += HandleCounterResolved;
+            counterSystem.CounterMissed += HandleCounterResolved;
+        }
+        if (playerAnimation != null) playerAnimation.CounterHitFrame += HandleCounterHitFrame;
     }
 
     private void OnDisable()
@@ -169,6 +197,15 @@ public class SlowMotionController : MonoBehaviour
             defense.ChargedDeflected -= HandleChargedDeflected;
             defense.CounterTriggered -= HandleCounterTriggered;
             defense.HitTaken -= HandleHitTaken;
+        }
+        if (counterSystem != null)
+        {
+            counterSystem.CounterExecuted -= HandleCounterResolved;
+            counterSystem.CounterMissed -= HandleCounterResolved;
+        }
+        if (playerAnimation != null)
+        {
+            playerAnimation.CounterHitFrame -= HandleCounterHitFrame;
         }
         ClearPending();
         StopSlowMotion();
@@ -208,13 +245,13 @@ public class SlowMotionController : MonoBehaviour
 
     // ---------- Public API (CounterSystem / finishers can reuse) ----------
 
-    public void PlayImpact(ImpactType type)
+    public void PlayImpact(ImpactType type, bool ignoreMatchOver = false)
     {
         ImpactProfile p = GetProfile(type);
 
         Shake(p);
 
-        if (IsMatchOver()) return;
+        if (IsMatchOver() && !ignoreMatchOver) return;
         if (slowRoutine != null && p.priority < runningPriority) return;   // don't cut a stronger effect
 
         if (slowRoutine != null) StopCoroutine(slowRoutine);
@@ -223,6 +260,36 @@ public class SlowMotionController : MonoBehaviour
     }
 
     // Ends hitstop / slow motion immediately (e.g. the counter QTE resolved).
+    // QTE resolved (success or fail): the Counter slow motion is over.
+    private void HandleCounterResolved() => EndSlowMotion(counterResolveRecoverDuration);
+
+    // Animation Event on the CounterAttack hit frame.
+    // The killing counter must still freeze: ignore "match over" here (the enemy may die on this exact frame).
+    private void HandleCounterHitFrame() => PlayImpact(ImpactType.CounterHit, ignoreMatchOver: true);
+
+    // Ends the running time effect, easing back to timeScale 1 over recoverDuration REAL seconds.
+    public void EndSlowMotion(float recoverDuration)
+    {
+        if (slowRoutine != null) StopCoroutine(slowRoutine);
+        runningPriority = int.MinValue;   // any new impact may take over
+        slowRoutine = recoverDuration > 0f ? StartCoroutine(RecoverRoutine(recoverDuration)) : null;
+        if (slowRoutine == null) SetTimeScale(NormalTimeScale);
+    }
+
+    private IEnumerator RecoverRoutine(float duration)
+    {
+        float start = Time.timeScale;
+        float elapsed = 0f;
+        while (elapsed < duration)
+        {
+            elapsed += Time.unscaledDeltaTime;
+            SetTimeScale(Mathf.Lerp(start, NormalTimeScale, Mathf.Clamp01(elapsed / duration)));
+            yield return null;
+        }
+        SetTimeScale(NormalTimeScale);
+        slowRoutine = null;
+    }
+
     public void StopSlowMotion()
     {
         if (slowRoutine != null)
@@ -243,6 +310,7 @@ public class SlowMotionController : MonoBehaviour
         ImpactType.ChargedDeflectHeavy => chargedDeflectHeavy,
         ImpactType.Counter => counter,
         ImpactType.HitLight => hitLight,
+        ImpactType.CounterHit => counterHit,
         _ => hitHeavy,
     };
 
