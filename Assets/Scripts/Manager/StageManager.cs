@@ -1,0 +1,120 @@
+using System;
+using System.Collections;
+using DG.Tweening;
+using UnityEngine;
+
+// Runs a StageDataSO in one scene, fight after fight:
+//   Awake: the enemy placed in the scene is only a stand-in; it is removed and encounter 0 is spawned at its spot.
+//   Enemy killed (GameStateManager asks TryStartNextEncounter): state Intermission -> wait for the death animation and
+//   the end of the chain -> heal the player healOnClear of max HP -> the dead enemy fades out -> the next one walks in
+//   -> a new Player turn (hand, deck, Momentum and HP are kept). After the last encounter GameStateManager sets Win.
+// Views that show the enemy follow EnemyTurnManager.EnemyChanged; the progress bar follows EncounterStarted.
+public class StageManager : MonoBehaviour
+{
+    [SerializeField] private StageDataSO stageData;
+    [Tooltip("Optional. Found in the scene when empty.")]
+    [SerializeField] private EnemyTurnManager enemyTurnManager;
+    [Tooltip("Optional. Found in the scene when empty.")]
+    [SerializeField] private CombatStage combatStage;
+
+    [Header("Between fights (scaled seconds)")]
+    [SerializeField, Min(0f)] private float afterDeathDelay = 1.6f;
+    [SerializeField, Min(0f)] private float fadeOutDuration = 0.4f;
+    [Tooltip("The next enemy starts this far behind its home spot (world units) and walks in.")]
+    [SerializeField, Min(0f)] private float walkInDistance = 3f;
+    [SerializeField, Min(0f)] private float walkInDuration = 0.8f;
+    [SerializeField, Min(0f)] private float delayBeforeNextTurn = 0.4f;
+
+    private int currentIndex = -1;
+    private EnemyController currentEnemy;
+    private Vector3 spawnPoint;
+    private Transform spawnParent;
+    private bool isAdvancing;
+
+    public StageDataSO StageData => stageData;
+    public int CurrentIndex => currentIndex;
+    public StageDataSO.Encounter CurrentEncounter => stageData != null ? stageData.Get(currentIndex) : null;
+    public string CurrentDisplayName => CurrentEncounter != null ? CurrentEncounter.DisplayName : null;
+    public bool IsRunning => stageData != null && stageData.Count > 0 && currentIndex >= 0;
+    public bool HasNextEncounter => IsRunning && currentIndex + 1 < stageData.Count;
+
+    public event Action<int> EncounterStarted;   // index of the encounter whose enemy was just spawned
+
+    private void Awake()
+    {
+        if (stageData == null || stageData.Count == 0 || stageData.Get(0).EnemyPrefab == null)
+        {
+            Debug.LogWarning("StageManager: no Stage Data (or no enemy in encounter 0): the scene enemy is used alone.", this);
+            return;
+        }
+        if (enemyTurnManager == null) enemyTurnManager = FindAnyObjectByType<EnemyTurnManager>();
+        if (combatStage == null) combatStage = FindAnyObjectByType<CombatStage>();
+
+        // The stand-in enemy of the scene: keep its spot, remove it (inactive at once so nobody finds it in Start).
+        EnemyController standIn = FindAnyObjectByType<EnemyController>();
+        spawnPoint = standIn != null ? standIn.transform.position : new Vector3(5.45f, -1.53f, 0f);
+        spawnParent = standIn != null ? standIn.transform.parent : null;
+        if (standIn != null)
+        {
+            standIn.gameObject.SetActive(false);
+            Destroy(standIn.gameObject);
+        }
+
+        Spawn(0, false);
+    }
+
+    // GameStateManager, when the current enemy died: true = a next fight follows (the state goes to Intermission).
+    public bool TryStartNextEncounter()
+    {
+        if (!HasNextEncounter || isAdvancing) return false;
+        StartCoroutine(NextEncounterRoutine());
+        return true;
+    }
+
+    private IEnumerator NextEncounterRoutine()
+    {
+        isAdvancing = true;
+        if (afterDeathDelay > 0f) yield return new WaitForSeconds(afterDeathDelay);
+
+        ChainExecutor executor = FindAnyObjectByType<ChainExecutor>();
+        while (executor != null && executor.IsRunning) yield return null;   // the player walks home first
+        if (IsMatchOver()) yield break;
+
+        PlayerController player = FindAnyObjectByType<PlayerController>();
+        if (player != null && !player.PlayerHealth.IsDead)
+            player.PlayerHealth.Heal(Mathf.Round(player.PlayerHealth.MaxHP * stageData.HealOnClear));
+
+        EnemyController dead = currentEnemy;
+        if (dead != null && fadeOutDuration > 0f)
+        {
+            foreach (SpriteRenderer sprite in dead.GetComponentsInChildren<SpriteRenderer>())
+                sprite.DOFade(0f, fadeOutDuration).SetLink(sprite.gameObject);
+            yield return new WaitForSeconds(fadeOutDuration);
+        }
+
+        Spawn(currentIndex + 1, true);
+        if (dead != null) Destroy(dead.gameObject);
+
+        float wait = walkInDuration + delayBeforeNextTurn;
+        if (wait > 0f) yield return new WaitForSeconds(wait);
+        isAdvancing = false;
+        if (!IsMatchOver() && GameStateManager.Instance != null) GameStateManager.Instance.StartNextEncounter();
+    }
+
+    private void Spawn(int index, bool walkIn)
+    {
+        StageDataSO.Encounter encounter = stageData.Get(index);
+        currentIndex = index;
+        currentEnemy = Instantiate(encounter.EnemyPrefab, spawnPoint, Quaternion.identity, spawnParent);
+        currentEnemy.name = encounter.EnemyPrefab.name;   // EnemyAttackController builds its state names from it
+        if (encounter.MaxHPOverride > 0f) currentEnemy.EnemyHealth.ResetMaxHP(encounter.MaxHPOverride);
+        if (combatStage != null) combatStage.SetEnemy(currentEnemy.transform, walkIn ? walkInDistance : 0f, walkInDuration);
+        EncounterStarted?.Invoke(index);
+    }
+
+    private static bool IsMatchOver()
+    {
+        GameStateManager state = GameStateManager.Instance;
+        return state != null && (state.CurrentState == GameState.Win || state.CurrentState == GameState.Lose);
+    }
+}

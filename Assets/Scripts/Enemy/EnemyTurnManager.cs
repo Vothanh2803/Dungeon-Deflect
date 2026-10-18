@@ -13,9 +13,13 @@ public class EnemyTurnManager : MonoBehaviour
     private PlayerAnimationController playerAnimation;
     private bool isCounterHitPending;   // QTE succeeded, waiting for the CounterAttack hit frame
 
+    public EnemyController CurrentEnemy => currentEnemy;
+
+    public event Action<ComboStep> EnemyAttackStarted;   // attack animation started, the hit comes AttackData.HitTime later
     public event Action<ComboStep> EnemyAttackHit;
     public event Action EnemyTurnFinished;
     public event Action EnemyDied;
+    public event Action<EnemyController> EnemyChanged;   // a new enemy signed in (stage: the next fight)
 
     public void SignIn(EnemyController newEnemy)
     {
@@ -29,7 +33,9 @@ public class EnemyTurnManager : MonoBehaviour
 
         attackController.EnemyComboFinished += HandleComboFinished;
         attackController.AttackHit += HandleAttackHit;
+        attackController.AttackStarted += HandleAttackStarted;
         health.Died += HandleEnemyDied;
+        EnemyChanged?.Invoke(currentEnemy);
     }
 
     void UnsignEvent()
@@ -38,6 +44,7 @@ public class EnemyTurnManager : MonoBehaviour
         {
             attackController.EnemyComboFinished -= HandleComboFinished;
             attackController.AttackHit -= HandleAttackHit; 
+            attackController.AttackStarted -= HandleAttackStarted;
         }  
 
         if (health != null) health.Died -= HandleEnemyDied;
@@ -103,7 +110,17 @@ public class EnemyTurnManager : MonoBehaviour
         if (!isCounterHitPending || health == null || health.IsDead) return;
         isCounterHitPending = false;
 
-        health.TakeDamage(counterSystem.CounterDamage);
+        // Shield up (Gate Warden): the Counter is blocked and breaks it (its Momentum is already gained).
+        EnemyShield shield = currentEnemy.EnemyShield;
+        if (shield != null && shield.IsUp)
+        {
+            shield.Block();
+            shield.Break();
+            attackController.PlayBlock(true);
+            return;
+        }
+
+        health.TakeDamage(counterSystem.GetCounterDamage(health.MaxHP));
         attackController.PlayHurt(health.IsDead);
     }
 
@@ -121,6 +138,8 @@ public class EnemyTurnManager : MonoBehaviour
     {
         if (attackController != null) attackController.StopCombo();
     }
+
+    private void HandleAttackStarted(ComboStep step) => EnemyAttackStarted?.Invoke(step);
 
     private void HandleAttackHit(ComboStep step)
     {

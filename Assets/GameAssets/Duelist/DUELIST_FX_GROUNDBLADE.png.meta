@@ -1,0 +1,618 @@
+fileFormatVersion: 2
+guid: bb5a8965b3103b443b09a7154fc47b59
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6941589429572671550
+    second: DUELIST_FX_GROUNDBLADE_0
+  - first:
+      213: 2767901924596130694
+    second: DUELIST_FX_GROUNDBLADE_1
+  - first:
+      213: -7959501746359427607
+    second: DUELIST_FX_GROUNDBLADE_2
+  - first:
+      213: 1358405560706104927
+    second: DUELIST_FX_GROUNDBLADE_3
+  - first:
+      213: 3714740382061806602
+    second: DUELIST_FX_GROUNDBLADE_4
+  - first:
+      213: -2210111057270473307
+    second: DUELIST_FX_GROUNDBLADE_5
+  - first:
+      213: -5505417778641127459
+    second: DUELIST_FX_GROUNDBLADE_6
+  - first:
+      213: -2451827354413687547
+    second: DUELIST_FX_GROUNDBLADE_7
+  - first:
+      213: -7812171202818704618
+    second: DUELIST_FX_GROUNDBLADE_8
+  - first:
+      213: -5013324544988622349
+    second: DUELIST_FX_GROUNDBLADE_9
+  - first:
+      213: 321817309268916501
+    second: DUELIST_FX_GROUNDBLADE_10
+  - first:
+      213: -4425255256105084029
+    second: DUELIST_FX_GROUNDBLADE_11
+  - first:
+      213: 5309458058833076088
+    second: DUELIST_FX_GROUNDBLADE_12
+  - first:
+      213: 1425047578654309253
+    second: DUELIST_FX_GROUNDBLADE_13
+  - first:
+      213: 6340327343222396671
+    second: DUELIST_FX_GROUNDBLADE_14
+  - first:
+      213: 224516874737983758
+    second: DUELIST_FX_GROUNDBLADE_15
+  - first:
+      213: 4165897750166499777
+    second: DUELIST_FX_GROUNDBLADE_16
+  - first:
+      213: 6419816936680522296
+    second: DUELIST_FX_GROUNDBLADE_17
+  - first:
+      213: -8196620935009317538
+    second: DUELIST_FX_GROUNDBLADE_18
+  - first:
+      213: -5517216888063325781
+    second: DUELIST_FX_GROUNDBLADE_19
+  - first:
+      213: -3951531970346814414
+    second: DUELIST_FX_GROUNDBLADE_20
+  - first:
+      213: 4844275390803710223
+    second: DUELIST_FX_GROUNDBLADE_21
+  - first:
+      213: -3342294264267743310
+    second: DUELIST_FX_GROUNDBLADE_22
+  - first:
+      213: -6720740821582115912
+    second: DUELIST_FX_GROUNDBLADE_23
+  - first:
+      213: -3339098692680849460
+    second: DUELIST_FX_GROUNDBLADE_24
+  - first:
+      213: 103717333735730364
+    second: DUELIST_FX_GROUNDBLADE_25
+  - first:
+      213: 4835928421711496442
+    second: DUELIST_FX_GROUNDBLADE_26
+  - first:
+      213: 963726077240988467
+    second: DUELIST_FX_GROUNDBLADE_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DUELIST_FX_GROUNDBLADE_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 64
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e38194edeca755060800000000000000
+      internalID: 6941589429572671550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_FX_GROUNDBLADE_1
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 64
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6832caca220996620800000000000000
+      internalID: 2767901924596130694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_FX_GROUNDBLADE_2
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 64
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ed152b355b2a8190800000000000000
+      internalID: -7959501746359427607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_FX_GROUNDBLADE_3
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 64
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5e7dca09a60ad210800000000000000
+      internalID: 1358405560706104927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_FX_GROUNDBLADE_4
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 64
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a04c79922b86d8330800000000000000
+      internalID: 3714740382061806602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_FX_GROUNDBLADE_5
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 64
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5adfa3df3bb1451e0800000000000000
+      internalID: -2210111057270473307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_FX_GROUNDBLADE_6
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 64
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd7b9f303b3d893b0800000000000000
+      internalID: -5505417778641127459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_FX_GROUNDBLADE_7
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 0
+        width: 64
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50d1691f20c59fdd0800000000000000
+      internalID: -2451827354413687547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_FX_GROUNDBLADE_8
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 0
+        width: 64
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61b74738ea7959390800000000000000
+      internalID: -7812171202818704618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_FX_GROUNDBLADE_9
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 64
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f1d43853e71d6ab0800000000000000
+      internalID: -5013324544988622349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_FX_GROUNDBLADE_10
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 64
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 519bb814323577400800000000000000
+      internalID: 321817309268916501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_FX_GROUNDBLADE_11
+      rect:
+        serializedVersion: 2
+        x: 704
+        y: 0
+        width: 64
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38b1d636ac55692c0800000000000000
+      internalID: -4425255256105084029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_FX_GROUNDBLADE_12
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 64
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87f949a49fbfea940800000000000000
+      internalID: 5309458058833076088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_FX_GROUNDBLADE_13
+      rect:
+        serializedVersion: 2
+        x: 832
+        y: 0
+        width: 64
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58b78b9f839c6c310800000000000000
+      internalID: 1425047578654309253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_FX_GROUNDBLADE_14
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 0
+        width: 64
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff6977c402e5df750800000000000000
+      internalID: 6340327343222396671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_FX_GROUNDBLADE_15
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 64
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e01a6d478e4ad1300800000000000000
+      internalID: 224516874737983758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_FX_GROUNDBLADE_16
+      rect:
+        serializedVersion: 2
+        x: 1024
+        y: 0
+        width: 64
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c1f5419eed30d930800000000000000
+      internalID: 4165897750166499777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 752af727dca049245b0bbfbb526b8cb2
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DUELIST_FX_GROUNDBLADE_0: 6941589429572671550
+      DUELIST_FX_GROUNDBLADE_1: 2767901924596130694
+      DUELIST_FX_GROUNDBLADE_10: 321817309268916501
+      DUELIST_FX_GROUNDBLADE_11: -4425255256105084029
+      DUELIST_FX_GROUNDBLADE_12: 5309458058833076088
+      DUELIST_FX_GROUNDBLADE_13: 1425047578654309253
+      DUELIST_FX_GROUNDBLADE_14: 6340327343222396671
+      DUELIST_FX_GROUNDBLADE_15: 224516874737983758
+      DUELIST_FX_GROUNDBLADE_16: 4165897750166499777
+      DUELIST_FX_GROUNDBLADE_17: 6419816936680522296
+      DUELIST_FX_GROUNDBLADE_18: -8196620935009317538
+      DUELIST_FX_GROUNDBLADE_19: -5517216888063325781
+      DUELIST_FX_GROUNDBLADE_2: -7959501746359427607
+      DUELIST_FX_GROUNDBLADE_20: -3951531970346814414
+      DUELIST_FX_GROUNDBLADE_21: 4844275390803710223
+      DUELIST_FX_GROUNDBLADE_22: -3342294264267743310
+      DUELIST_FX_GROUNDBLADE_23: -6720740821582115912
+      DUELIST_FX_GROUNDBLADE_24: -3339098692680849460
+      DUELIST_FX_GROUNDBLADE_25: 103717333735730364
+      DUELIST_FX_GROUNDBLADE_26: 4835928421711496442
+      DUELIST_FX_GROUNDBLADE_27: 963726077240988467
+      DUELIST_FX_GROUNDBLADE_3: 1358405560706104927
+      DUELIST_FX_GROUNDBLADE_4: 3714740382061806602
+      DUELIST_FX_GROUNDBLADE_5: -2210111057270473307
+      DUELIST_FX_GROUNDBLADE_6: -5505417778641127459
+      DUELIST_FX_GROUNDBLADE_7: -2451827354413687547
+      DUELIST_FX_GROUNDBLADE_8: -7812171202818704618
+      DUELIST_FX_GROUNDBLADE_9: -5013324544988622349
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

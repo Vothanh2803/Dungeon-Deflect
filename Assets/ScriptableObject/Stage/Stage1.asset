@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46d26915529e65a47961d1a151557d50, type: 3}
+  m_Name: Stage1
+  m_EditorClassIdentifier: Assembly-CSharp::StageDataSO
+  floor: 1
+  encounters:
+  - enemyPrefab: {fileID: 7475155416851713785, guid: 309eb4d7feb05f94eb5a51a7b33434fa, type: 3}
+    displayName: BONE KNIGHT
+    kind: 0
+    maxHPOverride: 0
+  - enemyPrefab: {fileID: 7003690539289296910, guid: 79edb8c6618879f42bf0a31c9e8e1c47, type: 3}
+    displayName: HOLLOW DUELIST
+    kind: 0
+    maxHPOverride: 0
+  - enemyPrefab: {fileID: 1195992687907323129, guid: c4bf25ac55439ab47927f52e949276d9, type: 3}
+    displayName: GATE WARDEN
+    kind: 2
+    maxHPOverride: 0
+  - enemyPrefab: {fileID: 7725361752400581383, guid: 39577073498083e468a44e7d8d97607f, type: 3}
+    displayName: CURSED KNIGHT
+    kind: 3
+    maxHPOverride: 300
+  healOnClear: 0.25

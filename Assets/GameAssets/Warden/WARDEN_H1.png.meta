@@ -1,0 +1,896 @@
+fileFormatVersion: 2
+guid: 2836aec4b9be96848853d3d13e1cde5b
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3320730219675084165
+    second: WARDEN_H1_0
+  - first:
+      213: -1535898663848469058
+    second: WARDEN_H1_1
+  - first:
+      213: 5107947029907122651
+    second: WARDEN_H1_2
+  - first:
+      213: 2462580158853006322
+    second: WARDEN_H1_3
+  - first:
+      213: 7043382006672234136
+    second: WARDEN_H1_4
+  - first:
+      213: 8502485264804542523
+    second: WARDEN_H1_5
+  - first:
+      213: 8088225835966970048
+    second: WARDEN_H1_6
+  - first:
+      213: 3278489138187514608
+    second: WARDEN_H1_7
+  - first:
+      213: -3678726512257196875
+    second: WARDEN_H1_8
+  - first:
+      213: 2088479823578788987
+    second: WARDEN_H1_9
+  - first:
+      213: 2457925360419367065
+    second: WARDEN_H1_10
+  - first:
+      213: 2654912154607281141
+    second: WARDEN_H1_11
+  - first:
+      213: 7015391009472727241
+    second: WARDEN_H1_12
+  - first:
+      213: -2472131281090796916
+    second: WARDEN_H1_13
+  - first:
+      213: 6972491802745970354
+    second: WARDEN_H1_14
+  - first:
+      213: -858908169387272929
+    second: WARDEN_H1_15
+  - first:
+      213: -7956926071361780135
+    second: WARDEN_H1_16
+  - first:
+      213: 43679249302058771
+    second: WARDEN_H1_17
+  - first:
+      213: -7827416023771370239
+    second: WARDEN_H1_18
+  - first:
+      213: 2212962290081795799
+    second: WARDEN_H1_19
+  - first:
+      213: 6470400306166992559
+    second: WARDEN_H1_20
+  - first:
+      213: 7782393292915957409
+    second: WARDEN_H1_21
+  - first:
+      213: 3310735016761715293
+    second: WARDEN_H1_22
+  - first:
+      213: 6978369218717237829
+    second: WARDEN_H1_23
+  - first:
+      213: 5725309373832442391
+    second: WARDEN_H1_24
+  - first:
+      213: -4174444187620689493
+    second: WARDEN_H1_25
+  - first:
+      213: 6292177515162774169
+    second: WARDEN_H1_26
+  - first:
+      213: -8160013214574819131
+    second: WARDEN_H1_27
+  - first:
+      213: 1425705352240721889
+    second: WARDEN_H1_28
+  - first:
+      213: 4426907758459467792
+    second: WARDEN_H1_29
+  - first:
+      213: 2904213551423221346
+    second: WARDEN_H1_30
+  - first:
+      213: -4950910847373364202
+    second: WARDEN_H1_31
+  - first:
+      213: 1800368618415624206
+    second: WARDEN_H1_32
+  - first:
+      213: -9208346282774234712
+    second: WARDEN_H1_33
+  - first:
+      213: -8996340009386004753
+    second: WARDEN_H1_34
+  - first:
+      213: 939716044788083102
+    second: WARDEN_H1_35
+  - first:
+      213: 4517071501512492240
+    second: WARDEN_H1_36
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WARDEN_H1_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58563a27a8a951e20800000000000000
+      internalID: 3320730219675084165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_1
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebd90528d446faae0800000000000000
+      internalID: -1535898663848469058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_2
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd92029b2c213e640800000000000000
+      internalID: 5107947029907122651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_3
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f3cb5f6b97dc2220800000000000000
+      internalID: 2462580158853006322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_4
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 896931d1e9e1fb160800000000000000
+      internalID: 7043382006672234136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_5
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b38faacdc45eef570800000000000000
+      internalID: 8502485264804542523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_6
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c8b2f76b862f3070800000000000000
+      internalID: 8088225835966970048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_7
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f2b4a140888f7d20800000000000000
+      internalID: 3278489138187514608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_8
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bc19135ab982fcc0800000000000000
+      internalID: -3678726512257196875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_9
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b74fbf49555cbfc10800000000000000
+      internalID: 2088479823578788987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_10
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9986838b71e4c1220800000000000000
+      internalID: 2457925360419367065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_11
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f3eb3dc98428d420800000000000000
+      internalID: 2654912154607281141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_12
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9c8471834fcab5160800000000000000
+      internalID: 7015391009472727241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_13
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c82a370a2b931bdd0800000000000000
+      internalID: -2472131281090796916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_14
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2be1ffd4a5443c060800000000000000
+      internalID: 6972491802745970354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_15
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f159df4129b8414f0800000000000000
+      internalID: -858908169387272929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_16
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 956cf6c45e1539190800000000000000
+      internalID: -7956926071361780135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_17
+      rect:
+        serializedVersion: 2
+        x: 2448
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31774babb0e2b9000800000000000000
+      internalID: 43679249302058771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_18
+      rect:
+        serializedVersion: 2
+        x: 2592
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10d28e9099e6f5390800000000000000
+      internalID: -7827416023771370239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_19
+      rect:
+        serializedVersion: 2
+        x: 2736
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7de09a16a7506be10800000000000000
+      internalID: 2212962290081795799
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_20
+      rect:
+        serializedVersion: 2
+        x: 2880
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fae89abfbca7bc950800000000000000
+      internalID: 6470400306166992559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_21
+      rect:
+        serializedVersion: 2
+        x: 3024
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ae53ae877d900c60800000000000000
+      internalID: 7782393292915957409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_22
+      rect:
+        serializedVersion: 2
+        x: 3168
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5a678be4f712fd20800000000000000
+      internalID: 3310735016761715293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_23
+      rect:
+        serializedVersion: 2
+        x: 3312
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5424929d4d528d060800000000000000
+      internalID: 6978369218717237829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_24
+      rect:
+        serializedVersion: 2
+        x: 3456
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7123f70aa82647f40800000000000000
+      internalID: 5725309373832442391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_25
+      rect:
+        serializedVersion: 2
+        x: 3600
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba9bc26e0256116c0800000000000000
+      internalID: -4174444187620689493
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_26
+      rect:
+        serializedVersion: 2
+        x: 3744
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99a2af6dc1e425750800000000000000
+      internalID: 6292177515162774169
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_H1_27
+      rect:
+        serializedVersion: 2
+        x: 3888
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c846c6073fc1ce80800000000000000
+      internalID: -8160013214574819131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2802592adea409d49aef906f04333841
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      WARDEN_H1_0: 3320730219675084165
+      WARDEN_H1_1: -1535898663848469058
+      WARDEN_H1_10: 2457925360419367065
+      WARDEN_H1_11: 2654912154607281141
+      WARDEN_H1_12: 7015391009472727241
+      WARDEN_H1_13: -2472131281090796916
+      WARDEN_H1_14: 6972491802745970354
+      WARDEN_H1_15: -858908169387272929
+      WARDEN_H1_16: -7956926071361780135
+      WARDEN_H1_17: 43679249302058771
+      WARDEN_H1_18: -7827416023771370239
+      WARDEN_H1_19: 2212962290081795799
+      WARDEN_H1_2: 5107947029907122651
+      WARDEN_H1_20: 6470400306166992559
+      WARDEN_H1_21: 7782393292915957409
+      WARDEN_H1_22: 3310735016761715293
+      WARDEN_H1_23: 6978369218717237829
+      WARDEN_H1_24: 5725309373832442391
+      WARDEN_H1_25: -4174444187620689493
+      WARDEN_H1_26: 6292177515162774169
+      WARDEN_H1_27: -8160013214574819131
+      WARDEN_H1_28: 1425705352240721889
+      WARDEN_H1_29: 4426907758459467792
+      WARDEN_H1_3: 2462580158853006322
+      WARDEN_H1_30: 2904213551423221346
+      WARDEN_H1_31: -4950910847373364202
+      WARDEN_H1_32: 1800368618415624206
+      WARDEN_H1_33: -9208346282774234712
+      WARDEN_H1_34: -8996340009386004753
+      WARDEN_H1_35: 939716044788083102
+      WARDEN_H1_36: 4517071501512492240
+      WARDEN_H1_4: 7043382006672234136
+      WARDEN_H1_5: 8502485264804542523
+      WARDEN_H1_6: 8088225835966970048
+      WARDEN_H1_7: 3278489138187514608
+      WARDEN_H1_8: -3678726512257196875
+      WARDEN_H1_9: 2088479823578788987
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

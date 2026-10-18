@@ -16,6 +16,9 @@ public class PlayerDefense : MonoBehaviour
     public event Action<AttackDataSO> CounterTriggered;
     public event Action<AttackDataSO> ChargedDeflected;   // any attack deflected by a charged release (Light or Heavy)
 
+    // Set right before Deflected is raised: true = charged release, false = tap (MomentumSystem reads it).
+    public bool LastDeflectWasCharged { get; private set; }
+
     void Awake()
     {
         if (playerController == null) playerController = GetComponent<PlayerController>();
@@ -48,26 +51,51 @@ public class PlayerDefense : MonoBehaviour
         float tapElapsed = Time.time - tapTime;
         float chargeElapsed = Time.time - chargedReleaseTime;
 
-        if (enemyAttackData.AttackType == AttackType.Light && tapElapsed <= tapWindow)
+        PlayerCombatModifiers modifiers = playerController.PlayerCombatModifiers;
+        // Immovable (Defense 1+2+3): a tap also deflects Heavy attacks, without opening the counter.
+        bool tapCanDeflect = enemyAttackData.AttackType == AttackType.Light || (modifiers != null && modifiers.TapDeflectsHeavy);
+
+        if (tapCanDeflect && tapElapsed <= tapWindow)
         {
             tapTime = -9999f;
+            LastDeflectWasCharged = false;
             Deflected?.Invoke(enemyAttackData);
         }
         else if (chargeElapsed <= chargeWindow)
         {
             chargedReleaseTime = -9999f;
+            LastDeflectWasCharged = true;
             Deflected?.Invoke(enemyAttackData);
             ChargedDeflected?.Invoke(enemyAttackData);
-            // Counter only on Heavy steps ticked "Can Counter" in the ComboData.
-            if (enemyAttackData.AttackType == AttackType.Heavy && step.CanCounter) CounterTriggered?.Invoke(enemyAttackData);
+            // Counter only on Heavy steps ticked "Can Counter" in the ComboData, and only when the enemy's Posture is full
+            // (18/10). EnemyPosture adds this deflect's Posture in its Deflected handler above, so the deflect that fills
+            // the bar opens the Counter.
+            if (enemyAttackData.AttackType == AttackType.Heavy && step.CanCounter && IsEnemyPostureFull())
+                CounterTriggered?.Invoke(enemyAttackData);
         }
         else
         {
             // Getting hit cancels any hold / charge and clears the tap spam penalty (before Hurt plays).
             playerController.PlayerDeflectInput.InterruptHold();
-            playerController.PlayerHealth.TakeDamage(enemyAttackData.Damage);
+            playerController.PlayerHealth.TakeDamage(GetDamageTaken(enemyAttackData.Damage, modifiers));
             HitTaken?.Invoke(enemyAttackData);
         }
+    }
+
+    // Enemy without EnemyPosture (old prefabs): no Posture rule, the Counter opens like before.
+    private bool IsEnemyPostureFull()
+    {
+        EnemyController enemy = enemyTurnManager != null ? enemyTurnManager.CurrentEnemy : null;
+        EnemyPosture posture = enemy != null ? enemy.EnemyPosture : null;
+        return posture == null || posture.IsFull;
+    }
+
+    // Defense cards: damage x (1 - reduction), rounded, at least 1.
+    private static float GetDamageTaken(float damage, PlayerCombatModifiers modifiers)
+    {
+        float reduction = modifiers != null ? modifiers.DamageReduction : 0f;
+        if (reduction <= 0f) return damage;
+        return Mathf.Max(1f, Mathf.Round(damage * (1f - reduction)));
     }
 
     void HandleDeflectTapped(float tapTime, float tapWindow)

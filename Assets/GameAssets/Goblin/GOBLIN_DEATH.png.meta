@@ -80,13 +80,13 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrude: 1
-  spriteMeshType: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
@@ -415,7 +415,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: b6589ce879452ee40a2edb27e3ef15ac
     internalID: 0
     vertices: []
     indices: 
@@ -427,6 +427,8 @@ TextureImporter:
     nameFileIdTable:
       GOBLIN_DEATH_0: -7051276550451634442
       GOBLIN_DEATH_1: 3957023747581135761
+      GOBLIN_DEATH_10: -6846333813312623537
+      GOBLIN_DEATH_11: 6117004176753185543
       GOBLIN_DEATH_2: 4066542855537729408
       GOBLIN_DEATH_3: -4646258738632499050
       GOBLIN_DEATH_4: 2906832465316762417
@@ -435,8 +437,6 @@ TextureImporter:
       GOBLIN_DEATH_7: -8907416996235513300
       GOBLIN_DEATH_8: -2763027765705990409
       GOBLIN_DEATH_9: 6091330685261060746
-      GOBLIN_DEATH_10: -6846333813312623537
-      GOBLIN_DEATH_11: 6117004176753185543
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

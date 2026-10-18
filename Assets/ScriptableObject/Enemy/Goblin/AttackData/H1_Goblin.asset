@@ -15,4 +15,4 @@ MonoBehaviour:
   animClip: {fileID: 7400000, guid: b25793f892256a7429dfae43b5782a30, type: 2}
   attackType: 1
   damage: 10
-  hitTime: 0.7667
+  hitTime: 0.9059

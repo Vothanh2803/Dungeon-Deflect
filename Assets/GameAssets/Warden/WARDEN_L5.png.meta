@@ -1,0 +1,628 @@
+fileFormatVersion: 2
+guid: 236937ac04b4afd49a004688eb11e7cb
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6380880812174131088
+    second: WARDEN_L5_0
+  - first:
+      213: -5282060283288169075
+    second: WARDEN_L5_1
+  - first:
+      213: -1364928421702600736
+    second: WARDEN_L5_2
+  - first:
+      213: -2176178095894749166
+    second: WARDEN_L5_3
+  - first:
+      213: -2960873668128831230
+    second: WARDEN_L5_4
+  - first:
+      213: 3092543447719635894
+    second: WARDEN_L5_5
+  - first:
+      213: -6563795095508554145
+    second: WARDEN_L5_6
+  - first:
+      213: -4536651417264978748
+    second: WARDEN_L5_7
+  - first:
+      213: 8111112732479288546
+    second: WARDEN_L5_8
+  - first:
+      213: -3066028285781230627
+    second: WARDEN_L5_9
+  - first:
+      213: 8831833839561200289
+    second: WARDEN_L5_10
+  - first:
+      213: -826452721441346988
+    second: WARDEN_L5_11
+  - first:
+      213: 2359470657406392927
+    second: WARDEN_L5_12
+  - first:
+      213: 5209143754474599703
+    second: WARDEN_L5_13
+  - first:
+      213: 5567870089837041354
+    second: WARDEN_L5_14
+  - first:
+      213: -1984340859087964478
+    second: WARDEN_L5_15
+  - first:
+      213: -1917687735465818783
+    second: WARDEN_L5_16
+  - first:
+      213: -4690262360346317389
+    second: WARDEN_L5_17
+  - first:
+      213: -776376720127605519
+    second: WARDEN_L5_18
+  - first:
+      213: 1214249929633664126
+    second: WARDEN_L5_19
+  - first:
+      213: 5925041340463632476
+    second: WARDEN_L5_20
+  - first:
+      213: 8674425117335648266
+    second: WARDEN_L5_21
+  - first:
+      213: 2744076366387510267
+    second: WARDEN_L5_22
+  - first:
+      213: 7923191405666722518
+    second: WARDEN_L5_23
+  - first:
+      213: 6272919912408990300
+    second: WARDEN_L5_24
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WARDEN_L5_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09fbeb39a417d8850800000000000000
+      internalID: 6380880812174131088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_L5_1
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d85d86c682a52b6b0800000000000000
+      internalID: -5282060283288169075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_L5_2
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e7f49805dcce0de0800000000000000
+      internalID: -1364928421702600736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_L5_3
+      rect:
+        serializedVersion: 2
+        x: 432
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 210253a3d89acc1e0800000000000000
+      internalID: -2176178095894749166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_L5_4
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2098f52161dd8e6d0800000000000000
+      internalID: -2960873668128831230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_L5_5
+      rect:
+        serializedVersion: 2
+        x: 720
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bb6ac571ebeaea20800000000000000
+      internalID: 3092543447719635894
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_L5_6
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ee2c91327b8e4a0800000000000000
+      internalID: -6563795095508554145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_L5_7
+      rect:
+        serializedVersion: 2
+        x: 1008
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c4062c72939a01c0800000000000000
+      internalID: -4536651417264978748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_L5_8
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e473904e06709070800000000000000
+      internalID: 8111112732479288546
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_L5_9
+      rect:
+        serializedVersion: 2
+        x: 1296
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddbb5b2c4874375d0800000000000000
+      internalID: -3066028285781230627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_L5_10
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a2d152851af09a70800000000000000
+      internalID: 8831833839561200289
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_L5_11
+      rect:
+        serializedVersion: 2
+        x: 1584
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45a65dae0a9d784f0800000000000000
+      internalID: -826452721441346988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_L5_12
+      rect:
+        serializedVersion: 2
+        x: 1728
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5a5aa8df068eb020800000000000000
+      internalID: 2359470657406392927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_L5_13
+      rect:
+        serializedVersion: 2
+        x: 1872
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 715376d35a89a4840800000000000000
+      internalID: 5209143754474599703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_L5_14
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac6524cc85c054d40800000000000000
+      internalID: 5567870089837041354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_L5_15
+      rect:
+        serializedVersion: 2
+        x: 2160
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c6b4cc80843674e0800000000000000
+      internalID: -1984340859087964478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_L5_16
+      rect:
+        serializedVersion: 2
+        x: 2304
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 165cf693a210365e0800000000000000
+      internalID: -1917687735465818783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WARDEN_L5_17
+      rect:
+        serializedVersion: 2
+        x: 2448
+        y: 0
+        width: 144
+        height: 120
+      alignment: 9
+      pivot: {x: 0.5417, y: 0.0667}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bd2c2cbb37d8eeb0800000000000000
+      internalID: -4690262360346317389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: c57927a29c1b3a1449173b7eea663591
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      WARDEN_L5_0: 6380880812174131088
+      WARDEN_L5_1: -5282060283288169075
+      WARDEN_L5_10: 8831833839561200289
+      WARDEN_L5_11: -826452721441346988
+      WARDEN_L5_12: 2359470657406392927
+      WARDEN_L5_13: 5209143754474599703
+      WARDEN_L5_14: 5567870089837041354
+      WARDEN_L5_15: -1984340859087964478
+      WARDEN_L5_16: -1917687735465818783
+      WARDEN_L5_17: -4690262360346317389
+      WARDEN_L5_18: -776376720127605519
+      WARDEN_L5_19: 1214249929633664126
+      WARDEN_L5_2: -1364928421702600736
+      WARDEN_L5_20: 5925041340463632476
+      WARDEN_L5_21: 8674425117335648266
+      WARDEN_L5_22: 2744076366387510267
+      WARDEN_L5_23: 7923191405666722518
+      WARDEN_L5_24: 6272919912408990300
+      WARDEN_L5_3: -2176178095894749166
+      WARDEN_L5_4: -2960873668128831230
+      WARDEN_L5_5: 3092543447719635894
+      WARDEN_L5_6: -6563795095508554145
+      WARDEN_L5_7: -4536651417264978748
+      WARDEN_L5_8: 8111112732479288546
+      WARDEN_L5_9: -3066028285781230627
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

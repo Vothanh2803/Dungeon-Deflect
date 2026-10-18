@@ -3,5 +3,6 @@ public enum GameState
     Player,
     Enemy,
     Win,
-    Lose
+    Lose,
+    Intermission   // between two fights of a stage (StageManager): no turn runs
 }

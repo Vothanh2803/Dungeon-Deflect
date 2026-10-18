@@ -4,13 +4,17 @@ using UnityEngine;
 public class PlayerCounterSystem : MonoBehaviour
 {
     [SerializeField] private PlayerController playerController;
-    [SerializeField, Min(0.01f)] private float approachDuration = 0.6f;
-    [SerializeField, Min(0.01f)] private float successWindow = 0.3f;
-    [SerializeField, Min(0f)] private float earlyTolerance = 0.05f;
-    [Tooltip("Damage dealt to the enemy on the CounterAttack hit frame.")]
+    // 18/10: the Counter only opens on a full Posture bar, so the QTE is easier than before (0.6 / 0.3 / 0.05).
+    [SerializeField, Min(0.01f)] private float approachDuration = 0.8f;
+    [SerializeField, Min(0.01f)] private float successWindow = 0.45f;
+    [SerializeField, Min(0f)] private float earlyTolerance = 0.08f;
+    [Tooltip("Base damage dealt to the enemy on the CounterAttack hit frame.")]
     [SerializeField, Min(0f)] private float counterDamage = 25f;
+    [Tooltip("Plus this part of the enemy's MAX HP (0.2 = 20%), rounded (claude/POSTURE_DESIGN.md).")]
+    [SerializeField, Range(0f, 1f)] private float enemyMaxHPPercent = 0.2f;
 
-    public float CounterDamage => counterDamage;
+    // 25 + 20% of the enemy's max HP: Bone Knight 90 -> 43, Dark Knight 300 -> 85.
+    public float GetCounterDamage(float enemyMaxHP) => counterDamage + Mathf.Round(enemyMaxHP * enemyMaxHPPercent);
 
     private float startTime;
     private float TouchTime => startTime + approachDuration;

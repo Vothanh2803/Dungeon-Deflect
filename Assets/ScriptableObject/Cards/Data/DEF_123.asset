@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ecca76d9d849248a24e1d03fdf4490, type: 3}
+  m_Name: DEF_123
+  m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
+  cardId: DEF_123
+  displayName: Immovable
+  description: 'Next enemy turn: take 40% less damage, deflects build 50% more Posture, deflect window +0.06s.
+
+    A tap also deflects Heavy attacks (no counter).'
+  cardType: 1
+  components: 010000000200000003000000i
+  art: {fileID: 21300000, guid: 5dfd7dc7d6e37b141ad0f7fa790657ea, type: 3}
+  valueLabel: 
+  animationState: DefenseCard_123
+  hitDamages: 
+  momentumPerHit: 0
+  breaksGuard: 0
+  damageReduction: 0.4
+  postureGainBonus: 0.5
+  deflectWindowBonus: 0.06
+  tapDeflectsHeavy: 1
+  buffKind: 0
+  buffValue: 0
+  regenPerTurn: 0
+  regenTurns: 0
+  boostedHits: 0
+  boostPercent: 0

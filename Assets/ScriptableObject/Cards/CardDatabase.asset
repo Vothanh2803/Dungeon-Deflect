@@ -1,0 +1,70 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37efdc8b3e64c9746b7cf6addbf1ea0a, type: 3}
+  m_Name: CardDatabase
+  m_EditorClassIdentifier: Assembly-CSharp::CardDatabaseSO
+  cards:
+  - {fileID: 11400000, guid: 51bce1535e953a146b6e769f95f1b11b, type: 2}
+  - {fileID: 11400000, guid: 1817503c40e4b024c9bc67f9ab0abb77, type: 2}
+  - {fileID: 11400000, guid: dce8e08840f16bf42aa7d2281291965b, type: 2}
+  - {fileID: 11400000, guid: 133f0ecf217d19c4780ca770ff83a11c, type: 2}
+  - {fileID: 11400000, guid: ec170e51eac5ae44da78381769c6ff75, type: 2}
+  - {fileID: 11400000, guid: aeffa5097d2e74a42be0b75c2c7f749b, type: 2}
+  - {fileID: 11400000, guid: 5784eb3a9d2c91843898596d408013c1, type: 2}
+  - {fileID: 11400000, guid: 62fa135b19363194b86f86998472721d, type: 2}
+  - {fileID: 11400000, guid: 78f70e8062144d04eb338f1857adbe7b, type: 2}
+  - {fileID: 11400000, guid: 28a01aeb24520774f92a28e2470e7c17, type: 2}
+  - {fileID: 11400000, guid: 77f03b3a9f65e464bbfe3530f5810c90, type: 2}
+  - {fileID: 11400000, guid: d032af4bb620c0845ae873c91995b5d7, type: 2}
+  - {fileID: 11400000, guid: bbf7f06f5540c044090361a8c1909212, type: 2}
+  - {fileID: 11400000, guid: ceb6c9d94f5d5df42960aa43bbffd499, type: 2}
+  - {fileID: 11400000, guid: dfdb5942b3b403c4e8e0fa6e2df3e45c, type: 2}
+  - {fileID: 11400000, guid: 1581767d2964ace45a15989f06d2a8f0, type: 2}
+  - {fileID: 11400000, guid: 70a5023a8bf8db749b617090c4253afe, type: 2}
+  - {fileID: 11400000, guid: c534f3b3eeac58b4abc8b8c31b925f4e, type: 2}
+  - {fileID: 11400000, guid: c43254eeeb2d16f44b98760482c9d8e0, type: 2}
+  - {fileID: 11400000, guid: 0a2e610bd2c242041800dbbd784df766, type: 2}
+  - {fileID: 11400000, guid: c46f93d6940be9e4a9b7c3963af4cbad, type: 2}
+  - {fileID: 11400000, guid: e40e0cc9c8116334d98dbff45662b940, type: 2}
+  starterDeck:
+  - card: {fileID: 11400000, guid: 51bce1535e953a146b6e769f95f1b11b, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: 1817503c40e4b024c9bc67f9ab0abb77, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: dce8e08840f16bf42aa7d2281291965b, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: 62fa135b19363194b86f86998472721d, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: 78f70e8062144d04eb338f1857adbe7b, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: 28a01aeb24520774f92a28e2470e7c17, type: 2}
+    count: 2
+  - card: {fileID: 11400000, guid: dfdb5942b3b403c4e8e0fa6e2df3e45c, type: 2}
+    count: 1
+  - card: {fileID: 11400000, guid: 1581767d2964ace45a15989f06d2a8f0, type: 2}
+    count: 1
+  - card: {fileID: 11400000, guid: c534f3b3eeac58b4abc8b8c31b925f4e, type: 2}
+    count: 1
+  - card: {fileID: 11400000, guid: c43254eeeb2d16f44b98760482c9d8e0, type: 2}
+    count: 1
+  - card: {fileID: 11400000, guid: c46f93d6940be9e4a9b7c3963af4cbad, type: 2}
+    count: 1
+  - card: {fileID: 11400000, guid: e40e0cc9c8116334d98dbff45662b940, type: 2}
+    count: 1
+  startingHandSize: 4
+  drawPerTurn: 2
+  maxHandSize: 8
+  slotCosts: 0000000000000000000000000a0000000f000000i
+  compileLinkCost: 4
+  drawCost: 3
+  drawCostStep: 1
+  discardMomentum: 2

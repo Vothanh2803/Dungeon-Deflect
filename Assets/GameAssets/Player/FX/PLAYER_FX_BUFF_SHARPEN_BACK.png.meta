@@ -1,0 +1,600 @@
+fileFormatVersion: 2
+guid: e67df9a52c3b0654f800f4b39d891b5d
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8932164908945183374
+    second: PLAYER_FX_BUFF_SHARPEN_BACK_0
+  - first:
+      213: 3807591778838613614
+    second: PLAYER_FX_BUFF_SHARPEN_BACK_1
+  - first:
+      213: 3688763311648839973
+    second: PLAYER_FX_BUFF_SHARPEN_BACK_2
+  - first:
+      213: 2632448119867637175
+    second: PLAYER_FX_BUFF_SHARPEN_BACK_3
+  - first:
+      213: -4752277342020673524
+    second: PLAYER_FX_BUFF_SHARPEN_BACK_4
+  - first:
+      213: 7927455933133822715
+    second: PLAYER_FX_BUFF_SHARPEN_BACK_5
+  - first:
+      213: -5511747585796238644
+    second: PLAYER_FX_BUFF_SHARPEN_BACK_6
+  - first:
+      213: -4661893540362888492
+    second: PLAYER_FX_BUFF_SHARPEN_BACK_7
+  - first:
+      213: 8685278687794474455
+    second: PLAYER_FX_BUFF_SHARPEN_BACK_8
+  - first:
+      213: 4389307216342547141
+    second: PLAYER_FX_BUFF_SHARPEN_BACK_9
+  - first:
+      213: 8789843866010085096
+    second: PLAYER_FX_BUFF_SHARPEN_BACK_10
+  - first:
+      213: 6072254099773176818
+    second: PLAYER_FX_BUFF_SHARPEN_BACK_11
+  - first:
+      213: -2277988339278955018
+    second: PLAYER_FX_BUFF_SHARPEN_BACK_12
+  - first:
+      213: -2447134869249671007
+    second: PLAYER_FX_BUFF_SHARPEN_BACK_13
+  - first:
+      213: 5288389524036486723
+    second: PLAYER_FX_BUFF_SHARPEN_BACK_14
+  - first:
+      213: 4707885756477457800
+    second: PLAYER_FX_BUFF_SHARPEN_BACK_15
+  - first:
+      213: 471123948666099251
+    second: PLAYER_FX_BUFF_SHARPEN_BACK_16
+  - first:
+      213: 1722376788137210769
+    second: PLAYER_FX_BUFF_SHARPEN_BACK_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: PLAYER_FX_BUFF_SHARPEN_BACK_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27dec1707539a0480800000000000000
+      internalID: -8932164908945183374
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PLAYER_FX_BUFF_SHARPEN_BACK_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6e8f53ac8847d430800000000000000
+      internalID: 3807591778838613614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PLAYER_FX_BUFF_SHARPEN_BACK_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 529925320be113330800000000000000
+      internalID: 3688763311648839973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PLAYER_FX_BUFF_SHARPEN_BACK_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bdfa522e95588420800000000000000
+      internalID: 2632448119867637175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PLAYER_FX_BUFF_SHARPEN_BACK_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0068b2afe48c0eb0800000000000000
+      internalID: -4752277342020673524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PLAYER_FX_BUFF_SHARPEN_BACK_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfa11037b2bf30e60800000000000000
+      internalID: 7927455933133822715
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PLAYER_FX_BUFF_SHARPEN_BACK_6
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc29ff0f5c65283b0800000000000000
+      internalID: -5511747585796238644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PLAYER_FX_BUFF_SHARPEN_BACK_7
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4da5bf95680ad4fb0800000000000000
+      internalID: -4661893540362888492
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PLAYER_FX_BUFF_SHARPEN_BACK_8
+      rect:
+        serializedVersion: 2
+        x: 1280
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dda24133fe488870800000000000000
+      internalID: 8685278687794474455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PLAYER_FX_BUFF_SHARPEN_BACK_9
+      rect:
+        serializedVersion: 2
+        x: 1440
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5caf72068a3f9ec30800000000000000
+      internalID: 4389307216342547141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PLAYER_FX_BUFF_SHARPEN_BACK_10
+      rect:
+        serializedVersion: 2
+        x: 1600
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e66da0fc6ccbf970800000000000000
+      internalID: 8789843866010085096
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PLAYER_FX_BUFF_SHARPEN_BACK_11
+      rect:
+        serializedVersion: 2
+        x: 1760
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fbb3ea7eeaf44450800000000000000
+      internalID: 6072254099773176818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PLAYER_FX_BUFF_SHARPEN_BACK_12
+      rect:
+        serializedVersion: 2
+        x: 1920
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fdbbcabca5f260e0800000000000000
+      internalID: -2277988339278955018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PLAYER_FX_BUFF_SHARPEN_BACK_13
+      rect:
+        serializedVersion: 2
+        x: 2080
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a0c6e84dc70a0ed0800000000000000
+      internalID: -2447134869249671007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PLAYER_FX_BUFF_SHARPEN_BACK_14
+      rect:
+        serializedVersion: 2
+        x: 2240
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3468716c042246940800000000000000
+      internalID: 5288389524036486723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PLAYER_FX_BUFF_SHARPEN_BACK_15
+      rect:
+        serializedVersion: 2
+        x: 2400
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 885c5fde625c55140800000000000000
+      internalID: 4707885756477457800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PLAYER_FX_BUFF_SHARPEN_BACK_16
+      rect:
+        serializedVersion: 2
+        x: 2560
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3361c653cb4c98600800000000000000
+      internalID: 471123948666099251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: PLAYER_FX_BUFF_SHARPEN_BACK_17
+      rect:
+        serializedVersion: 2
+        x: 2720
+        y: 0
+        width: 160
+        height: 128
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 193fb42309c17e710800000000000000
+      internalID: 1722376788137210769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e99c9380c2a17ee478209437d0958307
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      PLAYER_FX_BUFF_SHARPEN_BACK_0: -8932164908945183374
+      PLAYER_FX_BUFF_SHARPEN_BACK_1: 3807591778838613614
+      PLAYER_FX_BUFF_SHARPEN_BACK_10: 8789843866010085096
+      PLAYER_FX_BUFF_SHARPEN_BACK_11: 6072254099773176818
+      PLAYER_FX_BUFF_SHARPEN_BACK_12: -2277988339278955018
+      PLAYER_FX_BUFF_SHARPEN_BACK_13: -2447134869249671007
+      PLAYER_FX_BUFF_SHARPEN_BACK_14: 5288389524036486723
+      PLAYER_FX_BUFF_SHARPEN_BACK_15: 4707885756477457800
+      PLAYER_FX_BUFF_SHARPEN_BACK_16: 471123948666099251
+      PLAYER_FX_BUFF_SHARPEN_BACK_17: 1722376788137210769
+      PLAYER_FX_BUFF_SHARPEN_BACK_2: 3688763311648839973
+      PLAYER_FX_BUFF_SHARPEN_BACK_3: 2632448119867637175
+      PLAYER_FX_BUFF_SHARPEN_BACK_4: -4752277342020673524
+      PLAYER_FX_BUFF_SHARPEN_BACK_5: 7927455933133822715
+      PLAYER_FX_BUFF_SHARPEN_BACK_6: -5511747585796238644
+      PLAYER_FX_BUFF_SHARPEN_BACK_7: -4661893540362888492
+      PLAYER_FX_BUFF_SHARPEN_BACK_8: 8685278687794474455
+      PLAYER_FX_BUFF_SHARPEN_BACK_9: 4389307216342547141
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

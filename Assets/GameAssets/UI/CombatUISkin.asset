@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b6ff6faa56a17a34d84f538c99a52c3a, type: 3}
+  m_Name: CombatUISkin
+  m_EditorClassIdentifier: Assembly-CSharp::CombatUISkinSO
+  font: {fileID: 11400000, guid: 26f85136369b320478bc0650e57a6c28, type: 2}
+  artScale: 4
+  fontSmall: 24
+  fontMedium: 32
+  fontLarge: 48
+  fontHuge: 96
+  panelStone: {fileID: 21300000, guid: eb8add715ce4ab749bdbf8e2c24b1eff, type: 3}
+  panelDark: {fileID: 21300000, guid: b5b7eb7656242a646a2c8a369dacdcbb, type: 3}
+  panelBanner: {fileID: 21300000, guid: 24f5d52b7e47d704998b90e9d4973e91, type: 3}
+  btnTorch: {fileID: 21300000, guid: d59183d7ad222904e9c3216a2456dff0, type: 3}
+  btnTorchPressed: {fileID: 21300000, guid: 3fce925b5135410488bf72949360f109, type: 3}
+  btnStone: {fileID: 21300000, guid: 5ca2af37c8c4a494dac2968667c6ce32, type: 3}
+  btnStonePressed: {fileID: 21300000, guid: 534da3e071e52f747bf0a999989d7846, type: 3}
+  btnPurple: {fileID: 21300000, guid: 200bbab9777d78a42b7ec620c5ed66c5, type: 3}
+  btnPurplePressed: {fileID: 21300000, guid: cee3f89dd3fdb4e4f82fc33e7f29327d, type: 3}
+  btnDisabled: {fileID: 21300000, guid: 63bc6b8b35fc6d04587f00010baf96e3, type: 3}
+  hpbarFrame: {fileID: 21300000, guid: 8c72d0f2daebb304cb2fec058fd813e0, type: 3}
+  hpFill: {fileID: 21300000, guid: b73d9144e2a7bab4989becb4df419ced, type: 3}
+  hpTrail: {fileID: 21300000, guid: d196a28ee2ffe034aa31e0b0843b8837, type: 3}
+  hpBack: {fileID: 21300000, guid: acfc051e30c160a4d877a719736873bc, type: 3}
+  orbBack: {fileID: 21300000, guid: 14d31d0ceeb8ab8468e93a4cabc8cece, type: 3}
+  orbFill: {fileID: 21300000, guid: e520e954140a9e947bd1bf121dde1dee, type: 3}
+  orbFrame: {fileID: 21300000, guid: a8da9ca02df83cf498a601e4e8c0da4e, type: 3}
+  postureFrame: {fileID: 21300000, guid: 67244b605d5227c4f89f84fd44411e18, type: 3}
+  postureFrameFull: {fileID: 21300000, guid: 054bfeb73cf44214baaabf1a2e6aaa26, type: 3}
+  postureFill: {fileID: 21300000, guid: fe60a1381edd9d846b1e84c75a48875a, type: 3}
+  postureFillPulse: {fileID: 21300000, guid: fff7754f4551d2e46a6b535d04fd5411, type: 3}
+  postureFillHot: {fileID: 21300000, guid: 241676aeccf4c4e4da1cdd0df205d5ef, type: 3}
+  postureFillLost: {fileID: 21300000, guid: e60975b48156aa047add5b76af5c8ddc, type: 3}
+  postureBack: {fileID: 21300000, guid: aa98e9df8abc47749aed0e8a5b9941ce, type: 3}
+  cardAtk: {fileID: 21300000, guid: 3b3c9e1c7c76f954ea3653865827fb90, type: 3}
+  cardDef: {fileID: 21300000, guid: c040b51db2c420a44926bb1f46bf599e, type: 3}
+  cardHeal: {fileID: 21300000, guid: e9f5d9b21e2754242915787d634bebbd, type: 3}
+  cardSharpen: {fileID: 21300000, guid: 4c99eec8ac538a04fbc7fbadd2189fb7, type: 3}
+  cardMomentum: {fileID: 21300000, guid: e8141358221fd7c408afeaff8b5f5051, type: 3}
+  cardDraw: {fileID: 21300000, guid: 35d4dc1b82f225c4fb72b534ffb8b831, type: 3}
+  cardAtkCompile: {fileID: 21300000, guid: 5c98d9420d59a604d8b620117b460516, type: 3}
+  cardDefCompile: {fileID: 21300000, guid: 1f54d8a3bc424784690d8cf23bf0b1cf, type: 3}
+  cardBack: {fileID: 21300000, guid: 0072912e2bb42ab4faccfad13c874ff9, type: 3}
+  cardSelect: {fileID: 21300000, guid: 7b792c15b9c8a1a41abc3bc7e4c107fe, type: 3}
+  slotEmpty: {fileID: 21300000, guid: b30b4ce6d8b75174db0f020fc3df2c54, type: 3}
+  slotLock10: {fileID: 21300000, guid: 0d2660f5a0e7fa84c815b12a4e711776, type: 3}
+  slotLock15: {fileID: 21300000, guid: f30899fb6ef1e6746bc178a5473e219b, type: 3}
+  chipAtk: {fileID: 21300000, guid: 60196c863d71caf4781807dac29d9efc, type: 3}
+  chipDef: {fileID: 21300000, guid: ab680ce2b56a9d642b4d6342615f146e, type: 3}
+  chipBuff: {fileID: 21300000, guid: 0fad15a371aef4042b368118e28eb8c8, type: 3}
+  chipCompile: {fileID: 21300000, guid: 69d149c8a3291904aaf2c22823ac31a9, type: 3}
+  chipEmpty: {fileID: 21300000, guid: 1c7ce1ca71c05ab4e8f3897f100d69d3, type: 3}
+  chipLock: {fileID: 21300000, guid: c72f78b2d287ed2408bb6570e7da75d5, type: 3}
+  dotLit: {fileID: 21300000, guid: e38954bc1539eec429033bf1e466bc88, type: 3}
+  dotDim: {fileID: 21300000, guid: dced92a6af1d628498b5c899187e2d17, type: 3}
+  reticle: {fileID: 21300000, guid: f71a14ed0ad76b74e9a668f9255aac3a, type: 3}
+  deflectDisc: {fileID: 21300000, guid: 5114121758698624e976480978b71e54, type: 3}
+  deflectDiscPressed: {fileID: 21300000, guid: 503df490b13dd2345967af3def58e885, type: 3}
+  deflectDiscDisabled: {fileID: 21300000, guid: 0f447a583f2363648bdde3c50c9858f2, type: 3}
+  deflectIcon: {fileID: 21300000, guid: 805834a648bdbf348bf46a11c9cb8689, type: 3}
+  nodeDone: {fileID: 21300000, guid: 1dc7416ce3b2f7b409971e352f22a2c5, type: 3}
+  nodeCurrent: {fileID: 21300000, guid: 19b1dda19173bbf43915342ba5998a7b, type: 3}
+  nodeFuture: {fileID: 21300000, guid: a78eed5f56abd164697e6bc229390d60, type: 3}
+  nodeLine: {fileID: 21300000, guid: 2bb0a09e87ad8be41a4e62f210ec4703, type: 3}
+  iconSword: {fileID: 21300000, guid: f6ded58a31f6e29469fe61ae6d4a9d20, type: 3}
+  iconSwordGold: {fileID: 21300000, guid: 2e92e354d2a4f75479dc5d8a1d313e42, type: 3}
+  iconSwordDim: {fileID: 21300000, guid: 0e62c375eae97714cb24e4e3864d3228, type: 3}
+  iconShield: {fileID: 21300000, guid: 941f06ad81014e6409d7083dac8a7428, type: 3}
+  iconHeart: {fileID: 21300000, guid: 3d7640852ce9a414b8f69e7bc18fc4df, type: 3}
+  iconFlame: {fileID: 21300000, guid: 1187d23035639c14a8086c2af7b07355, type: 3}
+  iconStar: {fileID: 21300000, guid: 8bacd137adefd4943a92ab12a372a5b3, type: 3}
+  iconCard: {fileID: 21300000, guid: 08adbe7ff63c53f4cad2e2919e8d2f88, type: 3}
+  iconEye: {fileID: 21300000, guid: 198f8e0b23f7f31439f9a320d0a9ee26, type: 3}
+  iconCounter: {fileID: 21300000, guid: 463443b0267b4bd41ae02d5b863571e0, type: 3}
+  iconSkull: {fileID: 21300000, guid: 57de38b000aa5bc4090d8a21c692680e, type: 3}
+  iconSkullRed: {fileID: 21300000, guid: 7530b65b0d153894cb4d39296e82d6ee, type: 3}
+  iconSkullDim: {fileID: 21300000, guid: 704e2669a169dac46abd40a92beffc9a, type: 3}
+  iconSkullCrown: {fileID: 21300000, guid: 4474bccc848f21941aebd68ce544b08a, type: 3}
+  iconLock: {fileID: 21300000, guid: fb07823043a0a734b8b696b3e6bdb2d5, type: 3}
+  iconLink: {fileID: 21300000, guid: a86ee57bed4651b4d9cd16081741e883, type: 3}
+  iconPlus: {fileID: 21300000, guid: ffc9ae3fd8269f9438b099bc4d36f2f0, type: 3}
+  iconPause: {fileID: 21300000, guid: fdb0212f64ad58c49ba9ee2a8a609848, type: 3}
+  iconHelmetLit: {fileID: 21300000, guid: e01a0914ecef583438a5ffb51f9d3ee5, type: 3}
+  iconHelmetDim: {fileID: 21300000, guid: c0f082f96d066d747ad0a7c1febe9aae, type: 3}
+  iconSwap: {fileID: 21300000, guid: 3e7466425dea6624a985ef07ca81c6a7, type: 3}
+  iconCheck: {fileID: 21300000, guid: 493df5b476188ad49b2560d364fe6e1b, type: 3}
+  iconHourglass: {fileID: 21300000, guid: 8376955a6a0472140b3daa71a2a4842a, type: 3}
+  iconChevronUp: {fileID: 21300000, guid: 322e99dfd6fd7954ea6aae9de526e994, type: 3}
+  iconChevronDown: {fileID: 21300000, guid: 930e3ceb0450b7445b90b1b6afa87d10, type: 3}
+  iconClose: {fileID: 21300000, guid: fe5aa0426f45e8748ba45547f44c18c2, type: 3}
+  iconQuestion: {fileID: 21300000, guid: 3adcfeaf7379cf5438e054003b9a59da, type: 3}
+  shadow: {r: 0.07450981, g: 0.07450981, b: 0.07450981, a: 1}
+  stoneDark: {r: 0.16470589, g: 0.18431373, b: 0.30588236, a: 1}
+  stone: {r: 0.25882354, g: 0.29803923, b: 0.43137255, a: 1}
+  stoneLight: {r: 0.39607844, g: 0.4509804, b: 0.57254905, a: 1}
+  text: {r: 0.78039217, g: 0.8117647, b: 0.8666667, a: 1}
+  textDim: {r: 0.39607844, g: 0.4509804, b: 0.57254905, a: 1}
+  danger: {r: 0.7764706, g: 0.27058825, b: 0.14117648, a: 1}
+  dangerLight: {r: 1, g: 0.47843137, b: 0.32156864, a: 1}
+  torch: {r: 1, g: 0.63529414, b: 0.078431375, a: 1}
+  torchLight: {r: 1, g: 0.78431374, b: 0.14509805, a: 1}
+  defense: {r: 0, g: 0.59607846, b: 0.8627451, a: 1}
+  defenseLight: {r: 0.37254903, g: 0.827451, b: 1, a: 1}
+  momentum: {r: 0.47843137, g: 0.24705882, b: 0.7529412, a: 1}
+  momentumLight: {r: 0.7176471, g: 0.5137255, b: 1, a: 1}
+  heal: {r: 0.5568628, g: 0.8784314, b: 0.37254903, a: 1}

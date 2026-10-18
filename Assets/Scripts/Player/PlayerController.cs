@@ -16,6 +16,10 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private PlayerCounterSystem playerCounterSystem;
     [SerializeField] private PlayerCounterInput playerCounterInput;
     [SerializeField] private PlayerAnimationController playerAnimationController;
+    [Tooltip("Optional (card combat): Defense / Buff effects for the next Enemy turn.")]
+    [SerializeField] private PlayerCombatModifiers playerCombatModifiers;
+    [Tooltip("Optional (card combat): Momentum earned by deflecting.")]
+    [SerializeField] private MomentumSystem momentumSystem;
 
     public Health PlayerHealth => GetCached(ref playerHealth);
     public PlayerDefense PlayerDefense => GetCached(ref playerDefense);
@@ -23,4 +27,6 @@ public class PlayerController : MonoBehaviour
     public PlayerCounterSystem PlayerCounterSystem => GetCached(ref playerCounterSystem);
     public PlayerCounterInput PlayerCounterInput => GetCached(ref playerCounterInput);
     public PlayerAnimationController PlayerAnimationController => GetCached(ref playerAnimationController);
+    public PlayerCombatModifiers PlayerCombatModifiers => GetCached(ref playerCombatModifiers);   // may be null (old scenes)
+    public MomentumSystem MomentumSystem => GetCached(ref momentumSystem);                       // may be null (old scenes)
 }

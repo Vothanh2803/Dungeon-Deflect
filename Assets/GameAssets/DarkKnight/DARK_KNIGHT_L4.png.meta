@@ -101,13 +101,13 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrude: 1
-  spriteMeshType: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
   alignment: 9
   spritePivot: {x: 0.5, y: 0.0625}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
@@ -586,11 +586,55 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_L4_19
+      rect:
+        serializedVersion: 2
+        x: 3040
+        y: 0
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 53dc43b0e2a72804791025e368c893b5
+      internalID: 1771836466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_L4_20
+      rect:
+        serializedVersion: 2
+        x: 3200
+        y: 0
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ddf321f07611d0b4eb4028920221cc60
+      internalID: 1589057208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 3340bf3d0fa0b974d9103728960cdf60
     internalID: 0
     vertices: []
     indices: 
@@ -602,14 +646,6 @@ TextureImporter:
     nameFileIdTable:
       DARK_KNIGHT_L4_0: 8246856183288422439
       DARK_KNIGHT_L4_1: 4684613901040148802
-      DARK_KNIGHT_L4_2: 7975844311960985793
-      DARK_KNIGHT_L4_3: -7141109103639923480
-      DARK_KNIGHT_L4_4: 2330842626278491020
-      DARK_KNIGHT_L4_5: 1663470428701673846
-      DARK_KNIGHT_L4_6: -2597195379198342403
-      DARK_KNIGHT_L4_7: -3954837704595963270
-      DARK_KNIGHT_L4_8: 1890324905631830037
-      DARK_KNIGHT_L4_9: -3775531773378005517
       DARK_KNIGHT_L4_10: 664480584191906518
       DARK_KNIGHT_L4_11: 347796164870809748
       DARK_KNIGHT_L4_12: -4235428910600603103
@@ -619,6 +655,16 @@ TextureImporter:
       DARK_KNIGHT_L4_16: 4604528250696214725
       DARK_KNIGHT_L4_17: -2746654780617633892
       DARK_KNIGHT_L4_18: 984080006552151408
+      DARK_KNIGHT_L4_19: 1771836466
+      DARK_KNIGHT_L4_2: 7975844311960985793
+      DARK_KNIGHT_L4_20: 1589057208
+      DARK_KNIGHT_L4_3: -7141109103639923480
+      DARK_KNIGHT_L4_4: 2330842626278491020
+      DARK_KNIGHT_L4_5: 1663470428701673846
+      DARK_KNIGHT_L4_6: -2597195379198342403
+      DARK_KNIGHT_L4_7: -3954837704595963270
+      DARK_KNIGHT_L4_8: 1890324905631830037
+      DARK_KNIGHT_L4_9: -3775531773378005517
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

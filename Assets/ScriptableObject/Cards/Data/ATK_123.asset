@@ -1,0 +1,37 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 06ecca76d9d849248a24e1d03fdf4490, type: 3}
+  m_Name: ATK_123
+  m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
+  cardId: ATK_123
+  displayName: Heavenfall
+  description: 'Deal 30 + 13 damage.
+
+    Guard Break.'
+  cardType: 0
+  components: 010000000200000003000000i
+  art: {fileID: 21300000, guid: e80aea11290d5f14f920c36ba3d82276, type: 3}
+  valueLabel: 
+  animationState: Compile123
+  hitDamages: 1e0000000d000000i
+  momentumPerHit: 0
+  breaksGuard: 1
+  damageReduction: 0
+  postureGainBonus: 0
+  deflectWindowBonus: 0
+  tapDeflectsHeavy: 0
+  buffKind: 0
+  buffValue: 0
+  regenPerTurn: 0
+  regenTurns: 0
+  boostedHits: 0
+  boostPercent: 0

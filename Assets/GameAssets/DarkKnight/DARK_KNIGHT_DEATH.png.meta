@@ -92,13 +92,13 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrude: 1
-  spriteMeshType: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
   alignment: 9
   spritePivot: {x: 0.5, y: 0.0625}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
@@ -515,7 +515,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 418f3efe090c97743bd95f84c2a4317f
     internalID: 0
     vertices: []
     indices: 
@@ -527,6 +527,12 @@ TextureImporter:
     nameFileIdTable:
       DARK_KNIGHT_DEATH_0: 8403556120710757663
       DARK_KNIGHT_DEATH_1: 3518642510607495478
+      DARK_KNIGHT_DEATH_10: -55080287827770677
+      DARK_KNIGHT_DEATH_11: 7812057250677368236
+      DARK_KNIGHT_DEATH_12: -6574128757743028671
+      DARK_KNIGHT_DEATH_13: 6698988785908478073
+      DARK_KNIGHT_DEATH_14: 449479700331740111
+      DARK_KNIGHT_DEATH_15: -3853187816863033280
       DARK_KNIGHT_DEATH_2: -87842812430051508
       DARK_KNIGHT_DEATH_3: 7657429454538684805
       DARK_KNIGHT_DEATH_4: -8921064944733675259
@@ -535,12 +541,6 @@ TextureImporter:
       DARK_KNIGHT_DEATH_7: 8311407983352600256
       DARK_KNIGHT_DEATH_8: -6132931424492767624
       DARK_KNIGHT_DEATH_9: 6246630947829888025
-      DARK_KNIGHT_DEATH_10: -55080287827770677
-      DARK_KNIGHT_DEATH_11: 7812057250677368236
-      DARK_KNIGHT_DEATH_12: -6574128757743028671
-      DARK_KNIGHT_DEATH_13: 6698988785908478073
-      DARK_KNIGHT_DEATH_14: 449479700331740111
-      DARK_KNIGHT_DEATH_15: -3853187816863033280
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

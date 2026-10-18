@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 1608248611583929191}
   - component: {fileID: 7713324621953732869}
   - component: {fileID: 7725361752400581383}
+  - component: {fileID: 7920611543334838244}
   m_Layer: 0
   m_Name: DarkKnight
   m_TagString: Untagged
@@ -31,7 +32,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -1.57, y: -3.26, z: 0}
-  m_LocalScale: {x: 7.881816, y: 7.881816, z: 7.881816}
+  m_LocalScale: {x: 9, y: 9, z: 9}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
@@ -83,7 +84,7 @@ SpriteRenderer:
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: 0
   m_SortingLayer: 0
-  m_SortingOrder: 0
+  m_SortingOrder: 5
   m_MaskInteraction: 0
   m_Sprite: {fileID: 3137016374020257400, guid: 91c91309be17b6d521a42c93a46f7eeb, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -144,6 +145,7 @@ MonoBehaviour:
   unusedWeightGain: 0.75
   minWeight: 0.05
   maxWeight: 3
+  staggerDelay: 0.12
 --- !u!114 &7713324621953732869
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -156,7 +158,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3324f315b3cc7f245ab75f80a3bb6463, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHP: 500
+  maxHP: 300
 --- !u!114 &7725361752400581383
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -171,3 +173,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   enemyAttackController: {fileID: 1608248611583929191}
   enemyHealth: {fileID: 7713324621953732869}
+  enemyPosture: {fileID: 0}
+--- !u!114 &7920611543334838244
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4438465541549711025}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3606951b2526874499f37fa7ae43e3f2, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyPosture
+  maxPosture: 180
+  lightDeflectGain: 10
+  heavyChargedGain: 20
+  hitTakenLoss: 10
+  turnChangeLoss: 0.1

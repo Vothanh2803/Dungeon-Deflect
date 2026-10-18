@@ -1,0 +1,6059 @@
+{
+ "textures": [
+  {
+   "path": "Assets/GameAssets/Goblin/GOBLIN_IDLE.png",
+   "ppu": 100,
+   "cellW": 96,
+   "cellH": 84,
+   "frames": 4,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Goblin/GOBLIN_HURT.png",
+   "ppu": 100,
+   "cellW": 96,
+   "cellH": 84,
+   "frames": 5,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Goblin/GOBLIN_STAGGER.png",
+   "ppu": 100,
+   "cellW": 96,
+   "cellH": 84,
+   "frames": 2,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Goblin/GOBLIN_STAGGER_LOOP.png",
+   "ppu": 100,
+   "cellW": 96,
+   "cellH": 84,
+   "frames": 4,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Goblin/GOBLIN_RECOVER.png",
+   "ppu": 100,
+   "cellW": 96,
+   "cellH": 84,
+   "frames": 5,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Goblin/GOBLIN_DEATH.png",
+   "ppu": 100,
+   "cellW": 96,
+   "cellH": 84,
+   "frames": 12,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Goblin/GOBLIN_L1.png",
+   "ppu": 100,
+   "cellW": 96,
+   "cellH": 84,
+   "frames": 10,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Goblin/GOBLIN_L2.png",
+   "ppu": 100,
+   "cellW": 96,
+   "cellH": 84,
+   "frames": 10,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Goblin/GOBLIN_L3.png",
+   "ppu": 100,
+   "cellW": 96,
+   "cellH": 84,
+   "frames": 9,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Goblin/GOBLIN_L4.png",
+   "ppu": 100,
+   "cellW": 96,
+   "cellH": 84,
+   "frames": 9,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Goblin/GOBLIN_L5.png",
+   "ppu": 100,
+   "cellW": 96,
+   "cellH": 84,
+   "frames": 10,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Goblin/GOBLIN_H1.png",
+   "ppu": 100,
+   "cellW": 96,
+   "cellH": 84,
+   "frames": 20,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Goblin/GOBLIN_H2.png",
+   "ppu": 100,
+   "cellW": 96,
+   "cellH": 84,
+   "frames": 21,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Goblin/GOBLIN_H3.png",
+   "ppu": 100,
+   "cellW": 96,
+   "cellH": 84,
+   "frames": 23,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_IDLE.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 6,
+   "pivotX": 0.5,
+   "pivotY": 0.0625,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_HURT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 5,
+   "pivotX": 0.5,
+   "pivotY": 0.0625,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_STAGGER.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 2,
+   "pivotX": 0.5,
+   "pivotY": 0.0625,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_STAGGER_LOOP.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 6,
+   "pivotX": 0.5,
+   "pivotY": 0.0625,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_RECOVER.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 7,
+   "pivotX": 0.5,
+   "pivotY": 0.0625,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_DEATH.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 16,
+   "pivotX": 0.5,
+   "pivotY": 0.0625,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_L1.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 19,
+   "pivotX": 0.5,
+   "pivotY": 0.0625,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_L2.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 19,
+   "pivotX": 0.5,
+   "pivotY": 0.0625,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_L3.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 17,
+   "pivotX": 0.5,
+   "pivotY": 0.0625,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_L4.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 21,
+   "pivotX": 0.5,
+   "pivotY": 0.0625,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_L5.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 19,
+   "pivotX": 0.5,
+   "pivotY": 0.0625,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_H1.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 33,
+   "pivotX": 0.5,
+   "pivotY": 0.0625,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_H2.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 33,
+   "pivotX": 0.5,
+   "pivotY": 0.0625,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_H3.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 37,
+   "pivotX": 0.5,
+   "pivotY": 0.0625,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_H4.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 35,
+   "pivotX": 0.5,
+   "pivotY": 0.0625,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/Card/PLAYER_COMPILE_12.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 14,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/Card/PLAYER_COMPILE_13.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 15,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/Card/PLAYER_COMPILE_23.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 15,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/Card/PLAYER_COMPILE_123.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 20,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/Card/PLAYER_DEFENSE_CARD.png",
+   "ppu": 100,
+   "cellW": 96,
+   "cellH": 84,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF1_BACK.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF1_FRONT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF2_BACK.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF2_FRONT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF3_BACK.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF3_FRONT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF12_BACK.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF12_FRONT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF13_BACK.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF13_FRONT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF23_BACK.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF23_FRONT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF123_BACK.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF123_FRONT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/Card/PLAYER_BUFF_CARD.png",
+   "ppu": 100,
+   "cellW": 96,
+   "cellH": 84,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_HEAL_BACK.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_HEAL_FRONT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_SHARPEN_BACK.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_SHARPEN_FRONT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_MOMENTUM_BACK.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_MOMENTUM_FRONT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_DRAW_BACK.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_DRAW_FRONT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/ICON_MOMENTUM_32.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/ICON_MOMENTUM_16.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/ICON_MOMENTUM_9.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_ATK_1.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_ATK_12.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_ATK_123.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_ATK_13.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_ATK_2.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_ATK_23.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_ATK_3.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_BUF_DRAW.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_BUF_HEAL.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_BUF_MOMENTUM.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_BUF_SHARPEN.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_DEF_1.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_DEF_12.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_DEF_123.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_DEF_13.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_DEF_2.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_DEF_23.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_DEF_3.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/panel_stone.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": [
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "path": "Assets/GameAssets/UI/panel_dark.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": [
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "path": "Assets/GameAssets/UI/btn_torch.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": [
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "path": "Assets/GameAssets/UI/btn_torch_pressed.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": [
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "path": "Assets/GameAssets/UI/btn_stone.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": [
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "path": "Assets/GameAssets/UI/btn_stone_pressed.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": [
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "path": "Assets/GameAssets/UI/btn_purple.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": [
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "path": "Assets/GameAssets/UI/btn_purple_pressed.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": [
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "path": "Assets/GameAssets/UI/btn_disabled.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": [
+    5,
+    5,
+    5,
+    5
+   ]
+  },
+  {
+   "path": "Assets/GameAssets/UI/panel_banner.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": [
+    8,
+    8,
+    8,
+    8
+   ]
+  },
+  {
+   "path": "Assets/GameAssets/UI/hpbar_frame.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": [
+    3,
+    2,
+    3,
+    2
+   ]
+  },
+  {
+   "path": "Assets/GameAssets/UI/hp_fill.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/hp_trail.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/hp_back.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/orb_back.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/orb_fill.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/orb_frame.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_sword.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_sword_gold.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_sword_dim.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_shield.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_heart.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_flame.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_star.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_card.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_eye.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_counter.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_skull.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_skull_red.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_skull_dim.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_skull_crown.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_lock.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_link.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_plus.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_pause.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_helmet_lit.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_helmet_dim.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_swap.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_check.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_hourglass.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_chevron_up.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_chevron_down.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_close.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_question.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/card_atk.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/card_def.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/card_heal.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/card_sharpen.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/card_momentum.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/card_draw.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/card_atk_compile.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/card_def_compile.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/card_back.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/card_select.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/slot_empty.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/slot_lock10.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/slot_lock15.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/chip_atk.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/chip_def.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/chip_buff.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/chip_compile.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/chip_empty.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/chip_lock.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/deflect_disc.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/deflect_disc_pressed.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/deflect_disc_disabled.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/deflect_icon.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/dot_lit.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/dot_dim.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/reticle.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/node_done.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/node_current.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/node_future.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/node_line.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Background/bg_dungeon.png",
+   "ppu": 100,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Background/torch_flame.png",
+   "ppu": 100,
+   "cellW": 7,
+   "cellH": 10,
+   "frames": 4,
+   "pivotX": 0.5,
+   "pivotY": 0.0,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Background/bg_vignette.png",
+   "ppu": 100,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Background/bg_enemy_tint.png",
+   "ppu": 100,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_REGEN_BACK.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_REGEN_FRONT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_FOCUS_BACK.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_FOCUS_FRONT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_RENEWAL_BACK.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_RENEWAL_FRONT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_FURY_BACK.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_FURY_FRONT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_BUF_REGEN.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_BUF_RENEWAL.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_BUF_FOCUS.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_BUF_FURY.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  }
+ ],
+ "clips": [
+  {
+   "clip": "Idle_Goblin",
+   "folder": "Assets/Animations/Enemy/Goblin",
+   "controller": "Assets/Animations/Enemy/Goblin/GOBLIN_IDLE_0.controller",
+   "sheets": [
+    "Assets/GameAssets/Goblin/GOBLIN_IDLE.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    }
+   ],
+   "fps": 12,
+   "loop": true,
+   "keepSpeed": true,
+   "hitFrame": -1,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "Hurt_Goblin",
+   "folder": "Assets/Animations/Enemy/Goblin",
+   "controller": "Assets/Animations/Enemy/Goblin/GOBLIN_IDLE_0.controller",
+   "sheets": [
+    "Assets/GameAssets/Goblin/GOBLIN_HURT.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": -1,
+   "events": [],
+   "fx": [],
+   "speedFrom": "Assets/Animations/Enemy/Goblin/Recover_Goblin.anim"
+  },
+  {
+   "clip": "Stagger_Goblin",
+   "folder": "Assets/Animations/Enemy/Goblin",
+   "controller": "Assets/Animations/Enemy/Goblin/GOBLIN_IDLE_0.controller",
+   "sheets": [
+    "Assets/GameAssets/Goblin/GOBLIN_STAGGER.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": -1,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "StaggerLoop_Goblin",
+   "folder": "Assets/Animations/Enemy/Goblin",
+   "controller": "Assets/Animations/Enemy/Goblin/GOBLIN_IDLE_0.controller",
+   "sheets": [
+    "Assets/GameAssets/Goblin/GOBLIN_STAGGER_LOOP.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    }
+   ],
+   "fps": 12,
+   "loop": true,
+   "keepSpeed": true,
+   "hitFrame": -1,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "Recover_Goblin",
+   "folder": "Assets/Animations/Enemy/Goblin",
+   "controller": "Assets/Animations/Enemy/Goblin/GOBLIN_IDLE_0.controller",
+   "sheets": [
+    "Assets/GameAssets/Goblin/GOBLIN_RECOVER.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": -1,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "Death_Goblin",
+   "folder": "Assets/Animations/Enemy/Goblin",
+   "controller": "Assets/Animations/Enemy/Goblin/GOBLIN_IDLE_0.controller",
+   "sheets": [
+    "Assets/GameAssets/Goblin/GOBLIN_DEATH.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": -1,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "L1_Goblin",
+   "folder": "Assets/Animations/Enemy/Goblin",
+   "controller": "Assets/Animations/Enemy/Goblin/GOBLIN_IDLE_0.controller",
+   "sheets": [
+    "Assets/GameAssets/Goblin/GOBLIN_L1.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": 6,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "L2_Goblin",
+   "folder": "Assets/Animations/Enemy/Goblin",
+   "controller": "Assets/Animations/Enemy/Goblin/GOBLIN_IDLE_0.controller",
+   "sheets": [
+    "Assets/GameAssets/Goblin/GOBLIN_L2.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": 6,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "L3_Goblin",
+   "folder": "Assets/Animations/Enemy/Goblin",
+   "controller": "Assets/Animations/Enemy/Goblin/GOBLIN_IDLE_0.controller",
+   "sheets": [
+    "Assets/GameAssets/Goblin/GOBLIN_L3.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": 5,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "L4_Goblin",
+   "folder": "Assets/Animations/Enemy/Goblin",
+   "controller": "Assets/Animations/Enemy/Goblin/GOBLIN_IDLE_0.controller",
+   "sheets": [
+    "Assets/GameAssets/Goblin/GOBLIN_L4.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": 5,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "L5_Goblin",
+   "folder": "Assets/Animations/Enemy/Goblin",
+   "controller": "Assets/Animations/Enemy/Goblin/GOBLIN_IDLE_0.controller",
+   "sheets": [
+    "Assets/GameAssets/Goblin/GOBLIN_L5.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": 6,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "H1_Goblin",
+   "folder": "Assets/Animations/Enemy/Goblin",
+   "controller": "Assets/Animations/Enemy/Goblin/GOBLIN_IDLE_0.controller",
+   "sheets": [
+    "Assets/GameAssets/Goblin/GOBLIN_H1.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    },
+    {
+     "s": 0,
+     "i": 18
+    },
+    {
+     "s": 0,
+     "i": 19
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": 14,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "H2_Goblin",
+   "folder": "Assets/Animations/Enemy/Goblin",
+   "controller": "Assets/Animations/Enemy/Goblin/GOBLIN_IDLE_0.controller",
+   "sheets": [
+    "Assets/GameAssets/Goblin/GOBLIN_H2.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    },
+    {
+     "s": 0,
+     "i": 18
+    },
+    {
+     "s": 0,
+     "i": 19
+    },
+    {
+     "s": 0,
+     "i": 20
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": 15,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "H3_Goblin",
+   "folder": "Assets/Animations/Enemy/Goblin",
+   "controller": "Assets/Animations/Enemy/Goblin/GOBLIN_IDLE_0.controller",
+   "sheets": [
+    "Assets/GameAssets/Goblin/GOBLIN_H3.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    },
+    {
+     "s": 0,
+     "i": 18
+    },
+    {
+     "s": 0,
+     "i": 19
+    },
+    {
+     "s": 0,
+     "i": 20
+    },
+    {
+     "s": 0,
+     "i": 21
+    },
+    {
+     "s": 0,
+     "i": 22
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": 17,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "Idle_DarkKnight",
+   "folder": "Assets/Animations/Enemy/DarkKnight",
+   "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+   "sheets": [
+    "Assets/GameAssets/DarkKnight/DARK_KNIGHT_IDLE.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    }
+   ],
+   "fps": 12,
+   "loop": true,
+   "keepSpeed": true,
+   "hitFrame": -1,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "Hurt_DarkKnight",
+   "folder": "Assets/Animations/Enemy/DarkKnight",
+   "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+   "sheets": [
+    "Assets/GameAssets/DarkKnight/DARK_KNIGHT_HURT.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": -1,
+   "events": [],
+   "fx": [],
+   "speedFrom": "Assets/Animations/Enemy/DarkKnight/Recover_DarkKnight.anim"
+  },
+  {
+   "clip": "Stagger_DarkKnight",
+   "folder": "Assets/Animations/Enemy/DarkKnight",
+   "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+   "sheets": [
+    "Assets/GameAssets/DarkKnight/DARK_KNIGHT_STAGGER.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": -1,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "StaggerLoop_DarkKnight",
+   "folder": "Assets/Animations/Enemy/DarkKnight",
+   "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+   "sheets": [
+    "Assets/GameAssets/DarkKnight/DARK_KNIGHT_STAGGER_LOOP.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    }
+   ],
+   "fps": 12,
+   "loop": true,
+   "keepSpeed": true,
+   "hitFrame": -1,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "Recover_DarkKnight",
+   "folder": "Assets/Animations/Enemy/DarkKnight",
+   "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+   "sheets": [
+    "Assets/GameAssets/DarkKnight/DARK_KNIGHT_RECOVER.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": -1,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "Death_DarkKnight",
+   "folder": "Assets/Animations/Enemy/DarkKnight",
+   "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+   "sheets": [
+    "Assets/GameAssets/DarkKnight/DARK_KNIGHT_DEATH.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": -1,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "L1_DarkKnight",
+   "folder": "Assets/Animations/Enemy/DarkKnight",
+   "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+   "sheets": [
+    "Assets/GameAssets/DarkKnight/DARK_KNIGHT_L1.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    },
+    {
+     "s": 0,
+     "i": 18
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": 11,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "L2_DarkKnight",
+   "folder": "Assets/Animations/Enemy/DarkKnight",
+   "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+   "sheets": [
+    "Assets/GameAssets/DarkKnight/DARK_KNIGHT_L2.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    },
+    {
+     "s": 0,
+     "i": 18
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": 11,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "L3_DarkKnight",
+   "folder": "Assets/Animations/Enemy/DarkKnight",
+   "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+   "sheets": [
+    "Assets/GameAssets/DarkKnight/DARK_KNIGHT_L3.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": 10,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "L4_DarkKnight",
+   "folder": "Assets/Animations/Enemy/DarkKnight",
+   "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+   "sheets": [
+    "Assets/GameAssets/DarkKnight/DARK_KNIGHT_L4.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    },
+    {
+     "s": 0,
+     "i": 18
+    },
+    {
+     "s": 0,
+     "i": 19
+    },
+    {
+     "s": 0,
+     "i": 20
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": 12,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "L5_DarkKnight",
+   "folder": "Assets/Animations/Enemy/DarkKnight",
+   "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+   "sheets": [
+    "Assets/GameAssets/DarkKnight/DARK_KNIGHT_L5.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    },
+    {
+     "s": 0,
+     "i": 18
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": 11,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "H1_DarkKnight",
+   "folder": "Assets/Animations/Enemy/DarkKnight",
+   "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+   "sheets": [
+    "Assets/GameAssets/DarkKnight/DARK_KNIGHT_H1.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    },
+    {
+     "s": 0,
+     "i": 18
+    },
+    {
+     "s": 0,
+     "i": 19
+    },
+    {
+     "s": 0,
+     "i": 20
+    },
+    {
+     "s": 0,
+     "i": 21
+    },
+    {
+     "s": 0,
+     "i": 22
+    },
+    {
+     "s": 0,
+     "i": 23
+    },
+    {
+     "s": 0,
+     "i": 24
+    },
+    {
+     "s": 0,
+     "i": 25
+    },
+    {
+     "s": 0,
+     "i": 26
+    },
+    {
+     "s": 0,
+     "i": 27
+    },
+    {
+     "s": 0,
+     "i": 28
+    },
+    {
+     "s": 0,
+     "i": 29
+    },
+    {
+     "s": 0,
+     "i": 30
+    },
+    {
+     "s": 0,
+     "i": 31
+    },
+    {
+     "s": 0,
+     "i": 32
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": 23,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "H2_DarkKnight",
+   "folder": "Assets/Animations/Enemy/DarkKnight",
+   "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+   "sheets": [
+    "Assets/GameAssets/DarkKnight/DARK_KNIGHT_H2.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    },
+    {
+     "s": 0,
+     "i": 18
+    },
+    {
+     "s": 0,
+     "i": 19
+    },
+    {
+     "s": 0,
+     "i": 20
+    },
+    {
+     "s": 0,
+     "i": 21
+    },
+    {
+     "s": 0,
+     "i": 22
+    },
+    {
+     "s": 0,
+     "i": 23
+    },
+    {
+     "s": 0,
+     "i": 24
+    },
+    {
+     "s": 0,
+     "i": 25
+    },
+    {
+     "s": 0,
+     "i": 26
+    },
+    {
+     "s": 0,
+     "i": 27
+    },
+    {
+     "s": 0,
+     "i": 28
+    },
+    {
+     "s": 0,
+     "i": 29
+    },
+    {
+     "s": 0,
+     "i": 30
+    },
+    {
+     "s": 0,
+     "i": 31
+    },
+    {
+     "s": 0,
+     "i": 32
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": 24,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "H3_DarkKnight",
+   "folder": "Assets/Animations/Enemy/DarkKnight",
+   "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+   "sheets": [
+    "Assets/GameAssets/DarkKnight/DARK_KNIGHT_H3.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    },
+    {
+     "s": 0,
+     "i": 18
+    },
+    {
+     "s": 0,
+     "i": 19
+    },
+    {
+     "s": 0,
+     "i": 20
+    },
+    {
+     "s": 0,
+     "i": 21
+    },
+    {
+     "s": 0,
+     "i": 22
+    },
+    {
+     "s": 0,
+     "i": 23
+    },
+    {
+     "s": 0,
+     "i": 24
+    },
+    {
+     "s": 0,
+     "i": 25
+    },
+    {
+     "s": 0,
+     "i": 26
+    },
+    {
+     "s": 0,
+     "i": 27
+    },
+    {
+     "s": 0,
+     "i": 28
+    },
+    {
+     "s": 0,
+     "i": 29
+    },
+    {
+     "s": 0,
+     "i": 30
+    },
+    {
+     "s": 0,
+     "i": 31
+    },
+    {
+     "s": 0,
+     "i": 32
+    },
+    {
+     "s": 0,
+     "i": 33
+    },
+    {
+     "s": 0,
+     "i": 34
+    },
+    {
+     "s": 0,
+     "i": 35
+    },
+    {
+     "s": 0,
+     "i": 36
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": 28,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "H4_DarkKnight",
+   "folder": "Assets/Animations/Enemy/DarkKnight",
+   "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+   "sheets": [
+    "Assets/GameAssets/DarkKnight/DARK_KNIGHT_H4.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    },
+    {
+     "s": 0,
+     "i": 18
+    },
+    {
+     "s": 0,
+     "i": 19
+    },
+    {
+     "s": 0,
+     "i": 20
+    },
+    {
+     "s": 0,
+     "i": 21
+    },
+    {
+     "s": 0,
+     "i": 22
+    },
+    {
+     "s": 0,
+     "i": 23
+    },
+    {
+     "s": 0,
+     "i": 24
+    },
+    {
+     "s": 0,
+     "i": 25
+    },
+    {
+     "s": 0,
+     "i": 26
+    },
+    {
+     "s": 0,
+     "i": 27
+    },
+    {
+     "s": 0,
+     "i": 28
+    },
+    {
+     "s": 0,
+     "i": 29
+    },
+    {
+     "s": 0,
+     "i": 30
+    },
+    {
+     "s": 0,
+     "i": 31
+    },
+    {
+     "s": 0,
+     "i": 32
+    },
+    {
+     "s": 0,
+     "i": 33
+    },
+    {
+     "s": 0,
+     "i": 34
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": true,
+   "hitFrame": 25,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "CardAttack1",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Knight 2D Pixel Art/Knight 2D Pixel Art/Sprites/with_outline/ATTACK 1.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 5
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 3,
+     "function": "AnimEvent_Hit"
+    }
+   ],
+   "fx": []
+  },
+  {
+   "clip": "CardAttack2",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Knight 2D Pixel Art/Knight 2D Pixel Art/Sprites/with_outline/ATTACK 1.png",
+    "Assets/GameAssets/Knight 2D Pixel Art/Knight 2D Pixel Art/Sprites/with_outline/ATTACK 2.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 1,
+     "i": 0
+    },
+    {
+     "s": 1,
+     "i": 1
+    },
+    {
+     "s": 1,
+     "i": 2
+    },
+    {
+     "s": 1,
+     "i": 3
+    },
+    {
+     "s": 1,
+     "i": 4
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 3,
+     "function": "AnimEvent_Hit"
+    },
+    {
+     "frame": 6,
+     "function": "AnimEvent_Hit"
+    }
+   ],
+   "fx": []
+  },
+  {
+   "clip": "CardAttack3",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Knight 2D Pixel Art/Knight 2D Pixel Art/Sprites/with_outline/ATTACK 3.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 5
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 4,
+     "function": "AnimEvent_Hit"
+    }
+   ],
+   "fx": []
+  },
+  {
+   "clip": "Move",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Knight 2D Pixel Art/Knight 2D Pixel Art/Sprites/with_outline/RUN.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    }
+   ],
+   "fps": 16,
+   "loop": true,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [],
+   "fx": []
+  },
+  {
+   "clip": "Compile12",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_COMPILE_12.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 3,
+     "function": "AnimEvent_Hit"
+    },
+    {
+     "frame": 6,
+     "function": "AnimEvent_Hit"
+    }
+   ],
+   "fx": []
+  },
+  {
+   "clip": "Compile13",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_COMPILE_13.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 3,
+     "function": "AnimEvent_Hit"
+    },
+    {
+     "frame": 6,
+     "function": "AnimEvent_Hit"
+    },
+    {
+     "frame": 9,
+     "function": "AnimEvent_Hit"
+    }
+   ],
+   "fx": []
+  },
+  {
+   "clip": "Compile23",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_COMPILE_23.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 3,
+     "function": "AnimEvent_Hit"
+    },
+    {
+     "frame": 8,
+     "function": "AnimEvent_Hit"
+    }
+   ],
+   "fx": []
+  },
+  {
+   "clip": "Compile123",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_COMPILE_123.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    },
+    {
+     "s": 0,
+     "i": 18
+    },
+    {
+     "s": 0,
+     "i": 19
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 9,
+     "function": "AnimEvent_Hit"
+    },
+    {
+     "frame": 11,
+     "function": "AnimEvent_Hit"
+    }
+   ],
+   "fx": []
+  },
+  {
+   "clip": "DefenseCard_1",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_DEFENSE_CARD.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 14,
+     "function": "AnimEvent_Effect"
+    }
+   ],
+   "fx": [
+    {
+     "path": "FX_Back",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF1_BACK.png",
+     "count": 0,
+     "startFrame": 0
+    },
+    {
+     "path": "FX_Front",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF1_FRONT.png",
+     "count": 0,
+     "startFrame": 0
+    }
+   ]
+  },
+  {
+   "clip": "DefenseCard_2",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_DEFENSE_CARD.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 14,
+     "function": "AnimEvent_Effect"
+    }
+   ],
+   "fx": [
+    {
+     "path": "FX_Back",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF2_BACK.png",
+     "count": 0,
+     "startFrame": 0
+    },
+    {
+     "path": "FX_Front",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF2_FRONT.png",
+     "count": 0,
+     "startFrame": 0
+    }
+   ]
+  },
+  {
+   "clip": "DefenseCard_3",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_DEFENSE_CARD.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 14,
+     "function": "AnimEvent_Effect"
+    }
+   ],
+   "fx": [
+    {
+     "path": "FX_Back",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF3_BACK.png",
+     "count": 0,
+     "startFrame": 0
+    },
+    {
+     "path": "FX_Front",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF3_FRONT.png",
+     "count": 0,
+     "startFrame": 0
+    }
+   ]
+  },
+  {
+   "clip": "DefenseCard_12",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_DEFENSE_CARD.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 14,
+     "function": "AnimEvent_Effect"
+    }
+   ],
+   "fx": [
+    {
+     "path": "FX_Back",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF12_BACK.png",
+     "count": 0,
+     "startFrame": 0
+    },
+    {
+     "path": "FX_Front",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF12_FRONT.png",
+     "count": 0,
+     "startFrame": 0
+    }
+   ]
+  },
+  {
+   "clip": "DefenseCard_13",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_DEFENSE_CARD.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 14,
+     "function": "AnimEvent_Effect"
+    }
+   ],
+   "fx": [
+    {
+     "path": "FX_Back",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF13_BACK.png",
+     "count": 0,
+     "startFrame": 0
+    },
+    {
+     "path": "FX_Front",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF13_FRONT.png",
+     "count": 0,
+     "startFrame": 0
+    }
+   ]
+  },
+  {
+   "clip": "DefenseCard_23",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_DEFENSE_CARD.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 14,
+     "function": "AnimEvent_Effect"
+    }
+   ],
+   "fx": [
+    {
+     "path": "FX_Back",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF23_BACK.png",
+     "count": 0,
+     "startFrame": 0
+    },
+    {
+     "path": "FX_Front",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF23_FRONT.png",
+     "count": 0,
+     "startFrame": 0
+    }
+   ]
+  },
+  {
+   "clip": "DefenseCard_123",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_DEFENSE_CARD.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 14,
+     "function": "AnimEvent_Effect"
+    }
+   ],
+   "fx": [
+    {
+     "path": "FX_Back",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF123_BACK.png",
+     "count": 0,
+     "startFrame": 0
+    },
+    {
+     "path": "FX_Front",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_DEF123_FRONT.png",
+     "count": 0,
+     "startFrame": 0
+    }
+   ]
+  },
+  {
+   "clip": "BuffCard_Heal",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_BUFF_CARD.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 15,
+     "function": "AnimEvent_Effect"
+    }
+   ],
+   "fx": [
+    {
+     "path": "FX_Back",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_HEAL_BACK.png",
+     "count": 0,
+     "startFrame": 0
+    },
+    {
+     "path": "FX_Front",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_HEAL_FRONT.png",
+     "count": 0,
+     "startFrame": 0
+    }
+   ]
+  },
+  {
+   "clip": "BuffCard_Sharpen",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_BUFF_CARD.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 14,
+     "function": "AnimEvent_Effect"
+    }
+   ],
+   "fx": [
+    {
+     "path": "FX_Back",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_SHARPEN_BACK.png",
+     "count": 0,
+     "startFrame": 0
+    },
+    {
+     "path": "FX_Front",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_SHARPEN_FRONT.png",
+     "count": 0,
+     "startFrame": 0
+    }
+   ]
+  },
+  {
+   "clip": "BuffCard_Momentum",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_BUFF_CARD.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 14,
+     "function": "AnimEvent_Effect"
+    }
+   ],
+   "fx": [
+    {
+     "path": "FX_Back",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_MOMENTUM_BACK.png",
+     "count": 0,
+     "startFrame": 0
+    },
+    {
+     "path": "FX_Front",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_MOMENTUM_FRONT.png",
+     "count": 0,
+     "startFrame": 0
+    }
+   ]
+  },
+  {
+   "clip": "BuffCard_Draw",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_BUFF_CARD.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 14,
+     "function": "AnimEvent_Effect"
+    }
+   ],
+   "fx": [
+    {
+     "path": "FX_Back",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_DRAW_BACK.png",
+     "count": 0,
+     "startFrame": 0
+    },
+    {
+     "path": "FX_Front",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_DRAW_FRONT.png",
+     "count": 0,
+     "startFrame": 0
+    }
+   ]
+  },
+  {
+   "clip": "BuffCard_Regen",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_BUFF_CARD.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 15,
+     "function": "AnimEvent_Effect"
+    }
+   ],
+   "fx": [
+    {
+     "path": "FX_Back",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_REGEN_BACK.png",
+     "count": 0,
+     "startFrame": 0
+    },
+    {
+     "path": "FX_Front",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_REGEN_FRONT.png",
+     "count": 0,
+     "startFrame": 0
+    }
+   ]
+  },
+  {
+   "clip": "BuffCard_Focus",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_BUFF_CARD.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 14,
+     "function": "AnimEvent_Effect"
+    }
+   ],
+   "fx": [
+    {
+     "path": "FX_Back",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_FOCUS_BACK.png",
+     "count": 0,
+     "startFrame": 0
+    },
+    {
+     "path": "FX_Front",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_FOCUS_FRONT.png",
+     "count": 0,
+     "startFrame": 0
+    }
+   ]
+  },
+  {
+   "clip": "BuffCard_Renewal",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_BUFF_CARD.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 15,
+     "function": "AnimEvent_Effect"
+    }
+   ],
+   "fx": [
+    {
+     "path": "FX_Back",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_RENEWAL_BACK.png",
+     "count": 0,
+     "startFrame": 0
+    },
+    {
+     "path": "FX_Front",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_RENEWAL_FRONT.png",
+     "count": 0,
+     "startFrame": 0
+    }
+   ]
+  },
+  {
+   "clip": "BuffCard_Fury",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_BUFF_CARD.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 14,
+     "function": "AnimEvent_Effect"
+    }
+   ],
+   "fx": [
+    {
+     "path": "FX_Back",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_FURY_BACK.png",
+     "count": 0,
+     "startFrame": 0
+    },
+    {
+     "path": "FX_Front",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_FURY_FRONT.png",
+     "count": 0,
+     "startFrame": 0
+    }
+   ]
+  }
+ ],
+ "torches": [
+  47.5,
+  45.0,
+  160.5,
+  45.0
+ ]
+}

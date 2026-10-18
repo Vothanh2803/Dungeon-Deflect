@@ -1,0 +1,450 @@
+using System.Collections.Generic;
+using System.IO;
+using System.Text;
+using UnityEditor;
+using UnityEditor.Animations;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+
+// The 3 new enemies (18/10): Bone Knight, Hollow Duelist, Gate Warden. Strips in Assets/GameAssets/<Name>/ (drawn by the
+// art pipeline, see claude/*_CONCEPT.md). Run by Tools > Project D > Setup Everything, or alone (Advanced > 11):
+//   1. art_manifest_enemies.json is written from the table below and imported like tool 1: Point, no compression,
+//      Grid slicing, pivot at the feet (same as the Dark Knight, so every enemy stands on the same floor line),
+//      12 fps clips <Action>_<Name> and their Animator states (Idle first = default state);
+//   2. AttackData: created with the design numbers; when it already exists only the timing (clip, hit times, chain out)
+//      is refreshed, damage / type tuned in the Inspector are kept;
+//   3. ComboData: created only when missing (edit them freely afterwards). Heavy steps are ticked Can Counter.
+//      Warden combos made before the shield (18/10) get their Raise Shield step once, only if still unchanged;
+//   4. prefab Assets/Prefab/Enemy/<Name>.prefab (created when missing; an existing one only gets what it lacks).
+//      The Warden gets EnemyShield (Raise Shield step -> its shield blocks the player's next attack action, BLOCK clip).
+// The fights and their order: Stage1 (StageSetupTool / StageManager).
+// Not coded yet (sprites imported, not used): Duelist FX_GROUNDBLADE.
+public static class EnemySetupTool
+{
+    public const string ManifestPath = "Assets/GameAssets/_Manifests/art_manifest_enemies.json";
+    private const float Fps = 12f;
+    private const float RecoveryAfterAttack = 0.2f;
+    private const float WorldScale = 9f;   // 1 art px = 0.09 units, like the Dark Knight
+
+    private class Attack
+    {
+        public string id; public AttackType type; public float damage; public int[] hits; public int chainOut;
+        public bool raisesShield;   // "Raise Shield" step: hits[0] = frame where the shield goes up
+        public Attack(string id, AttackType type, float damage, int chainOut, params int[] hits)
+        { this.id = id; this.type = type; this.damage = damage; this.chainOut = chainOut; this.hits = hits; }
+    }
+
+    private class Enemy
+    {
+        public string name, prefix, displayName;
+        public int cellW, cellH;
+        public float pivotX, pivotY;
+        public float maxHP; public int maxPosture;
+        public float attackOffsetX;   // EnemyController: attack spot vs the scene's (Dark Knight) spot
+        public bool hasShield;        // EnemyShield on the prefab (needed by Raise Shield steps)
+        public Attack[] attacks;
+        public string[][] combos;
+        public string[] extraSheets = new string[0];   // SHEET -> Action (imported, not in combos)
+        public string[] fxSheets = new string[0];      // strips without a clip (sliced only)
+    }
+
+    private static Attack L(string id, float damage, int chainOut, params int[] hits) => new Attack(id, AttackType.Light, damage, chainOut, hits);
+    private static Attack H(string id, float damage, int chainOut, params int[] hits) => new Attack(id, AttackType.Heavy, damage, chainOut, hits);
+    // Clip <id>_<Name> comes from extraSheets. No damage, never countered.
+    private static Attack Shield(string id, int raiseFrame) => new Attack(id, AttackType.Light, 0f, 0, raiseFrame) { raisesShield = true };
+
+    // Numbers: claude/BONE_KNIGHT_CONCEPT.md, DUELIST_CONCEPT.md, WARDEN_CONCEPT.md (hit / chain out = frame at 12 fps).
+    private static readonly Enemy[] Enemies =
+    {
+        new Enemy
+        {
+            name = "BoneKnight", prefix = "BONE_KNIGHT", displayName = "BONE KNIGHT", cellW = 160, cellH = 84,
+            pivotX = 0.5f, pivotY = 22f / 84f, maxHP = 90f, maxPosture = 80, attackOffsetX = -0.9f,
+            attacks = new[] { L("L1", 5, 10, 8), L("L2", 5, 10, 8), L("L3", 4, 15, 7, 13), L("L4", 6, 14, 12), H("H1", 10, 34, 15) },
+            combos = new[]
+            {
+                new[] { "L1", "L2" }, new[] { "L1", "L2", "L1" }, new[] { "L2", "H1" },
+                new[] { "L3", "L1" }, new[] { "L1", "L4", "H1" }, new[] { "L3", "L4", "L2" },
+            },
+        },
+        new Enemy
+        {
+            name = "Duelist", prefix = "DUELIST", displayName = "HOLLOW DUELIST", cellW = 128, cellH = 84,
+            pivotX = 0.5f, pivotY = 22f / 84f, maxHP = 110f, maxPosture = 60, attackOffsetX = 0.2f,
+            attacks = new[] { L("L1", 5, 7, 5), L("L2", 4, 10, 5, 8), L("L3", 6, 8, 6), L("L4", 6, 13, 11),
+                              H("H1", 14, 24, 21), H("H2", 15, 18, 15) },
+            combos = new[]
+            {
+                new[] { "L1", "L3" }, new[] { "L2", "L1" }, new[] { "L1", "L4", "H1" },
+                new[] { "L3", "L2", "H2" }, new[] { "L4", "L1", "H2" },
+            },
+            fxSheets = new[] { "DUELIST_FX_GROUNDBLADE:64:120" },
+        },
+        new Enemy
+        {
+            name = "Warden", prefix = "WARDEN", displayName = "GATE WARDEN", cellW = 144, cellH = 120,
+            pivotX = 0.5417f, pivotY = 0.0667f, maxHP = 220f, maxPosture = 140, attackOffsetX = 0.8f, hasShield = true,
+            attacks = new[] { L("L1", 8, 10, 8), L("L2", 8, 10, 8), L("L3", 9, 11, 9), L("L4", 9, 15, 13),
+                              L("L5", 4, 15, 7, 10, 13), L("L6", 9, 11, 9),
+                              H("H1", 18, 22, 19), H("H2", 20, 24, 21), H("H3", 22, 25, 16),
+                              Shield("RaiseShield", 2) },   // RAISE_SHIELD F2 = the shield is up (WARDEN_CONCEPT §7)
+            combos = new[]
+            {
+                new[] { "L1", "L2", "RaiseShield" }, new[] { "L3", "H1" }, new[] { "L1", "L1", "H2", "RaiseShield" },
+                new[] { "L4", "L2", "H1", "RaiseShield" }, new[] { "L5", "L6", "H3" }, new[] { "L2", "L5", "RaiseShield" },
+                new[] { "L1", "L6", "H3", "RaiseShield" },
+            },
+            extraSheets = new[] { "BLOCK:Block", "RAISE_SHIELD:RaiseShield" },
+        },
+    };
+
+    // Reactions every enemy has: SHEET -> Animator state / clip action.
+    private static readonly string[][] Reactions =
+    {
+        new[] { "IDLE", "Idle" }, new[] { "HURT", "Hurt" }, new[] { "STAGGER", "Stagger" },
+        new[] { "STAGGER_LOOP", "StaggerLoop" }, new[] { "RECOVER", "Recover" }, new[] { "DEATH", "Death" },
+    };
+
+    // ---------- Menu ----------
+
+    [MenuItem("Tools/Project D/Advanced/11. Set Up New Enemies (art, data, prefabs)", priority = 111)]
+    public static void SetupMenu()
+    {
+        string report = SetupAll();
+        Debug.Log("[Enemies] " + report);
+        EditorUtility.DisplayDialog("Project D - Enemies", report, "OK");
+    }
+
+    // ---------- Setup ----------
+
+    public static string SetupAll()
+    {
+        StringBuilder report = new StringBuilder();
+        List<Enemy> ready = new List<Enemy>();
+        foreach (Enemy enemy in Enemies)
+        {
+            if (File.Exists(SheetPath(enemy, "IDLE"))) ready.Add(enemy);
+            else report.AppendLine($"{enemy.name}: no {SheetPath(enemy, "IDLE")}, skipped.");
+        }
+        if (ready.Count == 0) return report.ToString();
+
+        foreach (Enemy enemy in ready) EnsureController(enemy);
+        WriteManifest(ready);
+        AssetDatabase.ImportAsset(ManifestPath, ImportAssetOptions.ForceUpdate);
+        if (!ArtImportTool.Import(ManifestPath, out string importReport)) report.AppendLine("Art import had problems:\n" + importReport);
+
+        foreach (Enemy enemy in ready)
+        {
+            SetDefaultIdle(enemy);
+            Dictionary<string, AttackDataSO> attacks = SetupAttacks(enemy);
+            List<ComboDataSO> combos = SetupCombos(enemy, attacks, out int shieldStepsAdded);
+            string prefab = SetupPrefab(enemy, combos);
+            report.AppendLine($"{enemy.name}: {attacks.Count} attacks, {combos.Count} combos, {prefab}");
+            if (shieldStepsAdded > 0) report.AppendLine($"{enemy.name}: Raise Shield step added to {shieldStepsAdded} unchanged combos.");
+        }
+        report.AppendLine(EnsureDarkKnightPosture());
+        AssetDatabase.SaveAssets();
+        return report.ToString();
+    }
+
+    private static string AssetFolder(Enemy enemy) => $"Assets/GameAssets/{enemy.name}";
+    private static string SheetPath(Enemy enemy, string sheet) => $"{AssetFolder(enemy)}/{enemy.prefix}_{sheet}.png";
+    private static string AnimFolder(Enemy enemy) => $"Assets/Animations/Enemy/{enemy.name}";
+    private static string ControllerPath(Enemy enemy) => $"{AnimFolder(enemy)}/{enemy.name}.controller";
+    private static string DataFolder(Enemy enemy, string kind) => $"Assets/ScriptableObject/Enemy/{enemy.name}/{kind}";
+    public static string PrefabPath(string enemyName) => $"Assets/Prefab/Enemy/{enemyName}.prefab";
+
+    private static void EnsureController(Enemy enemy)
+    {
+        if (AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath(enemy)) != null) return;
+        ArtImportTool.CreateFolders(AnimFolder(enemy));
+        AnimatorController.CreateAnimatorControllerAtPath(ControllerPath(enemy));
+    }
+
+    private static void SetDefaultIdle(Enemy enemy)
+    {
+        AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath(enemy));
+        if (controller == null) return;
+        AnimatorStateMachine machine = controller.layers[0].stateMachine;
+        foreach (ChildAnimatorState child in machine.states)
+        {
+            if (child.state.name != $"Idle_{enemy.name}") continue;
+            if (machine.defaultState != child.state)
+            {
+                machine.defaultState = child.state;
+                EditorUtility.SetDirty(controller);
+            }
+            return;
+        }
+    }
+
+    // Manifest for ArtImportTool: every strip of the enemy + one clip per strip (frames = PNG width / cell width).
+    private static void WriteManifest(List<Enemy> enemies)
+    {
+        List<ArtImportTool.TextureEntry> textures = new List<ArtImportTool.TextureEntry>();
+        List<ArtImportTool.ClipEntry> clips = new List<ArtImportTool.ClipEntry>();
+        foreach (Enemy enemy in enemies)
+        {
+            List<string[]> sheets = new List<string[]>(Reactions);   // Idle first: the controller's default state
+            foreach (Attack attack in enemy.attacks)
+                if (!attack.raisesShield) sheets.Add(new[] { attack.id, attack.id });   // shield clips: extraSheets
+            foreach (string extra in enemy.extraSheets) sheets.Add(extra.Split(':'));
+
+            foreach (string[] sheet in sheets)
+            {
+                string path = SheetPath(enemy, sheet[0]);
+                int frames = ReadPngWidth(path) / enemy.cellW;
+                if (frames <= 0) continue;
+                textures.Add(Texture(path, enemy.cellW, enemy.cellH, frames, enemy.pivotX, enemy.pivotY));
+
+                ArtImportTool.ClipEntry clip = new ArtImportTool.ClipEntry
+                {
+                    clip = $"{sheet[1]}_{enemy.name}",
+                    folder = AnimFolder(enemy),
+                    controller = ControllerPath(enemy),
+                    sheets = new[] { path },
+                    fps = Fps,
+                    loop = sheet[1] == "Idle" || sheet[1] == "StaggerLoop",
+                    frames = new ArtImportTool.FrameRef[frames],
+                };
+                for (int i = 0; i < frames; i++) clip.frames[i] = new ArtImportTool.FrameRef { s = 0, i = i };
+                clips.Add(clip);
+            }
+
+            foreach (string fx in enemy.fxSheets)   // NAME:cellW:cellH, sprites only
+            {
+                string[] parts = fx.Split(':');
+                string path = $"{AssetFolder(enemy)}/{parts[0]}.png";
+                int cellW = int.Parse(parts[1]);
+                int frames = ReadPngWidth(path) / cellW;
+                if (frames > 0) textures.Add(Texture(path, cellW, int.Parse(parts[2]), frames, 0.5f, 0.5f));
+            }
+        }
+
+        ArtImportTool.ArtManifest manifest = new ArtImportTool.ArtManifest { textures = textures.ToArray(), clips = clips.ToArray() };
+        File.WriteAllText(ManifestPath, JsonUtility.ToJson(manifest, true));
+    }
+
+    private static ArtImportTool.TextureEntry Texture(string path, int cellW, int cellH, int frames, float pivotX, float pivotY)
+    {
+        return new ArtImportTool.TextureEntry
+        {
+            path = path, ppu = 100f, cellW = cellW, cellH = cellH, frames = frames, pivotX = pivotX, pivotY = pivotY,
+        };
+    }
+
+    // PNG header: the width is the big-endian int at byte 16. 0 when the file is missing.
+    private static int ReadPngWidth(string path)
+    {
+        if (!File.Exists(path)) return 0;
+        using (FileStream stream = File.OpenRead(path))
+        {
+            byte[] header = new byte[24];
+            if (stream.Read(header, 0, 24) < 24) return 0;
+            return (header[16] << 24) | (header[17] << 16) | (header[18] << 8) | header[19];
+        }
+    }
+
+    private static Dictionary<string, AttackDataSO> SetupAttacks(Enemy enemy)
+    {
+        Dictionary<string, AttackDataSO> result = new Dictionary<string, AttackDataSO>();
+        string folder = DataFolder(enemy, "AttackData");
+        ArtImportTool.CreateFolders(folder);
+        foreach (Attack attack in enemy.attacks)
+        {
+            AnimationClip clip = AssetDatabase.LoadAssetAtPath<AnimationClip>($"{AnimFolder(enemy)}/{attack.id}_{enemy.name}.anim");
+            if (clip == null) continue;
+
+            string path = $"{folder}/{attack.id}_{enemy.name}.asset";
+            AttackDataSO data = AssetDatabase.LoadAssetAtPath<AttackDataSO>(path);
+            bool isNew = data == null;
+            if (isNew)
+            {
+                data = ScriptableObject.CreateInstance<AttackDataSO>();
+                AssetDatabase.CreateAsset(data, path);
+            }
+
+            SerializedObject serialized = new SerializedObject(data);
+            serialized.FindProperty("animClip").objectReferenceValue = clip;
+            if (isNew)
+            {
+                serialized.FindProperty("attackType").enumValueIndex = (int)attack.type;
+                serialized.FindProperty("damage").floatValue = attack.damage;
+            }
+            serialized.FindProperty("hitTime").floatValue = Seconds(attack.hits[0]);
+            serialized.FindProperty("chainOutTime").floatValue = Seconds(attack.chainOut);
+            serialized.FindProperty("raisesShield").boolValue = attack.raisesShield;
+            SerializedProperty extra = serialized.FindProperty("extraHitTimes");
+            extra.arraySize = attack.hits.Length - 1;
+            for (int i = 1; i < attack.hits.Length; i++) extra.GetArrayElementAtIndex(i - 1).floatValue = Seconds(attack.hits[i]);
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+            result[attack.id] = data;
+        }
+        return result;
+    }
+
+    private static float Seconds(int frame) => (float)System.Math.Round(frame / Fps, 4);
+
+    private static List<ComboDataSO> SetupCombos(Enemy enemy, Dictionary<string, AttackDataSO> attacks, out int shieldStepsAdded)
+    {
+        List<ComboDataSO> result = new List<ComboDataSO>();
+        shieldStepsAdded = 0;
+        string folder = DataFolder(enemy, "ComboData");
+        ArtImportTool.CreateFolders(folder);
+        for (int c = 0; c < enemy.combos.Length; c++)
+        {
+            string path = $"{folder}/Combo{c + 1:00}_{enemy.name}.asset";
+            ComboDataSO combo = AssetDatabase.LoadAssetAtPath<ComboDataSO>(path);
+            if (combo == null)
+            {
+                combo = ScriptableObject.CreateInstance<ComboDataSO>();
+                AssetDatabase.CreateAsset(combo, path);
+                List<AttackDataSO> design = new List<AttackDataSO>();   // attacks whose clip is missing are left out
+                foreach (string id in enemy.combos[c])
+                    if (attacks.TryGetValue(id, out AttackDataSO attack)) design.Add(attack);
+
+                SerializedObject serialized = new SerializedObject(combo);
+                SerializedProperty steps = serialized.FindProperty("comboSteps");
+                steps.arraySize = design.Count;
+                for (int s = 0; s < design.Count; s++) FillStep(steps.GetArrayElementAtIndex(s), design[s]);
+                serialized.ApplyModifiedPropertiesWithoutUndo();
+            }
+            else if (AddShieldSteps(combo, enemy.combos[c], attacks)) shieldStepsAdded++;
+            result.Add(combo);
+        }
+        return result;
+    }
+
+    private static void FillStep(SerializedProperty step, AttackDataSO attack)
+    {
+        step.FindPropertyRelative("attackData").objectReferenceValue = attack;
+        step.FindPropertyRelative("recoveryAfterAttack").floatValue = RecoveryAfterAttack;
+        step.FindPropertyRelative("canCounter").boolValue = attack != null && attack.AttackType == AttackType.Heavy && !attack.RaisesShield;
+    }
+
+    // Combos made before the shield was coded (18/10) get their Raise Shield step(s), only when the developer has not
+    // changed them: same attacks in the same order as the design without its shield steps. Tuned values are kept.
+    private static bool AddShieldSteps(ComboDataSO combo, string[] design, Dictionary<string, AttackDataSO> attacks)
+    {
+        List<int> shieldIndexes = new List<int>();
+        List<AttackDataSO> others = new List<AttackDataSO>();
+        for (int s = 0; s < design.Length; s++)
+        {
+            if (!attacks.TryGetValue(design[s], out AttackDataSO attack)) return false;
+            if (attack.RaisesShield) shieldIndexes.Add(s);
+            else others.Add(attack);
+        }
+        if (shieldIndexes.Count == 0) return false;
+
+        SerializedObject serialized = new SerializedObject(combo);
+        SerializedProperty steps = serialized.FindProperty("comboSteps");
+        if (steps.arraySize != others.Count) return false;   // already has them, or edited
+        for (int i = 0; i < others.Count; i++)
+            if (steps.GetArrayElementAtIndex(i).FindPropertyRelative("attackData").objectReferenceValue != others[i]) return false;
+
+        foreach (int index in shieldIndexes)   // ascending: every index is already right when it is inserted
+        {
+            if (index >= steps.arraySize) steps.arraySize = index + 1;
+            else steps.InsertArrayElementAtIndex(index);
+            FillStep(steps.GetArrayElementAtIndex(index), attacks[design[index]]);
+        }
+        serialized.ApplyModifiedPropertiesWithoutUndo();
+        return true;
+    }
+
+    private static string SetupPrefab(Enemy enemy, List<ComboDataSO> combos)
+    {
+        string path = PrefabPath(enemy.name);
+        AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath(enemy));
+        Sprite[] idle = ArtImportTool.LoadStripSprites(SheetPath(enemy, "IDLE"));
+
+        bool isNew = AssetDatabase.LoadAssetAtPath<GameObject>(path) == null;
+        GameObject root = isNew ? new GameObject(enemy.name) : PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            if (isNew) root.transform.localScale = Vector3.one * WorldScale;
+
+            SpriteRenderer spriteRenderer = GetOrAdd<SpriteRenderer>(root);
+            if (spriteRenderer.sprite == null && idle.Length > 0) spriteRenderer.sprite = idle[0];
+            if (isNew) spriteRenderer.sortingOrder = 5;
+
+            Animator animator = GetOrAdd<Animator>(root);
+            if (animator.runtimeAnimatorController == null) animator.runtimeAnimatorController = controller;
+
+            Health health = GetOrAdd<Health>(root);
+            EnemyAttackController attackController = GetOrAdd<EnemyAttackController>(root);
+            EnemyController enemyController = GetOrAdd<EnemyController>(root);
+            EnemyPosture posture = root.GetComponent<EnemyPosture>();
+            if (posture == null)
+            {
+                posture = root.AddComponent<EnemyPosture>();
+                posture.EditorSetMax(enemy.maxPosture);
+            }
+
+            if (isNew) SetFloat(health, "maxHP", enemy.maxHP);
+            SerializedObject attackData = new SerializedObject(attackController);
+            attackData.FindProperty("animator").objectReferenceValue = animator;
+            SerializedProperty list = attackData.FindProperty("comboDataList");
+            if (list.arraySize == 0)
+            {
+                list.arraySize = combos.Count;
+                for (int i = 0; i < combos.Count; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = combos[i];
+            }
+            attackData.ApplyModifiedPropertiesWithoutUndo();
+
+            SerializedObject controllerData = new SerializedObject(enemyController);
+            controllerData.FindProperty("enemyAttackController").objectReferenceValue = attackController;
+            controllerData.FindProperty("enemyHealth").objectReferenceValue = health;
+            controllerData.FindProperty("enemyPosture").objectReferenceValue = posture;
+            if (enemy.hasShield) controllerData.FindProperty("enemyShield").objectReferenceValue = GetOrAdd<EnemyShield>(root);
+            // Set once (0 = never set): body front 3.8 units from the scene's attack spot like the Dark Knight
+            // (idle front 21 / 33 / 40 art px vs the Dark Knight's 31, 1 art px = 0.09 units).
+            SerializedProperty offset = controllerData.FindProperty("attackOffsetX");
+            if (Mathf.Approximately(offset.floatValue, 0f)) offset.floatValue = enemy.attackOffsetX;
+            controllerData.ApplyModifiedPropertiesWithoutUndo();
+
+            ArtImportTool.CreateFolders("Assets/Prefab/Enemy");
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+        }
+        finally
+        {
+            if (isNew) Object.DestroyImmediate(root);
+            else PrefabUtility.UnloadPrefabContents(root);
+        }
+        return isNew ? "prefab created" : "prefab checked";
+    }
+
+    // The Dark Knight prefab gets its EnemyPosture too (max 180, claude/POSTURE_DESIGN.md).
+    private static string EnsureDarkKnightPosture()
+    {
+        string path = PrefabPath("DarkKnight");
+        if (AssetDatabase.LoadAssetAtPath<GameObject>(path) == null) return "No DarkKnight prefab.";
+        GameObject root = PrefabUtility.LoadPrefabContents(path);
+        try
+        {
+            if (root.GetComponent<EnemyPosture>() != null) return "DarkKnight prefab already has EnemyPosture.";
+            root.AddComponent<EnemyPosture>().EditorSetMax(PostureSetupTool.MaxPostureFor("DarkKnight"));
+            PrefabUtility.SaveAsPrefabAsset(root, path);
+            return "DarkKnight prefab: EnemyPosture added.";
+        }
+        finally
+        {
+            PrefabUtility.UnloadPrefabContents(root);
+        }
+    }
+
+    private static T GetOrAdd<T>(GameObject target) where T : Component
+    {
+        T component = target.GetComponent<T>();
+        return component != null ? component : target.AddComponent<T>();
+    }
+
+    private static void SetFloat(Object target, string field, float value)
+    {
+        SerializedObject data = new SerializedObject(target);
+        SerializedProperty property = data.FindProperty(field);
+        if (property == null) return;
+        property.floatValue = value;
+        data.ApplyModifiedPropertiesWithoutUndo();
+    }
+}

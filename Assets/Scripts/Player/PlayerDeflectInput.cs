@@ -31,6 +31,18 @@ public class PlayerDeflectInput : MonoBehaviour
 
     private bool chargeCompletedNotified = false;
 
+    public float ChargeTime => chargeTime;
+
+    // Defense cards (Calm Mind...) widen both windows during the Enemy turn.
+    private float WindowBonus
+    {
+        get
+        {
+            PlayerCombatModifiers modifiers = playerController != null ? playerController.PlayerCombatModifiers : null;
+            return modifiers != null ? modifiers.DeflectWindowBonus : 0f;
+        }
+    }
+
     void Awake()
     {
         currentTapWindow = baseTapWindow;
@@ -80,7 +92,7 @@ public class PlayerDeflectInput : MonoBehaviour
 
         pressTime = Time.time;
         isPressed = true;
-        DeflectTapped?.Invoke(pressTime, currentTapWindow);
+        DeflectTapped?.Invoke(pressTime, currentTapWindow + WindowBonus);
     }
 
     void OnReleased(InputAction.CallbackContext ctx)
@@ -92,7 +104,7 @@ public class PlayerDeflectInput : MonoBehaviour
 
         if (heldTime >= chargeTime && heldTime <= chargeTime + chargeTolerance)
         {
-            ChargeReleased?.Invoke(Time.time, chargedWindow);
+            ChargeReleased?.Invoke(Time.time, chargedWindow + WindowBonus);
         }
 
         DeflectReleased?.Invoke(heldTime);

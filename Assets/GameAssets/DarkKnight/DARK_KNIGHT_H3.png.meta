@@ -146,13 +146,13 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrude: 1
-  spriteMeshType: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
   alignment: 9
   spritePivot: {x: 0.5, y: 0.0625}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
@@ -961,11 +961,77 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_H3_34
+      rect:
+        serializedVersion: 2
+        x: 5440
+        y: 0
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13036a8e8578dc146b730309df872a28
+      internalID: 913500694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_H3_35
+      rect:
+        serializedVersion: 2
+        x: 5600
+        y: 0
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: ffc2e8c5700090b40939cc8fdfc9f8b9
+      internalID: 736227353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_H3_36
+      rect:
+        serializedVersion: 2
+        x: 5760
+        y: 0
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f568e7b8847199a41984fe1ce5cf8b24
+      internalID: -1037736024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: f99ba828a058192469b363795b7530fe
     internalID: 0
     vertices: []
     indices: 
@@ -977,14 +1043,6 @@ TextureImporter:
     nameFileIdTable:
       DARK_KNIGHT_H3_0: -6879459728313458208
       DARK_KNIGHT_H3_1: 8259122563299345683
-      DARK_KNIGHT_H3_2: -8604860503368097895
-      DARK_KNIGHT_H3_3: 5929314767405196021
-      DARK_KNIGHT_H3_4: -7563913967671318846
-      DARK_KNIGHT_H3_5: 8031788501291749695
-      DARK_KNIGHT_H3_6: -2538523551580770852
-      DARK_KNIGHT_H3_7: 2605982128208798203
-      DARK_KNIGHT_H3_8: 2302385250912031569
-      DARK_KNIGHT_H3_9: 5498681406471476623
       DARK_KNIGHT_H3_10: 3199547968961656718
       DARK_KNIGHT_H3_11: 5425185678854946735
       DARK_KNIGHT_H3_12: 7277194573599389671
@@ -995,6 +1053,7 @@ TextureImporter:
       DARK_KNIGHT_H3_17: -686532504636078184
       DARK_KNIGHT_H3_18: -923438492567405183
       DARK_KNIGHT_H3_19: -3987452154006132429
+      DARK_KNIGHT_H3_2: -8604860503368097895
       DARK_KNIGHT_H3_20: 3668001894463187802
       DARK_KNIGHT_H3_21: -125712575742295700
       DARK_KNIGHT_H3_22: 8610597126192862424
@@ -1005,10 +1064,20 @@ TextureImporter:
       DARK_KNIGHT_H3_27: 294703653969878335
       DARK_KNIGHT_H3_28: 3429357639296938242
       DARK_KNIGHT_H3_29: 413229328968162825
+      DARK_KNIGHT_H3_3: 5929314767405196021
       DARK_KNIGHT_H3_30: -1651212180874943756
       DARK_KNIGHT_H3_31: -1266439778539204447
       DARK_KNIGHT_H3_32: -1849019238137885643
       DARK_KNIGHT_H3_33: -5754535230232019579
+      DARK_KNIGHT_H3_34: 913500694
+      DARK_KNIGHT_H3_35: 736227353
+      DARK_KNIGHT_H3_36: -1037736024
+      DARK_KNIGHT_H3_4: -7563913967671318846
+      DARK_KNIGHT_H3_5: 8031788501291749695
+      DARK_KNIGHT_H3_6: -2538523551580770852
+      DARK_KNIGHT_H3_7: 2605982128208798203
+      DARK_KNIGHT_H3_8: 2302385250912031569
+      DARK_KNIGHT_H3_9: 5498681406471476623
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

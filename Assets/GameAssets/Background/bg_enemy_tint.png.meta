@@ -1,0 +1,938 @@
+fileFormatVersion: 2
+guid: eab38907229f1614782e0c903a11cf90
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6957646821546058132
+    second: bg_enemy_tint_0
+  - first:
+      213: -3644367126031966854
+    second: bg_enemy_tint_1
+  - first:
+      213: -1706304597246241766
+    second: bg_enemy_tint_2
+  - first:
+      213: 3085121404022217278
+    second: bg_enemy_tint_3
+  - first:
+      213: 6804364761011084534
+    second: bg_enemy_tint_4
+  - first:
+      213: -894013944766610512
+    second: bg_enemy_tint_5
+  - first:
+      213: 8335598435325452400
+    second: bg_enemy_tint_6
+  - first:
+      213: -666523018394663518
+    second: bg_enemy_tint_7
+  - first:
+      213: 7610749450211351293
+    second: bg_enemy_tint_8
+  - first:
+      213: 6507927198129969650
+    second: bg_enemy_tint_9
+  - first:
+      213: 8961733527610112838
+    second: bg_enemy_tint_10
+  - first:
+      213: -5666099964008133426
+    second: bg_enemy_tint_11
+  - first:
+      213: 3878247331048081050
+    second: bg_enemy_tint_12
+  - first:
+      213: -3523135002886976304
+    second: bg_enemy_tint_13
+  - first:
+      213: 3186240609320158499
+    second: bg_enemy_tint_14
+  - first:
+      213: -6390689999284934765
+    second: bg_enemy_tint_15
+  - first:
+      213: 5369684611033759038
+    second: bg_enemy_tint_16
+  - first:
+      213: 8098824254148490405
+    second: bg_enemy_tint_17
+  - first:
+      213: 2118701939688978765
+    second: bg_enemy_tint_18
+  - first:
+      213: -1368203580339868600
+    second: bg_enemy_tint_19
+  - first:
+      213: -2029684424944218429
+    second: bg_enemy_tint_20
+  - first:
+      213: 3141675725920405614
+    second: bg_enemy_tint_21
+  - first:
+      213: 1102171015057537686
+    second: bg_enemy_tint_22
+  - first:
+      213: 5834947266298359568
+    second: bg_enemy_tint_23
+  - first:
+      213: 8734822723388543965
+    second: bg_enemy_tint_24
+  - first:
+      213: 4439094861566083161
+    second: bg_enemy_tint_25
+  - first:
+      213: 383183209307182685
+    second: bg_enemy_tint_26
+  - first:
+      213: 5484973742594545482
+    second: bg_enemy_tint_27
+  - first:
+      213: 1131544918897098595
+    second: bg_enemy_tint_28
+  - first:
+      213: 7623663581477437046
+    second: bg_enemy_tint_29
+  - first:
+      213: 1112888976938291285
+    second: bg_enemy_tint_30
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bg_enemy_tint_0
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 53
+        width: 71
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 491e0e6cbe68e8060800000000000000
+      internalID: 6957646821546058132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 99
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7dd0c5586b9c6dc0800000000000000
+      internalID: -3644367126031966854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_2
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 99
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a14958a520df158e0800000000000000
+      internalID: -1706304597246241766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_3
+      rect:
+        serializedVersion: 2
+        x: 109
+        y: 39
+        width: 84
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3ad2bf329d80da20800000000000000
+      internalID: 3085121404022217278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_4
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 99
+        width: 27
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fc5046f2b5fd6e50800000000000000
+      internalID: 6804364761011084534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_5
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 99
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b3c0fdcd03d793f0800000000000000
+      internalID: -894013944766610512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_6
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 99
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07020efec9efda370800000000000000
+      internalID: 8335598435325452400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_7
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 85
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a507fd98d800c6f0800000000000000
+      internalID: -666523018394663518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_8
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 78
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfad85e2d40de9960800000000000000
+      internalID: 7610749450211351293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_9
+      rect:
+        serializedVersion: 2
+        x: 82
+        y: 72
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f9d3a46e4dc05a50800000000000000
+      internalID: 6507927198129969650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_10
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 86
+        width: 13
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 64bb8ec79297e5c70800000000000000
+      internalID: 8961733527610112838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_11
+      rect:
+        serializedVersion: 2
+        x: 91
+        y: 79
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecc017f5a18fd51b0800000000000000
+      internalID: -5666099964008133426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_12
+      rect:
+        serializedVersion: 2
+        x: 97
+        y: 81
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a964a36566d42d530800000000000000
+      internalID: 3878247331048081050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_13
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 80
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dc4d29916f4b1fc0800000000000000
+      internalID: -3523135002886976304
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_14
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 47
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 325c377e3fcc73c20800000000000000
+      internalID: 3186240609320158499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_15
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 50
+        width: 17
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 397eaf21e45bf47a0800000000000000
+      internalID: -6390689999284934765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_16
+      rect:
+        serializedVersion: 2
+        x: 51
+        y: 50
+        width: 19
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3d7c8434b3f48a40800000000000000
+      internalID: 5369684611033759038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_17
+      rect:
+        serializedVersion: 2
+        x: 66
+        y: 52
+        width: 21
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a4b6deefbdc46070800000000000000
+      internalID: 8098824254148490405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_18
+      rect:
+        serializedVersion: 2
+        x: 79
+        y: 50
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d49b7145034276d10800000000000000
+      internalID: 2118701939688978765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_19
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 56
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84cac6db71a230de0800000000000000
+      internalID: -1368203580339868600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_20
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 50
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ce8e0de4cc15d3e0800000000000000
+      internalID: -2029684424944218429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_21
+      rect:
+        serializedVersion: 2
+        x: 131
+        y: 50
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6804fa6d69799b20800000000000000
+      internalID: 3141675725920405614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_22
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 50
+        width: 19
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69a7c3ad2b2bb4f00800000000000000
+      internalID: 1102171015057537686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_23
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 50
+        width: 20
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01fa9d2bf95e9f050800000000000000
+      internalID: 5834947266298359568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_24
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 32
+        width: 28
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd39593ecf2583970800000000000000
+      internalID: 8734822723388543965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_25
+      rect:
+        serializedVersion: 2
+        x: 22
+        y: 39
+        width: 53
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95088ebd145da9d30800000000000000
+      internalID: 4439094861566083161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_26
+      rect:
+        serializedVersion: 2
+        x: 42
+        y: 43
+        width: 15
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5616a24917515500800000000000000
+      internalID: 383183209307182685
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_27
+      rect:
+        serializedVersion: 2
+        x: 74
+        y: 40
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4751b9ee8a8e1c40800000000000000
+      internalID: 5484973742594545482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_28
+      rect:
+        serializedVersion: 2
+        x: 80
+        y: 32
+        width: 49
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36f724acb1e04bf00800000000000000
+      internalID: 1131544918897098595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_29
+      rect:
+        serializedVersion: 2
+        x: 123
+        y: 44
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67e7b0da2a1bcc960800000000000000
+      internalID: 7623663581477437046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bg_enemy_tint_30
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 44
+        width: 17
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 550dad0d0a6c17f00800000000000000
+      internalID: 1112888976938291285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bg_enemy_tint_0: 6957646821546058132
+      bg_enemy_tint_1: -3644367126031966854
+      bg_enemy_tint_10: 8961733527610112838
+      bg_enemy_tint_11: -5666099964008133426
+      bg_enemy_tint_12: 3878247331048081050
+      bg_enemy_tint_13: -3523135002886976304
+      bg_enemy_tint_14: 3186240609320158499
+      bg_enemy_tint_15: -6390689999284934765
+      bg_enemy_tint_16: 5369684611033759038
+      bg_enemy_tint_17: 8098824254148490405
+      bg_enemy_tint_18: 2118701939688978765
+      bg_enemy_tint_19: -1368203580339868600
+      bg_enemy_tint_2: -1706304597246241766
+      bg_enemy_tint_20: -2029684424944218429
+      bg_enemy_tint_21: 3141675725920405614
+      bg_enemy_tint_22: 1102171015057537686
+      bg_enemy_tint_23: 5834947266298359568
+      bg_enemy_tint_24: 8734822723388543965
+      bg_enemy_tint_25: 4439094861566083161
+      bg_enemy_tint_26: 383183209307182685
+      bg_enemy_tint_27: 5484973742594545482
+      bg_enemy_tint_28: 1131544918897098595
+      bg_enemy_tint_29: 7623663581477437046
+      bg_enemy_tint_3: 3085121404022217278
+      bg_enemy_tint_30: 1112888976938291285
+      bg_enemy_tint_4: 6804364761011084534
+      bg_enemy_tint_5: -894013944766610512
+      bg_enemy_tint_6: 8335598435325452400
+      bg_enemy_tint_7: -666523018394663518
+      bg_enemy_tint_8: 7610749450211351293
+      bg_enemy_tint_9: 6507927198129969650
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

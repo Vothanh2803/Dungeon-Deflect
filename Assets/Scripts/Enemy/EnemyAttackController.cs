@@ -29,12 +29,21 @@ public class EnemyAttackController : MonoBehaviour
     private bool isHeld;
     private Coroutine reactionCoroutine;
 
+    // Guard Break (cards Cross Slash / Heavenfall): the next combo skips its first attack.
+    private bool isGuardBroken;
+    public bool IsGuardBroken => isGuardBroken;
+
+    // Raise Shield steps (AttackDataSO.RaisesShield). Null for enemies without a shield.
+    private EnemyShield shield;
+
+    public event Action<ComboStep> AttackStarted;   // the attack animation starts (SFX: the swing sound leads the hit)
     public event Action<ComboStep> AttackHit;   // the step carries AttackData + CanCounter
     public event Action EnemyComboFinished;
 
     private void Awake()
     {
         if (animator == null) animator = GetComponent<Animator>();
+        shield = GetComponent<EnemyShield>();
 
         enemyName = gameObject.name.Replace("(Clone)", "").Trim();
     }
@@ -125,38 +134,91 @@ public class EnemyAttackController : MonoBehaviour
     // Counter hit frame: Hurt -> Idle -> end the enemy turn. Death instead if the counter killed the enemy.
     public void PlayHurt(bool isDead)
     {
-        StartReaction(HurtRoutine(isDead));
+        StartReaction(HurtRoutine(isDead, true));
+    }
+
+    // Player turn (card attack hit): Hurt -> Idle, the turn does NOT end. Death if the hit killed the enemy.
+    public void PlayHitReaction(bool isDead)
+    {
+        StartReaction(HurtRoutine(isDead, false));
+    }
+
+    // Shield up: a card hit (endsEnemyTurn false) or the Counter (true) was blocked. Block -> Idle instead of Hurt.
+    public void PlayBlock(bool endsEnemyTurn)
+    {
+        StartReaction(BlockRoutine(endsEnemyTurn));
+    }
+
+    // Guard Break: consumed by the next PlayRandomCombo.
+    public void BreakGuard()
+    {
+        isGuardBroken = true;
     }
 
     private IEnumerator PlayComboRoutine(ComboDataSO comboData) {
         yield return new WaitForSeconds(1f); //sau khi player danh xong thi doi 1 khoang thoi gian enemy moi danh, tam thoi fix nhu vay, sau nay sua sau
 
-        foreach (ComboStep step in comboData.ComboSteps)
+        // Guard Break: skip the opening attack (a 1-attack combo keeps it, so the enemy never loses its whole turn).
+        int firstStep = isGuardBroken && comboData.ComboSteps.Length > 1 ? 1 : 0;
+        isGuardBroken = false;
+
+        for (int stepIndex = firstStep; stepIndex < comboData.ComboSteps.Length; stepIndex++)
         {
+            ComboStep step = comboData.ComboSteps[stepIndex];
             if (stopRequested) break;
 
             AttackDataSO attackData = step.AttackData;
+            if (attackData.RaisesShield)
+            {
+                yield return RaiseShieldRoutine(attackData);
+                if (stopRequested) break;
+                yield return new WaitForSeconds(step.RecoveryAfterAttack);
+                continue;
+            }
+
             AnimationClip animClip = attackData.AnimClip;
             string animName = animClip.name;
-            animator.Play(animName);
+            // normalizedTime 0: restart even when the same attack is already playing (chained L5 -> L5), else
+            // Play() keeps the running state and the second attack has no animation.
+            animator.Play(animName, 0, 0f);
+            AttackStarted?.Invoke(step);
 
-            float hitTime = Mathf.Clamp(attackData.HitTime, 0f, animClip.length);
-            yield return new WaitForSeconds(hitTime);
-            if (!stopRequested) AttackHit?.Invoke(step);
-
-            // A charged deflect on a Can Counter step opens the QTE in the same frame -> HoldForCounter() sets isHeld.
+            // One clip can hold several hits (AttackDataSO.extraHitTimes): each one is its own deflect.
+            float hitTime = 0f;
             bool wasHeld = false;
-            while (isHeld)
+            for (int hit = 0; hit < attackData.HitCount; hit++)
             {
-                wasHeld = true;
-                yield return null;
+                float nextHit = Mathf.Clamp(attackData.GetHitTime(hit), hitTime, animClip.length);
+                yield return new WaitForSeconds(nextHit - hitTime);
+                hitTime = nextHit;
+                if (stopRequested) break;
+                AttackHit?.Invoke(step);
+
+                // A charged deflect on a Can Counter step opens the QTE in the same frame -> HoldForCounter() sets isHeld.
+                while (isHeld)
+                {
+                    wasHeld = true;
+                    yield return null;
+                }
+                if (wasHeld) break;   // after a counter (missed: Recover is back to Idle) the rest of the clip is skipped
             }
             if (stopRequested) break;
 
             if (!wasHeld)   // after a missed counter the Recover reaction already went back to Idle
             {
-                yield return new WaitForSeconds(animClip.length - hitTime);
-                PlayState("Idle");
+                // Chain: a next attack cuts this one's recovery (no Idle in between). The recovery keeps playing
+                // during Recovery After Attack, then the next attack starts from its first frame.
+                bool hasNextStep = stepIndex < comboData.ComboSteps.Length - 1;
+                float chainOutTime = attackData.ChainOutTime;
+                if (hasNextStep && chainOutTime > hitTime && chainOutTime < animClip.length)
+                {
+                    yield return new WaitForSeconds(chainOutTime - hitTime);
+                }
+                else
+                {
+                    yield return new WaitForSeconds(animClip.length - hitTime);
+                    PlayState("Idle");
+                }
             }
             yield return new WaitForSeconds(step.RecoveryAfterAttack);
         }
@@ -164,6 +226,25 @@ public class EnemyAttackController : MonoBehaviour
         comboCoroutine = null;
 
         if (!stopRequested) EnemyComboFinished?.Invoke();
+    }
+
+    // "Raise Shield" step: no hit, no warning, no deflect (AttackStarted / AttackHit are not sent). The shield goes up
+    // at Hit Time, then the clip ends -> Idle.
+    private IEnumerator RaiseShieldRoutine(AttackDataSO attackData)
+    {
+        AnimationClip animClip = attackData.AnimClip;
+        float clipLength = animClip != null ? animClip.length : 0f;
+        if (animClip != null) animator.Play(animClip.name, 0, 0f);
+
+        float raiseTime = Mathf.Clamp(attackData.HitTime, 0f, clipLength);
+        if (raiseTime > 0f) yield return new WaitForSeconds(raiseTime);
+        if (stopRequested) yield break;
+
+        if (shield != null) shield.Raise();
+        else Debug.LogWarning($"EnemyAttackController: {enemyName} has a Raise Shield step but no EnemyShield", this);
+
+        if (clipLength > raiseTime) yield return new WaitForSeconds(clipLength - raiseTime);
+        PlayState("Idle");
     }
 
     // ---------- Reactions ----------
@@ -192,7 +273,7 @@ public class EnemyAttackController : MonoBehaviour
         reactionCoroutine = null;
     }
 
-    private IEnumerator HurtRoutine(bool isDead)
+    private IEnumerator HurtRoutine(bool isDead, bool endsEnemyTurn)
     {
         if (isDead)
         {
@@ -206,8 +287,24 @@ public class EnemyAttackController : MonoBehaviour
 
         PlayState("Idle");
         reactionCoroutine = null;
-        EnemyComboFinished?.Invoke();   // counter ends the enemy turn
+        if (endsEnemyTurn) EnemyComboFinished?.Invoke();   // counter ends the enemy turn
     }
+
+    private IEnumerator BlockRoutine(bool endsEnemyTurn)
+    {
+        string blockState = HasState("Block") ? "Block" : (HasState("Hurt") ? "Hurt" : null);   // only the Warden has Block
+        if (blockState != null)
+        {
+            PlayState(blockState);
+            yield return new WaitForSeconds(GetClipLength(blockState));
+        }
+
+        PlayState("Idle");
+        reactionCoroutine = null;
+        if (endsEnemyTurn) EnemyComboFinished?.Invoke();   // blocked counter: the enemy turn ends like after a Hurt
+    }
+
+    private bool HasState(string action) => animator.HasState(0, Animator.StringToHash($"{action}_{enemyName}"));
 
     // State names are "<Action>_<EnemyName>", e.g. Hurt_DarkKnight. Returns false (with a warning) if missing.
     private bool PlayState(string action)

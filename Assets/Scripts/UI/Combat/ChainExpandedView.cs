@@ -1,0 +1,442 @@
+using System.Collections.Generic;
+using DG.Tweening;
+using TMPro;
+using UnityEngine;
+using UnityEngine.UI;
+
+// Expanded chain (C2, "sword path"): a dotted curve from the player's sword to the enemy, the 5 slots along it.
+//   - tap a card on the path      -> back to the hand (refunds slot / link Momentum; not when the hand is full)
+//   - purple link between 2 cards -> compile (costs ★, tap again to undo); hold it (or right click) = compile details
+//   - drop a hand card on a slot  -> the card goes there (ChainDropTarget); anywhere else on the arena = at the end
+//   - preview: striped part on the enemy HP bar, summary (actions · -HP · ★ before > after)
+// The arena is only dimmed a little (the fighters stay visible). The hand stays usable to add cards.
+// Draw order inside the path: dots (bottom) < slots / cards < link buttons.
+// Lit dots: each stretch has the border colour of the card it leads to (slightly darker, dotBrightness).
+[RequireComponent(typeof(CanvasGroup))]
+public class ChainExpandedView : MonoBehaviour
+{
+    private const int SlotCount = 5;
+    private static readonly float[] SlotT = { 0.14f, 0.32f, 0.5f, 0.68f, 0.86f };
+
+    [SerializeField] private CombatUISkinSO skin;
+    [SerializeField] private PlayerTurnController turn;
+    [SerializeField] private PixelHealthBarView enemyHealthBar;
+    private EnemyTurnManager enemyTurns;   // the current enemy's shield (HP preview)
+
+    [Header("Path (world offsets from the fighters)")]
+    [SerializeField] private Vector3 playerSwordOffset = new Vector3(1.2f, 0.2f, 0f);
+    [SerializeField] private Vector3 enemyTargetOffset = new Vector3(-0.4f, 2.6f, 0f);
+    [Tooltip("How high the curve bends (canvas units).")]
+    [SerializeField] private float arcHeight = 240f;
+    [SerializeField, Range(0f, 1f)] private float cardTilt = 0.5f;
+    [SerializeField, Min(8f)] private float dotSpacing = 30f;
+    [Tooltip("Lit dots take the border colour of the card they lead to, a little darker (1 = same brightness).")]
+    [SerializeField, Range(0.5f, 1.2f)] private float dotBrightness = 0.85f;
+
+    [Header("Parts (Build Default Layout fills these)")]
+    [SerializeField] private Button dimButton;
+    [SerializeField] private RectTransform pathRoot;
+    [Tooltip("First child of the path: the dots are drawn under the cards and the link buttons.")]
+    [SerializeField] private RectTransform dotsRoot;
+    [SerializeField] private Image dotTemplate;
+    [SerializeField] private RectTransform[] slots = new RectTransform[SlotCount];
+    [SerializeField] private CardView[] slotCards = new CardView[SlotCount];
+    [SerializeField] private Image[] placeholders = new Image[SlotCount];
+    [SerializeField] private TMP_Text[] placeholderTexts = new TMP_Text[SlotCount];
+    [SerializeField] private Button[] linkButtons = new Button[SlotCount - 1];
+    [SerializeField] private LongPressTrigger[] linkPresses = new LongPressTrigger[SlotCount - 1];
+    [SerializeField] private TMP_Text[] linkCosts = new TMP_Text[SlotCount - 1];
+    [SerializeField] private Image reticle;
+    [SerializeField] private TMP_Text summaryCardsText;
+    [SerializeField] private TMP_Text summaryDamageText;
+    [SerializeField] private TMP_Text summaryMomentumText;
+    [SerializeField] private Button collapseButton;
+    [SerializeField] private Button executeButton;
+
+    private readonly List<Image> dots = new List<Image>();
+    private readonly List<float> dotT = new List<float>();
+    private CanvasGroup group;
+    private ChainSystem chain;
+    private bool isOpen;
+    private Vector2 pathStart, pathControl, pathEnd;
+
+    public bool IsOpen => isOpen;
+    public event System.Action<bool> OpenChanged;   // opened (true) / closed (false): ChainBarView hides meanwhile
+
+    private void Awake()
+    {
+        group = GetComponent<CanvasGroup>();
+        SetVisible(false, true);
+    }
+
+    private void Start()
+    {
+        if (turn == null) turn = FindAnyObjectByType<PlayerTurnController>();
+        if (turn == null) return;
+
+        chain = turn.Chain;
+        chain.ChainChanged += Refresh;
+        turn.PlanningEnded += Close;
+        if (chain.Momentum != null) chain.Momentum.MomentumChanged += HandleMomentumChanged;
+
+        dimButton.onClick.AddListener(Close);
+        collapseButton.onClick.AddListener(Close);
+        executeButton.onClick.AddListener(HandleExecuteClicked);
+        for (int i = 0; i < SlotCount; i++)
+        {
+            slotCards[i].Tapped += HandleSlotCardTapped;
+            slotCards[i].LongPressed += HandleSlotCardLongPressed;
+        }
+        for (int i = 0; i < linkButtons.Length; i++)
+        {
+            int linkIndex = i;
+            linkButtons[i].onClick.AddListener(() => HandleLinkClicked(linkIndex));
+            LongPressTrigger press = i < linkPresses.Length ? linkPresses[i] : null;
+            if (press != null) press.LongPressed += () => ShowCompileDetails(linkIndex);
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (chain != null)
+        {
+            chain.ChainChanged -= Refresh;
+            if (chain.Momentum != null) chain.Momentum.MomentumChanged -= HandleMomentumChanged;
+        }
+        if (turn != null) turn.PlanningEnded -= Close;
+    }
+
+    public void Open()
+    {
+        if (isOpen || turn == null || !turn.IsPlanning) return;
+        isOpen = true;
+        BuildPath();
+        Refresh();
+        SetVisible(true, false);
+        OpenChanged?.Invoke(true);
+    }
+
+    public void Close()
+    {
+        if (!isOpen) return;
+        isOpen = false;
+        if (enemyHealthBar != null) enemyHealthBar.ShowPreviewLoss(0f);
+        SetVisible(false, false);
+        OpenChanged?.Invoke(false);
+    }
+
+    private void HandleExecuteClicked()
+    {
+        Close();
+        turn.ExecuteChain();
+    }
+
+    private void HandleMomentumChanged(int value, int delta) => Refresh();
+
+    private void HandleSlotCardTapped(CardView view)
+    {
+        if (view.Card == null || turn.TryRemoveFromChain(view.Card)) return;
+
+        view.Shake();
+        if (turn.Deck.IsHandFull) FloatingTextSpawner.Toast($"Your hand is full ({turn.Deck.MaxHandSize} cards)");
+    }
+
+    private void HandleSlotCardLongPressed(CardView view)
+    {
+        CardDetailView details = FindAnyObjectByType<CardDetailView>();
+        if (details != null && view.Card != null) details.Open(view.Card, false);
+    }
+
+    private void HandleLinkClicked(int index)
+    {
+        if (index < linkPresses.Length && linkPresses[index] != null && linkPresses[index].ConsumeLongPress()) return;   // was a hold
+        if (turn.TryToggleLink(index)) return;
+        if (chain.GetLinkState(index) == ChainSystem.LinkState.Unaffordable) FloatingTextSpawner.Toast($"Compile needs {chain.LinkCost} Momentum");
+    }
+
+    // Hold a link: details of the compile card it makes (or is part of, once linked).
+    private void ShowCompileDetails(int index)
+    {
+        if (chain == null) return;
+        CardDataSO compile = chain.IsLinked(index) ? chain.GetGroupCompile(index) : chain.FindMergedCompile(index);
+        CardDetailView details = FindAnyObjectByType<CardDetailView>();
+        if (compile != null && details != null) details.OpenData(compile);
+    }
+
+    // ---------- Path ----------
+
+    private void BuildPath()
+    {
+        RectTransform root = (RectTransform)transform;
+        PlayerController player = FindAnyObjectByType<PlayerController>();
+        EnemyController enemy = FindAnyObjectByType<EnemyController>();
+        Camera cam = Camera.main;
+
+        pathStart = new Vector2(-560f, -60f);
+        pathEnd = new Vector2(420f, 40f);
+        if (cam != null && player != null) pathStart = WorldToLocal(root, cam, player.transform.position + playerSwordOffset);
+        if (cam != null && enemy != null) pathEnd = WorldToLocal(root, cam, enemy.transform.position + enemyTargetOffset);
+        pathControl = (pathStart + pathEnd) * 0.5f + new Vector2(0f, arcHeight);
+
+        for (int i = 0; i < SlotCount; i++)
+        {
+            float t = SlotT[i];
+            slots[i].anchoredPosition = Bezier(t);
+            Vector2 tangent = BezierTangent(t);
+            float angle = Mathf.Atan2(tangent.y, tangent.x) * Mathf.Rad2Deg * cardTilt;
+            slots[i].localRotation = Quaternion.Euler(0f, 0f, angle);
+        }
+        for (int i = 0; i < linkButtons.Length; i++)
+        {
+            ((RectTransform)linkButtons[i].transform).anchoredPosition = Bezier((SlotT[i] + SlotT[i + 1]) * 0.5f) + new Vector2(0f, 64f);
+        }
+
+        reticle.rectTransform.anchoredPosition = pathEnd;
+
+        // Dots along the curve (rebuilt each time: the fighters may have moved), under everything else of the path.
+        RectTransform dotParent = dotsRoot != null ? dotsRoot : pathRoot;
+        if (dotsRoot != null) dotsRoot.SetAsFirstSibling();
+        foreach (Image dot in dots) Destroy(dot.gameObject);
+        dots.Clear();
+        dotT.Clear();
+        float length = Vector2.Distance(pathStart, pathControl) + Vector2.Distance(pathControl, pathEnd);
+        int count = Mathf.Max(2, Mathf.RoundToInt(length / dotSpacing));
+        for (int i = 0; i <= count; i++)
+        {
+            float t = (float)i / count;
+            Image dot = Instantiate(dotTemplate, dotParent);
+            dot.gameObject.SetActive(true);
+            dot.rectTransform.anchoredPosition = Bezier(t);
+            if (dotsRoot == null) dot.transform.SetAsFirstSibling();   // scene built before the Dots layer existed
+            dots.Add(dot);
+            dotT.Add(t);
+        }
+    }
+
+    private Vector2 Bezier(float t)
+    {
+        float u = 1f - t;
+        return u * u * pathStart + 2f * u * t * pathControl + t * t * pathEnd;
+    }
+
+    private Vector2 BezierTangent(float t) => 2f * (1f - t) * (pathControl - pathStart) + 2f * t * (pathEnd - pathControl);
+
+    private static Vector2 WorldToLocal(RectTransform root, Camera cam, Vector3 world)
+    {
+        Vector2 screen = RectTransformUtility.WorldToScreenPoint(cam, world);
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(root, screen, null, out Vector2 local);
+        return local;
+    }
+
+    // ---------- Content ----------
+
+    private void Refresh()
+    {
+        if (!isOpen || chain == null) return;
+
+        int count = chain.Count;
+        for (int i = 0; i < SlotCount; i++)
+        {
+            bool isFilled = i < count;
+            slotCards[i].gameObject.SetActive(isFilled);
+            placeholders[i].gameObject.SetActive(!isFilled);
+
+            if (isFilled)
+            {
+                slotCards[i].Show(chain.Cards[i]);
+                chain.GetGroup(i, out int start, out int length);
+                slotCards[i].SetHighlighted(length > 1);
+                continue;
+            }
+
+            int cost = chain.GetSlotCost(i);
+            bool isNext = i == count;
+            placeholders[i].sprite = cost >= 15 ? skin.slotLock15 : (cost > 0 ? skin.slotLock10 : skin.slotEmpty);
+            placeholders[i].color = isNext ? Color.white : new Color(1f, 1f, 1f, 0.45f);
+            placeholderTexts[i].text = cost > 0 ? $"{cost}" : (isNext ? "+" : "");
+            placeholderTexts[i].color = cost > 0 ? skin.momentumLight : skin.torchLight;
+            PixelBob bob = placeholders[i].GetComponent<PixelBob>();
+            if (bob != null) bob.enabled = isNext;
+        }
+
+        for (int i = 0; i < linkButtons.Length; i++)
+        {
+            ChainSystem.LinkState state = chain.GetLinkState(i);
+            bool isVisible = state == ChainSystem.LinkState.Available || state == ChainSystem.LinkState.Unaffordable || state == ChainSystem.LinkState.Linked;
+            linkButtons[i].gameObject.SetActive(isVisible);
+            if (!isVisible) continue;
+
+            Image image = (Image)linkButtons[i].targetGraphic;
+            image.color = state == ChainSystem.LinkState.Linked ? skin.momentumLight : (state == ChainSystem.LinkState.Available ? skin.momentum : skin.stone);
+            linkCosts[i].text = state == ChainSystem.LinkState.Linked ? "LINKED" : $"{chain.LinkCost}";
+            linkCosts[i].color = state == ChainSystem.LinkState.Unaffordable ? skin.danger : skin.momentumLight;
+        }
+
+        // Dots: lit up to the last card. Each stretch takes the colour of the card at its end:
+        //   sword -> card 1 = card 1's colour, card 1 -> card 2 = card 2's colour ...
+        float litUntil = count > 0 ? SlotT[count - 1] : 0f;
+        for (int i = 0; i < dots.Count; i++)
+        {
+            bool isLit = dotT[i] <= litUntil + 0.001f;
+            dots[i].sprite = isLit && skin.dotLit != null ? skin.dotLit : (skin.dotDim != null ? skin.dotDim : dots[i].sprite);
+            dots[i].color = isLit ? GetDotColor(GetSlotAhead(dotT[i])) : skin.stoneLight;
+        }
+
+        // Preview (enemy HP bar) + summary.
+        int actionCount = chain.BuildActions().Count;
+        if (enemyTurns == null) enemyTurns = FindAnyObjectByType<EnemyTurnManager>();
+        EnemyShield shield = enemyTurns != null && enemyTurns.CurrentEnemy != null ? enemyTurns.CurrentEnemy.EnemyShield : null;
+        int damage = chain.PreviewDamage(out _, shield != null && shield.IsUp);
+        if (enemyHealthBar != null) enemyHealthBar.ShowPreviewLoss(damage);
+
+        int momentumNow = chain.Momentum != null ? chain.Momentum.Current : 0;
+        int momentumBefore = momentumNow + chain.GetSpentMomentum();
+        summaryCardsText.text = actionCount == 1 ? "1 ACTION" : $"{actionCount} ACTIONS";
+        summaryDamageText.text = damage > 0 ? $"-{damage} HP" : "0 HP";
+        summaryMomentumText.text = $"{momentumBefore} > {momentumNow}";
+        executeButton.interactable = turn.IsPlanning;
+    }
+
+    // Index of the first slot at or after this point of the curve.
+    private static int GetSlotAhead(float t)
+    {
+        for (int i = 0; i < SlotCount; i++)
+        {
+            if (t <= SlotT[i] + 0.001f) return i;
+        }
+        return SlotCount - 1;
+    }
+
+    private Color GetDotColor(int slotIndex)
+    {
+        if (slotIndex >= chain.Count) return skin.torch;
+        Color.RGBToHSV(skin.GetTypeColor(chain.Cards[slotIndex].Data), out float hue, out float saturation, out float value);
+        return Color.HSVToRGB(hue, saturation, Mathf.Clamp01(value * dotBrightness));
+    }
+
+    private void SetVisible(bool visible, bool instant)
+    {
+        if (group == null) group = GetComponent<CanvasGroup>();
+        group.blocksRaycasts = visible;
+        group.interactable = visible;
+        group.DOKill();
+        if (instant) group.alpha = visible ? 1f : 0f;
+        else group.DOFade(visible ? 1f : 0f, 0.15f).SetUpdate(true).SetLink(gameObject);
+    }
+
+    // ---------- Default layout ----------
+
+    // Root: stretched over the arena (zone B, above the hand panel).
+    public void BuildDefaultLayout(CombatUISkinSO uiSkin, PlayerTurnController turnController, PixelHealthBarView enemyBar)
+    {
+        skin = uiSkin;
+        turn = turnController;
+        enemyHealthBar = enemyBar;
+        UIFactory.DestroyChildren(transform);
+        int s = skin.artScale;
+
+        RectTransform root = (RectTransform)transform;
+        UIFactory.Stretch(root);
+        root.offsetMin = new Vector2(0f, 258f);   // above the hand panel
+
+        // Dim = close on tap, and dropping a dragged card here puts it at the end of the chain.
+        Image dim = UIFactory.CreateImage("Dim", transform, null, new Color(0f, 0f, 0f, 0.45f), true);
+        UIFactory.Stretch(dim.rectTransform);
+        dimButton = dim.gameObject.AddComponent<Button>();
+        dimButton.transition = Selectable.Transition.None;
+        dim.gameObject.AddComponent<ChainDropTarget>().Setup(turnController, -1);
+
+        pathRoot = UIFactory.CreateRect("Path", transform);
+        UIFactory.Place(pathRoot, UIFactory.Center, Vector2.zero, Vector2.zero);
+
+        dotsRoot = UIFactory.CreateRect("Dots", pathRoot);   // first child = drawn first (under the cards)
+        UIFactory.Place(dotsRoot, UIFactory.Center, Vector2.zero, Vector2.zero);
+        dotTemplate = UIFactory.CreateImage("DotTemplate", dotsRoot, skin.dotDim, skin.stoneLight);
+        dotTemplate.rectTransform.sizeDelta = UIFactory.ArtSize(skin, skin.dotDim, new Vector2(2, 2));
+        dotTemplate.gameObject.SetActive(false);
+
+        reticle = UIFactory.CreateImage("Reticle", pathRoot, skin.reticle, skin.reticle != null ? Color.white : Color.clear);
+        reticle.rectTransform.sizeDelta = UIFactory.ArtSize(skin, skin.reticle, new Vector2(16, 16));
+        reticle.gameObject.AddComponent<BlinkGraphic>();
+
+        Vector2 miniCard = new Vector2(CardView.FacePixels.x, CardView.FacePixels.y) * s * 0.75f;   // 3 units per art px
+        slots = new RectTransform[SlotCount];
+        slotCards = new CardView[SlotCount];
+        placeholders = new Image[SlotCount];
+        placeholderTexts = new TMP_Text[SlotCount];
+        for (int i = 0; i < SlotCount; i++)
+        {
+            slots[i] = UIFactory.CreateRect($"Slot{i + 1}", pathRoot);
+            slots[i].sizeDelta = miniCard;
+            slots[i].gameObject.AddComponent<ChainDropTarget>().Setup(turnController, i);
+
+            // Raycast target: an empty slot catches the dropped card.
+            placeholders[i] = UIFactory.CreateImage("Placeholder", slots[i], skin.slotEmpty, skin.slotEmpty != null ? Color.white : skin.stoneDark, true);
+            UIFactory.Place(placeholders[i].rectTransform, UIFactory.Center, Vector2.zero, miniCard);
+            placeholders[i].gameObject.AddComponent<PixelBob>();
+            placeholderTexts[i] = UIFactory.CreateText("Text", placeholders[i].transform, skin, "+", skin.fontLarge, skin.torchLight);
+            UIFactory.Stretch(placeholderTexts[i].rectTransform);
+
+            GameObject cardObject = new GameObject("Card", typeof(RectTransform));
+            cardObject.layer = LayerMask.NameToLayer("UI");
+            cardObject.transform.SetParent(slots[i], false);
+            UIFactory.RegisterUndo(cardObject);
+            slotCards[i] = cardObject.AddComponent<CardView>();
+            slotCards[i].BuildDefaultLayout(skin);
+            slotCards[i].Rect.localScale = Vector3.one * 0.75f;
+            cardObject.SetActive(false);
+
+            TextMeshProUGUI number = UIFactory.CreateText("Number", slots[i], skin, (i + 1).ToString(), skin.fontSmall, skin.torchLight);
+            UIFactory.Place(number.rectTransform, UIFactory.TopLeft, new Vector2(-18f, 18f), new Vector2(30f, 30f));
+        }
+
+        // Link buttons after the slots: drawn over the cards.
+        linkButtons = new Button[SlotCount - 1];
+        linkPresses = new LongPressTrigger[SlotCount - 1];
+        linkCosts = new TMP_Text[SlotCount - 1];
+        for (int i = 0; i < SlotCount - 1; i++)
+        {
+            linkButtons[i] = UIFactory.CreateButton($"Link{i + 1}", pathRoot, skin, skin.iconLink, null, null, 0f, skin.text, out _);
+            ((RectTransform)linkButtons[i].transform).sizeDelta = UIFactory.ArtSize(skin, skin.iconLink, new Vector2(12, 12)) * 1.25f;
+            linkPresses[i] = linkButtons[i].gameObject.AddComponent<LongPressTrigger>();
+            linkCosts[i] = UIFactory.CreateText("Cost", linkButtons[i].transform, skin, "4", skin.fontSmall, skin.momentumLight);
+            UIFactory.Place(linkCosts[i].rectTransform, UIFactory.Bottom, new Vector2(0f, -34f), new Vector2(120f, 30f));
+            linkButtons[i].gameObject.SetActive(false);
+        }
+
+        // Action bar (bottom of the arena): collapse · summary · EXECUTE
+        RectTransform bar = UIFactory.CreateRect("ActionBar", transform);
+        UIFactory.Place(bar, UIFactory.Bottom, new Vector2(0f, 16f), new Vector2(1200f, 92f));
+
+        collapseButton = UIFactory.CreateButton("Collapse", bar, skin, skin.btnStone, skin.btnStonePressed, null, 0f, skin.text, out _);
+        UIFactory.Place((RectTransform)collapseButton.transform, UIFactory.Left, Vector2.zero, new Vector2(92f, 88f));
+        Image chevron = UIFactory.CreateImage("Icon", collapseButton.transform, skin.iconChevronDown);
+        UIFactory.Place(chevron.rectTransform, UIFactory.Center, Vector2.zero, UIFactory.ArtSize(skin, skin.iconChevronDown, new Vector2(12, 12)));
+
+        // Summary: 3 columns sized for the Galmuri7 text at 32 (4 units per font px): "3 ACTIONS" 164, "-130 HP" 124, "37 > 37" 120.
+        Image summary = UIFactory.CreateImage("Summary", bar, skin.panelDark, skin.panelDark != null ? Color.white : new Color(0f, 0f, 0f, 0.7f));
+        UIFactory.Place(summary.rectTransform, UIFactory.Left, new Vector2(112f, 0f), new Vector2(780f, 88f));
+        summaryCardsText = CreateSummaryColumn(summary.transform, skin.iconSword, 24f, 230f, skin.text);
+        summaryDamageText = CreateSummaryColumn(summary.transform, skin.iconSkullRed, 300f, 220f, skin.dangerLight);
+        summaryMomentumText = CreateSummaryColumn(summary.transform, skin.iconStar, 540f, 226f, skin.momentumLight);
+
+        executeButton = UIFactory.CreateButton("Execute", bar, skin, skin.btnTorch, skin.btnTorchPressed, null, 0f, skin.text, out _);
+        UIFactory.Place((RectTransform)executeButton.transform, UIFactory.Right, Vector2.zero, new Vector2(290f, 88f));
+        Image sword = UIFactory.CreateImage("Sword", executeButton.transform, skin.iconSwordGold);
+        UIFactory.Place(sword.rectTransform, UIFactory.Left, new Vector2(24f, 0f), UIFactory.ArtSize(skin, skin.iconSwordGold, new Vector2(12, 12)));
+        TextMeshProUGUI executeLabel = UIFactory.CreateText("Label", executeButton.transform, skin, "EXECUTE", skin.fontMedium, skin.torchLight);
+        UIFactory.Place(executeLabel.rectTransform, UIFactory.Right, new Vector2(-20f, 0f), new Vector2(200f, 60f));
+    }
+
+    // Icon (36 units) + text, both centred on the bar's middle line. The text never spills into the next column.
+    private TMP_Text CreateSummaryColumn(Transform parent, Sprite icon, float x, float width, Color color)
+    {
+        Image image = UIFactory.CreateImage("Icon", parent, icon);
+        UIFactory.Place(image.rectTransform, UIFactory.Left, new Vector2(x, 0f), UIFactory.ArtSize(skin, icon, new Vector2(12, 12)) * 0.75f);
+        TextMeshProUGUI text = UIFactory.CreateText("Text", parent, skin, "", skin.fontMedium, color, TextAlignmentOptions.Left);
+        UIFactory.Place(text.rectTransform, UIFactory.Left, new Vector2(x + 46f, 0f), new Vector2(width - 46f, 60f));
+        text.textWrappingMode = TextWrappingModes.NoWrap;
+        text.overflowMode = TextOverflowModes.Ellipsis;
+        return text;
+    }
+}

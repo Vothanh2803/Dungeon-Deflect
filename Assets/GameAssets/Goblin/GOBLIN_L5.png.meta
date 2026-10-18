@@ -71,13 +71,13 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrude: 1
-  spriteMeshType: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
@@ -336,11 +336,33 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: GOBLIN_L5_9
+      rect:
+        serializedVersion: 2
+        x: 864
+        y: 0
+        width: 96
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 49d5f437f3e20ba448f54794efef4ee3
+      internalID: -565458367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 047ee8b248ae4664c9237014acf12916
     internalID: 0
     vertices: []
     indices: 
@@ -359,6 +381,7 @@ TextureImporter:
       GOBLIN_L5_6: -3949616357235814162
       GOBLIN_L5_7: -7905987769601079766
       GOBLIN_L5_8: 6268700342438989302
+      GOBLIN_L5_9: -565458367
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

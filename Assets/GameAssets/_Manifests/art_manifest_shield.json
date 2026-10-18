@@ -1,0 +1,55 @@
+{
+ "textures": [
+  {
+   "path": "Assets/GameAssets/UI/hpbar_frame_guard.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/hpbar_frame_guard_flash.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/hpbar_guard_ring.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_enemy_shield.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/fx_shield_break.png",
+   "ppu": 25,
+   "cellW": 20,
+   "cellH": 24,
+   "frames": 7,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  }
+ ],
+ "clips": []
+}

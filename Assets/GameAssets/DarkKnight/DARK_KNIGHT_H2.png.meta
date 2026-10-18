@@ -134,13 +134,13 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrude: 1
-  spriteMeshType: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
   alignment: 9
   spritePivot: {x: 0.5, y: 0.0625}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
@@ -861,11 +861,77 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_H2_30
+      rect:
+        serializedVersion: 2
+        x: 4800
+        y: 0
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 0d9d6d2b293ba7a4b8f4c80eed63cd62
+      internalID: -1598988797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_H2_31
+      rect:
+        serializedVersion: 2
+        x: 4960
+        y: 0
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c370eee099d38c14c995685c6f9dad28
+      internalID: -36745633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_H2_32
+      rect:
+        serializedVersion: 2
+        x: 5120
+        y: 0
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c4c7e19fbf723d3438f55190faeb189c
+      internalID: -1367634121
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: a81eeb79faf682048a7f5d7d1cae87e1
     internalID: 0
     vertices: []
     indices: 
@@ -877,14 +943,6 @@ TextureImporter:
     nameFileIdTable:
       DARK_KNIGHT_H2_0: -6800042622131723616
       DARK_KNIGHT_H2_1: -8045869832836678904
-      DARK_KNIGHT_H2_2: -1898735212977091759
-      DARK_KNIGHT_H2_3: -194742983584109760
-      DARK_KNIGHT_H2_4: -7566044876978722648
-      DARK_KNIGHT_H2_5: 750589925924149429
-      DARK_KNIGHT_H2_6: 5332557362649957572
-      DARK_KNIGHT_H2_7: 6452403768088032444
-      DARK_KNIGHT_H2_8: 2444902108836157364
-      DARK_KNIGHT_H2_9: 3448252476925987409
       DARK_KNIGHT_H2_10: -2327648892409491677
       DARK_KNIGHT_H2_11: -9011365125426551495
       DARK_KNIGHT_H2_12: -238137422574245743
@@ -895,6 +953,7 @@ TextureImporter:
       DARK_KNIGHT_H2_17: 1448116643974932275
       DARK_KNIGHT_H2_18: 904810251566463341
       DARK_KNIGHT_H2_19: 1243564451150296769
+      DARK_KNIGHT_H2_2: -1898735212977091759
       DARK_KNIGHT_H2_20: 3925510542641987971
       DARK_KNIGHT_H2_21: 4618767569887431906
       DARK_KNIGHT_H2_22: -6193758429128942453
@@ -905,6 +964,16 @@ TextureImporter:
       DARK_KNIGHT_H2_27: -7814782251311992774
       DARK_KNIGHT_H2_28: 5770394287062260452
       DARK_KNIGHT_H2_29: -5914684608946006798
+      DARK_KNIGHT_H2_3: -194742983584109760
+      DARK_KNIGHT_H2_30: -1598988797
+      DARK_KNIGHT_H2_31: -36745633
+      DARK_KNIGHT_H2_32: -1367634121
+      DARK_KNIGHT_H2_4: -7566044876978722648
+      DARK_KNIGHT_H2_5: 750589925924149429
+      DARK_KNIGHT_H2_6: 5332557362649957572
+      DARK_KNIGHT_H2_7: 6452403768088032444
+      DARK_KNIGHT_H2_8: 2444902108836157364
+      DARK_KNIGHT_H2_9: 3448252476925987409
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

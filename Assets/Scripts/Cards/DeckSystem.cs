@@ -1,0 +1,134 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+// Draw pile / hand / discard pile.
+//  - Built from CardDatabaseSO.StarterDeck at the start of the fight, then shuffled.
+//  - Draw: when the draw pile is empty the discard pile is shuffled into a new draw pile.
+//  - The hand holds at most CardDatabaseSO.MaxHandSize cards (8): draws stop there, the rest stays in the draw pile.
+//  - Cards placed in the Chain leave the hand (TakeFromHand) and come back if taken out (ReturnToHand).
+//  - After the chain runs, its cards go to the discard pile (Discard). Cards still in the hand stay for the next turn.
+//  - The player can also throw a hand card away (DiscardFromHand: dragged onto the discard pile).
+public class DeckSystem : MonoBehaviour
+{
+    [SerializeField] private CardDatabaseSO database;
+
+    private readonly List<CardInstance> drawPile = new List<CardInstance>();
+    private readonly List<CardInstance> hand = new List<CardInstance>();
+    private readonly List<CardInstance> discardPile = new List<CardInstance>();
+
+    public CardDatabaseSO Database => database;
+    public IReadOnlyList<CardInstance> Hand => hand;
+    public int DrawPileCount => drawPile.Count;
+    public int DiscardPileCount => discardPile.Count;
+    public bool CanDraw => drawPile.Count + discardPile.Count > 0;
+    public int MaxHandSize => database != null ? database.MaxHandSize : int.MaxValue;
+    public bool IsHandFull => hand.Count >= MaxHandSize;
+    public bool HandContains(CardInstance card) => hand.Contains(card);
+
+    public event Action HandChanged;
+    public event Action PilesChanged;
+    public event Action DeckReshuffled;
+    public event Action<int> DrawBlocked;   // a draw stopped because the hand is full: how many cards were not drawn
+
+    private void Awake()
+    {
+        if (database == null)
+        {
+            Debug.LogError("DeckSystem has no CardDatabaseSO", this);
+            return;
+        }
+        BuildStarterDeck();
+    }
+
+    private void BuildStarterDeck()
+    {
+        drawPile.Clear();
+        hand.Clear();
+        discardPile.Clear();
+
+        foreach (CardDatabaseSO.DeckEntry entry in database.StarterDeck)
+        {
+            if (entry == null || entry.card == null) continue;
+            for (int i = 0; i < entry.count; i++) drawPile.Add(new CardInstance(entry.card));
+        }
+        Shuffle(drawPile);
+    }
+
+    // Returns how many cards were actually drawn (less than asked when the hand is full or both piles run out).
+    public int Draw(int count)
+    {
+        int drawn = 0;
+        for (int i = 0; i < count; i++)
+        {
+            if (IsHandFull) break;
+            if (drawPile.Count == 0 && !ReshuffleDiscardIntoDrawPile()) break;
+
+            CardInstance card = drawPile[drawPile.Count - 1];
+            drawPile.RemoveAt(drawPile.Count - 1);
+            hand.Add(card);
+            drawn++;
+        }
+
+        if (drawn > 0)
+        {
+            HandChanged?.Invoke();
+            PilesChanged?.Invoke();
+        }
+        if (drawn < count && IsHandFull) DrawBlocked?.Invoke(count - drawn);
+        return drawn;
+    }
+
+    public bool TakeFromHand(CardInstance card)
+    {
+        if (!hand.Remove(card)) return false;
+        HandChanged?.Invoke();
+        return true;
+    }
+
+    public void ReturnToHand(CardInstance card)
+    {
+        if (card == null || hand.Contains(card)) return;
+        hand.Add(card);
+        HandChanged?.Invoke();
+    }
+
+    // A hand card thrown away by the player.
+    public bool DiscardFromHand(CardInstance card)
+    {
+        if (card == null || !hand.Remove(card)) return false;
+        discardPile.Add(card);
+        HandChanged?.Invoke();
+        PilesChanged?.Invoke();
+        return true;
+    }
+
+    // A card that left the hand (played from the Chain) goes to the discard pile.
+    public void Discard(CardInstance card)
+    {
+        if (card == null) return;
+        hand.Remove(card);
+        discardPile.Add(card);
+        PilesChanged?.Invoke();
+    }
+
+    private bool ReshuffleDiscardIntoDrawPile()
+    {
+        if (discardPile.Count == 0) return false;
+
+        drawPile.AddRange(discardPile);
+        discardPile.Clear();
+        Shuffle(drawPile);
+        DeckReshuffled?.Invoke();
+        return true;
+    }
+
+    private static void Shuffle(List<CardInstance> cards)
+    {
+        for (int i = cards.Count - 1; i > 0; i--)
+        {
+            int j = UnityEngine.Random.Range(0, i + 1);
+            (cards[i], cards[j]) = (cards[j], cards[i]);
+        }
+    }
+}

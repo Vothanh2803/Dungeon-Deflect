@@ -1,3 +1,5 @@
+using System;
+using System.Collections;
 using UnityEngine;
 
 [RequireComponent(typeof(EnemyTurnManager))]
@@ -6,8 +8,13 @@ public class GameStateManager : MonoBehaviour
     public static GameStateManager Instance { get; private set; }
     [SerializeField] private EnemyTurnManager enemyTurnManager;
     [SerializeField] private PlayerController playerController;
+    [Tooltip("Optional. Found in the scene when empty. With a stage, killing an enemy brings the next one (Win after the last).")]
+    [SerializeField] private StageManager stageManager;
     private GameState currentState;
     public GameState CurrentState => currentState;
+
+    // Raised AFTER the new state is entered (Player turn: cards get drawn, Enemy turn: combo starts...).
+    public event Action<GameState> StateChanged;
 
     void Awake()
     {
@@ -24,6 +31,7 @@ public class GameStateManager : MonoBehaviour
         
         if (playerController == null) playerController = FindAnyObjectByType<PlayerController>();
         if (playerController == null) Debug.LogError("GameStateManager can't find PlayerController", this);
+        if (stageManager == null) stageManager = FindAnyObjectByType<StageManager>();
     }
 
      void OnDestroy()
@@ -34,7 +42,7 @@ public class GameStateManager : MonoBehaviour
     void OnEnable()
     {
         enemyTurnManager.EnemyTurnFinished += EndEnemyTurn;    
-        enemyTurnManager.EnemyDied += SetWin;
+        enemyTurnManager.EnemyDied += HandleEnemyDied;
 
         if (playerController != null)
         {
@@ -45,7 +53,7 @@ public class GameStateManager : MonoBehaviour
     void OnDisable()
     {
         enemyTurnManager.EnemyTurnFinished -= EndEnemyTurn;
-        enemyTurnManager.EnemyDied -= SetWin;
+        enemyTurnManager.EnemyDied -= HandleEnemyDied;
 
         if (playerController != null)
         {
@@ -53,8 +61,10 @@ public class GameStateManager : MonoBehaviour
         }
     }
 
-    void Start()
+    // Waits one frame so every listener has subscribed in its own Start() before the first StateChanged.
+    IEnumerator Start()
     {
+        yield return null;
         ChangeState(GameState.Player);
     }
 
@@ -75,6 +85,25 @@ public class GameStateManager : MonoBehaviour
             return;
         }
 
+        ChangeState(GameState.Player);
+    }
+
+    // The enemy died: the stage's next fight (Intermission until it walks in), or Win after the last one.
+    private void HandleEnemyDied()
+    {
+        if (currentState == GameState.Win || currentState == GameState.Lose) return;
+        if (stageManager != null && stageManager.TryStartNextEncounter())
+        {
+            ChangeState(GameState.Intermission);
+            return;
+        }
+        SetWin();
+    }
+
+    // StageManager: the next enemy is in place -> a new Player turn (hand, deck, Momentum, HP are kept).
+    public void StartNextEncounter()
+    {
+        if (currentState != GameState.Intermission) return;
         ChangeState(GameState.Player);
     }
 
@@ -111,10 +140,15 @@ public class GameStateManager : MonoBehaviour
             case GameState.Lose:
                 EnterLoseState();
                 break;
+            case GameState.Intermission:
+                enemyTurnManager.StopEnemyTurn();
+                break;
             default:
                 break;
         }
-        
+
+        // Skip if an Enter... call already moved on to another state (e.g. an enemy with no combo ends its turn at once).
+        if (currentState == newState) StateChanged?.Invoke(newState);
     }
 
     private void EnterPlayerTurn()

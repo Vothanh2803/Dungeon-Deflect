@@ -68,13 +68,13 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrude: 1
-  spriteMeshType: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
@@ -311,11 +311,33 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: GOBLIN_L3_8
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 96
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4a77e2ce3c1de284cbcd5752e643adc5
+      internalID: 1297392709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 54a008757b8c8594c8feadd5b2ee5835
     internalID: 0
     vertices: []
     indices: 
@@ -333,6 +355,7 @@ TextureImporter:
       GOBLIN_L3_5: 9048937197411889814
       GOBLIN_L3_6: 1696836486791909825
       GOBLIN_L3_7: 6364724362520745485
+      GOBLIN_L3_8: 1297392709
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

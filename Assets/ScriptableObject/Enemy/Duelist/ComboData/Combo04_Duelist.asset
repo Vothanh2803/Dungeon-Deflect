@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e640c16b2b98a974ab8ad4e6b47e896e, type: 3}
+  m_Name: Combo04_Duelist
+  m_EditorClassIdentifier: Assembly-CSharp::ComboDataSO
+  comboSteps:
+  - attackData: {fileID: 11400000, guid: bbe1d41e1f4fa07478cafb4ba9731127, type: 2}
+    recoveryAfterAttack: 0.2
+    canCounter: 0
+  - attackData: {fileID: 11400000, guid: b24ccc9fc5a60744f969caa4a6b22f65, type: 2}
+    recoveryAfterAttack: 0.2
+    canCounter: 0
+  - attackData: {fileID: 11400000, guid: 9e66f4cf581b1ce46927b9eca6893778, type: 2}
+    recoveryAfterAttack: 0.2
+    canCounter: 1

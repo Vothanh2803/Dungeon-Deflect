@@ -27,7 +27,10 @@ public class PlayerAnimationController : MonoBehaviour
 
     // Higher number = higher priority. A lower-priority animation can't interrupt a higher one.
     // Recovery (ChargeReleaseEnd) is low on purpose: a new deflect or a hit may cut it.
-    private enum Priority { Idle = 0, Recovery = 1, DeflectTap = 2, Charge = 3, ChargedRelease = 4, Hurt = 5, ParrySuccess = 6, CounterAttack = 7, Death = 8 }
+    // CardAction = card animations of the Player turn (CardAttack1, Compile12, DefenseCard_1, BuffCard_Heal...) + Move.
+    private enum Priority { Idle = 0, Recovery = 1, DeflectTap = 2, Charge = 3, ChargedRelease = 4, Hurt = 5, ParrySuccess = 6, CardAction = 7, CounterAttack = 8, Death = 9 }
+
+    private const string MoveState = "Move";
 
     [SerializeField] private Animator animator;
     [SerializeField] private PlayerController playerController;
@@ -39,6 +42,12 @@ public class PlayerAnimationController : MonoBehaviour
     public event Action CounterWindowOpened;
     // Raised from an Animation Event on the CounterAttack HIT frame (F5). Damage/VFX can listen here.
     public event Action CounterHitFrame;
+    // Card animations: AnimEvent_Hit on every hit frame of an attack, AnimEvent_Effect when a Defense / Buff effect appears.
+    public event Action ActionHitFrame;
+    public event Action ActionEffectFrame;
+
+    // True while a card animation (PlayAction) is playing. Becomes false when it finishes and Idle plays.
+    public bool IsPlayingAction => currentPriority == Priority.CardAction && currentState != MoveState;
 
     public bool IsWaitingForCounter => isCounterPending && counterHoldStart >= 0f;
 
@@ -172,6 +181,31 @@ public class PlayerAnimationController : MonoBehaviour
 
     // Animation Event: add it on the CounterAttack clip at the HIT frame (F5 = 0.4167s at 12 FPS).
     public void AnimEvent_CounterHit() => CounterHitFrame?.Invoke();
+
+    // ---------- Card animations (Player turn, ChainExecutor) ----------
+
+    // Plays a card animation from its first frame. Returns false if the Animator has no such state.
+    public bool PlayAction(string state)
+    {
+        if (isDead || string.IsNullOrEmpty(state) || !animator.HasState(0, Animator.StringToHash(state))) return false;
+        ForcePlay(state, Priority.CardAction);
+        return true;
+    }
+
+    // Loops the "Move" state while CombatStage slides the player (falls back to Idle if there is no Move state).
+    public void PlayMove(bool isMoving)
+    {
+        if (isDead) return;
+        if (isMoving)
+        {
+            if (animator.HasState(0, Animator.StringToHash(MoveState))) ForcePlay(MoveState, Priority.CardAction);
+        }
+        else if (currentState == MoveState) ForcePlay(IdleState, Priority.Idle);
+    }
+
+    // Animation Events on the card clips.
+    public void AnimEvent_Hit() => ActionHitFrame?.Invoke();
+    public void AnimEvent_Effect() => ActionEffectFrame?.Invoke();
 
     // ---------- Event handlers ----------
 

@@ -1,0 +1,85 @@
+{
+ "textures": [
+  {
+   "path": "Assets/GameAssets/UI/posture_frame.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/posture_frame_full.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/posture_fill.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/posture_fill_pulse.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/posture_fill_hot.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/posture_fill_lost.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/posture_back.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/fx_posture_break.png",
+   "ppu": 25,
+   "cellW": 120,
+   "cellH": 36,
+   "frames": 6,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  }
+ ],
+ "clips": []
+}

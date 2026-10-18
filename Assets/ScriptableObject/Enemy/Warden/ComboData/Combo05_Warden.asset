@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e640c16b2b98a974ab8ad4e6b47e896e, type: 3}
+  m_Name: Combo05_Warden
+  m_EditorClassIdentifier: Assembly-CSharp::ComboDataSO
+  comboSteps:
+  - attackData: {fileID: 11400000, guid: 1f8ae3f0a23715b4f8bac403e1541ff4, type: 2}
+    recoveryAfterAttack: 0.2
+    canCounter: 0
+  - attackData: {fileID: 11400000, guid: 6c814393849baa146909c19f31c67c16, type: 2}
+    recoveryAfterAttack: 0.2
+    canCounter: 0
+  - attackData: {fileID: 11400000, guid: b4edb934d915706429f09388798e7bb4, type: 2}
+    recoveryAfterAttack: 0.2
+    canCounter: 1

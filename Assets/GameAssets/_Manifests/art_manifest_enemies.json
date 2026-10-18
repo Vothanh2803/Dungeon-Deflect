@@ -1,0 +1,3120 @@
+{
+    "textures": [
+        {
+            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_IDLE.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 84,
+            "frames": 8,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_HURT.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 84,
+            "frames": 5,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_STAGGER.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 84,
+            "frames": 2,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_STAGGER_LOOP.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 84,
+            "frames": 6,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_RECOVER.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 84,
+            "frames": 7,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_DEATH.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 84,
+            "frames": 12,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_L1.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 84,
+            "frames": 13,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_L2.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 84,
+            "frames": 13,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_L3.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 84,
+            "frames": 18,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_L4.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 84,
+            "frames": 17,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_H1.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 84,
+            "frames": 36,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Duelist/DUELIST_IDLE.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 84,
+            "frames": 8,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Duelist/DUELIST_HURT.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 84,
+            "frames": 5,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Duelist/DUELIST_STAGGER.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 84,
+            "frames": 2,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Duelist/DUELIST_STAGGER_LOOP.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 84,
+            "frames": 6,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Duelist/DUELIST_RECOVER.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 84,
+            "frames": 6,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Duelist/DUELIST_DEATH.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 84,
+            "frames": 12,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Duelist/DUELIST_L1.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 84,
+            "frames": 10,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Duelist/DUELIST_L2.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 84,
+            "frames": 13,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Duelist/DUELIST_L3.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 84,
+            "frames": 11,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Duelist/DUELIST_L4.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 84,
+            "frames": 16,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Duelist/DUELIST_H1.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 84,
+            "frames": 28,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Duelist/DUELIST_H2.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 84,
+            "frames": 22,
+            "pivotX": 0.5,
+            "pivotY": 0.261904776096344,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Duelist/DUELIST_FX_GROUNDBLADE.png",
+            "ppu": 100.0,
+            "cellW": 64,
+            "cellH": 120,
+            "frames": 17,
+            "pivotX": 0.5,
+            "pivotY": 0.5,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Warden/WARDEN_IDLE.png",
+            "ppu": 100.0,
+            "cellW": 144,
+            "cellH": 120,
+            "frames": 8,
+            "pivotX": 0.541700005531311,
+            "pivotY": 0.06669999659061432,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Warden/WARDEN_HURT.png",
+            "ppu": 100.0,
+            "cellW": 144,
+            "cellH": 120,
+            "frames": 5,
+            "pivotX": 0.541700005531311,
+            "pivotY": 0.06669999659061432,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Warden/WARDEN_STAGGER.png",
+            "ppu": 100.0,
+            "cellW": 144,
+            "cellH": 120,
+            "frames": 2,
+            "pivotX": 0.541700005531311,
+            "pivotY": 0.06669999659061432,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Warden/WARDEN_STAGGER_LOOP.png",
+            "ppu": 100.0,
+            "cellW": 144,
+            "cellH": 120,
+            "frames": 6,
+            "pivotX": 0.541700005531311,
+            "pivotY": 0.06669999659061432,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Warden/WARDEN_RECOVER.png",
+            "ppu": 100.0,
+            "cellW": 144,
+            "cellH": 120,
+            "frames": 6,
+            "pivotX": 0.541700005531311,
+            "pivotY": 0.06669999659061432,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Warden/WARDEN_DEATH.png",
+            "ppu": 100.0,
+            "cellW": 144,
+            "cellH": 120,
+            "frames": 12,
+            "pivotX": 0.541700005531311,
+            "pivotY": 0.06669999659061432,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Warden/WARDEN_L1.png",
+            "ppu": 100.0,
+            "cellW": 144,
+            "cellH": 120,
+            "frames": 13,
+            "pivotX": 0.541700005531311,
+            "pivotY": 0.06669999659061432,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Warden/WARDEN_L2.png",
+            "ppu": 100.0,
+            "cellW": 144,
+            "cellH": 120,
+            "frames": 13,
+            "pivotX": 0.541700005531311,
+            "pivotY": 0.06669999659061432,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Warden/WARDEN_L3.png",
+            "ppu": 100.0,
+            "cellW": 144,
+            "cellH": 120,
+            "frames": 15,
+            "pivotX": 0.541700005531311,
+            "pivotY": 0.06669999659061432,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Warden/WARDEN_L4.png",
+            "ppu": 100.0,
+            "cellW": 144,
+            "cellH": 120,
+            "frames": 18,
+            "pivotX": 0.541700005531311,
+            "pivotY": 0.06669999659061432,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Warden/WARDEN_L5.png",
+            "ppu": 100.0,
+            "cellW": 144,
+            "cellH": 120,
+            "frames": 18,
+            "pivotX": 0.541700005531311,
+            "pivotY": 0.06669999659061432,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Warden/WARDEN_L6.png",
+            "ppu": 100.0,
+            "cellW": 144,
+            "cellH": 120,
+            "frames": 15,
+            "pivotX": 0.541700005531311,
+            "pivotY": 0.06669999659061432,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Warden/WARDEN_H1.png",
+            "ppu": 100.0,
+            "cellW": 144,
+            "cellH": 120,
+            "frames": 28,
+            "pivotX": 0.541700005531311,
+            "pivotY": 0.06669999659061432,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Warden/WARDEN_H2.png",
+            "ppu": 100.0,
+            "cellW": 144,
+            "cellH": 120,
+            "frames": 29,
+            "pivotX": 0.541700005531311,
+            "pivotY": 0.06669999659061432,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Warden/WARDEN_H3.png",
+            "ppu": 100.0,
+            "cellW": 144,
+            "cellH": 120,
+            "frames": 28,
+            "pivotX": 0.541700005531311,
+            "pivotY": 0.06669999659061432,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Warden/WARDEN_BLOCK.png",
+            "ppu": 100.0,
+            "cellW": 144,
+            "cellH": 120,
+            "frames": 5,
+            "pivotX": 0.541700005531311,
+            "pivotY": 0.06669999659061432,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Warden/WARDEN_RAISE_SHIELD.png",
+            "ppu": 100.0,
+            "cellW": 144,
+            "cellH": 120,
+            "frames": 9,
+            "pivotX": 0.541700005531311,
+            "pivotY": 0.06669999659061432,
+            "border": []
+        }
+    ],
+    "clips": [
+        {
+            "clip": "Idle_BoneKnight",
+            "folder": "Assets/Animations/Enemy/BoneKnight",
+            "controller": "Assets/Animations/Enemy/BoneKnight/BoneKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_IDLE.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                }
+            ],
+            "fps": 12.0,
+            "loop": true,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Hurt_BoneKnight",
+            "folder": "Assets/Animations/Enemy/BoneKnight",
+            "controller": "Assets/Animations/Enemy/BoneKnight/BoneKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_HURT.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Stagger_BoneKnight",
+            "folder": "Assets/Animations/Enemy/BoneKnight",
+            "controller": "Assets/Animations/Enemy/BoneKnight/BoneKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_STAGGER.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "StaggerLoop_BoneKnight",
+            "folder": "Assets/Animations/Enemy/BoneKnight",
+            "controller": "Assets/Animations/Enemy/BoneKnight/BoneKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_STAGGER_LOOP.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                }
+            ],
+            "fps": 12.0,
+            "loop": true,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Recover_BoneKnight",
+            "folder": "Assets/Animations/Enemy/BoneKnight",
+            "controller": "Assets/Animations/Enemy/BoneKnight/BoneKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_RECOVER.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Death_BoneKnight",
+            "folder": "Assets/Animations/Enemy/BoneKnight",
+            "controller": "Assets/Animations/Enemy/BoneKnight/BoneKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_DEATH.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "L1_BoneKnight",
+            "folder": "Assets/Animations/Enemy/BoneKnight",
+            "controller": "Assets/Animations/Enemy/BoneKnight/BoneKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_L1.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "L2_BoneKnight",
+            "folder": "Assets/Animations/Enemy/BoneKnight",
+            "controller": "Assets/Animations/Enemy/BoneKnight/BoneKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_L2.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "L3_BoneKnight",
+            "folder": "Assets/Animations/Enemy/BoneKnight",
+            "controller": "Assets/Animations/Enemy/BoneKnight/BoneKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_L3.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "L4_BoneKnight",
+            "folder": "Assets/Animations/Enemy/BoneKnight",
+            "controller": "Assets/Animations/Enemy/BoneKnight/BoneKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_L4.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "H1_BoneKnight",
+            "folder": "Assets/Animations/Enemy/BoneKnight",
+            "controller": "Assets/Animations/Enemy/BoneKnight/BoneKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_H1.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Idle_Duelist",
+            "folder": "Assets/Animations/Enemy/Duelist",
+            "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
+            "sheets": [
+                "Assets/GameAssets/Duelist/DUELIST_IDLE.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                }
+            ],
+            "fps": 12.0,
+            "loop": true,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Hurt_Duelist",
+            "folder": "Assets/Animations/Enemy/Duelist",
+            "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
+            "sheets": [
+                "Assets/GameAssets/Duelist/DUELIST_HURT.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Stagger_Duelist",
+            "folder": "Assets/Animations/Enemy/Duelist",
+            "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
+            "sheets": [
+                "Assets/GameAssets/Duelist/DUELIST_STAGGER.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "StaggerLoop_Duelist",
+            "folder": "Assets/Animations/Enemy/Duelist",
+            "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
+            "sheets": [
+                "Assets/GameAssets/Duelist/DUELIST_STAGGER_LOOP.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                }
+            ],
+            "fps": 12.0,
+            "loop": true,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Recover_Duelist",
+            "folder": "Assets/Animations/Enemy/Duelist",
+            "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
+            "sheets": [
+                "Assets/GameAssets/Duelist/DUELIST_RECOVER.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Death_Duelist",
+            "folder": "Assets/Animations/Enemy/Duelist",
+            "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
+            "sheets": [
+                "Assets/GameAssets/Duelist/DUELIST_DEATH.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "L1_Duelist",
+            "folder": "Assets/Animations/Enemy/Duelist",
+            "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
+            "sheets": [
+                "Assets/GameAssets/Duelist/DUELIST_L1.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "L2_Duelist",
+            "folder": "Assets/Animations/Enemy/Duelist",
+            "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
+            "sheets": [
+                "Assets/GameAssets/Duelist/DUELIST_L2.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "L3_Duelist",
+            "folder": "Assets/Animations/Enemy/Duelist",
+            "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
+            "sheets": [
+                "Assets/GameAssets/Duelist/DUELIST_L3.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "L4_Duelist",
+            "folder": "Assets/Animations/Enemy/Duelist",
+            "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
+            "sheets": [
+                "Assets/GameAssets/Duelist/DUELIST_L4.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "H1_Duelist",
+            "folder": "Assets/Animations/Enemy/Duelist",
+            "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
+            "sheets": [
+                "Assets/GameAssets/Duelist/DUELIST_H1.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "H2_Duelist",
+            "folder": "Assets/Animations/Enemy/Duelist",
+            "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
+            "sheets": [
+                "Assets/GameAssets/Duelist/DUELIST_H2.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Idle_Warden",
+            "folder": "Assets/Animations/Enemy/Warden",
+            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
+            "sheets": [
+                "Assets/GameAssets/Warden/WARDEN_IDLE.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                }
+            ],
+            "fps": 12.0,
+            "loop": true,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Hurt_Warden",
+            "folder": "Assets/Animations/Enemy/Warden",
+            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
+            "sheets": [
+                "Assets/GameAssets/Warden/WARDEN_HURT.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Stagger_Warden",
+            "folder": "Assets/Animations/Enemy/Warden",
+            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
+            "sheets": [
+                "Assets/GameAssets/Warden/WARDEN_STAGGER.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "StaggerLoop_Warden",
+            "folder": "Assets/Animations/Enemy/Warden",
+            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
+            "sheets": [
+                "Assets/GameAssets/Warden/WARDEN_STAGGER_LOOP.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                }
+            ],
+            "fps": 12.0,
+            "loop": true,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Recover_Warden",
+            "folder": "Assets/Animations/Enemy/Warden",
+            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
+            "sheets": [
+                "Assets/GameAssets/Warden/WARDEN_RECOVER.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Death_Warden",
+            "folder": "Assets/Animations/Enemy/Warden",
+            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
+            "sheets": [
+                "Assets/GameAssets/Warden/WARDEN_DEATH.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "L1_Warden",
+            "folder": "Assets/Animations/Enemy/Warden",
+            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
+            "sheets": [
+                "Assets/GameAssets/Warden/WARDEN_L1.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "L2_Warden",
+            "folder": "Assets/Animations/Enemy/Warden",
+            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
+            "sheets": [
+                "Assets/GameAssets/Warden/WARDEN_L2.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "L3_Warden",
+            "folder": "Assets/Animations/Enemy/Warden",
+            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
+            "sheets": [
+                "Assets/GameAssets/Warden/WARDEN_L3.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "L4_Warden",
+            "folder": "Assets/Animations/Enemy/Warden",
+            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
+            "sheets": [
+                "Assets/GameAssets/Warden/WARDEN_L4.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "L5_Warden",
+            "folder": "Assets/Animations/Enemy/Warden",
+            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
+            "sheets": [
+                "Assets/GameAssets/Warden/WARDEN_L5.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "L6_Warden",
+            "folder": "Assets/Animations/Enemy/Warden",
+            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
+            "sheets": [
+                "Assets/GameAssets/Warden/WARDEN_L6.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "H1_Warden",
+            "folder": "Assets/Animations/Enemy/Warden",
+            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
+            "sheets": [
+                "Assets/GameAssets/Warden/WARDEN_H1.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "H2_Warden",
+            "folder": "Assets/Animations/Enemy/Warden",
+            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
+            "sheets": [
+                "Assets/GameAssets/Warden/WARDEN_H2.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "H3_Warden",
+            "folder": "Assets/Animations/Enemy/Warden",
+            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
+            "sheets": [
+                "Assets/GameAssets/Warden/WARDEN_H3.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Block_Warden",
+            "folder": "Assets/Animations/Enemy/Warden",
+            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
+            "sheets": [
+                "Assets/GameAssets/Warden/WARDEN_BLOCK.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "RaiseShield_Warden",
+            "folder": "Assets/Animations/Enemy/Warden",
+            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
+            "sheets": [
+                "Assets/GameAssets/Warden/WARDEN_RAISE_SHIELD.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        }
+    ]
+}

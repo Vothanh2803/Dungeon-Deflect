@@ -107,13 +107,13 @@ TextureImporter:
   lightmap: 0
   compressionQuality: 50
   spriteMode: 2
-  spriteExtrude: 1
-  spriteMeshType: 1
+  spriteExtrude: 0
+  spriteMeshType: 0
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
   spriteBorder: {x: 0, y: 0, z: 0, w: 0}
-  spriteGenerateFallbackPhysicsShape: 1
+  spriteGenerateFallbackPhysicsShape: 0
   alphaUsage: 1
   alphaIsTransparency: 1
   spriteTessellationMethod: 0
@@ -636,11 +636,55 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: GOBLIN_H3_21
+      rect:
+        serializedVersion: 2
+        x: 2016
+        y: 0
+        width: 96
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 71958d91a058d174aa3ec294f6d35b4f
+      internalID: -509572428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GOBLIN_H3_22
+      rect:
+        serializedVersion: 2
+        x: 2112
+        y: 0
+        width: 96
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 3bcf58f3c8f48364e83a479526cc7408
+      internalID: 1636034047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: fb36317416a3a2d4ba1f9925540bb1d5
     internalID: 0
     vertices: []
     indices: 
@@ -652,14 +696,6 @@ TextureImporter:
     nameFileIdTable:
       GOBLIN_H3_0: 559580053915549895
       GOBLIN_H3_1: -4268942947277415053
-      GOBLIN_H3_2: -4679879529722622784
-      GOBLIN_H3_3: 8290964259275686313
-      GOBLIN_H3_4: -3194710740487430763
-      GOBLIN_H3_5: -1283171488879699002
-      GOBLIN_H3_6: -1156436815112871594
-      GOBLIN_H3_7: -6043471880672096869
-      GOBLIN_H3_8: 7613850479509577799
-      GOBLIN_H3_9: -2613982179490599925
       GOBLIN_H3_10: -1231404543478758383
       GOBLIN_H3_11: -3870481198967477484
       GOBLIN_H3_12: -4177670282593039530
@@ -670,7 +706,17 @@ TextureImporter:
       GOBLIN_H3_17: 1015904629465314663
       GOBLIN_H3_18: -6143120087911609259
       GOBLIN_H3_19: 5832936413934749422
+      GOBLIN_H3_2: -4679879529722622784
       GOBLIN_H3_20: 213715613606070334
+      GOBLIN_H3_21: -509572428
+      GOBLIN_H3_22: 1636034047
+      GOBLIN_H3_3: 8290964259275686313
+      GOBLIN_H3_4: -3194710740487430763
+      GOBLIN_H3_5: -1283171488879699002
+      GOBLIN_H3_6: -1156436815112871594
+      GOBLIN_H3_7: -6043471880672096869
+      GOBLIN_H3_8: 7613850479509577799
+      GOBLIN_H3_9: -2613982179490599925
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,0 +1,44 @@
+# CLAUDE.md — Project D
+
+Unity 6.6 (6000.6.3f1), URP 2D. Turn-based combat prototype with real-time deflect (Sekiro-style).
+Deadline 10/12. Living design/progress doc: `PROJECT_CONTEXT_FOR_CLAUDE.md` in the Claude Project "Project D" — read it first for current phase, rules of the game, data and architecture.
+
+## Roles
+- Developer writes gameplay code. AI reviews architecture/code, explains bugs, gives hints and specs
+  (class name + requirements + edge cases + test criteria). No full implementation unless explicitly asked.
+- AI owns `Assets/Scripts/Debug/` entirely (may create/edit/delete freely).
+- Teach new concepts with a small generic example (not the developer's code). No separate exercises.
+- When asked for a general technique sample (e.g. singleton), give a complete generic example.
+- Reviews list problems only (bugs, weak spots, edge cases). Explain simply when the developer is tired.
+- Answer in Vietnamese.
+
+## Always check in reviews (developer's recurring mistakes)
+- `GetComponent<T>()` called without assigning the result.
+- Every `+=` in OnEnable has a matching `-=` in OnDisable (not `+=`, not missing).
+- Property getter calling the property itself instead of the field (infinite recursion).
+- Parameters shadowing fields (`this.x = x`) — suggest renaming.
+- Test values left in data/Inspector (e.g. attack damage 0): the developer sets them on purpose while testing. Do NOT mention them in normal reviews. Only remind the developer to fix them right before a commit (when writing the commit message, after checking `git diff` of `.asset` / `.unity`). Do NOT put data restores like this in the commit Summary/Description.
+
+## Unity rules for this project
+- Input System only (1.20.0, project-wide actions). No `Input.GetKey`. No `Button.onClick` for deflect (fires on release).
+- Enter Play Mode Options ON, **Domain Reload OFF**: statics persist between plays → singletons clear `Instance` in OnDestroy; beware static events / runtime ScriptableObject data.
+- Never use `??` / `??=` with `UnityEngine.Object`. In `||` chains put the null check first.
+- Don't rely on Awake/OnEnable order across different objects: use lazy getters (`GetCached`), self-registration, or `Start`.
+- Use `GameStateManager.Instance` at runtime / in Start, not in other classes' Awake/OnEnable.
+- Coroutines: soft stop with a flag, not `StopCoroutine`. Don't use `Time.timeScale = 0` (freezes Animator and WaitForSeconds).
+- Time-stamp fields start at `-999f`. Use `Time.time` (scaled).
+- Naming: variables = nouns, events = past tense, methods = verbs.
+- Same-object components find each other with `GetComponent`; `PlayerController` is a reference hub for outside code only.
+
+## Tooling
+- Do not edit `.unity` / `.asset` files while the Editor is open — ask the developer to change them in the Inspector.
+- Git is read-only for AI and always with `GIT_OPTIONAL_LOCKS=0`. Never commit, push or merge.
+- Commits via GitHub Desktop: give Summary + Description as plain text, one bullet per line, no hard wrap.
+- Branches merge to `main` with Squash and merge and a message that describes the whole branch.
+- Broad searches: a Haiku subagent locates relevant files/lines, then the main model reads them closely. Known 1–2 files: read directly.
+- End of session: review → commit message → merge guidance → checklist for next session → update the context doc.
+
+## Scope
+- Core combat first: Deflect → charge bar → Momentum → Counter → Card/Chain → polish.
+- No roguelite / dungeon / buff work until core combat is done (ideas are parked in the context doc).
+- Don't add scope outside the checklist; prefer the simplest thing that fits the deadline.

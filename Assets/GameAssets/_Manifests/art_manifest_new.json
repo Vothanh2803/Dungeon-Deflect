@@ -1,0 +1,550 @@
+{
+ "textures": [
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_REGEN_BACK.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_REGEN_FRONT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_FOCUS_BACK.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_FOCUS_FRONT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_RENEWAL_BACK.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_RENEWAL_FRONT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_FURY_BACK.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_FURY_FRONT.png",
+   "ppu": 100,
+   "cellW": 160,
+   "cellH": 128,
+   "frames": 18,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_BUF_REGEN.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_BUF_RENEWAL.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_BUF_FOCUS.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Cards/CARD_ART_BUF_FURY.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  }
+ ],
+ "clips": [
+  {
+   "clip": "BuffCard_Regen",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_BUFF_CARD.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 15,
+     "function": "AnimEvent_Effect"
+    }
+   ],
+   "fx": [
+    {
+     "path": "FX_Back",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_REGEN_BACK.png",
+     "count": 0,
+     "startFrame": 0
+    },
+    {
+     "path": "FX_Front",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_REGEN_FRONT.png",
+     "count": 0,
+     "startFrame": 0
+    }
+   ]
+  },
+  {
+   "clip": "BuffCard_Focus",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_BUFF_CARD.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 14,
+     "function": "AnimEvent_Effect"
+    }
+   ],
+   "fx": [
+    {
+     "path": "FX_Back",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_FOCUS_BACK.png",
+     "count": 0,
+     "startFrame": 0
+    },
+    {
+     "path": "FX_Front",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_FOCUS_FRONT.png",
+     "count": 0,
+     "startFrame": 0
+    }
+   ]
+  },
+  {
+   "clip": "BuffCard_Renewal",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_BUFF_CARD.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 15,
+     "function": "AnimEvent_Effect"
+    }
+   ],
+   "fx": [
+    {
+     "path": "FX_Back",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_RENEWAL_BACK.png",
+     "count": 0,
+     "startFrame": 0
+    },
+    {
+     "path": "FX_Front",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_RENEWAL_FRONT.png",
+     "count": 0,
+     "startFrame": 0
+    }
+   ]
+  },
+  {
+   "clip": "BuffCard_Fury",
+   "folder": "Assets/Animations/Player/Card",
+   "controller": "Assets/Animations/Player/Player.controller",
+   "sheets": [
+    "Assets/GameAssets/Player/Card/PLAYER_BUFF_CARD.png"
+   ],
+   "frames": [
+    {
+     "s": 0,
+     "i": 0
+    },
+    {
+     "s": 0,
+     "i": 1
+    },
+    {
+     "s": 0,
+     "i": 2
+    },
+    {
+     "s": 0,
+     "i": 3
+    },
+    {
+     "s": 0,
+     "i": 4
+    },
+    {
+     "s": 0,
+     "i": 5
+    },
+    {
+     "s": 0,
+     "i": 6
+    },
+    {
+     "s": 0,
+     "i": 7
+    },
+    {
+     "s": 0,
+     "i": 8
+    },
+    {
+     "s": 0,
+     "i": 9
+    },
+    {
+     "s": 0,
+     "i": 10
+    },
+    {
+     "s": 0,
+     "i": 11
+    },
+    {
+     "s": 0,
+     "i": 12
+    },
+    {
+     "s": 0,
+     "i": 13
+    },
+    {
+     "s": 0,
+     "i": 14
+    },
+    {
+     "s": 0,
+     "i": 15
+    },
+    {
+     "s": 0,
+     "i": 16
+    },
+    {
+     "s": 0,
+     "i": 17
+    }
+   ],
+   "fps": 12,
+   "loop": false,
+   "keepSpeed": false,
+   "hitFrame": -1,
+   "events": [
+    {
+     "frame": 14,
+     "function": "AnimEvent_Effect"
+    }
+   ],
+   "fx": [
+    {
+     "path": "FX_Back",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_FURY_BACK.png",
+     "count": 0,
+     "startFrame": 0
+    },
+    {
+     "path": "FX_Front",
+     "sheet": "Assets/GameAssets/Player/FX/PLAYER_FX_BUFF_FURY_FRONT.png",
+     "count": 0,
+     "startFrame": 0
+    }
+   ]
+  }
+ ]
+}

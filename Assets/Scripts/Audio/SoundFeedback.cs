@@ -1,0 +1,27 @@
+using UnityEngine;
+
+// One sound effect with its volume and a random pitch range (ported from GMTK-Game-Jam-2026).
+// Put one per sound on a child object ("PlayerSFX/Deflect"...), then call PlaySound() from code, an animation event
+// or a UnityEvent (button OnClick). Plays through AudioManager's pool; does nothing without an AudioManager.
+public class SoundFeedback : MonoBehaviour
+{
+    [Header("Audio")]
+    [SerializeField] private AudioClip audioFile;
+    [SerializeField, Range(0f, 1f)] private float volume = 1f;
+
+    [Header("Pitch (random each time)")]
+    [SerializeField, Range(-3f, 3f)] private float minPitch = 0.95f;
+    [SerializeField, Range(-3f, 3f)] private float maxPitch = 1.05f;
+
+    public AudioClip AudioFile => audioFile;
+
+    // void: usable from UnityEvents (button OnClick) and animation events.
+    public void PlaySound() => PlayAndGetSource();
+
+    // Same, returns the pooled source (null if nothing played) so code can stop it early (AudioManager.FadeOutSFX).
+    public AudioSource PlayAndGetSource()
+    {
+        if (audioFile == null || AudioManager.Instance == null) return null;
+        return AudioManager.Instance.PlaySFX(audioFile, volume, Random.Range(minPitch, maxPitch));
+    }
+}

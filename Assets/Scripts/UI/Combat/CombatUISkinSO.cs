@@ -1,0 +1,207 @@
+using TMPro;
+using UnityEngine;
+
+// Pixel UI kit for the combat screen (sprites made by claude/ui_kit.py, 1 art px = artScale canvas units).
+// Field names = sprite names in camelCase (btnTorchPressed <-> btn_torch_pressed): the editor tool fills them by name.
+[CreateAssetMenu(fileName = "CombatUISkin", menuName = "UI/Combat UI Skin", order = 0)]
+public class CombatUISkinSO : ScriptableObject
+{
+    [Header("Font / scale")]
+    public TMP_FontAsset font;
+    [Tooltip("Canvas units per art pixel (UI sprites are imported at PPU 25 = 4 units on a 100 PPU canvas).")]
+    public int artScale = 4;
+    public float fontSmall = 24f;
+    public float fontMedium = 32f;
+    public float fontLarge = 48f;
+    public float fontHuge = 96f;
+
+    [Header("Panels / buttons (9-slice)")]
+    public Sprite panelStone;
+    public Sprite panelDark;
+    public Sprite panelBanner;
+    public Sprite btnTorch;
+    public Sprite btnTorchPressed;
+    public Sprite btnStone;
+    public Sprite btnStonePressed;
+    public Sprite btnPurple;
+    public Sprite btnPurplePressed;
+    public Sprite btnDisabled;
+
+    [Header("Health / Momentum")]
+    public Sprite hpbarFrame;
+    public Sprite hpFill;
+    public Sprite hpTrail;
+    public Sprite hpBack;
+    public Sprite orbBack;
+    public Sprite orbFill;
+    public Sprite orbFrame;
+
+    [Header("Enemy Posture (18/10)")]
+    public Sprite postureFrame;
+    public Sprite postureFrameFull;
+    public Sprite postureFill;
+    public Sprite postureFillPulse;
+    public Sprite postureFillHot;
+    public Sprite postureFillLost;
+    public Sprite postureBack;
+
+    [Header("Enemy Shield (18/10)")]
+    public Sprite hpbarFrameGuard;
+    public Sprite hpbarFrameGuardFlash;
+    public Sprite hpbarGuardRing;
+    public Sprite iconEnemyShield;
+
+    [Header("Cards")]
+    public Sprite cardAtk;
+    public Sprite cardDef;
+    public Sprite cardHeal;
+    public Sprite cardSharpen;
+    public Sprite cardMomentum;
+    public Sprite cardDraw;
+    public Sprite cardAtkCompile;
+    public Sprite cardDefCompile;
+    public Sprite cardBack;
+    public Sprite cardSelect;
+
+    [Header("Chain")]
+    public Sprite slotEmpty;
+    public Sprite slotLock10;
+    public Sprite slotLock15;
+    public Sprite chipAtk;
+    public Sprite chipDef;
+    public Sprite chipBuff;
+    public Sprite chipCompile;
+    public Sprite chipEmpty;
+    public Sprite chipLock;
+    public Sprite dotLit;
+    public Sprite dotDim;
+    public Sprite reticle;
+
+    [Header("Deflect")]
+    public Sprite deflectDisc;
+    public Sprite deflectDiscPressed;
+    public Sprite deflectDiscDisabled;
+    public Sprite deflectIcon;
+
+    [Header("Stage progress")]
+    public Sprite nodeDone;
+    public Sprite nodeCurrent;
+    public Sprite nodeFuture;
+    public Sprite nodeLine;
+
+    [Header("Icons (12x12)")]
+    public Sprite iconSword;
+    public Sprite iconSwordGold;
+    public Sprite iconSwordDim;
+    public Sprite iconShield;
+    public Sprite iconHeart;
+    public Sprite iconFlame;
+    public Sprite iconStar;
+    public Sprite iconCard;
+    public Sprite iconEye;
+    public Sprite iconCounter;
+    public Sprite iconSkull;
+    public Sprite iconSkullRed;
+    public Sprite iconSkullDim;
+    public Sprite iconSkullCrown;
+    public Sprite iconLock;
+    public Sprite iconLink;
+    public Sprite iconPlus;
+    public Sprite iconPause;
+    public Sprite iconHelmetLit;
+    public Sprite iconHelmetDim;
+    public Sprite iconSwap;
+    public Sprite iconCheck;
+    public Sprite iconHourglass;
+    public Sprite iconChevronUp;
+    public Sprite iconChevronDown;
+    public Sprite iconClose;
+    public Sprite iconQuestion;
+
+    [Header("Colors (ART_BIBLE §4)")]
+    public Color shadow = Hex(0x131313);
+    public Color stoneDark = Hex(0x2a2f4e);
+    public Color stone = Hex(0x424c6e);
+    public Color stoneLight = Hex(0x657392);
+    public Color text = Hex(0xc7cfdd);
+    public Color textDim = Hex(0x657392);
+    public Color danger = Hex(0xc64524);
+    public Color dangerLight = Hex(0xff7a52);
+    public Color torch = Hex(0xffa214);
+    public Color torchLight = Hex(0xffc825);
+    public Color defense = Hex(0x0098dc);
+    public Color defenseLight = Hex(0x5fd3ff);
+    public Color momentum = Hex(0x7a3fc0);
+    public Color momentumLight = Hex(0xb783ff);
+    public Color heal = Hex(0x8ee05f);
+
+    public static Color Hex(int rgb) => new Color(((rgb >> 16) & 255) / 255f, ((rgb >> 8) & 255) / 255f, (rgb & 255) / 255f, 1f);
+
+    // Frame for a card face.
+    public Sprite GetCardFrame(CardDataSO card)
+    {
+        if (card == null) return cardBack;
+        switch (card.CardType)
+        {
+            case CardType.Attack: return card.IsCompile && cardAtkCompile != null ? cardAtkCompile : cardAtk;
+            case CardType.Defense: return card.IsCompile && cardDefCompile != null ? cardDefCompile : cardDef;
+        }
+        switch (card.BuffKind)
+        {
+            case BuffKind.Heal:
+            case BuffKind.Regen: return cardHeal;
+            case BuffKind.Sharpen:
+            case BuffKind.Empower: return cardSharpen;
+            case BuffKind.Momentum: return cardMomentum;
+            default: return cardDraw;
+        }
+    }
+
+    // Small chip in the compact chain bar.
+    public Sprite GetChip(CardDataSO card)
+    {
+        if (card == null) return chipEmpty;
+        if (card.IsCompile) return chipCompile;
+        if (card.CardType == CardType.Attack) return chipAtk;
+        return card.CardType == CardType.Defense ? chipDef : chipBuff;
+    }
+
+    public Sprite GetTypeIcon(CardDataSO card)
+    {
+        if (card == null) return iconQuestion;
+        if (card.CardType == CardType.Attack) return card.IsCompile ? iconSwordGold : iconSword;
+        if (card.CardType == CardType.Defense) return iconShield;
+        switch (card.BuffKind)
+        {
+            case BuffKind.Heal:
+            case BuffKind.Regen: return iconHeart;
+            case BuffKind.Sharpen:
+            case BuffKind.Empower: return iconFlame;
+            case BuffKind.Momentum: return iconStar;
+            default: return iconCard;
+        }
+    }
+
+    public Color GetTypeColor(CardDataSO card)
+    {
+        if (card == null) return text;
+        if (card.CardType == CardType.Attack) return torch;
+        if (card.CardType == CardType.Defense) return defenseLight;
+        switch (card.BuffKind)
+        {
+            case BuffKind.Heal:
+            case BuffKind.Regen: return heal;
+            case BuffKind.Sharpen:
+            case BuffKind.Empower: return dangerLight;
+            case BuffKind.Momentum: return momentumLight;
+            default: return text;
+        }
+    }
+
+    public static string GetTypeName(CardDataSO card)
+    {
+        if (card == null) return "";
+        string type = card.CardType == CardType.Attack ? "ATTACK" : card.CardType == CardType.Defense ? "DEFENSE" : "BUFF";
+        return card.IsCompile ? $"{type} · COMPILE" : type;
+    }
+}
