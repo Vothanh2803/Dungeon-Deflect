@@ -62,6 +62,7 @@ MonoBehaviour:
     count: 1
   startingHandSize: 4
   drawPerTurn: 2
+  emptyHandDraw: 4
   maxHandSize: 8
   slotCosts: 0000000000000000000000000a0000000f000000i
   compileLinkCost: 4

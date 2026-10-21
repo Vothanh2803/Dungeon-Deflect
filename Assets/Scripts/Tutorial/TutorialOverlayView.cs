@@ -18,6 +18,9 @@ public class TutorialOverlayView : MonoBehaviour
 {
     private const float FramePadding = 14f;
     private const float PanelWidth = 860f;
+    // Hint with nothing to point at: its BOTTOM edge sits here (from the screen centre), above the cards of the
+    // expanded chain (22/10, was centred at 250 and covered them). Taller hints grow upward.
+    private const float NoTargetBottom = 332f;
 
     [SerializeField] private CombatUISkinSO skin;
 
@@ -129,7 +132,7 @@ public class TutorialOverlayView : MonoBehaviour
 
         Vector2 half = root.rect.size * 0.5f;
         Vector2 panelSize = hintPanel.sizeDelta;
-        Vector2 panelPos = new Vector2(0f, 250f);
+        Vector2 panelPos = new Vector2(0f, NoTargetBottom + panelSize.y * 0.5f);
         if (hasTarget)
         {
             bounds.xMin -= FramePadding; bounds.xMax += FramePadding;

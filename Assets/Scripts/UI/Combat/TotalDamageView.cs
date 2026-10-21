@@ -8,6 +8,8 @@ using UnityEngine;
 //   (grow, then snap back - UITween.Bounce), the number more than the label.
 //   Starts again from 0 when a chain starts and when an Enemy turn starts (a counter makes its own total).
 //   Fades out a moment after the last hit, once the chain is over. Real time: it keeps moving in slow motion.
+// Punchier (22/10): the number ROLLS up to the new total, flashes white and buzzes 1 art px on every hit, and bounces
+// a little higher with every hit of the chain. Display only. (The end-of-chain slam was tried and dropped.)
 [RequireComponent(typeof(CanvasGroup))]
 public class TotalDamageView : MonoBehaviour
 {
@@ -24,6 +26,18 @@ public class TotalDamageView : MonoBehaviour
     [SerializeField, Min(0f)] private float holdTime = 2f;
     [SerializeField, Min(0f)] private float fadeDuration = 0.4f;
 
+    [Header("Punch (real seconds, 22/10)")]
+    [Tooltip("The number counts up to the new total in this time.")]
+    [SerializeField, Min(0f)] private float rollDuration = 0.25f;
+    [Tooltip("White flash of the number on a hit.")]
+    [SerializeField, Min(0f)] private float hitFlash = 0.08f;
+    [Tooltip("Buzz of the number on a hit (canvas units; 4 = 1 art px).")]
+    [SerializeField, Min(0f)] private float hitShake = 4f;
+    [SerializeField, Min(0f)] private float hitShakeTime = 0.15f;
+    [Tooltip("Number bounce added per hit of the chain, up to Max Bounce Grow.")]
+    [SerializeField, Min(0f)] private float bounceGrowPerHit = 0.1f;
+    [SerializeField, Min(0f)] private float maxBounceGrow = 0.6f;
+
     private CanvasGroup group;
     private Health enemyHealth;
     private ChainExecutor executor;
@@ -34,6 +48,13 @@ public class TotalDamageView : MonoBehaviour
     private bool isShown;
     private Tween valueBounce;
     private Tween labelBounce;
+    private Tween rollTween;
+    private Tween flashTween;
+    private Tween shakeTween;
+    private float shownTotal;   // what the number shows while it rolls up
+    private int hits;           // hits since the total started
+    private Color valueColor;
+    private Vector2 valueHome;
 
     private void Awake()
     {
@@ -59,6 +80,11 @@ public class TotalDamageView : MonoBehaviour
             executor.ChainFinished += HandleChainFinished;
         }
         if (gameStateManager != null) gameStateManager.StateChanged += HandleStateChanged;
+        if (valueText != null)
+        {
+            valueColor = valueText.color;
+            valueHome = valueText.rectTransform.anchoredPosition;
+        }
     }
 
     private void HandleEnemyChanged(EnemyController enemy)
@@ -80,6 +106,9 @@ public class TotalDamageView : MonoBehaviour
         if (gameStateManager != null) gameStateManager.StateChanged -= HandleStateChanged;
         valueBounce?.Kill();
         labelBounce?.Kill();
+        rollTween?.Kill();
+        flashTween?.Kill();
+        shakeTween?.Kill();
         group.DOKill();
     }
 
@@ -104,14 +133,23 @@ public class TotalDamageView : MonoBehaviour
     private void HandleEnemyDamaged(float amount)
     {
         total += amount;
+        hits++;
         lastActivityTime = Time.unscaledTime;
         if (valueText == null) return;
 
-        valueText.text = Mathf.RoundToInt(total).ToString();
         if (!isShown) Show();
+        rollTween?.Kill();
+        rollTween = DOVirtual.Float(shownTotal, total, rollDuration, value =>
+        {
+            shownTotal = value;
+            if (valueText != null) valueText.text = Mathf.RoundToInt(value).ToString();
+        }).SetEase(Ease.OutCubic).SetUpdate(true).SetLink(gameObject);
 
+        float grow = Mathf.Min((hits - 1) * bounceGrowPerHit, maxBounceGrow);
         valueBounce?.Kill();
-        valueBounce = UITween.Bounce(valueText.rectTransform, valueBounceScale);
+        valueBounce = UITween.Bounce(valueText.rectTransform, valueBounceScale + grow);
+        Flash(hitFlash);
+        Shake(hitShake, hitShakeTime);
         if (labelText != null)
         {
             labelBounce?.Kill();
@@ -119,11 +157,40 @@ public class TotalDamageView : MonoBehaviour
         }
     }
 
+    // White, then back to the number's own colour.
+    private void Flash(float duration)
+    {
+        flashTween?.Kill();
+        valueText.color = Color.white;
+        flashTween = valueText.DOColor(valueColor, duration).SetEase(Ease.InQuad).SetUpdate(true).SetLink(gameObject);
+    }
+
+    // Left-right buzz on whole art pixels, fading out.
+    private void Shake(float size, float duration)
+    {
+        shakeTween?.Kill();
+        RectTransform rect = valueText.rectTransform;
+        shakeTween = DOVirtual.Float(0f, 1f, duration, p =>
+        {
+            if (rect == null) return;
+            int tick = Mathf.FloorToInt(p * duration * 45f);
+            float x = (tick % 2 == 0 ? 1f : -1f) * size * (1f - p);
+            rect.anchoredPosition = valueHome + new Vector2(Mathf.Round(x / 4f) * 4f, 0f);
+        }).SetUpdate(true).SetEase(Ease.Linear).SetLink(gameObject)
+          .OnKill(() =>
+          {
+              if (rect != null) rect.anchoredPosition = valueHome;
+          });
+    }
+
     // ---------- Show / hide ----------
 
     private void ResetTotal()
     {
         total = 0f;
+        shownTotal = 0f;
+        hits = 0;
+        rollTween?.Kill();
         isShown = false;
         group.DOKill();
         group.alpha = 0f;

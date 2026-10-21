@@ -72,7 +72,13 @@ public static class EnemySetupTool
             name = "BoneKnight", prefix = "BONE_KNIGHT", displayName = "BONE KNIGHT", cellW = 160, cellH = 84,
             pivotX = 0.5f, pivotY = 22f / 84f, maxHP = 90f, maxPosture = 80, attackOffsetX = -0.9f,
             attacks = new[] { L("L1", 5, 10, 8), L("L2", 5, 10, 8), L("L3", 4, 15, 7, 13), L("L4", 6, 14, 12), H("H1", 10, 25, 15) },   // H1 21/10: no fall, step back, shorter run, 27 frames
+            // 22/10 (developer): longer combos, 3-4 attacks each; H1 in one more combo (3 of 6 instead of 2)
             combos = new[]
+            {
+                new[] { "L1", "L2", "L3" }, new[] { "L1", "L2", "L1", "L4" }, new[] { "L2", "L1", "H1" },
+                new[] { "L3", "L1", "L2" }, new[] { "L1", "L4", "H1" }, new[] { "L3", "L4", "L2", "H1" },
+            },
+            oldCombos = new[]
             {
                 new[] { "L1", "L2" }, new[] { "L1", "L2", "L1" }, new[] { "L2", "H1" },
                 new[] { "L3", "L1" }, new[] { "L1", "L4", "H1" }, new[] { "L3", "L4", "L2" },

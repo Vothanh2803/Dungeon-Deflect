@@ -8,6 +8,10 @@ using UnityEngine.UI;
 //   enemy damage, player damage, heal, +Momentum (only without MomentumGainFxView), MOMENTUM MAX, GUARD BREAK, BLOCKED
 //   (enemy shield), Defense / Buff effects,
 //   and a one-line Toast at the bottom of the arena ("The chain is full").
+// Chain hits climb (22/10, DISPLAY ONLY - the damage dealt is not changed): every hit of a running chain draws its
+// number a little bigger and warmer (white -> yellow -> orange, 2 steps, quiet on purpose) and pops a little harder.
+// Damage dealt to the enemy uses the same font size as damage taken by the player (fontLarge), +15 % at most.
+// Counter / other damage: as before.
 public class FloatingTextSpawner : MonoBehaviour
 {
     private static FloatingTextSpawner instance;
@@ -24,6 +28,14 @@ public class FloatingTextSpawner : MonoBehaviour
     [SerializeField] private float rise = 90f;
     [SerializeField, Min(0.1f)] private float lifetime = 0.9f;
 
+    [Header("Chain hits climb (display only)")]
+    [Tooltip("Font size added per hit of the chain, as a fraction of the base size (2 steps x 0.075 = +15 %).")]
+    [SerializeField, Min(0f)] private float climbSizePercent = 0.075f;
+    [Tooltip("Pop scale added per hit (the first hit pops from 1.4).")]
+    [SerializeField, Min(0f)] private float climbPopStep = 0.05f;
+    [Tooltip("Steps after which the number stops growing (2: 48 -> 55).")]
+    [SerializeField, Min(0)] private int climbMaxSteps = 2;
+
     private readonly Stack<TMP_Text> pool = new Stack<TMP_Text>();
     private PlayerController player;
     private EnemyController enemy;
@@ -31,6 +43,7 @@ public class FloatingTextSpawner : MonoBehaviour
     private ChainExecutor executor;
     private EnemyTurnManager turnManager;   // the stage's next enemy
     private Sequence toastSequence;
+    private int chainHits;   // hits of the running chain so far
 
     private void Awake()
     {
@@ -75,6 +88,7 @@ public class FloatingTextSpawner : MonoBehaviour
         {
             executor.GuardBroken += HandleGuardBroken;
             executor.EffectApplied += HandleEffectApplied;
+            executor.ChainStarted += HandleChainStarted;
         }
     }
 
@@ -112,12 +126,23 @@ public class FloatingTextSpawner : MonoBehaviour
         {
             executor.GuardBroken -= HandleGuardBroken;
             executor.EffectApplied -= HandleEffectApplied;
+            executor.ChainStarted -= HandleChainStarted;
         }
     }
 
     // ---------- Event handlers ----------
 
-    private void HandleEnemyDamaged(float amount) => Spawn(EnemyPoint(), $"{Mathf.RoundToInt(amount)}", skin.text, skin.fontHuge, Random.Range(-40f, 40f));
+    private void HandleChainStarted(IReadOnlyList<ChainAction> actions) => chainHits = 0;
+
+    // Only the look changes with the hit count: the number shown is the damage the enemy really took.
+    private void HandleEnemyDamaged(float amount)
+    {
+        int step = 0;
+        if (executor != null && executor.IsRunning) step = Mathf.Min(chainHits++, climbMaxSteps);
+        Color color = step == 0 ? skin.text : step == 1 ? skin.torchLight : skin.torch;
+        Spawn(EnemyPoint(), $"{Mathf.RoundToInt(amount)}", color, skin.fontLarge * (1f + step * climbSizePercent), Random.Range(-40f, 40f),
+              1.4f + step * climbPopStep);
+    }
     private void HandlePlayerDamaged(float amount) => Spawn(PlayerPoint(), $"-{Mathf.RoundToInt(amount)}", skin.dangerLight, skin.fontLarge, 0f);
     private void HandlePlayerHealed(float amount) => Spawn(PlayerPoint(), $"+{Mathf.RoundToInt(amount)}", skin.heal, skin.fontLarge, 0f);
     private void HandleShieldBlocked() => Spawn(EnemyPoint(), "BLOCKED", skin.text, skin.fontLarge, Random.Range(-40f, 40f));
@@ -168,7 +193,7 @@ public class FloatingTextSpawner : MonoBehaviour
     private Vector3 EnemyPoint() => enemy != null ? enemy.transform.position + enemyOffset : Vector3.zero;
     private Vector3 PlayerPoint() => player != null ? player.transform.position + playerOffset : Vector3.zero;
 
-    public void Spawn(Vector3 worldPosition, string text, Color color, float size, float xJitter)
+    public void Spawn(Vector3 worldPosition, string text, Color color, float size, float xJitter, float pop = 1.4f)
     {
         if (template == null || Camera.main == null) return;
 
@@ -184,7 +209,7 @@ public class FloatingTextSpawner : MonoBehaviour
         label.fontSize = size;
         label.alpha = 1f;
         label.rectTransform.anchoredPosition = local;
-        label.rectTransform.localScale = Vector3.one * 1.4f;
+        label.rectTransform.localScale = Vector3.one * pop;
         label.transform.SetAsLastSibling();
 
         Sequence sequence = DOTween.Sequence().SetUpdate(true).SetLink(label.gameObject);
