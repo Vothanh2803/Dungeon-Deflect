@@ -14,6 +14,8 @@ using UnityEngine.UI;
 //   the other cards close the gap while one is dragged; a card that can't go in shakes, the Momentum flask flashes.
 //   DRAW 1 shows "FULL" while the hand holds the max number of cards (CardDatabaseSO.MaxHandSize).
 // The hand is kept from turn to turn. New cards fly in from the deck; cards played fly to the chain bar.
+// EXECUTE (22/10): the leftover hand, DRAW 1, the deck and the hand-size tab sink away; the panel stays up while
+// ChainPlaybackView (built here at runtime) plays the chain cards, then slides away as before.
 public class HandView : MonoBehaviour
 {
     [SerializeField] private CombatUISkinSO skin;
@@ -44,6 +46,12 @@ public class HandView : MonoBehaviour
     [Tooltip("Finger movement (millimetres) before a press becomes a drag. Keeps taps working on high-dpi phones.")]
     [SerializeField, Min(0.5f)] private float dragThresholdMm = 2.5f;
 
+    [Header("EXECUTE (real seconds)")]
+    [Tooltip("Leftover hand / DRAW / deck fade out this fast when the chain starts.")]
+    [SerializeField, Min(0f)] private float hideDuration = 0.15f;
+    [Tooltip("How far the leftover hand sinks while it fades (canvas units).")]
+    [SerializeField] private float hideDrop = 90f;
+
     private readonly Dictionary<CardInstance, CardView> views = new Dictionary<CardInstance, CardView>();
     private readonly List<CardInstance> removed = new List<CardInstance>();
     private readonly HashSet<CardInstance> cardsInChain = new HashSet<CardInstance>();   // taken back from the chain -> fly from it
@@ -51,6 +59,8 @@ public class HandView : MonoBehaviour
     private CardView draggedView;
     private Vector2 dragOffset;
     private bool isExpandedByDrag;
+    private readonly List<CanvasGroup> planningParts = new List<CanvasGroup>();   // hidden while the chain cards play
+    private Vector2 cardAreaHome;
 
     public event System.Action CardDenied;   // a tap / DRAW 1 that can't be done (CombatUISFXController: a dull "bup")
 
@@ -76,8 +86,11 @@ public class HandView : MonoBehaviour
         turn.DrawOneChanged += RefreshDrawButton;
         turn.ActionFilterChanged += RefreshDimming;
         turn.Chain.ChainChanged += ForgetPlayedCards;
+        turn.ChainExecuted += HidePlanningParts;
+        turn.PlanningStarted += ShowPlanningParts;
         if (drawButton != null) drawButton.onClick.AddListener(HandleDrawClicked);
         SetDragThreshold();
+        BuildChainPlayback();
 
         RefreshHand();
         RefreshPiles();
@@ -95,6 +108,8 @@ public class HandView : MonoBehaviour
         {
             turn.DrawOneChanged -= RefreshDrawButton;
             turn.ActionFilterChanged -= RefreshDimming;
+            turn.ChainExecuted -= HidePlanningParts;
+            turn.PlanningStarted -= ShowPlanningParts;
             if (turn.Chain != null) turn.Chain.ChainChanged -= ForgetPlayedCards;
         }
         if (drawButton != null) drawButton.onClick.RemoveListener(HandleDrawClicked);
@@ -287,6 +302,66 @@ public class HandView : MonoBehaviour
 
     private bool ToCardArea(PointerEventData eventData, out Vector2 local) =>
         RectTransformUtility.ScreenPointToLocalPointInRectangle(cardArea, eventData.position, eventData.pressEventCamera, out local);
+
+    // ---------- EXECUTE: the chain cards take the panel ----------
+
+    private void BuildChainPlayback()
+    {
+        if (cardArea == null) return;
+        cardAreaHome = cardArea.anchoredPosition;
+        planningParts.Clear();
+        AddPlanningPart(cardArea);
+        if (drawButton != null) AddPlanningPart(drawButton.transform);
+        if (deckAnchor != null) AddPlanningPart(deckAnchor);
+        Transform pips = transform.Find("HandPips");
+        if (pips != null) AddPlanningPart(pips);
+
+        // Same place as the hand cards, drawn over them.
+        RectTransform rect = UIFactory.CreateRect("ChainPlayback", transform);
+        rect.anchorMin = cardArea.anchorMin;
+        rect.anchorMax = cardArea.anchorMax;
+        rect.pivot = cardArea.pivot;
+        rect.anchoredPosition = cardArea.anchoredPosition;
+        rect.sizeDelta = cardArea.sizeDelta;
+        rect.SetSiblingIndex(cardArea.GetSiblingIndex() + 1);
+        rect.gameObject.AddComponent<ChainPlaybackView>().Setup(skin, turn, cardTemplate, discardAnchor, GetComponent<ContextPanel>());
+    }
+
+    private void AddPlanningPart(Transform part)
+    {
+        CanvasGroup group = part.GetComponent<CanvasGroup>();
+        if (group == null) group = part.gameObject.AddComponent<CanvasGroup>();
+        planningParts.Add(group);
+    }
+
+    private void HidePlanningParts()
+    {
+        foreach (CanvasGroup part in planningParts)
+        {
+            if (part == null) continue;
+            part.DOKill();
+            part.blocksRaycasts = false;
+            part.DOFade(0f, hideDuration).SetEase(Ease.InQuad).SetUpdate(true).SetLink(part.gameObject);
+        }
+        if (cardArea == null) return;
+        cardArea.DOKill();
+        cardArea.DOAnchorPos(cardAreaHome + Vector2.down * hideDrop, hideDuration).SetEase(Ease.InQuad).SetUpdate(true).SetLink(cardArea.gameObject);
+    }
+
+    // Next Player turn: the panel slides back in with the hand as it was.
+    private void ShowPlanningParts()
+    {
+        foreach (CanvasGroup part in planningParts)
+        {
+            if (part == null) continue;
+            part.DOKill();
+            part.alpha = 1f;
+            part.blocksRaycasts = true;
+        }
+        if (cardArea == null) return;
+        cardArea.DOKill();
+        cardArea.anchoredPosition = cardAreaHome;
+    }
 
     // ---------- Piles / DRAW 1 ----------
 

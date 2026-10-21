@@ -4,7 +4,8 @@ using UnityEngine;
 
 // Player turn flow:
 //   StateChanged(Player) -> clear last turn's card effects
-//     -> first turn: starting hand (4) · later turns: draw 2 (+ Plan Ahead) · the hand holds max 8 -> planning
+//     -> first turn: starting hand (4) · later turns: draw 2, or 4 when the hand is empty (+ Plan Ahead)
+//        · the hand holds max 8 -> planning
 //        (numbers: CardDatabaseSO)
 //   planning: tap or drag cards into the Chain, drag cards onto DISCARD (+2 Momentum), link compiles, DRAW 1 (Momentum), EXECUTE
 //   EXECUTE -> chain locked -> ChainExecutor runs it -> chain cards discarded (the hand is KEPT) -> EndPlayerTurn()
@@ -108,7 +109,8 @@ public class PlayerTurnController : MonoBehaviour
         if (drawDelay > 0f) yield return new WaitForSeconds(drawDelay);
         if (gameStateManager.CurrentState != GameState.Player) yield break;
 
-        int drawCount = turnCount == 0 ? deck.Database.StartingHandSize : deck.Database.DrawPerTurn + extraDraw;
+        int turnDraw = deck.Hand.Count == 0 ? deck.Database.EmptyHandDraw : deck.Database.DrawPerTurn;   // empty hand: draw more
+        int drawCount = turnCount == 0 ? deck.Database.StartingHandSize : turnDraw + extraDraw;
         turnCount++;
         deck.Draw(drawCount);   // stops at the max hand size
         isPlanning = true;

@@ -22,6 +22,8 @@ public class CardDatabaseSO : ScriptableObject
     [SerializeField, Min(0)] private int startingHandSize = 4;
     [Tooltip("Cards drawn at the start of every following Player turn. Cards not played stay in the hand.")]
     [SerializeField, Min(0)] private int drawPerTurn = 2;
+    [Tooltip("Drawn instead of Draw Per Turn when a Player turn starts with an EMPTY hand (every card was played or thrown away).")]
+    [SerializeField, Min(0)] private int emptyHandDraw = 4;
     [Tooltip("The hand never holds more than this: extra draws stay in the draw pile, DRAW 1 is off, " +
              "and a card can't go back from the chain to a full hand.")]
     [SerializeField, Min(1)] private int maxHandSize = 8;
@@ -42,6 +44,7 @@ public class CardDatabaseSO : ScriptableObject
     public IReadOnlyList<DeckEntry> StarterDeck => starterDeck;
     public int StartingHandSize => startingHandSize;
     public int DrawPerTurn => drawPerTurn;
+    public int EmptyHandDraw => emptyHandDraw;
     public int MaxHandSize => maxHandSize;
     public int CompileLinkCost => compileLinkCost;
     public int DrawCost => drawCost;

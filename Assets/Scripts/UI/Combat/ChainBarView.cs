@@ -29,6 +29,9 @@ public class ChainBarView : MonoBehaviour
     private int runningIndex = -1;
     private ChainAction runningAction;
 
+    // Chip of a chain slot (ChainPlaybackView: the cards unfold from here). Null when out of range.
+    public RectTransform GetChip(int slot) => slot >= 0 && slot < chips.Length && chips[slot] != null ? chips[slot].rectTransform : null;
+
     public RectTransform ChipsCenter => chips.Length > 2 && chips[2] != null ? chips[2].rectTransform : (RectTransform)transform;
 
     private void Start()

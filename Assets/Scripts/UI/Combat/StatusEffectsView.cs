@@ -31,6 +31,11 @@ public class StatusEffectsView : MonoBehaviour
         if (modifiers != null) modifiers.ModifiersChanged -= Refresh;
     }
 
+    // Chip by index (0 shield, 1 posture, 2 deflect time, 3 momentum, 4 draw, 5 regen): ChainPlaybackView flies the
+    // effect icon of a Defense / Buff card here. Null when the chip doesn't exist.
+    public RectTransform GetChip(int index) =>
+        chips != null && index >= 0 && index < chips.Length && chips[index] != null ? (RectTransform)chips[index].transform : null;
+
     private void Refresh()
     {
         Set(0, modifiers.DamageReduction > 0f, $"-{Mathf.RoundToInt(modifiers.DamageReduction * 100f)}%");

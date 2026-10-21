@@ -123,6 +123,13 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
         if (highlight != null) highlight.gameObject.SetActive(isHighlighted);
     }
 
+    // Glow in a colour (ChainPlaybackView: the running card glows in its type colour).
+    public void SetHighlighted(bool isHighlighted, Color color)
+    {
+        if (highlight != null) highlight.color = color;
+        SetHighlighted(isHighlighted);
+    }
+
     public void SetDimmed(bool isDimmed)
     {
         Color tint = isDimmed ? new Color(0.55f, 0.55f, 0.6f, 1f) : Color.white;
