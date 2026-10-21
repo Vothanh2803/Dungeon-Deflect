@@ -15,10 +15,12 @@ using UnityEngine;
 //      is refreshed, damage / type tuned in the Inspector are kept;
 //   3. ComboData: created only when missing (edit them freely afterwards). Heavy steps are ticked Can Counter.
 //      Warden combos made before the shield (18/10) get their Raise Shield step once, only if still unchanged;
+//      a redesigned enemy (oldCombos, e.g. the Duelist 21/10: 3-4 attacks per combo) has its combos rewritten once,
+//      only those still equal to the old design, and the new ones added to its prefab list;
 //   4. prefab Assets/Prefab/Enemy/<Name>.prefab (created when missing; an existing one only gets what it lacks).
 //      The Warden gets EnemyShield (Raise Shield step -> its shield blocks the player's next attack action, BLOCK clip).
+//      The Duelist gets EnemyTargetFx: H2 spawns FX_GROUNDBLADE under the player (the blade erupts on the hit).
 // The fights and their order: Stage1 (StageSetupTool / StageManager).
-// Not coded yet (sprites imported, not used): Duelist FX_GROUNDBLADE.
 public static class EnemySetupTool
 {
     public const string ManifestPath = "Assets/GameAssets/_Manifests/art_manifest_enemies.json";
@@ -44,8 +46,17 @@ public static class EnemySetupTool
         public bool hasShield;        // EnemyShield on the prefab (needed by Raise Shield steps)
         public Attack[] attacks;
         public string[][] combos;
+        public string[][] oldCombos = new string[0][];   // previous design: combos still equal to it get the new one
+        public TargetFx targetFx;                         // effect spawned at the player by one attack (EnemyTargetFx)
         public string[] extraSheets = new string[0];   // SHEET -> Action (imported, not in combos)
         public string[] fxSheets = new string[0];      // strips without a clip (sliced only)
+    }
+
+    private class TargetFx
+    {
+        public string attackId, sheet; public int erupt, crack;
+        public TargetFx(string attackId, string sheet, int erupt, int crack)
+        { this.attackId = attackId; this.sheet = sheet; this.erupt = erupt; this.crack = crack; }
     }
 
     private static Attack L(string id, float damage, int chainOut, params int[] hits) => new Attack(id, AttackType.Light, damage, chainOut, hits);
@@ -60,7 +71,7 @@ public static class EnemySetupTool
         {
             name = "BoneKnight", prefix = "BONE_KNIGHT", displayName = "BONE KNIGHT", cellW = 160, cellH = 84,
             pivotX = 0.5f, pivotY = 22f / 84f, maxHP = 90f, maxPosture = 80, attackOffsetX = -0.9f,
-            attacks = new[] { L("L1", 5, 10, 8), L("L2", 5, 10, 8), L("L3", 4, 15, 7, 13), L("L4", 6, 14, 12), H("H1", 10, 34, 15) },
+            attacks = new[] { L("L1", 5, 10, 8), L("L2", 5, 10, 8), L("L3", 4, 15, 7, 13), L("L4", 6, 14, 12), H("H1", 10, 25, 15) },   // H1 21/10: no fall, step back, shorter run, 27 frames
             combos = new[]
             {
                 new[] { "L1", "L2" }, new[] { "L1", "L2", "L1" }, new[] { "L2", "H1" },
@@ -73,12 +84,19 @@ public static class EnemySetupTool
             pivotX = 0.5f, pivotY = 22f / 84f, maxHP = 110f, maxPosture = 60, attackOffsetX = 0.2f,
             attacks = new[] { L("L1", 5, 7, 5), L("L2", 4, 10, 5, 8), L("L3", 6, 8, 6), L("L4", 6, 13, 11),
                               H("H1", 14, 24, 21), H("H2", 15, 18, 15) },
+            // 21/10 (developer): longer combos, 3-4 attacks each (claude/DUELIST_CONCEPT.md §6)
             combos = new[]
+            {
+                new[] { "L1", "L1", "L3" }, new[] { "L2", "L3", "L1", "H2" }, new[] { "L1", "L4", "L1", "H1" },
+                new[] { "L3", "L2", "L4" }, new[] { "L4", "L1", "L2", "H2" }, new[] { "L3", "L4", "L1", "H1" },
+            },
+            oldCombos = new[]
             {
                 new[] { "L1", "L3" }, new[] { "L2", "L1" }, new[] { "L1", "L4", "H1" },
                 new[] { "L3", "L2", "H2" }, new[] { "L4", "L1", "H2" },
             },
             fxSheets = new[] { "DUELIST_FX_GROUNDBLADE:64:120" },
+            targetFx = new TargetFx("H2", "FX_GROUNDBLADE", 11, 13),   // erupts on H2's hit, cracks when deflected
         },
         new Enemy
         {
@@ -137,9 +155,10 @@ public static class EnemySetupTool
         {
             SetDefaultIdle(enemy);
             Dictionary<string, AttackDataSO> attacks = SetupAttacks(enemy);
-            List<ComboDataSO> combos = SetupCombos(enemy, attacks, out int shieldStepsAdded);
-            string prefab = SetupPrefab(enemy, combos);
+            List<ComboDataSO> combos = SetupCombos(enemy, attacks, out int shieldStepsAdded, out int redesigned);
+            string prefab = SetupPrefab(enemy, combos, attacks);
             report.AppendLine($"{enemy.name}: {attacks.Count} attacks, {combos.Count} combos, {prefab}");
+            if (redesigned > 0) report.AppendLine($"{enemy.name}: {redesigned} unchanged combos rewritten to the new design.");
             if (shieldStepsAdded > 0) report.AppendLine($"{enemy.name}: Raise Shield step added to {shieldStepsAdded} unchanged combos.");
         }
         report.AppendLine(EnsureDarkKnightPosture());
@@ -285,10 +304,12 @@ public static class EnemySetupTool
 
     private static float Seconds(int frame) => (float)System.Math.Round(frame / Fps, 4);
 
-    private static List<ComboDataSO> SetupCombos(Enemy enemy, Dictionary<string, AttackDataSO> attacks, out int shieldStepsAdded)
+    private static List<ComboDataSO> SetupCombos(Enemy enemy, Dictionary<string, AttackDataSO> attacks, out int shieldStepsAdded,
+                                                 out int redesigned)
     {
         List<ComboDataSO> result = new List<ComboDataSO>();
         shieldStepsAdded = 0;
+        redesigned = 0;
         string folder = DataFolder(enemy, "ComboData");
         ArtImportTool.CreateFolders(folder);
         for (int c = 0; c < enemy.combos.Length; c++)
@@ -299,20 +320,44 @@ public static class EnemySetupTool
             {
                 combo = ScriptableObject.CreateInstance<ComboDataSO>();
                 AssetDatabase.CreateAsset(combo, path);
-                List<AttackDataSO> design = new List<AttackDataSO>();   // attacks whose clip is missing are left out
-                foreach (string id in enemy.combos[c])
-                    if (attacks.TryGetValue(id, out AttackDataSO attack)) design.Add(attack);
-
-                SerializedObject serialized = new SerializedObject(combo);
-                SerializedProperty steps = serialized.FindProperty("comboSteps");
-                steps.arraySize = design.Count;
-                for (int s = 0; s < design.Count; s++) FillStep(steps.GetArrayElementAtIndex(s), design[s]);
-                serialized.ApplyModifiedPropertiesWithoutUndo();
+                WriteSteps(combo, enemy.combos[c], attacks);
+            }
+            else if (c < enemy.oldCombos.Length && IsDesign(combo, enemy.oldCombos[c], attacks)
+                     && !IsDesign(combo, enemy.combos[c], attacks))
+            {
+                WriteSteps(combo, enemy.combos[c], attacks);
+                redesigned++;
             }
             else if (AddShieldSteps(combo, enemy.combos[c], attacks)) shieldStepsAdded++;
             result.Add(combo);
         }
         return result;
+    }
+
+    private static void WriteSteps(ComboDataSO combo, string[] ids, Dictionary<string, AttackDataSO> attacks)
+    {
+        List<AttackDataSO> design = new List<AttackDataSO>();   // attacks whose clip is missing are left out
+        foreach (string id in ids)
+            if (attacks.TryGetValue(id, out AttackDataSO attack)) design.Add(attack);
+
+        SerializedObject serialized = new SerializedObject(combo);
+        SerializedProperty steps = serialized.FindProperty("comboSteps");
+        steps.arraySize = design.Count;
+        for (int s = 0; s < design.Count; s++) FillStep(steps.GetArrayElementAtIndex(s), design[s]);
+        serialized.ApplyModifiedPropertiesWithoutUndo();
+    }
+
+    // The combo holds exactly these attacks in this order (recovery / Can Counter not compared).
+    private static bool IsDesign(ComboDataSO combo, string[] ids, Dictionary<string, AttackDataSO> attacks)
+    {
+        SerializedProperty steps = new SerializedObject(combo).FindProperty("comboSteps");
+        if (steps.arraySize != ids.Length) return false;
+        for (int s = 0; s < ids.Length; s++)
+        {
+            if (!attacks.TryGetValue(ids[s], out AttackDataSO attack)) return false;
+            if (steps.GetArrayElementAtIndex(s).FindPropertyRelative("attackData").objectReferenceValue != attack) return false;
+        }
+        return true;
     }
 
     private static void FillStep(SerializedProperty step, AttackDataSO attack)
@@ -352,7 +397,7 @@ public static class EnemySetupTool
         return true;
     }
 
-    private static string SetupPrefab(Enemy enemy, List<ComboDataSO> combos)
+    private static string SetupPrefab(Enemy enemy, List<ComboDataSO> combos, Dictionary<string, AttackDataSO> attacks)
     {
         string path = PrefabPath(enemy.name);
         AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath(enemy));
@@ -385,12 +430,25 @@ public static class EnemySetupTool
             SerializedObject attackData = new SerializedObject(attackController);
             attackData.FindProperty("animator").objectReferenceValue = animator;
             SerializedProperty list = attackData.FindProperty("comboDataList");
-            if (list.arraySize == 0)
+            // Empty: the whole design. Still the first combos of the design in order (the list made before a redesign
+            // added combos): the new ones are appended. Edited by hand: kept.
+            bool isDesignStart = list.arraySize < combos.Count;
+            for (int i = 0; i < list.arraySize && isDesignStart; i++)
+                isDesignStart = list.GetArrayElementAtIndex(i).objectReferenceValue == combos[i];
+            if (isDesignStart)
             {
+                int from = list.arraySize;
                 list.arraySize = combos.Count;
-                for (int i = 0; i < combos.Count; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = combos[i];
+                for (int i = from; i < combos.Count; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = combos[i];
             }
             attackData.ApplyModifiedPropertiesWithoutUndo();
+
+            if (enemy.targetFx != null && attacks.TryGetValue(enemy.targetFx.attackId, out AttackDataSO fxAttack))
+            {
+                Sprite[] strip = ArtImportTool.LoadStripSprites(SheetPath(enemy, enemy.targetFx.sheet));
+                if (strip.Length > 0)
+                    GetOrAdd<EnemyTargetFx>(root).EditorSetup(fxAttack, strip, enemy.targetFx.erupt, enemy.targetFx.crack);
+            }
 
             SerializedObject controllerData = new SerializedObject(enemyController);
             controllerData.FindProperty("enemyAttackController").objectReferenceValue = attackController;

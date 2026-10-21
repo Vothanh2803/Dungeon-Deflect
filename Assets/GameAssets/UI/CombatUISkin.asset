@@ -42,6 +42,10 @@ MonoBehaviour:
   postureFillHot: {fileID: 21300000, guid: 241676aeccf4c4e4da1cdd0df205d5ef, type: 3}
   postureFillLost: {fileID: 21300000, guid: e60975b48156aa047add5b76af5c8ddc, type: 3}
   postureBack: {fileID: 21300000, guid: aa98e9df8abc47749aed0e8a5b9941ce, type: 3}
+  hpbarFrameGuard: {fileID: 21300000, guid: 1a86d8152a166944a904a21b79dca9f6, type: 3}
+  hpbarFrameGuardFlash: {fileID: 21300000, guid: be35071324fdd0548a9526ce69a723e3, type: 3}
+  hpbarGuardRing: {fileID: 21300000, guid: df7b661c8dbaa8645a354563e755e0dc, type: 3}
+  iconEnemyShield: {fileID: 21300000, guid: 2741cdb7fd84deb4fa02f803030a0938, type: 3}
   cardAtk: {fileID: 21300000, guid: 3b3c9e1c7c76f954ea3653865827fb90, type: 3}
   cardDef: {fileID: 21300000, guid: c040b51db2c420a44926bb1f46bf599e, type: 3}
   cardHeal: {fileID: 21300000, guid: e9f5d9b21e2754242915787d634bebbd, type: 3}

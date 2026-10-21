@@ -9,6 +9,10 @@ public class EnemyAttackController : MonoBehaviour
     [SerializeField] private Animator animator;
     [SerializeField] private string enemyName;
 
+    [Tooltip("Animation + timing speed of this enemy (the Animator and every wait of its combos). Tutorial Goblin: 0.8 " +
+             "(slower = easier to read). 1 = normal.")]
+    [SerializeField, Range(0.3f, 2f)] private float animationSpeed = 1f;
+
     [Header("Combo Selection")]
     [SerializeField, Min(0.01f)] private float baseWeight = 1f;
     [SerializeField, Range(0f, 1f)] private float usedWeightMultiplier = 0.3f;
@@ -23,6 +27,7 @@ public class EnemyAttackController : MonoBehaviour
     [SerializeField, Min(0f)] private float staggerDelay = 0.12f;
 
     private Coroutine comboCoroutine;
+    private ComboDataSO queuedCombo;   // played by the next PlayRandomCombo instead of a random one (tutorial)
     private bool stopRequested = false;
 
     // Counter QTE: the combo waits while isHeld; enemy reactions (stagger / recover / hurt) run in their own coroutine.
@@ -36,6 +41,17 @@ public class EnemyAttackController : MonoBehaviour
     // Raise Shield steps (AttackDataSO.RaisesShield). Null for enemies without a shield.
     private EnemyShield shield;
 
+    public float AnimationSpeed => animationSpeed;
+
+    // Seconds from the attack start to its hit, at this enemy's speed (SFX, tutorial hints).
+    public float GetHitDelay(AttackDataSO attack, int hit) => attack.GetHitTime(hit) / animationSpeed;
+
+    // Tutorial: asked when a combo ends normally; a combo returned here plays at once in the same Enemy turn
+    // (null = the turn ends as usual).
+    public Func<ComboDataSO> NextComboInTurn { get; set; }
+    // Extra rest (seconds, x animationSpeed) before a combo replayed by NextComboInTurn (tutorial).
+    public float RepeatRest { get; set; }
+
     public event Action<ComboStep> AttackStarted;   // the attack animation starts (SFX: the swing sound leads the hit)
     public event Action<ComboStep> AttackHit;   // the step carries AttackData + CanCounter
     public event Action EnemyComboFinished;
@@ -43,6 +59,7 @@ public class EnemyAttackController : MonoBehaviour
     private void Awake()
     {
         if (animator == null) animator = GetComponent<Animator>();
+        if (animator != null) animator.speed = animationSpeed;
         shield = GetComponent<EnemyShield>();
 
         enemyName = gameObject.name.Replace("(Clone)", "").Trim();
@@ -91,13 +108,15 @@ public class EnemyAttackController : MonoBehaviour
             return;
         }
 
-        if (comboDataList == null || comboDataList.Length == 0)
+        bool hasList = comboDataList != null && comboDataList.Length > 0;
+        if (queuedCombo == null && !hasList)
         {
             EnemyComboFinished?.Invoke();
             return;
         }
 
-        currentComboData = ChooseRandomCombo();
+        currentComboData = queuedCombo != null ? queuedCombo : ChooseRandomCombo();
+        queuedCombo = null;
         stopRequested = false;
         isHeld = false;
         comboCoroutine = StartCoroutine(PlayComboRoutine(currentComboData));
@@ -149,14 +168,20 @@ public class EnemyAttackController : MonoBehaviour
         StartReaction(BlockRoutine(endsEnemyTurn));
     }
 
+    // Tutorial: the next Enemy turn plays this combo (once), not a random one.
+    public void QueueCombo(ComboDataSO combo)
+    {
+        queuedCombo = combo;
+    }
+
     // Guard Break: consumed by the next PlayRandomCombo.
     public void BreakGuard()
     {
         isGuardBroken = true;
     }
 
-    private IEnumerator PlayComboRoutine(ComboDataSO comboData) {
-        yield return new WaitForSeconds(1f); //sau khi player danh xong thi doi 1 khoang thoi gian enemy moi danh, tam thoi fix nhu vay, sau nay sua sau
+    private IEnumerator PlayComboRoutine(ComboDataSO comboData, float extraRest = 0f) {
+        yield return Wait(1f + extraRest); //sau khi player danh xong thi doi 1 khoang thoi gian enemy moi danh, tam thoi fix nhu vay, sau nay sua sau
 
         // Guard Break: skip the opening attack (a 1-attack combo keeps it, so the enemy never loses its whole turn).
         int firstStep = isGuardBroken && comboData.ComboSteps.Length > 1 ? 1 : 0;
@@ -172,7 +197,7 @@ public class EnemyAttackController : MonoBehaviour
             {
                 yield return RaiseShieldRoutine(attackData);
                 if (stopRequested) break;
-                yield return new WaitForSeconds(step.RecoveryAfterAttack);
+                yield return Wait(step.RecoveryAfterAttack);
                 continue;
             }
 
@@ -189,7 +214,7 @@ public class EnemyAttackController : MonoBehaviour
             for (int hit = 0; hit < attackData.HitCount; hit++)
             {
                 float nextHit = Mathf.Clamp(attackData.GetHitTime(hit), hitTime, animClip.length);
-                yield return new WaitForSeconds(nextHit - hitTime);
+                yield return Wait(nextHit - hitTime);
                 hitTime = nextHit;
                 if (stopRequested) break;
                 AttackHit?.Invoke(step);
@@ -212,20 +237,28 @@ public class EnemyAttackController : MonoBehaviour
                 float chainOutTime = attackData.ChainOutTime;
                 if (hasNextStep && chainOutTime > hitTime && chainOutTime < animClip.length)
                 {
-                    yield return new WaitForSeconds(chainOutTime - hitTime);
+                    yield return Wait(chainOutTime - hitTime);
                 }
                 else
                 {
-                    yield return new WaitForSeconds(animClip.length - hitTime);
+                    yield return Wait(animClip.length - hitTime);
                     PlayState("Idle");
                 }
             }
-            yield return new WaitForSeconds(step.RecoveryAfterAttack);
+            yield return Wait(step.RecoveryAfterAttack);
         }
 
         comboCoroutine = null;
+        if (stopRequested) yield break;
 
-        if (!stopRequested) EnemyComboFinished?.Invoke();
+        ComboDataSO again = NextComboInTurn != null ? NextComboInTurn() : null;
+        if (again != null)
+        {
+            currentComboData = again;
+            comboCoroutine = StartCoroutine(PlayComboRoutine(again, RepeatRest));
+            yield break;
+        }
+        EnemyComboFinished?.Invoke();
     }
 
     // "Raise Shield" step: no hit, no warning, no deflect (AttackStarted / AttackHit are not sent). The shield goes up
@@ -237,13 +270,13 @@ public class EnemyAttackController : MonoBehaviour
         if (animClip != null) animator.Play(animClip.name, 0, 0f);
 
         float raiseTime = Mathf.Clamp(attackData.HitTime, 0f, clipLength);
-        if (raiseTime > 0f) yield return new WaitForSeconds(raiseTime);
+        if (raiseTime > 0f) yield return Wait(raiseTime);
         if (stopRequested) yield break;
 
         if (shield != null) shield.Raise();
         else Debug.LogWarning($"EnemyAttackController: {enemyName} has a Raise Shield step but no EnemyShield", this);
 
-        if (clipLength > raiseTime) yield return new WaitForSeconds(clipLength - raiseTime);
+        if (clipLength > raiseTime) yield return Wait(clipLength - raiseTime);
         PlayState("Idle");
     }
 
@@ -258,16 +291,16 @@ public class EnemyAttackController : MonoBehaviour
     private IEnumerator StaggerRoutine()
     {
         // Let the countered hit land first (blade on the shield), then stagger.
-        if (staggerDelay > 0f) yield return new WaitForSeconds(staggerDelay);
+        if (staggerDelay > 0f) yield return Wait(staggerDelay);
 
-        if (PlayState("Stagger")) yield return new WaitForSeconds(GetClipLength("Stagger"));
+        if (PlayState("Stagger")) yield return Wait(GetClipLength("Stagger"));
         if (isHeld) PlayState("StaggerLoop");
         reactionCoroutine = null;
     }
 
     private IEnumerator RecoverRoutine()
     {
-        if (PlayState("Recover")) yield return new WaitForSeconds(GetClipLength("Recover"));
+        if (PlayState("Recover")) yield return Wait(GetClipLength("Recover"));
         PlayState("Idle");
         isHeld = false;   // combo continues
         reactionCoroutine = null;
@@ -283,7 +316,7 @@ public class EnemyAttackController : MonoBehaviour
         }
 
         string hurtState = PlayState("Hurt") ? "Hurt" : (PlayState("Stagger") ? "Stagger" : null);   // Goblin has no Hurt yet
-        if (hurtState != null) yield return new WaitForSeconds(GetClipLength(hurtState));
+        if (hurtState != null) yield return Wait(GetClipLength(hurtState));
 
         PlayState("Idle");
         reactionCoroutine = null;
@@ -296,7 +329,7 @@ public class EnemyAttackController : MonoBehaviour
         if (blockState != null)
         {
             PlayState(blockState);
-            yield return new WaitForSeconds(GetClipLength(blockState));
+            yield return Wait(GetClipLength(blockState));
         }
 
         PlayState("Idle");
@@ -305,6 +338,8 @@ public class EnemyAttackController : MonoBehaviour
     }
 
     private bool HasState(string action) => animator.HasState(0, Animator.StringToHash($"{action}_{enemyName}"));
+
+    private WaitForSeconds Wait(float seconds) => new WaitForSeconds(seconds / animationSpeed);
 
     // State names are "<Action>_<EnemyName>", e.g. Hurt_DarkKnight. Returns false (with a warning) if missing.
     private bool PlayState(string action)

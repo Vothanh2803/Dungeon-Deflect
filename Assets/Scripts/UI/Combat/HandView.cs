@@ -10,6 +10,8 @@ using UnityEngine.UI;
 //   Drag a card -> the sword path opens: drop it on a slot to put it there, anywhere above the hand = at the end,
 //                  on DISCARD = thrown away (DiscardDropTarget).
 //   Hold a card -> CardDetailView.
+//   Cards are "alive" (CardFeel, 22/10): lift + tilt when pointed at, breathe in the hand, lag and lean when dragged;
+//   the other cards close the gap while one is dragged; a card that can't go in shakes, the Momentum flask flashes.
 //   DRAW 1 shows "FULL" while the hand holds the max number of cards (CardDatabaseSO.MaxHandSize).
 // The hand is kept from turn to turn. New cards fly in from the deck; cards played fly to the chain bar.
 public class HandView : MonoBehaviour
@@ -50,7 +52,12 @@ public class HandView : MonoBehaviour
     private Vector2 dragOffset;
     private bool isExpandedByDrag;
 
+    public event System.Action CardDenied;   // a tap / DRAW 1 that can't be done (CombatUISFXController: a dull "bup")
+
     public void SetChainTarget(RectTransform target) => chainTarget = target;
+
+    // The view of a hand card (tutorial arrows). Null when it is not in the hand.
+    public RectTransform GetCardRect(CardInstance card) => card != null && views.TryGetValue(card, out CardView view) ? view.Rect : null;
 
     private void Start()
     {
@@ -67,6 +74,7 @@ public class HandView : MonoBehaviour
         deck.HandChanged += RefreshHand;
         deck.PilesChanged += RefreshPiles;
         turn.DrawOneChanged += RefreshDrawButton;
+        turn.ActionFilterChanged += RefreshDimming;
         turn.Chain.ChainChanged += ForgetPlayedCards;
         if (drawButton != null) drawButton.onClick.AddListener(HandleDrawClicked);
         SetDragThreshold();
@@ -86,6 +94,7 @@ public class HandView : MonoBehaviour
         if (turn != null)
         {
             turn.DrawOneChanged -= RefreshDrawButton;
+            turn.ActionFilterChanged -= RefreshDimming;
             if (turn.Chain != null) turn.Chain.ChainChanged -= ForgetPlayedCards;
         }
         if (drawButton != null) drawButton.onClick.RemoveListener(HandleDrawClicked);
@@ -129,20 +138,29 @@ public class HandView : MonoBehaviour
         }
 
         LayOutHand();
+        RefreshDimming();
+    }
+
+    // Tutorial: cards that may not go into the chain right now are dimmed.
+    private void RefreshDimming()
+    {
+        foreach (KeyValuePair<CardInstance, CardView> pair in views)
+            pair.Value.SetDimmed(turn.ActionFilter != null && !turn.Allows(TurnAction.AddCard, pair.Key));
     }
 
     // Hand order with a slight fan. A dragged card stays under the finger, on top.
     private void LayOutHand()
     {
         IReadOnlyList<CardInstance> hand = deck.Hand;
-        int count = hand.Count;
+        List<CardView> laid = new List<CardView>(hand.Count);
+        foreach (CardInstance card in hand)
+            if (views.TryGetValue(card, out CardView handView) && handView != draggedView) laid.Add(handView);   // the dragged one leaves a gap no more
+        int count = laid.Count;
         float step = count > 1 ? Mathf.Min(cardSpacing, maxHandWidth / (count - 1)) : 0f;
         float middle = (count - 1) * 0.5f;
         for (int i = 0; i < count; i++)
         {
-            CardView view = views[hand[i]];
-            if (view == draggedView) continue;
-
+            CardView view = laid[i];
             float offset = i - middle;
             Vector2 target = new Vector2(offset * step, -offset * offset * fanDrop);
             view.Rect.SetSiblingIndex(i);
@@ -164,6 +182,7 @@ public class HandView : MonoBehaviour
         view.gameObject.SetActive(true);
         view.Show(card);
         view.IsDraggable = true;
+        view.gameObject.AddComponent<CardFeel>().Setup(skin != null ? skin.artScale : 4);
         view.Tapped += HandleCardTapped;
         view.LongPressed += HandleCardLongPressed;
         view.DragStarted += HandleCardDragStarted;
@@ -200,6 +219,9 @@ public class HandView : MonoBehaviour
         if (turn.TryAddToChain(view.Card)) return;
 
         view.Shake();
+        CardDenied?.Invoke();
+        bool isMomentumShort = !turn.Chain.IsFull && turn.Chain.Momentum != null && !turn.Chain.Momentum.CanAfford(turn.Chain.NextSlotCost);
+        if (turn.IsPlanning && isMomentumShort) MomentumOrbView.FlashLackingInScene();
         string message = turn.GetAddFailMessage();
         if (message != null) FloatingTextSpawner.Toast(message);
     }
@@ -226,6 +248,9 @@ public class HandView : MonoBehaviour
         view.Rect.DOScale(1.1f, 0.1f).SetUpdate(true).SetLink(view.gameObject);
         view.Rect.DOLocalRotate(Vector3.zero, 0.1f).SetUpdate(true).SetLink(view.gameObject);
         dragOffset = ToCardArea(eventData, out Vector2 local) ? view.Rect.anchoredPosition - local : Vector2.zero;
+        CardFeel feel = view.GetComponent<CardFeel>();
+        if (feel != null) feel.BeginDrag();
+        LayOutHand();   // the others close the gap
 
         if (expandedView != null && !expandedView.IsOpen)
         {
@@ -236,13 +261,18 @@ public class HandView : MonoBehaviour
 
     private void HandleCardDragged(CardView view, PointerEventData eventData)
     {
-        if (view == draggedView && ToCardArea(eventData, out Vector2 local)) view.Rect.anchoredPosition = local + dragOffset;
+        if (view != draggedView || !ToCardArea(eventData, out Vector2 local)) return;
+        CardFeel feel = view.GetComponent<CardFeel>();
+        if (feel != null) feel.SetDragTarget(local + dragOffset);   // follows a little late, leans with the speed
+        else view.Rect.anchoredPosition = local + dragOffset;
     }
 
     // Runs after OnDrop: a card dropped into the chain has already left the hand (and is flying to the chain bar).
     private void HandleCardDragEnded(CardView view, PointerEventData eventData)
     {
         if (draggedView == view) draggedView = null;
+        CardFeel feel = view.GetComponent<CardFeel>();
+        if (feel != null) feel.EndDrag();
 
         bool isInHand = view.Card != null && views.TryGetValue(view.Card, out CardView handView) && handView == view;
         if (isInHand)
@@ -285,8 +315,14 @@ public class HandView : MonoBehaviour
     {
         if (turn.TryDrawOne()) return;
 
+        CardDenied?.Invoke();
         if (deck.IsHandFull) FloatingTextSpawner.Toast($"Your hand is full ({deck.MaxHandSize} cards)");
-        else FloatingTextSpawner.Toast(deck.CanDraw ? "Not enough Momentum" : "No cards left");
+        else if (deck.CanDraw)
+        {
+            FloatingTextSpawner.Toast("Not enough Momentum");
+            MomentumOrbView.FlashLackingInScene();
+        }
+        else FloatingTextSpawner.Toast("No cards left");
     }
 
     // ---------- Default layout ----------

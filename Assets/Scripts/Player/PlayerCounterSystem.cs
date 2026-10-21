@@ -14,7 +14,9 @@ public class PlayerCounterSystem : MonoBehaviour
     [SerializeField, Range(0f, 1f)] private float enemyMaxHPPercent = 0.2f;
 
     // 25 + 20% of the enemy's max HP: Bone Knight 90 -> 43, Dark Knight 300 -> 85.
-    public float GetCounterDamage(float enemyMaxHP) => counterDamage + Mathf.Round(enemyMaxHP * enemyMaxHPPercent);
+    // x (1 + COUNTER upgrade), rounded.
+    public float GetCounterDamage(float enemyMaxHP)
+        => Mathf.Round((counterDamage + Mathf.Round(enemyMaxHP * enemyMaxHPPercent)) * (1f + RunUpgrades.Percent(UpgradeKind.Counter)));
 
     private float startTime;
     private float TouchTime => startTime + approachDuration;

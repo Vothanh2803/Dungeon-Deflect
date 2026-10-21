@@ -9,8 +9,10 @@ public class PlayerDeflectInput : MonoBehaviour
 
     [Header("Deflect Setting")]
     [SerializeField, Min(0f)] private float baseTapWindow = 0.35f;
-    [SerializeField, Min(0f)] private float minTapWindow = 0.05f;
-    [SerializeField, Min(0f)] private float reducePerSpam = 0.05f;
+    [Tooltip("The tap window never shrinks below this (developer 22/10: 30 ms).")]
+    [SerializeField, Min(0f)] private float minTapWindow = 0.03f;
+    [Tooltip("Each tap within Spam Reset Time of the previous one shrinks the window by this (22/10: 0.1 -> 0.28, 0.18, 0.08, 0.03).")]
+    [SerializeField, Min(0f)] private float reducePerSpam = 0.1f;
     [SerializeField, Min(0f)] private float spamResetTime = 0.35f;
 
     [Header("Charge Setting")]
@@ -19,6 +21,7 @@ public class PlayerDeflectInput : MonoBehaviour
     [SerializeField, Min(0f)] private float chargedWindow = 0.18f;
 
     private float pressTime = -999f;
+    private float spamPressTime = -999f;   // last tap that counts for the spam penalty (a deflect forgives it)
     private bool isPressed = false;
     private float currentTapWindow;
 
@@ -81,7 +84,7 @@ public class PlayerDeflectInput : MonoBehaviour
 
         chargeCompletedNotified = false;
 
-        if (Time.time - pressTime < spamResetTime)
+        if (Time.time - spamPressTime < spamResetTime)
         {
             currentTapWindow = Mathf.Max(currentTapWindow - reducePerSpam, minTapWindow);
         }
@@ -91,6 +94,7 @@ public class PlayerDeflectInput : MonoBehaviour
         }
 
         pressTime = Time.time;
+        spamPressTime = pressTime;
         isPressed = true;
         DeflectTapped?.Invoke(pressTime, currentTapWindow + WindowBonus);
     }
@@ -115,12 +119,22 @@ public class PlayerDeflectInput : MonoBehaviour
     public void InterruptHold()
     {
         pressTime = -999f;
+        spamPressTime = -999f;
         currentTapWindow = baseTapWindow;
         chargeCompletedNotified = false;
 
         if (!isPressed) return;
         isPressed = false;
         ChargeCanceled?.Invoke();
+    }
+
+    // A deflect landed (PlayerDefense, developer 22/10): that tap was on the beat, not spam. The next tap starts
+    // fresh, so multi-hit attacks (Duelist L2, Warden L5: hits 0.25 s apart) keep the full window when tapped right.
+    // The hold / charge in progress is not touched.
+    public void ForgiveSpam()
+    {
+        spamPressTime = -999f;
+        currentTapWindow = baseTapWindow;
     }
 
     void CancelHold()

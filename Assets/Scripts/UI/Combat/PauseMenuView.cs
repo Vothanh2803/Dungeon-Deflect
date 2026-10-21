@@ -4,7 +4,7 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-// Pause (C6): RESUME / SETTINGS / RESTART / QUIT over an 85% black screen. SETTINGS opens SettingsPanelView
+// Pause (C6): RESUME / SETTINGS / RESTART / MENU (main menu, or quit without one) over an 85% black screen. SETTINGS opens SettingsPanelView
 // (music / SFX volume); Esc closes the settings first, then the pause menu.
 // Only during the Player turn while planning: the game never sets timeScale to 0, so pausing in the
 // Enemy turn would let the enemy keep attacking. Esc toggles it too.
@@ -38,7 +38,7 @@ public class PauseMenuView : MonoBehaviour
         if (pauseButton != null) pauseButton.onClick.AddListener(Open);
         resumeButton.onClick.AddListener(Close);
         restartButton.onClick.AddListener(CombatSceneUtility.Restart);
-        quitButton.onClick.AddListener(CombatSceneUtility.Quit);
+        quitButton.onClick.AddListener(CombatSceneUtility.BackToMenu);
         if (settingsPanel != null) settingsButton.onClick.AddListener(settingsPanel.Open);
         else settingsButton.interactable = false;   // no settings panel in this scene (tool 6 adds it)
         if (turn != null) turn.PlanningEnded += Close;
@@ -114,7 +114,7 @@ public class PauseMenuView : MonoBehaviour
         resumeButton = CreateMenuButton(skin, "RESUME", 40f, skin.btnTorch, skin.btnTorchPressed, skin.torchLight);
         settingsButton = CreateMenuButton(skin, "SETTINGS", -70f, skin.btnStone, skin.btnStonePressed, skin.text);
         restartButton = CreateMenuButton(skin, "RESTART", -180f, skin.btnStone, skin.btnStonePressed, skin.text);
-        quitButton = CreateMenuButton(skin, "QUIT", -290f, skin.btnStone, skin.btnStonePressed, skin.dangerLight);
+        quitButton = CreateMenuButton(skin, "MENU", -290f, skin.btnStone, skin.btnStonePressed, skin.dangerLight);
         BuildSettingsPanel(skin, clickClip);
     }
 

@@ -39,6 +39,8 @@ public class MomentumOrbView : MonoBehaviour
     private Tween flaskTween;
     private Tween valueTween;
     private Tween levelTween;
+    private Tween lackTween;
+    private Color valueColor = Color.white;
 
     private RectTransform Root => (RectTransform)transform;
     private RectTransform BounceTarget => flask != null ? flask : Root;
@@ -56,6 +58,7 @@ public class MomentumOrbView : MonoBehaviour
         }
 
         fullAt = Mathf.Max(1, momentum.MaxMomentum);
+        if (valueText != null) valueColor = valueText.color;
         gainFx = FindAnyObjectByType<MomentumGainFxView>();
         if (fill != null) fill.sizeDelta = Root.rect.size;   // the liquid picture covers exactly the flask
         momentum.MomentumChanged += HandleMomentumChanged;
@@ -68,6 +71,34 @@ public class MomentumOrbView : MonoBehaviour
         flaskTween?.Kill();
         valueTween?.Kill();
         levelTween?.Kill();
+        lackTween?.Kill();
+    }
+
+    // Not enough ★ for what the player tried (22/10): the number blinks red 3 times and the flask shakes.
+    public static void FlashLackingInScene()
+    {
+        MomentumOrbView view = FindAnyObjectByType<MomentumOrbView>();
+        if (view != null) view.FlashLacking();
+    }
+
+    public void FlashLacking()
+    {
+        lackTween?.Kill(true);
+        Sequence sequence = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
+        if (valueText != null)
+        {
+            Color red = CombatUISkinSO.Hex(0xff7a52);
+            for (int i = 0; i < 3; i++)
+            {
+                sequence.AppendCallback(() => valueText.color = red);
+                sequence.AppendInterval(0.08f);
+                sequence.AppendCallback(() => valueText.color = valueColor);
+                sequence.AppendInterval(0.07f);
+            }
+        }
+        sequence.Insert(0f, BounceTarget.DOShakeAnchorPos(0.3f, new Vector2(8f, 0f), 18, 0f, true, true));
+        sequence.OnKill(() => { if (valueText != null) valueText.color = valueColor; });
+        lackTween = sequence;
     }
 
     private void HandleMomentumChanged(int value, int delta)

@@ -19,9 +19,12 @@ public class SoundFeedback : MonoBehaviour
     public void PlaySound() => PlayAndGetSource();
 
     // Same, returns the pooled source (null if nothing played) so code can stop it early (AudioManager.FadeOutSFX).
-    public AudioSource PlayAndGetSource()
+    public AudioSource PlayAndGetSource() => PlayAndGetSource(1f);
+
+    // pitchMultiplier on top of the random pitch (deflect streak: 2^(semitones / 12)).
+    public AudioSource PlayAndGetSource(float pitchMultiplier)
     {
         if (audioFile == null || AudioManager.Instance == null) return null;
-        return AudioManager.Instance.PlaySFX(audioFile, volume, Random.Range(minPitch, maxPitch));
+        return AudioManager.Instance.PlaySFX(audioFile, volume, Random.Range(minPitch, maxPitch) * pitchMultiplier);
     }
 }

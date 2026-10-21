@@ -44,6 +44,7 @@ public class ChainBarView : MonoBehaviour
         if (chain.Momentum != null) chain.Momentum.MomentumChanged += HandleMomentumChanged;
         executor.ActionStarted += HandleActionStarted;
         executor.ChainFinished += HandleChainFinished;
+        turn.CardChained += HandleCardChained;
 
         contextPanel = GetComponent<ContextPanel>();
         canvasGroup = GetComponent<CanvasGroup>();
@@ -62,6 +63,7 @@ public class ChainBarView : MonoBehaviour
         {
             turn.PlanningStarted -= Refresh;
             turn.PlanningEnded -= Refresh;
+            turn.CardChained -= HandleCardChained;
             if (chain != null && chain.Momentum != null) chain.Momentum.MomentumChanged -= HandleMomentumChanged;
         }
         if (executor != null)
@@ -105,6 +107,17 @@ public class ChainBarView : MonoBehaviour
         Refresh();
         for (int i = action.SlotStart; i < action.SlotStart + action.SlotCount && i < chips.Length; i++)
             chips[i].rectTransform.DOPunchScale(Vector3.one * 0.3f, 0.25f, 6, 0.5f).SetUpdate(true).SetLink(chips[i].gameObject);
+    }
+
+    // The card lands in its slot (22/10): the chip sinks and springs back when the flying card arrives.
+    private void HandleCardChained(CardInstance card)
+    {
+        int index = chain.IndexOf(card);
+        if (index < 0 || index >= chips.Length || chips[index] == null) return;
+        RectTransform chip = chips[index].rectTransform;
+        chip.DOKill(true);
+        chip.localScale = Vector3.one;
+        chip.DOPunchScale(new Vector3(0.22f, -0.22f, 0f), 0.3f, 5, 0.6f).SetDelay(0.2f).SetUpdate(true).SetLink(chip.gameObject);
     }
 
     private void HandleChainFinished()

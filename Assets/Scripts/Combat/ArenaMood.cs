@@ -15,6 +15,7 @@ public class ArenaMood : MonoBehaviour
     [SerializeField, Min(0f)] private float fadeDuration = 0.4f;
 
     private GameStateManager gameStateManager;
+    private float vignetteScale = 1f;   // StageDataSO.VignetteScale of the running stage
 
     public void Setup(SpriteRenderer tint, SpriteRenderer edges)
     {
@@ -24,8 +25,11 @@ public class ArenaMood : MonoBehaviour
 
     private void Start()
     {
+        StageManager stage = FindAnyObjectByType<StageManager>();
+        if (stage != null && stage.StageData != null) vignetteScale = stage.StageData.VignetteScale;
+
         SetAlpha(enemyTint, 0f, true);
-        SetAlpha(vignette, vignetteAlphaPlayer, true);
+        SetAlpha(vignette, vignetteAlphaPlayer * vignetteScale, true);
 
         gameStateManager = GameStateManager.Instance;
         if (gameStateManager != null) gameStateManager.StateChanged += HandleStateChanged;
@@ -44,15 +48,15 @@ public class ArenaMood : MonoBehaviour
         {
             case GameState.Enemy:
                 SetAlpha(enemyTint, enemyTintAlpha, false);
-                SetAlpha(vignette, vignetteAlphaEnemy, false);
+                SetAlpha(vignette, vignetteAlphaEnemy * vignetteScale, false);
                 break;
             case GameState.Lose:
                 SetAlpha(enemyTint, enemyTintAlpha * 0.5f, false);
-                SetAlpha(vignette, 1f, false);
+                SetAlpha(vignette, vignetteScale, false);
                 break;
             default:
                 SetAlpha(enemyTint, 0f, false);
-                SetAlpha(vignette, vignetteAlphaPlayer, false);
+                SetAlpha(vignette, vignetteAlphaPlayer * vignetteScale, false);
                 break;
         }
     }

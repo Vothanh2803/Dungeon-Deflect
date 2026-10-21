@@ -86,12 +86,12 @@ public static class CardDataTool
         // 18/10 (claude/POSTURE_DESIGN.md): the Counter damage bonus became a Posture gain bonus.
         Defense("DEF_1", "Guard Stance", new[] { 1 }, 0.2f, 0f, 0f, "Next enemy turn: take 20% less damage.", 2),
         Defense("DEF_2", "Riposte", new[] { 2 }, 0f, 0.25f, 0f, "Next enemy turn: your deflects build 25% more enemy Posture.", 2),
-        Defense("DEF_3", "Calm Mind", new[] { 3 }, 0f, 0f, 0.04f, "Next enemy turn: deflect window +0.04s.\nDeflecting gets easier.", 2),
+        Defense("DEF_3", "Calm Mind", new[] { 3 }, 0f, 0f, 0.04f, "Next enemy turn: deflect time +0.04s.\nDeflecting gets easier.", 2),
         Defense("DEF_12", "Thorn Shield", new[] { 1, 2 }, 0.3f, 0.35f, 0f, "Next enemy turn: take 30% less damage, deflects build 35% more Posture."),
-        Defense("DEF_13", "Steady Shield", new[] { 1, 3 }, 0.3f, 0f, 0.05f, "Next enemy turn: take 30% less damage, deflect window +0.05s."),
-        Defense("DEF_23", "Ready Stance", new[] { 2, 3 }, 0f, 0.35f, 0.05f, "Next enemy turn: deflects build 35% more Posture, deflect window +0.05s."),
+        Defense("DEF_13", "Steady Shield", new[] { 1, 3 }, 0.3f, 0f, 0.05f, "Next enemy turn: take 30% less damage, deflect time +0.05s."),
+        Defense("DEF_23", "Ready Stance", new[] { 2, 3 }, 0f, 0.35f, 0.05f, "Next enemy turn: deflects build 35% more Posture, deflect time +0.05s."),
         Defense("DEF_123", "Immovable", new[] { 1, 2, 3 }, 0.4f, 0.5f, 0.06f,
-                "Next enemy turn: take 40% less damage, deflects build 50% more Posture, deflect window +0.06s.\nA tap also deflects Heavy attacks (no counter).", tapHeavy: true),
+                "Next enemy turn: take 40% less damage, deflects build 50% more Posture, deflect time +0.06s.\nA tap also deflects Heavy attacks (no counter).", tapHeavy: true),
 
         // Buff compiles (10/10): Second Wind 1 + Mending 2 = Renewal, Whetstone 3 + Focus 4 = Fury.
         // Second Wind 12 -> 10 (developer 10/10). Regen ticks at the start of the next Player turns.

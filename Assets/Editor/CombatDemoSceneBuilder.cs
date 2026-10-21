@@ -291,8 +291,8 @@ public static class CombatDemoSceneBuilder
         SetRef(deflectInput, "playerController", player);
         // "Trung bình" preset (PROJECT_CONTEXT §2), charge tolerance from SampleScene.
         SetFloat(deflectInput, "baseTapWindow", 0.28f);
-        SetFloat(deflectInput, "minTapWindow", 0.1f);
-        SetFloat(deflectInput, "reducePerSpam", 0.06f);
+        SetFloat(deflectInput, "minTapWindow", MenuSetupTool.MinTapWindow);       // 22/10: harsher spam penalty
+        SetFloat(deflectInput, "reducePerSpam", MenuSetupTool.ReducePerSpam);
         SetFloat(deflectInput, "spamResetTime", 0.45f);
         SetFloat(deflectInput, "chargeTime", 0.35f);
         SetFloat(deflectInput, "chargeTolerance", ChargeTolerance);

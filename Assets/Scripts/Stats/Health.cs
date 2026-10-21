@@ -10,6 +10,9 @@ public class Health : MonoBehaviour
     public float CurrentHP => currentHP;
     public bool IsDead => (currentHP <= 0);
 
+    // Tutorial: damage never takes HP below this (0 = off, the default). A hit that takes nothing raises no event.
+    public float MinHP { get; set; }
+
     public event Action HealthChanged;
     public event Action Died;
     public event Action<float> Damaged;   // amount actually lost (floating damage numbers)
@@ -25,7 +28,9 @@ public class Health : MonoBehaviour
         if (IsDead || damage <= 0) return;
 
         float before = currentHP;
-        currentHP = Mathf.Max(currentHP - damage, 0f);
+        float floor = MinHP > 0f ? Mathf.Min(MinHP, before) : 0f;
+        currentHP = Mathf.Max(currentHP - damage, floor);
+        if (currentHP >= before) return;
         Damaged?.Invoke(before - currentHP);
         HealthChanged?.Invoke();
 
@@ -37,6 +42,18 @@ public class Health : MonoBehaviour
     {
         maxHP = Mathf.Max(1f, value);
         currentHP = maxHP;
+        HealthChanged?.Invoke();
+    }
+
+    // Upgrade MAX HP (UpgradeDirector): the new max; a raise also adds the same amount to the current HP (shown as a heal).
+    public void SetMaxHP(float value)
+    {
+        value = Mathf.Max(1f, value);
+        float raise = value - maxHP;
+        maxHP = value;
+        float before = currentHP;
+        currentHP = Mathf.Clamp(currentHP + Mathf.Max(0f, raise), 0f, maxHP);
+        if (currentHP > before) Healed?.Invoke(currentHP - before);
         HealthChanged?.Invoke();
     }
 

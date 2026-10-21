@@ -157,7 +157,7 @@ public class ChainExecutor : MonoBehaviour
         // Fallback: hits that had no AnimEvent_Hit.
         while (hitsLanded < hits.Length && !IsEnemyDead)
         {
-            LandHit(hits[hitsLanded] + SharpenBonus);
+            LandHit(RunUpgrades.ApplyAttack(hits[hitsLanded] + SharpenBonus));
             if (hitsLanded < hits.Length) yield return new WaitForSeconds(fallbackInterval);
         }
         isActionBlocked = false;
@@ -168,7 +168,7 @@ public class ChainExecutor : MonoBehaviour
         if (currentAction == null || currentAction.Data.CardType != CardType.Attack) return;
 
         int[] hits = currentAction.Data.HitDamages;
-        if (hitsLanded < hits.Length) LandHit(hits[hitsLanded] + SharpenBonus);
+        if (hitsLanded < hits.Length) LandHit(RunUpgrades.ApplyAttack(hits[hitsLanded] + SharpenBonus));   // + ATTACK upgrade
     }
 
     private void LandHit(int damage)

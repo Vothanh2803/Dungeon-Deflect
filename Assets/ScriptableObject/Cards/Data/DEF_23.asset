@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: DEF_23
   displayName: Ready Stance
-  description: 'Next enemy turn: deflects build 35% more Posture, deflect window +0.05s.'
+  description: 'Next enemy turn: deflects build 35% more Posture, deflect time +0.05s.'
   cardType: 1
   components: 0200000003000000i
   art: {fileID: 21300000, guid: 7828118337406a44d9bdc4adb4fbf447, type: 3}

@@ -8,7 +8,7 @@ using UnityEngine;
 //        (numbers: CardDatabaseSO)
 //   planning: tap or drag cards into the Chain, drag cards onto DISCARD (+2 Momentum), link compiles, DRAW 1 (Momentum), EXECUTE
 //   EXECUTE -> chain locked -> ChainExecutor runs it -> chain cards discarded (the hand is KEPT) -> EndPlayerTurn()
-// UI calls the Try... methods; they do nothing outside the planning phase.
+// UI calls the Try... methods; they do nothing outside the planning phase, or when the action filter (tutorial) says no.
 public class PlayerTurnController : MonoBehaviour
 {
     [SerializeField] private DeckSystem deck;
@@ -32,10 +32,16 @@ public class PlayerTurnController : MonoBehaviour
     public ChainExecutor Executor => executor;
     public MomentumSystem Momentum => momentum;
     public bool IsPlanning => isPlanning;
-    public int DrawOneCost => HasDatabase ? deck.Database.DrawCost + drawUses * deck.Database.DrawCostStep : 0;
-    public bool CanDrawOne => isPlanning && HasDatabase && deck.CanDraw && !deck.IsHandFull && momentum != null && momentum.CanAfford(DrawOneCost);
+    public int DrawOneCost => HasDatabase ? RunUpgrades.DrawCost(deck.Database.DrawCost) + drawUses * deck.Database.DrawCostStep : 0;   // MOMENTUM I
+    public bool CanDrawOne => isPlanning && Allows(TurnAction.DrawOne) && HasDatabase && deck.CanDraw && !deck.IsHandFull
+                              && momentum != null && momentum.CanAfford(DrawOneCost);
     private bool HasDatabase => deck != null && deck.Database != null;
 
+    // Tutorial: which actions are allowed right now (null = all). Card / slot are given when the action has one.
+    public Func<TurnAction, CardInstance, int, bool> ActionFilter { get; private set; }
+    public bool Allows(TurnAction action, CardInstance card = null, int slot = -1) => ActionFilter == null || ActionFilter(action, card, slot);
+
+    public event Action ActionFilterChanged;   // the hand dims the cards it may not add
     public event Action PlanningStarted;   // cards drawn, the chain can be built
     public event Action PlanningEnded;     // EXECUTE pressed (or the turn ended)
     public event Action DrawOneChanged;    // price or availability of DRAW 1 changed
@@ -110,9 +116,16 @@ public class PlayerTurnController : MonoBehaviour
         DrawOneChanged?.Invoke();
     }
 
+    public void SetActionFilter(Func<TurnAction, CardInstance, int, bool> filter)
+    {
+        ActionFilter = filter;
+        ActionFilterChanged?.Invoke();
+        DrawOneChanged?.Invoke();
+    }
+
     public void ExecuteChain()
     {
-        if (!isPlanning || executor.IsRunning) return;
+        if (!isPlanning || executor.IsRunning || !Allows(TurnAction.Execute)) return;
 
         isPlanning = false;
         chain.Lock();
@@ -133,8 +146,10 @@ public class PlayerTurnController : MonoBehaviour
 
     // ---------- Player actions (UI) ----------
 
-    public bool TryAddToChain(CardInstance card) => ReportChained(card, isPlanning && chain.TryAdd(card));
-    public bool TryInsertToChain(CardInstance card, int slotIndex) => ReportChained(card, isPlanning && chain.TryInsert(card, slotIndex));
+    public bool TryAddToChain(CardInstance card) =>
+        ReportChained(card, isPlanning && Allows(TurnAction.AddCard, card, chain.Count) && chain.TryAdd(card));
+    public bool TryInsertToChain(CardInstance card, int slotIndex) =>
+        ReportChained(card, isPlanning && Allows(TurnAction.AddCard, card, slotIndex) && chain.TryInsert(card, slotIndex));
 
     private bool ReportChained(CardInstance card, bool isAdded)
     {
@@ -145,20 +160,20 @@ public class PlayerTurnController : MonoBehaviour
     // Throw a hand card away: +DiscardMomentum ★ (CardDatabaseSO).
     public bool TryDiscardFromHand(CardInstance card)
     {
-        if (!isPlanning || !deck.DiscardFromHand(card)) return false;
+        if (!isPlanning || !Allows(TurnAction.DiscardCard, card) || !deck.DiscardFromHand(card)) return false;
         if (momentum != null) momentum.Add(deck.Database.DiscardMomentum);
         return true;
     }
 
     public bool TryRemoveFromChain(CardInstance card)
     {
-        if (!isPlanning || !chain.TryRemove(card)) return false;
+        if (!isPlanning || !Allows(TurnAction.RemoveCard, card, chain.IndexOf(card)) || !chain.TryRemove(card)) return false;
         CardUnchained?.Invoke(card);
         return true;
     }
     public bool TryToggleLink(int slotIndex)
     {
-        if (!isPlanning || !chain.TryToggleLink(slotIndex)) return false;
+        if (!isPlanning || !Allows(TurnAction.ToggleLink, null, slotIndex) || !chain.TryToggleLink(slotIndex)) return false;
         LinkToggled?.Invoke(slotIndex);
         return true;
     }

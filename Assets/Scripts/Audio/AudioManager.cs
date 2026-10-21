@@ -39,6 +39,8 @@ public class AudioManager : MonoBehaviour
     private int lastTrackIndex = -1;
     private Coroutine playlistRoutine;
 
+    private float musicDuck = 1f;   // kill blow (CombatCameraFx): music ducked for a moment
+
     public float MusicVolume => musicVolume;
     public float SfxVolume => sfxVolume;
     public string CurrentMusicName => musicSource != null && musicSource.clip != null ? musicSource.clip.name : "No Music";
@@ -112,7 +114,7 @@ public class AudioManager : MonoBehaviour
             }
 
             musicSource.clip = track.clip;
-            musicSource.volume = track.baseVolume * musicVolume;
+            musicSource.volume = track.baseVolume * musicVolume * musicDuck;
             musicSource.Play();
             yield return new WaitForSecondsRealtime(track.clip.length);
         }
@@ -159,7 +161,14 @@ public class AudioManager : MonoBehaviour
     {
         musicVolume = Mathf.Clamp01(volume);
         float baseVolume = playlist != null && lastTrackIndex >= 0 && lastTrackIndex < playlist.Length ? playlist[lastTrackIndex].baseVolume : 1f;
-        if (musicSource != null) musicSource.volume = baseVolume * musicVolume;
+        if (musicSource != null) musicSource.volume = baseVolume * musicVolume * musicDuck;
+    }
+
+    // 1 = normal, 0.3 = 30 % (the saved volume setting is not touched).
+    public void SetMusicDuck(float factor)
+    {
+        musicDuck = Mathf.Clamp01(factor);
+        ApplyMusicVolume(musicVolume);
     }
 
     public void ApplySfxVolume(float volume) => sfxVolume = Mathf.Clamp01(volume);

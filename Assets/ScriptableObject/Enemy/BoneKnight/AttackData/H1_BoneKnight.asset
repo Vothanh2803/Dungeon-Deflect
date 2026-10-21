@@ -16,5 +16,6 @@ MonoBehaviour:
   attackType: 1
   damage: 10
   hitTime: 1.25
-  chainOutTime: 2.8333
+  chainOutTime: 2.0833
   extraHitTimes: []
+  raisesShield: 0

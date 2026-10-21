@@ -59,7 +59,7 @@ public class EnemyPosture : MonoBehaviour
         bool isChargedHeavy = attack.AttackType == AttackType.Heavy && defense.LastDeflectWasCharged;
         int gain = isChargedHeavy ? heavyChargedGain : lightDeflectGain;
         PlayerCombatModifiers modifiers = player.PlayerCombatModifiers;
-        float bonus = modifiers != null ? modifiers.PostureGainBonus : 0f;
+        float bonus = (modifiers != null ? modifiers.PostureGainBonus : 0f) + RunUpgrades.Percent(UpgradeKind.Posture);   // + POSTURE upgrade
         // Round up (Riposte: 10 x 1.25 = 12.5 -> 13); the small margin keeps 20 x 1.35 = 27.000001 at 27.
         SetCurrent(current + Mathf.CeilToInt(gain * (1f + bonus) - 0.001f));
     }
@@ -73,6 +73,9 @@ public class EnemyPosture : MonoBehaviour
         current = 0;
         PostureBroken?.Invoke(before);
     }
+
+    // Tutorial: set the bar directly (clamped 0..max), with the usual PostureChanged animation.
+    public void SetValue(int value) => SetCurrent(value);
 
     private void SetCurrent(int value)
     {

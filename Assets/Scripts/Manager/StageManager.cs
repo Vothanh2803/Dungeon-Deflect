@@ -6,9 +6,12 @@ using UnityEngine;
 // Runs a StageDataSO in one scene, fight after fight:
 //   Awake: the enemy placed in the scene is only a stand-in; it is removed and encounter 0 is spawned at its spot.
 //   Enemy killed (GameStateManager asks TryStartNextEncounter): state Intermission -> wait for the death animation and
-//   the end of the chain -> heal the player healOnClear of max HP -> the dead enemy fades out -> the next one walks in
+//   the end of the chain -> heal the player healOnClear of max HP -> the dead enemy fades out -> BetweenEncounters
+//   (CHOOSE AN UPGRADE, UpgradeDirector) -> the next one walks in
 //   -> a new Player turn (hand, deck, Momentum and HP are kept). After the last encounter GameStateManager sets Win.
-// Views that show the enemy follow EnemyTurnManager.EnemyChanged; the progress bar follows EncounterStarted.
+// Views that show the enemy follow EnemyTurnManager.EnemyChanged; the progress bar and the background follow EncounterStarted.
+// The stage played is the one picked in the main menu (StageSession.Selected), else Stage Data below (Play in this scene).
+// Win -> the stage is saved as cleared (StageProgress: opens the stages locked behind it).
 public class StageManager : MonoBehaviour
 {
     [SerializeField] private StageDataSO stageData;
@@ -30,6 +33,7 @@ public class StageManager : MonoBehaviour
     private Vector3 spawnPoint;
     private Transform spawnParent;
     private bool isAdvancing;
+    private GameStateManager gameState;
 
     public StageDataSO StageData => stageData;
     public int CurrentIndex => currentIndex;
@@ -40,8 +44,13 @@ public class StageManager : MonoBehaviour
 
     public event Action<int> EncounterStarted;   // index of the encounter whose enemy was just spawned
 
+    // Between two fights, after the dead enemy faded out, before the next one walks in (UpgradeDirector: pick an
+    // upgrade). Gets the index of the fight just won.
+    public Func<int, IEnumerator> BetweenEncounters { get; set; }
+
     private void Awake()
     {
+        if (StageSession.Selected != null) stageData = StageSession.Selected;
         if (stageData == null || stageData.Count == 0 || stageData.Get(0).EnemyPrefab == null)
         {
             Debug.LogWarning("StageManager: no Stage Data (or no enemy in encounter 0): the scene enemy is used alone.", this);
@@ -61,6 +70,22 @@ public class StageManager : MonoBehaviour
         }
 
         Spawn(0, false);
+    }
+
+    private void Start()
+    {
+        gameState = GameStateManager.Instance;
+        if (gameState != null) gameState.StateChanged += HandleStateChanged;
+    }
+
+    private void OnDestroy()
+    {
+        if (gameState != null) gameState.StateChanged -= HandleStateChanged;
+    }
+
+    private void HandleStateChanged(GameState state)
+    {
+        if (state == GameState.Win && stageData != null) StageProgress.MarkCleared(stageData.StageId);
     }
 
     // GameStateManager, when the current enemy died: true = a next fight follows (the state goes to Intermission).
@@ -91,6 +116,9 @@ public class StageManager : MonoBehaviour
                 sprite.DOFade(0f, fadeOutDuration).SetLink(sprite.gameObject);
             yield return new WaitForSeconds(fadeOutDuration);
         }
+
+        if (BetweenEncounters != null) yield return BetweenEncounters(currentIndex);
+        if (IsMatchOver()) yield break;
 
         Spawn(currentIndex + 1, true);
         if (dead != null) Destroy(dead.gameObject);

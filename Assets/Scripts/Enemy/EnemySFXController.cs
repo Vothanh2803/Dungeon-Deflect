@@ -114,7 +114,7 @@ public class EnemySFXController : MonoBehaviour
         // One swing per hit (multi-hit attacks: AttackDataSO.extraHitTimes).
         for (int hit = 0; hit < attack.HitCount; hit++)
         {
-            float hitTime = attack.GetHitTime(hit);
+            float hitTime = attack.GetHitTime(hit) / GetEnemySpeed();   // slower enemies (tutorial Goblin) hit later
             StartCoroutine(PlayLater(sound, Mathf.Max(0f, hitTime - lead), Time.time + hitTime, attackSerial));
         }
     }
@@ -135,6 +135,12 @@ public class EnemySFXController : MonoBehaviour
             if (entry != null && entry.Attack == attack && entry.Sound != null) return entry;
         }
         return null;
+    }
+
+    private float GetEnemySpeed()
+    {
+        EnemyController enemy = enemyTurnManager != null ? enemyTurnManager.CurrentEnemy : null;
+        return enemy != null ? Mathf.Max(0.05f, enemy.EnemyAttackController.AnimationSpeed) : 1f;
     }
 
     private bool IsEnemyDead()

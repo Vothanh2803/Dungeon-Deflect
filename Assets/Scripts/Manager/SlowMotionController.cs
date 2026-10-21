@@ -17,6 +17,7 @@ using UnityEngine.Serialization;
 //   Counter                - Heavy deflected by a charged release -> counter chance
 //   Hit Light / Hit Heavy  - enemy attack hits the player
 //   Counter Hit            - the player's counter thrust lands (CounterAttack hit frame)
+//   Kill                   - the blow that kills an enemy (CombatCameraFx: + zoom, white flash, music duck; 22/10)
 //
 // Counter QTE: the "Counter" slow motion ends as soon as the QTE is resolved (success or fail),
 // so the thrust / recovery plays at normal speed and the Counter Hit hitstop stands out.
@@ -26,13 +27,15 @@ using UnityEngine.Serialization;
 //   They are collected and resolved ONCE in LateUpdate, so only the most specific effect plays.
 // - A running time effect is only replaced by a profile with priority >= its own.
 //   A lower-priority impact still shakes the camera, but doesn't touch time.
-// - Never sets timeScale to 0 (would freeze Animator, coroutines and WaitForSeconds). All durations are unscaled.
+// - Impacts never set timeScale to 0. The only 0 is SetGameFrozen (developer 22/10: the tutorial result and the
+//   upgrade pick freeze the whole game - Animator, scaled DOTween, WaitForSeconds; UI runs on unscaled time).
+//   All durations are unscaled.
 //
 // Scene setup: Main Camera has a CinemachineBrain, a CinemachineCamera with the
 // "Cinemachine Impulse Listener" extension. No Impulse Source component is needed.
 public class SlowMotionController : MonoBehaviour
 {
-    public enum ImpactType { TapDeflect, ChargedDeflectLight, ChargedDeflectHeavy, Counter, HitLight, HitHeavy, CounterHit }
+    public enum ImpactType { TapDeflect, ChargedDeflectLight, ChargedDeflectHeavy, Counter, HitLight, HitHeavy, CounterHit, Kill }
 
     [Serializable]
     private class ImpactProfile
@@ -126,11 +129,37 @@ public class SlowMotionController : MonoBehaviour
         shakeForce = 0.35f, shakeDuration = 0.2f, shakeShape = CinemachineImpulseDefinition.ImpulseShapes.Explosion,
     };
 
+    [Tooltip("The killing blow / the Counter hit (developer 22/10: longer, the slow motion after the hitstop is the star): " +
+             "a short freeze, then a long slow motion that eases back - plays even when the match is over.")]
+    [SerializeField] private ImpactProfile kill = new ImpactProfile
+    {
+        priority = 10,
+        hitstopTimeScale = 0.02f, hitstopDuration = 0.18f,
+        slowTimeScale = 0.15f, slowDuration = 1.3f,
+        recoverDuration = 0.7f, recoverEasePower = 2.5f,
+        shakeForce = 0.55f, shakeDuration = 0.3f, shakeShape = CinemachineImpulseDefinition.ImpulseShapes.Explosion,
+    };
+
+#if UNITY_EDITOR
+    // Setup Everything (22/10): a scene still holding the first Kill numbers gets the longer finisher.
+    public bool EditorUpgradeKillProfile()
+    {
+        if (!Mathf.Approximately(kill.hitstopDuration, 0.25f) || !Mathf.Approximately(kill.slowDuration, 0.5f)) return false;
+        kill.hitstopDuration = 0.18f;
+        kill.slowTimeScale = 0.15f; kill.slowDuration = 1.3f;
+        kill.recoverDuration = 0.7f; kill.recoverEasePower = 2.5f;
+        kill.shakeForce = 0.55f; kill.shakeDuration = 0.3f;
+        return true;
+    }
+#endif
+
     [Header("Counter QTE")]
     [Tooltip("When the Counter QTE is resolved, ease time back to normal over this many real seconds (0 = instant).")]
     [SerializeField, Min(0f)] private float counterResolveRecoverDuration = 0.05f;
 
-    private const float NormalTimeScale = 1f;
+    // Rest speed: 1, or the tutorial's teaching speed (SetTeachingScale). Impacts always come back to it.
+    private float teachingScale = 1f;
+    private float NormalTimeScale => teachingScale;
     private float defaultFixedDeltaTime;
 
     private PlayerDefense defense;
@@ -138,12 +167,35 @@ public class SlowMotionController : MonoBehaviour
     private PlayerAnimationController playerAnimation;
     private Coroutine slowRoutine;
     private int runningPriority = int.MinValue;
+    private bool isFrozen;
 
     // Events collected this frame, resolved in LateUpdate.
     private bool pendingDeflect, pendingCharged, pendingCounter, pendingHit;
     private AttackType pendingAttackType;
 
     public bool IsSlowMotionActive => slowRoutine != null;
+    public bool IsFrozen => isFrozen;
+
+    // Freeze / unfreeze the whole game (timeScale 0). Works without a SlowMotionController in the scene too.
+    public static void SetGameFrozen(bool frozen)
+    {
+        SlowMotionController controller = FindAnyObjectByType<SlowMotionController>();
+        if (controller != null) controller.SetFrozen(frozen);
+        else Time.timeScale = frozen ? 0f : 1f;
+    }
+
+    public void SetFrozen(bool frozen)
+    {
+        if (isFrozen == frozen) return;
+        isFrozen = frozen;
+        if (frozen)
+        {
+            if (slowRoutine != null) StopCoroutine(slowRoutine);
+            slowRoutine = null;
+            runningPriority = int.MinValue;
+        }
+        SetTimeScale(NormalTimeScale);   // frozen -> 0, else back to the rest speed
+    }
 
     private void Awake()
     {
@@ -155,6 +207,9 @@ public class SlowMotionController : MonoBehaviour
 
         // Shake must keep running during hitstop / slow motion.
         CinemachineImpulseManager.Instance.IgnoreTimeScale = true;
+
+        // Counter QTE zoom / kill blow (22/10): Setup Everything adds it; added here when a scene was not set up yet.
+        if (FindAnyObjectByType<CombatCameraFx>() == null) gameObject.AddComponent<CombatCameraFx>();
     }
 
     private void OnValidate()
@@ -213,7 +268,7 @@ public class SlowMotionController : MonoBehaviour
 
     private void OnDestroy()
     {
-        SetTimeScale(NormalTimeScale);
+        SetTimeScale(1f);
     }
 
     // ---------- Event collection ----------
@@ -254,9 +309,10 @@ public class SlowMotionController : MonoBehaviour
         if (IsMatchOver() && !ignoreMatchOver) return;
         if (slowRoutine != null && p.priority < runningPriority) return;   // don't cut a stronger effect
 
+        if (isFrozen) return;
         if (slowRoutine != null) StopCoroutine(slowRoutine);
         runningPriority = p.priority;
-        slowRoutine = StartCoroutine(ImpactRoutine(p));
+        slowRoutine = StartCoroutine(ImpactRoutine(p, ignoreMatchOver));
     }
 
     // Ends hitstop / slow motion immediately (e.g. the counter QTE resolved).
@@ -266,6 +322,20 @@ public class SlowMotionController : MonoBehaviour
     // Animation Event on the CounterAttack hit frame.
     // The killing counter must still freeze: ignore "match over" here (the enemy may die on this exact frame).
     private void HandleCounterHitFrame() => PlayImpact(ImpactType.CounterHit, ignoreMatchOver: true);
+
+    // Tutorial: the game runs slower (never 0) until ClearTeachingScale; hitstops / slow motions still play on top.
+    public void SetTeachingScale(float scale)
+    {
+        teachingScale = Mathf.Clamp(scale, 0.05f, 1f);
+        if (slowRoutine == null) SetTimeScale(teachingScale);
+    }
+
+    public void ClearTeachingScale(float recoverDuration = 0.15f)
+    {
+        if (Mathf.Approximately(teachingScale, 1f)) return;
+        teachingScale = 1f;
+        if (slowRoutine == null) EndSlowMotion(recoverDuration);
+    }
 
     // Ends the running time effect, easing back to timeScale 1 over recoverDuration REAL seconds.
     public void EndSlowMotion(float recoverDuration)
@@ -311,6 +381,7 @@ public class SlowMotionController : MonoBehaviour
         ImpactType.Counter => counter,
         ImpactType.HitLight => hitLight,
         ImpactType.CounterHit => counterHit,
+        ImpactType.Kill => kill,
         _ => hitHeavy,
     };
 
@@ -333,8 +404,10 @@ public class SlowMotionController : MonoBehaviour
         p.impulse.CreateEvent(transform.position, dir * p.shakeForce);
     }
 
-    private IEnumerator ImpactRoutine(ImpactProfile p)
+    private IEnumerator ImpactRoutine(ImpactProfile p, bool ignoreMatchOver = false)
     {
+        bool Over() => !ignoreMatchOver && IsMatchOver();
+
         // Phase 1: hitstop
         if (p.hitstopDuration > 0f)
         {
@@ -343,15 +416,15 @@ public class SlowMotionController : MonoBehaviour
         }
 
         // Phase 2: slow motion
-        if (p.slowDuration > 0f && !IsMatchOver())
+        if (p.slowDuration > 0f && !Over())
         {
             SetTimeScale(p.slowTimeScale);
             float endTime = Time.unscaledTime + p.slowDuration;
-            while (Time.unscaledTime < endTime && !IsMatchOver()) yield return null;
+            while (Time.unscaledTime < endTime && !Over()) yield return null;
         }
 
         // Phase 3: recover with a power curve
-        if (p.recoverDuration > 0f && !IsMatchOver())
+        if (p.recoverDuration > 0f && !Over())
         {
             float start = Time.timeScale;
             float elapsed = 0f;
@@ -377,6 +450,11 @@ public class SlowMotionController : MonoBehaviour
 
     private void SetTimeScale(float scale)
     {
+        if (isFrozen)
+        {
+            Time.timeScale = 0f;   // fixedDeltaTime stays (it must be > 0)
+            return;
+        }
         Time.timeScale = scale;
         Time.fixedDeltaTime = defaultFixedDeltaTime * scale;
     }

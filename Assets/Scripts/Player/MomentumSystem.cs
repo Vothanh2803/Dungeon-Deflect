@@ -3,7 +3,7 @@ using UnityEngine;
 
 // Momentum (★): earned by deflecting / countering in the Enemy turn, spent in the Player turn
 // (chain slots 4-5, compile links, the DRAW 1 button). Lives on the Player.
-//   Tap deflect +1 · Charged deflect Light +2 · Charged deflect Heavy +3 · Counter success +5
+//   Tap deflect +1 · Charged deflect Light +2 · Charged deflect Heavy +3 · Counter success +5 · Hit taken +1 (21/10)
 //   + PlayerCombatModifiers.MomentumPerDeflectBonus for every deflect (Battle Rhythm card).
 // It can't go above maxMomentum: what is gained past the cap is lost (MomentumCapped).
 public class MomentumSystem : MonoBehaviour
@@ -15,6 +15,8 @@ public class MomentumSystem : MonoBehaviour
     [SerializeField, Min(0)] private int chargedLightGain = 2;
     [SerializeField, Min(0)] private int chargedHeavyGain = 3;
     [SerializeField, Min(0)] private int counterGain = 5;
+    [Tooltip("Hit by an enemy attack (Light or Heavy, every hit of a multi-hit attack): developer 21/10.")]
+    [SerializeField, Min(0)] private int hitTakenGain = 1;
 
     [Header("Limits")]
     [SerializeField, Min(0)] private int startingMomentum = 0;
@@ -54,13 +56,21 @@ public class MomentumSystem : MonoBehaviour
         counterSystem = playerController.PlayerCounterSystem;
         modifiers = playerController.PlayerCombatModifiers;
 
-        if (defense != null) defense.Deflected += HandleDeflected;
+        if (defense != null)
+        {
+            defense.Deflected += HandleDeflected;
+            defense.HitTaken += HandleHitTaken;
+        }
         if (counterSystem != null) counterSystem.CounterExecuted += HandleCounterExecuted;
     }
 
     private void OnDisable()
     {
-        if (defense != null) defense.Deflected -= HandleDeflected;
+        if (defense != null)
+        {
+            defense.Deflected -= HandleDeflected;
+            defense.HitTaken -= HandleHitTaken;
+        }
         if (counterSystem != null) counterSystem.CounterExecuted -= HandleCounterExecuted;
     }
 
@@ -103,4 +113,6 @@ public class MomentumSystem : MonoBehaviour
     }
 
     private void HandleCounterExecuted() => Add(counterGain);
+
+    private void HandleHitTaken(AttackDataSO attack) => Add(hitTakenGain);
 }

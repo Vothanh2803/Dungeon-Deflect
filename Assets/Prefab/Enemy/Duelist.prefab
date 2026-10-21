@@ -15,6 +15,7 @@ GameObject:
   - component: {fileID: 6157787792799748173}
   - component: {fileID: 7003690539289296910}
   - component: {fileID: 4920124941725858284}
+  - component: {fileID: 6478287652792883487}
   m_Layer: 0
   m_Name: Duelist
   m_TagString: Untagged
@@ -150,9 +151,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 32854d2f2f545654a91a257f08fb10e0, type: 2}
   - {fileID: 11400000, guid: 51242fd3a8a31084299c9745209ebfd8, type: 2}
   - {fileID: 11400000, guid: 161e6584b2df62748975039c540abfe3, type: 2}
+  - {fileID: 11400000, guid: 5e227dcf69893f546a6060d8f2de057a, type: 2}
   currentComboData: {fileID: 0}
   animator: {fileID: 8925776823409662148}
   enemyName: 
+  animationSpeed: 1
   baseWeight: 1
   usedWeightMultiplier: 0.3
   unusedWeightGain: 0.5
@@ -174,6 +177,8 @@ MonoBehaviour:
   enemyAttackController: {fileID: 6157787792799748173}
   enemyHealth: {fileID: 3332938010989801953}
   enemyPosture: {fileID: 4920124941725858284}
+  enemyShield: {fileID: 0}
+  attackOffsetX: 0.2
 --- !u!114 &4920124941725858284
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -189,5 +194,39 @@ MonoBehaviour:
   maxPosture: 60
   lightDeflectGain: 10
   heavyChargedGain: 20
-  hitTakenLoss: 10
-  turnChangeLoss: 0.1
+  hitTakenLoss: 5
+--- !u!114 &6478287652792883487
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7661255783152569214}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7192bf7aad2d25498ebc903790cc65c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTargetFx
+  attack: {fileID: 11400000, guid: 9e66f4cf581b1ce46927b9eca6893778, type: 2}
+  frames:
+  - {fileID: 6941589429572671550, guid: bb5a8965b3103b443b09a7154fc47b59, type: 3}
+  - {fileID: 2767901924596130694, guid: bb5a8965b3103b443b09a7154fc47b59, type: 3}
+  - {fileID: -7959501746359427607, guid: bb5a8965b3103b443b09a7154fc47b59, type: 3}
+  - {fileID: 1358405560706104927, guid: bb5a8965b3103b443b09a7154fc47b59, type: 3}
+  - {fileID: 3714740382061806602, guid: bb5a8965b3103b443b09a7154fc47b59, type: 3}
+  - {fileID: -2210111057270473307, guid: bb5a8965b3103b443b09a7154fc47b59, type: 3}
+  - {fileID: -5505417778641127459, guid: bb5a8965b3103b443b09a7154fc47b59, type: 3}
+  - {fileID: -2451827354413687547, guid: bb5a8965b3103b443b09a7154fc47b59, type: 3}
+  - {fileID: -7812171202818704618, guid: bb5a8965b3103b443b09a7154fc47b59, type: 3}
+  - {fileID: -5013324544988622349, guid: bb5a8965b3103b443b09a7154fc47b59, type: 3}
+  - {fileID: 321817309268916501, guid: bb5a8965b3103b443b09a7154fc47b59, type: 3}
+  - {fileID: -4425255256105084029, guid: bb5a8965b3103b443b09a7154fc47b59, type: 3}
+  - {fileID: 5309458058833076088, guid: bb5a8965b3103b443b09a7154fc47b59, type: 3}
+  - {fileID: 1425047578654309253, guid: bb5a8965b3103b443b09a7154fc47b59, type: 3}
+  - {fileID: 6340327343222396671, guid: bb5a8965b3103b443b09a7154fc47b59, type: 3}
+  - {fileID: 224516874737983758, guid: bb5a8965b3103b443b09a7154fc47b59, type: 3}
+  - {fileID: 4165897750166499777, guid: bb5a8965b3103b443b09a7154fc47b59, type: 3}
+  fps: 12
+  eruptFrame: 11
+  crackFrame: 13
+  sortingOrder: 12

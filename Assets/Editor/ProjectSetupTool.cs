@@ -5,13 +5,17 @@ using UnityEngine;
 
 // Tools > Project D > Setup Everything (18/10): one button for a fresh checkout or after new art / code.
 //   1. art (tool 1 + the new Buff cards of 1b), Posture + enemy shield sprites, the 3 new enemies (art, clips, data, prefabs),
-//      Stage1 (Bone Knight -> Duelist -> Warden -> Dark Knight, StageSetupTool);
+//      backgrounds (forest + 4 castle rooms), Stage1 = THE CASTLE (Bone Knight -> Duelist -> Warden -> Dark Knight, one
+//      room each, locked until the tutorial), Stage0 = TUTORIAL (tutorial Goblin, TutorialSetupTool);
 //   2. card data + UI skin (tool 2);
 //   3. opens Assets/Scenes/CombatDemo.unity (builds it with tool 3 only when it doesn't exist) and adds what the scene
 //      is missing (Posture bar, EnemyPosture, Counter QTE timing, shield look on the enemy HP bar, StageManager).
 //      Nothing placed by hand is moved, except
 //      the enemy name / HP texts the first time the Posture bar is added under them;
-//   4. saves the scene.
+//      + the background that follows the stage, the tutorial overlay / director, pause / result MENU,
+//      + UpgradeDirector (CHOOSE AN UPGRADE after every fight but the last, UpgradeSetupTool: art + UpgradeCatalog);
+//   4. saves it, then builds Assets/Scenes/MainMenu.unity once (PLAY / SETTINGS / QUIT + stage select; later runs only
+//      refresh its stage list) and puts it first in the Build Settings (MenuSetupTool).
 // Change the fights: Assets/ScriptableObject/Stage/Stage1.asset. Rebuild the scene from zero: Tools > Project D > Rebuild Combat
 // Demo Scene. Single steps: Tools > Project D > Advanced. Report: Logs/ProjectD_Build.log.
 public static class ProjectSetupTool
@@ -31,9 +35,13 @@ public static class ProjectSetupTool
                 ArtImportTool.Import(ArtImportTool.NewManifestPath, out _);
             report.AppendLine(PostureSetupTool.ImportArt());
             report.AppendLine(ShieldSetupTool.ImportArt());
+            report.AppendLine(MenuSetupTool.ImportBackgrounds());
             report.AppendLine("ENEMIES\n" + EnemySetupTool.SetupAll());
             report.AppendLine(StageSetupTool.EnsureStage1());
+            report.AppendLine(StageSetupTool.UpdateCastlePresentation());
+            report.AppendLine("TUTORIAL\n" + TutorialSetupTool.EnsureTutorial());
             report.AppendLine("CARDS\n" + CardDataTool.CreateAll());
+            report.AppendLine("UPGRADES\n" + UpgradeSetupTool.ImportAndEnsure());
 
             if (System.IO.File.Exists(CombatDemoSceneBuilder.ScenePath))
             {
@@ -46,8 +54,12 @@ public static class ProjectSetupTool
             report.AppendLine("POSTURE\n" + PostureSetupTool.SetupOpenScene());
             report.AppendLine("SHIELD\n" + ShieldSetupTool.SetupOpenScene());
             report.AppendLine("STAGE\n" + StageSetupTool.SetupOpenScene());
+            report.AppendLine("MENU / TUTORIAL (combat scene)\n" + MenuSetupTool.SetupCombatScene());
+            report.AppendLine(UpgradeSetupTool.SetupOpenScene());
             EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());
-            report.AppendLine("Scene saved. Press Play.");
+            report.AppendLine("CombatDemo saved.");
+            report.AppendLine(MenuSetupTool.BuildOrUpdateMainMenu());
+            report.AppendLine("Press Play in MainMenu (PLAY > TUTORIAL / THE CASTLE), or in CombatDemo for The Castle directly.");
         }
         catch (System.Exception exception)
         {

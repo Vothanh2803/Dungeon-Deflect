@@ -12,6 +12,55 @@ using UnityEngine;
 public static class StageSetupTool
 {
     public const string StagePath = "Assets/ScriptableObject/Stage/Stage1.asset";
+    public const string StageId = "castle";
+    private const string BackgroundFolder = "Assets/GameAssets/Background";
+
+    // 21/10: one castle room per fight (claude/castle_bg.py) + its torches (art px from the top-left, flame bottom-centre).
+    private static readonly (string enemy, string room, Vector2[] torches)[] Rooms =
+    {
+        ("BoneKnight", "bg_castle_hall", new[] { new Vector2(74.5f, 46f), new Vector2(134.5f, 46f) }),
+        ("Duelist", "bg_castle_gallery", new[] { new Vector2(104.5f, 44f), new Vector2(10.5f, 44f), new Vector2(198.5f, 44f) }),
+        ("Warden", "bg_castle_gate", new[] { new Vector2(60.5f, 44f), new Vector2(149.5f, 44f) }),
+        ("DarkKnight", "bg_castle_throne", new[] { new Vector2(34.5f, 46f), new Vector2(174.5f, 46f) }),
+    };
+
+    // Stage select texts (THE CASTLE, locked until the tutorial) + a room per fight. Only what is still empty is filled:
+    // a stage id already set, or a fight that already has a background, is kept.
+    public static string UpdateCastlePresentation()
+    {
+        StageDataSO stage = AssetDatabase.LoadAssetAtPath<StageDataSO>(StagePath);
+        if (stage == null) return "Stage1 missing: castle presentation skipped.";
+        StringBuilder report = new StringBuilder();
+        Sprite throne = AssetDatabase.LoadAssetAtPath<Sprite>($"{BackgroundFolder}/bg_castle_throne.png");
+        if (stage.StageId == "stage" || string.IsNullOrEmpty(stage.StageId) || stage.Preview == null)
+        {
+            bool isUnset = stage.StageId == "stage" || string.IsNullOrEmpty(stage.StageId);
+            stage.EditorSetSelect(isUnset ? StageId : stage.StageId, isUnset ? "THE CASTLE" : stage.DisplayName, isUnset ? "1" : stage.NumberLabel,
+                                  stage.Preview != null ? stage.Preview : throne,
+                                  isUnset ? new[] { "4 fights in a row", "Heal 25% between fights", "<color=#ff7a52>Boss: CURSED KNIGHT</color>" } : stage.DescriptionLines,
+                                  isUnset ? TutorialSetupTool.StageId : stage.LockedUntilCleared, false);
+            report.AppendLine("Stage1: stage select = THE CASTLE (throne room), locked until the tutorial.");
+        }
+        int rooms = 0;
+        for (int i = 0; i < stage.Count; i++)
+        {
+            StageDataSO.Encounter encounter = stage.Get(i);
+            if (encounter == null || encounter.Background != null || encounter.EnemyPrefab == null) continue;
+            foreach ((string enemy, string room, Vector2[] torches) in Rooms)
+            {
+                if (encounter.EnemyPrefab.name != enemy) continue;
+                Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>($"{BackgroundFolder}/{room}.png");
+                if (sprite == null) break;
+                encounter.EditorSetBackground(sprite, torches);
+                rooms++;
+                break;
+            }
+        }
+        if (rooms > 0) report.AppendLine($"Stage1: {rooms} fight(s) got their castle room.");
+        EditorUtility.SetDirty(stage);
+        AssetDatabase.SaveAssets();
+        return report.Length > 0 ? report.ToString() : "Stage1 presentation: kept.";
+    }
     private const float DarkKnightHP = 300f;   // demo value (CombatDemoSceneBuilder), the prefab has 500
 
     public static string EnsureStage1()

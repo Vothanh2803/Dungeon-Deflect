@@ -1,0 +1,55 @@
+{
+ "textures": [
+  {
+   "path": "Assets/GameAssets/Background/bg_forest.png",
+   "ppu": 100,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Background/bg_castle_hall.png",
+   "ppu": 100,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Background/bg_castle_gallery.png",
+   "ppu": 100,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Background/bg_castle_gate.png",
+   "ppu": 100,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Background/bg_castle_throne.png",
+   "ppu": 100,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  }
+ ],
+ "clips": []
+}

@@ -35,7 +35,7 @@ public class ChainSystem : MonoBehaviour
     public int SlotCount => Database != null ? Database.SlotCount : 5;
     public bool IsFull => cards.Count >= SlotCount;
     public bool IsLocked => isLocked;
-    public int LinkCost => Database != null ? Database.CompileLinkCost : 0;
+    public int LinkCost => Database != null ? RunUpgrades.LinkCost(Database.CompileLinkCost) : 0;   // MOMENTUM II upgrade
     public int NextSlotCost => IsFull ? 0 : GetSlotCost(cards.Count);
     public MomentumSystem Momentum => momentum;
 
@@ -50,7 +50,7 @@ public class ChainSystem : MonoBehaviour
         if (momentum == null) Debug.LogError("ChainSystem can't find MomentumSystem", this);
     }
 
-    public int GetSlotCost(int slotIndex) => Database != null ? Database.GetSlotCost(slotIndex) : 0;
+    public int GetSlotCost(int slotIndex) => Database != null ? RunUpgrades.SlotCost(slotIndex, Database.GetSlotCost(slotIndex)) : 0;   // MOMENTUM III
     public bool Contains(CardInstance card) => cards.Contains(card);
     public int IndexOf(CardInstance card) => cards.IndexOf(card);
 
@@ -244,7 +244,7 @@ public class ChainSystem : MonoBehaviour
             isEnemyShielded = false;   // the first Attack action breaks the shield either way
             foreach (int damage in data.HitDamages)
             {
-                int dealt = boosts.Apply(damage + sharpens.TotalRounded);
+                int dealt = boosts.Apply(RunUpgrades.ApplyAttack(damage + sharpens.TotalRounded));
                 if (!isBlocked) total += dealt;
             }
             hitCount += data.HitDamages.Length;

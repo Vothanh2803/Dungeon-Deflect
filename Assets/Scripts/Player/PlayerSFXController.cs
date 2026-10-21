@@ -2,7 +2,8 @@ using System;
 using UnityEngine;
 
 // Player sound effects (temporary SFX from the jam game, 10/10):
-//   PlayerDefense.Deflected      -> deflectLightSound / deflectHeavySound (by the enemy attack's type)
+//   PlayerDefense.Deflected      -> deflectLightSound / deflectHeavySound (by the enemy attack's type), one semitone
+//                                   higher for each deflect in a row (streak, 22/10: reset by a hit / a new Enemy turn)
 //   PlayerDefense.HitTaken       -> hurtSound
 //   ChainExecutor.HitLanded      -> one sound per card hit, from cardAttackSounds (by animation state + hit number)
 //   ChainExecutor.HitBlocked     -> blockedHitSound (card hit on the enemy's shield)
@@ -37,6 +38,10 @@ public class PlayerSFXController : MonoBehaviour
     [SerializeField] private SoundFeedback deflectLightSound;
     [SerializeField] private SoundFeedback deflectHeavySound;
     [SerializeField] private SoundFeedback hurtSound;
+    [Tooltip("Each deflect in a row plays this many semitones higher (sound only, no bonus).")]
+    [SerializeField, Min(0f)] private float streakSemitones = 1f;
+    [Tooltip("The streak stops rising after this many steps.")]
+    [SerializeField, Min(0)] private int streakMaxSteps = 7;
 
     [Header("Attacks")]
     [SerializeField] private CardAttackSounds[] cardAttackSounds;
@@ -49,6 +54,8 @@ public class PlayerSFXController : MonoBehaviour
     private PlayerDefense defense;
     private PlayerAnimationController playerAnimation;
     private int hitIndex;   // hits already landed by the current chain action
+    private int deflectStreak;
+    private GameStateManager gameState;
 
     private void Start()
     {
@@ -69,6 +76,9 @@ public class PlayerSFXController : MonoBehaviour
         playerAnimation = playerController.PlayerAnimationController;
         if (playerAnimation != null) playerAnimation.CounterHitFrame += HandleCounterHitFrame;
 
+        gameState = GameStateManager.Instance;
+        if (gameState != null) gameState.StateChanged += HandleStateChanged;
+
         if (chainExecutor == null) chainExecutor = FindAnyObjectByType<ChainExecutor>();
         if (chainExecutor != null)
         {
@@ -86,6 +96,7 @@ public class PlayerSFXController : MonoBehaviour
             defense.HitTaken -= HandleHitTaken;
         }
         if (playerAnimation != null) playerAnimation.CounterHitFrame -= HandleCounterHitFrame;
+        if (gameState != null) gameState.StateChanged -= HandleStateChanged;
         if (chainExecutor != null)
         {
             chainExecutor.ActionStarted -= HandleActionStarted;
@@ -99,10 +110,22 @@ public class PlayerSFXController : MonoBehaviour
     private void HandleDeflected(AttackDataSO attack)
     {
         bool isHeavy = attack != null && attack.AttackType == AttackType.Heavy;
-        Play(isHeavy ? deflectHeavySound : deflectLightSound);
+        float pitch = Mathf.Pow(2f, Mathf.Min(deflectStreak, streakMaxSteps) * streakSemitones / 12f);
+        deflectStreak++;
+        SoundFeedback sound = isHeavy ? deflectHeavySound : deflectLightSound;
+        if (sound != null) sound.PlayAndGetSource(pitch);
     }
 
-    private void HandleHitTaken(AttackDataSO attack) => Play(hurtSound);
+    private void HandleHitTaken(AttackDataSO attack)
+    {
+        deflectStreak = 0;
+        Play(hurtSound);
+    }
+
+    private void HandleStateChanged(GameState state)
+    {
+        if (state == GameState.Enemy) deflectStreak = 0;
+    }
 
     // ---------- Attacks ----------
 

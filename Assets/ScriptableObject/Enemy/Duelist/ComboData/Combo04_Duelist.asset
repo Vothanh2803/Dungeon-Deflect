@@ -19,6 +19,6 @@ MonoBehaviour:
   - attackData: {fileID: 11400000, guid: b24ccc9fc5a60744f969caa4a6b22f65, type: 2}
     recoveryAfterAttack: 0.2
     canCounter: 0
-  - attackData: {fileID: 11400000, guid: 9e66f4cf581b1ce46927b9eca6893778, type: 2}
+  - attackData: {fileID: 11400000, guid: 9f2e050a87cf056468bf65b0e50904be, type: 2}
     recoveryAfterAttack: 0.2
-    canCounter: 1
+    canCounter: 0

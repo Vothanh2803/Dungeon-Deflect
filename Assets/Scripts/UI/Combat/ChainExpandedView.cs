@@ -62,6 +62,15 @@ public class ChainExpandedView : MonoBehaviour
 
     public bool IsOpen => isOpen;
     public event System.Action<bool> OpenChanged;   // opened (true) / closed (false): ChainBarView hides meanwhile
+    public event System.Action<int> CompileDetailsShown;   // a link was held: the details of its compile card opened
+
+    // Parts the tutorial points at.
+    public RectTransform ExecuteButtonRect => executeButton != null ? (RectTransform)executeButton.transform : null;
+    public RectTransform SummaryDamageRect => summaryDamageText != null ? summaryDamageText.rectTransform : null;
+    public RectTransform SummaryMomentumRect => summaryMomentumText != null ? summaryMomentumText.rectTransform : null;
+    public RectTransform GetSlotRect(int index) => index >= 0 && index < slots.Length ? slots[index] : null;
+    public RectTransform GetLinkRect(int index) =>
+        index >= 0 && index < linkButtons.Length && linkButtons[index] != null ? (RectTransform)linkButtons[index].transform : null;
 
     private void Awake()
     {
@@ -79,8 +88,8 @@ public class ChainExpandedView : MonoBehaviour
         turn.PlanningEnded += Close;
         if (chain.Momentum != null) chain.Momentum.MomentumChanged += HandleMomentumChanged;
 
-        dimButton.onClick.AddListener(Close);
-        collapseButton.onClick.AddListener(Close);
+        dimButton.onClick.AddListener(RequestClose);
+        collapseButton.onClick.AddListener(RequestClose);
         executeButton.onClick.AddListener(HandleExecuteClicked);
         for (int i = 0; i < SlotCount; i++)
         {
@@ -108,12 +117,18 @@ public class ChainExpandedView : MonoBehaviour
 
     public void Open()
     {
-        if (isOpen || turn == null || !turn.IsPlanning) return;
+        if (isOpen || turn == null || !turn.IsPlanning || !turn.Allows(TurnAction.OpenChain)) return;
         isOpen = true;
         BuildPath();
         Refresh();
         SetVisible(true, false);
         OpenChanged?.Invoke(true);
+    }
+
+    // Dim / collapse button (the tutorial can keep the details open).
+    public void RequestClose()
+    {
+        if (turn == null || turn.Allows(TurnAction.CloseChain)) Close();
     }
 
     public void Close()
@@ -127,6 +142,7 @@ public class ChainExpandedView : MonoBehaviour
 
     private void HandleExecuteClicked()
     {
+        if (!turn.Allows(TurnAction.Execute)) return;
         Close();
         turn.ExecuteChain();
     }
@@ -151,7 +167,9 @@ public class ChainExpandedView : MonoBehaviour
     {
         if (index < linkPresses.Length && linkPresses[index] != null && linkPresses[index].ConsumeLongPress()) return;   // was a hold
         if (turn.TryToggleLink(index)) return;
-        if (chain.GetLinkState(index) == ChainSystem.LinkState.Unaffordable) FloatingTextSpawner.Toast($"Compile needs {chain.LinkCost} Momentum");
+        if (chain.GetLinkState(index) != ChainSystem.LinkState.Unaffordable) return;
+        FloatingTextSpawner.Toast($"Compile needs {chain.LinkCost} Momentum");
+        MomentumOrbView.FlashLackingInScene();
     }
 
     // Hold a link: details of the compile card it makes (or is part of, once linked).
@@ -160,7 +178,11 @@ public class ChainExpandedView : MonoBehaviour
         if (chain == null) return;
         CardDataSO compile = chain.IsLinked(index) ? chain.GetGroupCompile(index) : chain.FindMergedCompile(index);
         CardDetailView details = FindAnyObjectByType<CardDetailView>();
-        if (compile != null && details != null) details.OpenData(compile);
+        if (compile != null && details != null)
+        {
+            details.OpenData(compile);
+            CompileDetailsShown?.Invoke(index);
+        }
     }
 
     // ---------- Path ----------

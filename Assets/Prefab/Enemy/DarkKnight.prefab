@@ -140,6 +140,7 @@ MonoBehaviour:
   currentComboData: {fileID: 0}
   animator: {fileID: 6397950541302887536}
   enemyName: 
+  animationSpeed: 1
   baseWeight: 1
   usedWeightMultiplier: 0.3
   unusedWeightGain: 0.75
@@ -158,7 +159,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3324f315b3cc7f245ab75f80a3bb6463, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
-  maxHP: 300
+  maxHP: 220
 --- !u!114 &7725361752400581383
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -174,6 +175,8 @@ MonoBehaviour:
   enemyAttackController: {fileID: 1608248611583929191}
   enemyHealth: {fileID: 7713324621953732869}
   enemyPosture: {fileID: 0}
+  enemyShield: {fileID: 0}
+  attackOffsetX: 0
 --- !u!114 &7920611543334838244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -189,5 +192,4 @@ MonoBehaviour:
   maxPosture: 180
   lightDeflectGain: 10
   heavyChargedGain: 20
-  hitTakenLoss: 10
-  turnChangeLoss: 0.1
+  hitTakenLoss: 5

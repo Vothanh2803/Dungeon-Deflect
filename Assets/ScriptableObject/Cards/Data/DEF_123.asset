@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: DEF_123
   displayName: Immovable
-  description: 'Next enemy turn: take 40% less damage, deflects build 50% more Posture, deflect window +0.06s.
+  description: 'Next enemy turn: take 40% less damage, deflects build 50% more Posture, deflect time +0.06s.
 
     A tap also deflects Heavy attacks (no counter).'
   cardType: 1

@@ -154,6 +154,7 @@ MonoBehaviour:
   currentComboData: {fileID: 0}
   animator: {fileID: 8172898361430177631}
   enemyName: 
+  animationSpeed: 1
   baseWeight: 1
   usedWeightMultiplier: 0.3
   unusedWeightGain: 0.5
@@ -175,6 +176,8 @@ MonoBehaviour:
   enemyAttackController: {fileID: 2121869413458622467}
   enemyHealth: {fileID: 2158986054458753209}
   enemyPosture: {fileID: 1194390966032781808}
+  enemyShield: {fileID: 0}
+  attackOffsetX: -0.9
 --- !u!114 &1194390966032781808
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -190,5 +193,4 @@ MonoBehaviour:
   maxPosture: 80
   lightDeflectGain: 10
   heavyChargedGain: 20
-  hitTakenLoss: 10
-  turnChangeLoss: 0.1
+  hitTakenLoss: 5

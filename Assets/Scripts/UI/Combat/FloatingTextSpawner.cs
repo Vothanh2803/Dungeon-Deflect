@@ -145,7 +145,7 @@ public class FloatingTextSpawner : MonoBehaviour
             List<string> parts = new List<string>();
             if (data.DamageReduction > 0f) parts.Add($"-{Mathf.RoundToInt(data.DamageReduction * 100f)}% DMG");
             if (data.PostureGainBonus > 0f) parts.Add($"POSTURE +{Mathf.RoundToInt(data.PostureGainBonus * 100f)}%");
-            if (data.DeflectWindowBonus > 0f) parts.Add($"WINDOW +{CardDataSO.FormatSeconds(data.DeflectWindowBonus)}");
+            if (data.DeflectWindowBonus > 0f) parts.Add($"DEFLECT TIME +{CardDataSO.FormatSeconds(data.DeflectWindowBonus)}");
             if (data.TapDeflectsHeavy) parts.Add("TAP BLOCKS HEAVY");
             return string.Join("\n", parts);
         }

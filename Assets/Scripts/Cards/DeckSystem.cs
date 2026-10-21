@@ -55,6 +55,29 @@ public class DeckSystem : MonoBehaviour
         Shuffle(drawPile);
     }
 
+    // Tutorial: piles emptied, then these cards are drawn first, in this order; after them the starter deck (shuffled)
+    // when appendStarterDeck.
+    public void SetDrawOrder(IList<CardDataSO> order, bool appendStarterDeck)
+    {
+        drawPile.Clear();
+        hand.Clear();
+        discardPile.Clear();
+        if (appendStarterDeck && database != null)
+        {
+            foreach (CardDatabaseSO.DeckEntry entry in database.StarterDeck)
+            {
+                if (entry == null || entry.card == null) continue;
+                for (int i = 0; i < entry.count; i++) drawPile.Add(new CardInstance(entry.card));
+            }
+            Shuffle(drawPile);
+        }
+        // Draw() takes the LAST card of the pile: the first card of the order goes last.
+        for (int i = order.Count - 1; i >= 0; i--)
+            if (order[i] != null) drawPile.Add(new CardInstance(order[i]));
+        HandChanged?.Invoke();
+        PilesChanged?.Invoke();
+    }
+
     // Returns how many cards were actually drawn (less than asked when the hand is full or both piles run out).
     public int Draw(int count)
     {

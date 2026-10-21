@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3202eac6f6c6e1843a900c3aaea20c6b, type: 3}
+  m_Name: UpgradeCatalog
+  m_EditorClassIdentifier: Assembly-CSharp::UpgradeCatalogSO
+  frames:
+  - {fileID: 21300000, guid: 0102e6fbe8522ce4bb0d112e69b9c5b4, type: 3}
+  - {fileID: 21300000, guid: a45908aa4ab58d645b192934451fa58a, type: 3}
+  - {fileID: 21300000, guid: 67a1c3d67b1952e4c91a5abe227d3cca, type: 3}
+  selectRing: {fileID: 21300000, guid: 80dce56ba34348547b37c2a2477fb77b, type: 3}
+  entries:
+  - kind: 0
+    title: MAX HP
+    art: {fileID: 21300000, guid: 9857826a1566de444ac571e68a443d93, type: 3}
+    chips:
+    - {fileID: 21300000, guid: b15b4342a4f37294cbb20888f56f4e72, type: 3}
+    - {fileID: 21300000, guid: 2f206d44cbcd58942a6470f8c5f0817b, type: 3}
+    - {fileID: 21300000, guid: 34ab21b8cbec5ad4ba59b5e69401bf9c, type: 3}
+    percents:
+    - 0.1
+    - 0.2
+    - 0.3
+    values:
+    - 
+    - 
+    - 
+    descriptions:
+    - MAX HP
+    - MAX HP
+    - MAX HP
+  - kind: 1
+    title: ATTACK
+    art: {fileID: 21300000, guid: 08e3a03e90df5cf46b5ad92656e87a25, type: 3}
+    chips:
+    - {fileID: 21300000, guid: 1ff0dcc73183d3f438b611ff89e8ec23, type: 3}
+    - {fileID: 21300000, guid: 7360f957f36bc7143aa569f43c342dde, type: 3}
+    - {fileID: 21300000, guid: 1201dfbb7e48ac849b73ef96a4215914, type: 3}
+    percents:
+    - 0.1
+    - 0.2
+    - 0.3
+    values:
+    - 
+    - 
+    - 
+    descriptions:
+    - ATTACK DAMAGE
+    - ATTACK DAMAGE
+    - ATTACK DAMAGE
+  - kind: 2
+    title: POSTURE
+    art: {fileID: 21300000, guid: a4cdafc53a1f85b469db7dbb044d7e78, type: 3}
+    chips:
+    - {fileID: 21300000, guid: b992653ef95434448bc36a0f28ef1539, type: 3}
+    - {fileID: 21300000, guid: fee53c5b71111cf4f84181d96fdc05f6, type: 3}
+    - {fileID: 21300000, guid: cf260375c7614db42bc7d684fbec530f, type: 3}
+    percents:
+    - 0.15
+    - 0.3
+    - 0.5
+    values:
+    - 
+    - 
+    - 
+    descriptions:
+    - POSTURE BUILD
+    - POSTURE BUILD
+    - POSTURE BUILD
+  - kind: 3
+    title: COUNTER
+    art: {fileID: 21300000, guid: 0c9cbb96e754acd4b87d37b880a84d00, type: 3}
+    chips:
+    - {fileID: 21300000, guid: 5cfe2a4a51ff92a4b8d0724ba161817f, type: 3}
+    - {fileID: 21300000, guid: 9c72397755ac7c44099f005803aff4ad, type: 3}
+    - {fileID: 21300000, guid: 628f160f9347ea84a97fcb7811999a02, type: 3}
+    percents:
+    - 0.2
+    - 0.4
+    - 0.6
+    values:
+    - 
+    - 
+    - 
+    descriptions:
+    - COUNTER DAMAGE
+    - COUNTER DAMAGE
+    - COUNTER DAMAGE
+  - kind: 4
+    title: MOMENTUM
+    art: {fileID: 21300000, guid: 61dea7ea97bdc564da3370330395f70d, type: 3}
+    chips:
+    - {fileID: 21300000, guid: fa5bc3e43ffbfa84d981a0f1dfbb38f8, type: 3}
+    - {fileID: 21300000, guid: 570953b3bd677d443beb334bc7b5741f, type: 3}
+    - {fileID: 21300000, guid: 0e280c77db7a0a04cb4dd98e4ad01194, type: 3}
+    percents:
+    - 0
+    - 0
+    - 0
+    values:
+    - "-1<color=#b783ff>\u2605</color>"
+    - "-1<color=#b783ff>\u2605</color>"
+    - "-2 / -3<color=#b783ff>\u2605</color>"
+    descriptions:
+    - "DRAW 1 COSTS 2<color=#b783ff>\u2605</color>"
+    - "LINK COSTS 3<color=#b783ff>\u2605</color>"
+    - "SLOTS 8<color=#b783ff>\u2605</color> / 12<color=#b783ff>\u2605</color>"
+  drawCost: 2
+  linkCost: 3
+  slot4Cost: 8
+  slot5Cost: 12

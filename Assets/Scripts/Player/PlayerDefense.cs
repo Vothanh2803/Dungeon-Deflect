@@ -19,6 +19,9 @@ public class PlayerDefense : MonoBehaviour
     // Set right before Deflected is raised: true = charged release, false = tap (MomentumSystem reads it).
     public bool LastDeflectWasCharged { get; private set; }
 
+    // Tutorial lessons: a hit still counts (HitTaken, Hurt) but costs no HP.
+    public bool IsDamageIgnored { get; set; }
+
     void Awake()
     {
         if (playerController == null) playerController = GetComponent<PlayerController>();
@@ -59,12 +62,14 @@ public class PlayerDefense : MonoBehaviour
         {
             tapTime = -9999f;
             LastDeflectWasCharged = false;
+            playerController.PlayerDeflectInput.ForgiveSpam();   // a tap on the beat is not spam
             Deflected?.Invoke(enemyAttackData);
         }
         else if (chargeElapsed <= chargeWindow)
         {
             chargedReleaseTime = -9999f;
             LastDeflectWasCharged = true;
+            playerController.PlayerDeflectInput.ForgiveSpam();
             Deflected?.Invoke(enemyAttackData);
             ChargedDeflected?.Invoke(enemyAttackData);
             // Counter only on Heavy steps ticked "Can Counter" in the ComboData, and only when the enemy's Posture is full
@@ -77,7 +82,7 @@ public class PlayerDefense : MonoBehaviour
         {
             // Getting hit cancels any hold / charge and clears the tap spam penalty (before Hurt plays).
             playerController.PlayerDeflectInput.InterruptHold();
-            playerController.PlayerHealth.TakeDamage(GetDamageTaken(enemyAttackData.Damage, modifiers));
+            if (!IsDamageIgnored) playerController.PlayerHealth.TakeDamage(GetDamageTaken(enemyAttackData.Damage, modifiers));
             HitTaken?.Invoke(enemyAttackData);
         }
     }

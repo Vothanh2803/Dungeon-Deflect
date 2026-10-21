@@ -4,7 +4,8 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// End of the fight: VICTORY (warm) or YOU DIED (red, souls style) after the death animation, + RESTART / QUIT.
+// End of the fight: VICTORY (warm) or YOU DIED (red, souls style) after the death animation, + RESTART / MENU
+// (MENU = back to the main menu when it is in the build, else quit). The tutorial shows its own end panel instead.
 [RequireComponent(typeof(CanvasGroup))]
 public class ResultView : MonoBehaviour
 {
@@ -21,6 +22,8 @@ public class ResultView : MonoBehaviour
     private CanvasGroup group;
     private GameStateManager gameStateManager;
 
+    public bool IsSuppressed { get; set; }   // tutorial: its completion panel replaces this screen
+
     private void Awake()
     {
         group = GetComponent<CanvasGroup>();
@@ -32,7 +35,7 @@ public class ResultView : MonoBehaviour
     private void Start()
     {
         restartButton.onClick.AddListener(CombatSceneUtility.Restart);
-        quitButton.onClick.AddListener(CombatSceneUtility.Quit);
+        quitButton.onClick.AddListener(CombatSceneUtility.BackToMenu);
 
         gameStateManager = GameStateManager.Instance;
         if (gameStateManager != null) gameStateManager.StateChanged += HandleStateChanged;
@@ -45,6 +48,7 @@ public class ResultView : MonoBehaviour
 
     private void HandleStateChanged(GameState state)
     {
+        if (IsSuppressed) return;
         if (state == GameState.Win || state == GameState.Lose) StartCoroutine(ShowRoutine(state == GameState.Win));
     }
 
@@ -92,7 +96,7 @@ public class ResultView : MonoBehaviour
 
         restartButton = UIFactory.CreateButton("RestartButton", transform, skin, skin.btnTorch, skin.btnTorchPressed, "RESTART", skin.fontMedium, skin.torchLight, out _);
         UIFactory.Place((RectTransform)restartButton.transform, UIFactory.Center, new Vector2(-170f, -160f), new Vector2(300f, 88f));
-        quitButton = UIFactory.CreateButton("QuitButton", transform, skin, skin.btnStone, skin.btnStonePressed, "QUIT", skin.fontMedium, skin.text, out _);
+        quitButton = UIFactory.CreateButton("QuitButton", transform, skin, skin.btnStone, skin.btnStonePressed, "MENU", skin.fontMedium, skin.text, out _);
         UIFactory.Place((RectTransform)quitButton.transform, UIFactory.Center, new Vector2(170f, -160f), new Vector2(300f, 88f));
     }
 }

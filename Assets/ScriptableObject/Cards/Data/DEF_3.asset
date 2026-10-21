@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: DEF_3
   displayName: Calm Mind
-  description: 'Next enemy turn: deflect window +0.04s.
+  description: 'Next enemy turn: deflect time +0.04s.
 
     Deflecting gets easier.'
   cardType: 1

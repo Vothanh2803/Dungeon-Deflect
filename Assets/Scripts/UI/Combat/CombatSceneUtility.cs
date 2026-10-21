@@ -25,6 +25,26 @@ public static class CombatSceneUtility
 #endif
     }
 
+    public const string MenuScene = "MainMenu";
+
+    // Pause / result "MENU": the main menu (scene MainMenu in the Build Settings), or quit when there is none.
+    public static void BackToMenu()
+    {
+        if (!Application.CanStreamedLevelBeLoaded(MenuScene))
+        {
+            Quit();
+            return;
+        }
+        if (SceneController.Instance != null)
+        {
+            SceneController.Instance.ChangeScene(MenuScene);   // behind the flash; resets timeScale
+            return;
+        }
+        DOTween.KillAll();
+        Time.timeScale = 1f;
+        SceneManager.LoadScene(MenuScene);
+    }
+
     public static void Quit()
     {
 #if UNITY_EDITOR
