@@ -14,15 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: ATK_2
   displayName: Twin Slash
-  description: Deal 4 damage twice.
+  description: Deal 5 damage twice.
   cardType: 0
   components: 02000000i
   art: {fileID: 21300000, guid: a98c564ff4ac6f6418a07d68130eaf75, type: 3}
   valueLabel: 
   animationState: CardAttack2
-  hitDamages: 0400000004000000i
+  hitDamages: 0500000005000000i
   momentumPerHit: 0
   breaksGuard: 0
+  shieldAmount: 0
   damageReduction: 0
   postureGainBonus: 0
   deflectWindowBonus: 0
@@ -33,3 +34,5 @@ MonoBehaviour:
   regenTurns: 0
   boostedHits: 0
   boostPercent: 0
+  lastingSharpen: 0
+  posturePerHit: 0

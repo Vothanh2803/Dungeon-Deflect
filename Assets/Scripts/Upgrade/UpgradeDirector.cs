@@ -3,7 +3,8 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // Upgrades between fights (claude/UPGRADE_DESIGN.md). On the GameManager of the combat scene (Tools > Project D >
-// Setup Everything adds it). A stage run starts with no upgrade (RunUpgrades.Begin). After every fight but the last
+// Setup Everything adds it). A stage run starts with no upgrade (RunUpgrades.Begin); developer 27/10: one pick BEFORE the
+// first fight (GameStateManager.BeforeFirstTurn, not in the tutorial stage). After every fight but the last
 // one StageManager waits on PickRoutine: CHOOSE AN UPGRADE (3 kinds still below level III, each at its next level) ->
 // the pick is applied -> the next enemy walks in. Builds its two views at runtime (no scene objects to keep in sync):
 // UpgradePickView on the combat canvas (under the card details / pause / result) and UpgradeHudView above DISCARD.
@@ -15,8 +16,11 @@ public class UpgradeDirector : MonoBehaviour
     [SerializeField, Range(1, 3)] private int choiceCount = 3;
     [Tooltip("x of the chip row in the hand panel (= left of the DISCARD box).")]
     [SerializeField] private float hudX = 56f;
+    [Tooltip("One pick before the first fight too (never in the tutorial stage).")]
+    [SerializeField] private bool pickBeforeFirstFight = true;
 
     private StageManager stage;
+    private GameStateManager gameState;
     private PlayerController player;
     private UpgradePickView pickView;
     private float baseMaxHP;
@@ -39,6 +43,9 @@ public class UpgradeDirector : MonoBehaviour
         }
         baseMaxHP = player.PlayerHealth.MaxHP;
         stage.BetweenEncounters = PickRoutine;
+        gameState = GameStateManager.Instance;
+        if (pickBeforeFirstFight && gameState != null && stage.StageData != null && !stage.StageData.IsTutorial)
+            gameState.BeforeFirstTurn = OpeningPickRoutine;
         BuildViews();
     }
 
@@ -46,6 +53,7 @@ public class UpgradeDirector : MonoBehaviour
     {
         if (pickView != null && pickView.IsOpen) SlowMotionController.SetGameFrozen(false);
         if (stage != null && stage.BetweenEncounters == (System.Func<int, IEnumerator>)PickRoutine) stage.BetweenEncounters = null;
+        if (gameState != null && gameState.BeforeFirstTurn == (System.Func<IEnumerator>)OpeningPickRoutine) gameState.BeforeFirstTurn = null;
     }
 
     private void BuildViews()
@@ -68,8 +76,17 @@ public class UpgradeDirector : MonoBehaviour
         }
     }
 
+    // GameStateManager, before the first Player turn (the first enemy is already in place).
+    private IEnumerator OpeningPickRoutine() => Pick("BEFORE THE FIRST FIGHT");
+
     // StageManager, after the dead enemy faded out (index = the fight just won).
     private IEnumerator PickRoutine(int defeatedIndex)
+    {
+        string defeated = stage.CurrentDisplayName;
+        yield return Pick(string.IsNullOrEmpty(defeated) ? "" : defeated.ToUpperInvariant() + " DEFEATED");
+    }
+
+    private IEnumerator Pick(string subtitle)
     {
         if (pickView == null || player.PlayerHealth.IsDead) yield break;
         List<UpgradeKind> kinds = RunUpgrades.Roll(choiceCount);
@@ -77,7 +94,7 @@ public class UpgradeDirector : MonoBehaviour
 
         isPicked = false;
         SlowMotionController.SetGameFrozen(true);   // developer 22/10: the game stands still while picking
-        pickView.Show(kinds, stage.CurrentDisplayName, HandlePicked);
+        pickView.Show(kinds, subtitle, HandlePicked);
         while (!isPicked) yield return null;
         SlowMotionController.SetGameFrozen(false);
         yield return new WaitForSeconds(0.2f);

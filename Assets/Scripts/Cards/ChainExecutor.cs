@@ -8,9 +8,8 @@ using UnityEngine;
 //            Hits without an event land when the clip ends (a missing event never loses damage).
 //   Defense: back home, play the animation; the effect is applied on AnimEvent_Effect (or at the end)
 //            -> PlayerCombatModifiers (lasts the next Enemy turn).
-//   Buff   : same timing. Heal = now, Whetstone = +damage per hit for the next Attacks of THIS chain,
-//            Focus = +% on the next hit, Fury = +damage on the next 3 hits of THIS chain (HitBoostQueue; unused boosts
-//            are lost at the end),
+//   Buff   : same timing. Heal = now. CHAIN buffs (27/10) work on the WHOLE chain, read when it starts (ReadChainBuffs):
+//            Whetstone = +% damage of every Attack hit, Focus = + enemy Posture per Attack hit, Fury = both,
 //            Mending / Renewal = heal now + Regen for the next Player turns, Battle Rhythm / Plan Ahead -> PlayerCombatModifiers.
 // Enemy shield up (EnemyShield, Gate Warden): the next Attack action is blocked whole (every hit: 0 damage, no Momentum
 // per hit, Block instead of Hurt, boosts still used up), the shield breaks on its last hit. Guard Break cards pierce it.
@@ -18,6 +17,8 @@ using UnityEngine;
 public class ChainExecutor : MonoBehaviour
 {
     [SerializeField] private PlayerController player;
+    [Tooltip("Optional. Found in the scene when empty (Regroup sends the discard pile back into it).")]
+    [SerializeField] private DeckSystem deck;
     [SerializeField] private EnemyTurnManager enemyTurnManager;
     [Tooltip("Optional: dashes to the enemy for attacks.")]
     [SerializeField] private CombatStage stage;
@@ -40,14 +41,14 @@ public class ChainExecutor : MonoBehaviour
     private ChainAction currentAction;
     private int hitsLanded;
     private bool effectApplied;
-    private bool isActionBlocked;   // the current Attack action hits the enemy's shield
-    private readonly BuffStack sharpens = new BuffStack();   // Whetstones played so far (stacking at half strength)
-    private readonly HitBoostQueue hitBoosts = new HitBoostQueue();   // Focus / Fury
+    private float chainDamagePercent;   // Whetstone / Fury in this chain (0.2 = +20%)
+    private int chainPosturePerHit;     // Focus / Fury in this chain
     private bool isRunning;
 
     public bool IsRunning => isRunning;
     public int CurrentActionIndex { get; private set; } = -1;
-    public int SharpenBonus => sharpens.TotalRounded;
+    public float ChainDamagePercent => chainDamagePercent;
+    public int ChainPosturePerHit => chainPosturePerHit;
 
     public event Action<IReadOnlyList<ChainAction>> ChainStarted;
     public event Action<int, ChainAction> ActionStarted;
@@ -55,7 +56,7 @@ public class ChainExecutor : MonoBehaviour
     public event Action<ChainAction, int> HitLanded;     // damage of one hit
     public event Action<ChainAction> HitBlocked;         // one hit stopped by the enemy's shield (no damage)
     public event Action<ChainAction> EffectApplied;      // Defense / Buff effect applied
-    public event Action GuardBroken;
+    public event Action GuardBroken;                     // a Guard Break card pierced a raised shield
     public event Action ChainFinished;
 
     private EnemyController CurrentEnemy => enemyTurnManager != null ? enemyTurnManager.CurrentEnemy : null;
@@ -66,6 +67,7 @@ public class ChainExecutor : MonoBehaviour
     {
         if (player == null) player = FindAnyObjectByType<PlayerController>();
         if (enemyTurnManager == null) enemyTurnManager = FindAnyObjectByType<EnemyTurnManager>();
+        if (deck == null) deck = FindAnyObjectByType<DeckSystem>();
         if (player == null)
         {
             Debug.LogError("ChainExecutor can't find PlayerController", this);
@@ -93,7 +95,6 @@ public class ChainExecutor : MonoBehaviour
     {
         isRunning = false;   // coroutines stop with the object
         currentAction = null;
-        isActionBlocked = false;
     }
 
     public void Run(List<ChainAction> actions, Action onFinished)
@@ -105,8 +106,7 @@ public class ChainExecutor : MonoBehaviour
     private IEnumerator RunRoutine(List<ChainAction> actions, Action onFinished)
     {
         isRunning = true;
-        sharpens.Clear();
-        hitBoosts.Clear();
+        ReadChainBuffs(actions, out chainDamagePercent, out chainPosturePerHit);
         ChainStarted?.Invoke(actions);
         if (delayBeforeChain > 0f) yield return new WaitForSeconds(delayBeforeChain);
 
@@ -129,7 +129,6 @@ public class ChainExecutor : MonoBehaviour
 
         currentAction = null;
         CurrentActionIndex = -1;
-        hitBoosts.Clear();   // boosts with no hit left after them are lost
 
         // Always back home, also after a kill: in a stage the next enemy walks in at its home spot (StageManager waits
         // for the chain to end).
@@ -147,20 +146,15 @@ public class ChainExecutor : MonoBehaviour
     {
         if (stage != null) yield return stage.MovePlayerForward();
 
-        // Decided once for the whole action: a compile group is blocked whole, like a single card.
-        EnemyShield shield = CurrentEnemy != null ? CurrentEnemy.EnemyShield : null;
-        isActionBlocked = shield != null && shield.IsUp && !action.Data.BreaksGuard;
-
         int[] hits = action.Data.HitDamages;
         if (playerAnimation.PlayAction(action.Data.AnimationState)) yield return WaitForAction();
 
         // Fallback: hits that had no AnimEvent_Hit.
         while (hitsLanded < hits.Length && !IsEnemyDead)
         {
-            LandHit(RunUpgrades.ApplyAttack(hits[hitsLanded] + SharpenBonus));
+            LandHit(RunUpgrades.ApplyAttack(hits[hitsLanded], chainDamagePercent));
             if (hitsLanded < hits.Length) yield return new WaitForSeconds(fallbackInterval);
         }
-        isActionBlocked = false;
     }
 
     private void HandleActionHitFrame()
@@ -168,7 +162,7 @@ public class ChainExecutor : MonoBehaviour
         if (currentAction == null || currentAction.Data.CardType != CardType.Attack) return;
 
         int[] hits = currentAction.Data.HitDamages;
-        if (hitsLanded < hits.Length) LandHit(RunUpgrades.ApplyAttack(hits[hitsLanded] + SharpenBonus));   // + ATTACK upgrade
+        if (hitsLanded < hits.Length) LandHit(RunUpgrades.ApplyAttack(hits[hitsLanded], chainDamagePercent));   // + ATTACK upgrade + chain %
     }
 
     private void LandHit(int damage)
@@ -177,26 +171,27 @@ public class ChainExecutor : MonoBehaviour
         if (enemy == null || enemy.EnemyHealth.IsDead) return;
 
         CardDataSO data = currentAction.Data;
-        damage = hitBoosts.Apply(damage);   // a blocked hit uses its boost up too (ChainSystem.PreviewDamage: same rule)
-        if (isActionBlocked)
+        EnemyShield shield = enemy.EnemyShield;
+        // 25/10 (developer): the shield stops ONE hit (the first that meets it) and breaks; Guard Break pierces it.
+        if (shield != null && shield.IsUp && !data.BreaksGuard)
         {
             BlockHit(enemy);
             return;
         }
 
-        EnemyShield shield = enemy.EnemyShield;
-        if (data.BreaksGuard && hitsLanded == 0 && shield != null) shield.Break();   // Guard Break pierces the shield
+        // 26/10 (developer): Guard Break only pierces the shield now (the "next combo loses its first attack" effect is gone).
+        if (data.BreaksGuard && hitsLanded == 0 && shield != null && shield.IsUp)
+        {
+            shield.Break();
+            GuardBroken?.Invoke();
+        }
         enemy.EnemyHealth.TakeDamage(damage);
+        if (enemy.EnemyPosture != null) enemy.EnemyPosture.AddFromAttack(damage, chainPosturePerHit);   // 25/10: attacks build Posture (+ Focus / Fury)
         hitsLanded++;
         HitLanded?.Invoke(currentAction, damage);
 
         bool isDead = enemy.EnemyHealth.IsDead;
         if (data.MomentumPerHit > 0 && momentum != null) momentum.Add(data.MomentumPerHit);
-        if (data.BreaksGuard && hitsLanded == 1 && !isDead)
-        {
-            enemy.EnemyAttackController.BreakGuard();
-            GuardBroken?.Invoke();
-        }
 
         enemy.EnemyAttackController.PlayHitReaction(isDead);
 
@@ -207,7 +202,7 @@ public class ChainExecutor : MonoBehaviour
         }
     }
 
-    // Shield: no damage, no Momentum per hit, no Guard Break. The shield breaks on the action's last hit.
+    // Shield: this one hit deals no damage, no Momentum per hit, and the shield breaks.
     private void BlockHit(EnemyController enemy)
     {
         hitsLanded++;
@@ -216,7 +211,7 @@ public class ChainExecutor : MonoBehaviour
         HitBlocked?.Invoke(currentAction);
         enemy.EnemyAttackController.PlayBlock(false);
 
-        if (hitsLanded >= currentAction.Data.HitDamages.Length && shield != null) shield.Break();
+        if (shield != null) shield.Break();   // one hit only
         if (slowMotion != null) slowMotion.PlayImpact(SlowMotionController.ImpactType.ChargedDeflectLight, true);
     }
 
@@ -245,16 +240,41 @@ public class ChainExecutor : MonoBehaviour
 
         bool isBuff = data.CardType == CardType.Buff;
         if (isBuff && data.BuffKind == BuffKind.Heal) player.PlayerHealth.Heal(data.BuffValue);
-        else if (isBuff && data.BuffKind == BuffKind.Sharpen) sharpens.Add(data.BuffValue);
+        else if (isBuff && (data.BuffKind == BuffKind.Sharpen || data.BuffKind == BuffKind.Empower))
+        {
+            // chain buff: already counted when the chain started (ReadChainBuffs); Empower = old cards, no effect
+        }
         else if (isBuff && data.BuffKind == BuffKind.Regen)
         {
             if (data.BuffValue > 0) player.PlayerHealth.Heal(data.BuffValue);
             if (modifiers != null) modifiers.AddRegen(data.RegenPerTurn, data.RegenTurns);
         }
-        else if (isBuff && data.BuffKind == BuffKind.Empower) hitBoosts.Add(data);
-        else if (modifiers != null) modifiers.ApplyCard(data);
+        else
+        {
+            // Defense: Shield now (it stays until used up, 27/10), the other effects for the next Enemy turn.
+            if (data.CardType == CardType.Defense && data.ShieldAmount > 0 && player.PlayerShield != null)
+                player.PlayerShield.Add(data.ShieldAmount);
+            if (isBuff && data.BuffKind == BuffKind.Recycle && deck != null) deck.RecycleDiscard();   // Regroup, now
+            if (modifiers != null) modifiers.ApplyCard(data);
+        }
 
         EffectApplied?.Invoke(action);
+    }
+
+    // Chain buffs (27/10) anywhere in the chain: Whetstone / Fury % damage, Focus / Fury Posture per hit. Several cards
+    // stack at half strength (BuffStack). ChainSystem.PreviewDamage uses the same rule.
+    public static void ReadChainBuffs(IEnumerable<ChainAction> actions, out float damagePercent, out int posturePerHit)
+    {
+        BuffStack damage = new BuffStack(), posture = new BuffStack();
+        foreach (ChainAction action in actions)
+        {
+            CardDataSO data = action != null ? action.Data : null;
+            if (data == null || data.CardType != CardType.Buff || data.BuffKind != BuffKind.Sharpen) continue;
+            damage.Add(data.BuffValue);
+            posture.Add(data.PosturePerHit);
+        }
+        damagePercent = damage.Total / 100f;
+        posturePerHit = posture.TotalRounded;
     }
 
     // ---------- Helpers ----------

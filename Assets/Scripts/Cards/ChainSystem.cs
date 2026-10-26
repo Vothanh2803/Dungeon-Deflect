@@ -225,27 +225,27 @@ public class ChainSystem : MonoBehaviour
         return spent;
     }
 
-    // Damage the chain would deal (Whetstone / Focus / Fury counted only for Attacks after them).
-    // isEnemyShielded: the first Attack action is blocked (0 damage, its boosts used up) unless it breaks guard (EnemyShield).
+    // Damage the chain would deal (27/10: Whetstone / Fury % counted for every Attack of the chain).
+    // isEnemyShielded: the first HIT of the first Attack action is blocked (0 damage, its boost used up) unless the card
+    // breaks guard (EnemyShield, 25/10).
     public int PreviewDamage(out int hitCount, bool isEnemyShielded = false)
     {
         int total = 0;
-        BuffStack sharpens = new BuffStack();   // same rule as ChainExecutor
-        HitBoostQueue boosts = new HitBoostQueue();   // same rule as ChainExecutor
+        List<ChainAction> actions = BuildActions();
+        ChainExecutor.ReadChainBuffs(actions, out float damagePercent, out int _);   // same rule as ChainExecutor
         hitCount = 0;
-        foreach (ChainAction action in BuildActions())
+        foreach (ChainAction action in actions)
         {
             CardDataSO data = action.Data;
-            if (data.CardType == CardType.Buff && data.BuffKind == BuffKind.Sharpen) sharpens.Add(data.BuffValue);
-            if (data.CardType == CardType.Buff && data.BuffKind == BuffKind.Empower) boosts.Add(data);
             if (data.CardType != CardType.Attack) continue;
 
-            bool isBlocked = isEnemyShielded && !data.BreaksGuard;
+            bool isBlocked = isEnemyShielded && !data.BreaksGuard;   // only its first hit
             isEnemyShielded = false;   // the first Attack action breaks the shield either way
             foreach (int damage in data.HitDamages)
             {
-                int dealt = boosts.Apply(RunUpgrades.ApplyAttack(damage + sharpens.TotalRounded));
-                if (!isBlocked) total += dealt;
+                int dealt = RunUpgrades.ApplyAttack(damage, damagePercent);
+                if (isBlocked) isBlocked = false;
+                else total += dealt;
             }
             hitCount += data.HitDamages.Length;
         }

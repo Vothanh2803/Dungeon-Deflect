@@ -1,0 +1,1329 @@
+fileFormatVersion: 2
+guid: 35ba0e21485363240839f6b2d6dd14ca
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4066814642424328609
+    second: DUELIST_C3_0
+  - first:
+      213: -2763568088611543714
+    second: DUELIST_C3_1
+  - first:
+      213: -6691943754358033523
+    second: DUELIST_C3_2
+  - first:
+      213: 3719990585987145516
+    second: DUELIST_C3_3
+  - first:
+      213: 8253907859635283250
+    second: DUELIST_C3_4
+  - first:
+      213: -2854619215053776201
+    second: DUELIST_C3_5
+  - first:
+      213: -7307149602716088451
+    second: DUELIST_C3_6
+  - first:
+      213: -1498018352300633170
+    second: DUELIST_C3_7
+  - first:
+      213: 9087280286313092928
+    second: DUELIST_C3_8
+  - first:
+      213: -6858537151308744979
+    second: DUELIST_C3_9
+  - first:
+      213: 5080545360818683765
+    second: DUELIST_C3_10
+  - first:
+      213: 7660194423107126288
+    second: DUELIST_C3_11
+  - first:
+      213: -106125237120598192
+    second: DUELIST_C3_12
+  - first:
+      213: 7766366573305702456
+    second: DUELIST_C3_13
+  - first:
+      213: 2468063883143984537
+    second: DUELIST_C3_14
+  - first:
+      213: 5544632449891722595
+    second: DUELIST_C3_15
+  - first:
+      213: 2909814047683838671
+    second: DUELIST_C3_16
+  - first:
+      213: 7774045721840639596
+    second: DUELIST_C3_17
+  - first:
+      213: -2502499776149456522
+    second: DUELIST_C3_18
+  - first:
+      213: -3125222335425049152
+    second: DUELIST_C3_19
+  - first:
+      213: -3565019295370741530
+    second: DUELIST_C3_20
+  - first:
+      213: -2419455414505101714
+    second: DUELIST_C3_21
+  - first:
+      213: -2502594273313483663
+    second: DUELIST_C3_22
+  - first:
+      213: -8145171170760695647
+    second: DUELIST_C3_23
+  - first:
+      213: 1047297572149721269
+    second: DUELIST_C3_24
+  - first:
+      213: -4105597104904241763
+    second: DUELIST_C3_25
+  - first:
+      213: -3750407543315875853
+    second: DUELIST_C3_26
+  - first:
+      213: -9115304681150121303
+    second: DUELIST_C3_27
+  - first:
+      213: 9206144019258417239
+    second: DUELIST_C3_28
+  - first:
+      213: 8707435787555347414
+    second: DUELIST_C3_29
+  - first:
+      213: -781505342045639564
+    second: DUELIST_C3_30
+  - first:
+      213: 6865091926636022129
+    second: DUELIST_C3_31
+  - first:
+      213: 2632584528631253308
+    second: DUELIST_C3_32
+  - first:
+      213: 7462075470580848975
+    second: DUELIST_C3_33
+  - first:
+      213: 8560321171745869573
+    second: DUELIST_C3_34
+  - first:
+      213: -8690451947498861397
+    second: DUELIST_C3_35
+  - first:
+      213: -2848953591136679057
+    second: DUELIST_C3_36
+  - first:
+      213: 9176049614308586518
+    second: DUELIST_C3_37
+  - first:
+      213: -6416998285159453953
+    second: DUELIST_C3_38
+  - first:
+      213: -8410988766537502131
+    second: DUELIST_C3_39
+  - first:
+      213: 234451496260326277
+    second: DUELIST_C3_40
+  - first:
+      213: 6705965351672809857
+    second: DUELIST_C3_41
+  - first:
+      213: 8384932702441107056
+    second: DUELIST_C3_42
+  - first:
+      213: 6484875547596691264
+    second: DUELIST_C3_43
+  - first:
+      213: -4852716657917150453
+    second: DUELIST_C3_44
+  - first:
+      213: 6137841615268815711
+    second: DUELIST_C3_45
+  - first:
+      213: -8818372485156216504
+    second: DUELIST_C3_46
+  - first:
+      213: 2307276490366443241
+    second: DUELIST_C3_47
+  - first:
+      213: -7233441479329050848
+    second: DUELIST_C3_48
+  - first:
+      213: -6044889915309988994
+    second: DUELIST_C3_49
+  - first:
+      213: 4774540504569669448
+    second: DUELIST_C3_50
+  - first:
+      213: -7692397068402464294
+    second: DUELIST_C3_51
+  - first:
+      213: -6096225578042118739
+    second: DUELIST_C3_52
+  - first:
+      213: 112377773418865268
+    second: DUELIST_C3_53
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DUELIST_C3_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 420
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ec0fe21a5cf87c0800000000000000
+      internalID: -4066814642424328609
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 420
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5524b52775d5a9d0800000000000000
+      internalID: -2763568088611543714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_2
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 420
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8378906c907123a0800000000000000
+      internalID: -6691943754358033523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_3
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 420
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2f9f858abf00a330800000000000000
+      internalID: 3719990585987145516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_4
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 420
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 235ad5e9775cb8270800000000000000
+      internalID: 8253907859635283250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_5
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 420
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ba17b5c2fa5268d0800000000000000
+      internalID: -2854619215053776201
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_6
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 420
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d778879b62ac79a90800000000000000
+      internalID: -7307149602716088451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_7
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 420
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea3da14de38f53be0800000000000000
+      internalID: -1498018352300633170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0471a1026418c1e70800000000000000
+      internalID: 9087280286313092928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_9
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 336
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de63c698cc491d0a0800000000000000
+      internalID: -6858537151308744979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_10
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 336
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57f3bd87619b18640800000000000000
+      internalID: 5080545360818683765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 336
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0148abb0e3a7e4a60800000000000000
+      internalID: 7660194423107126288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_12
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 336
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05ff8bbb8a7f68ef0800000000000000
+      internalID: -106125237120598192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_13
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 336
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 838aa5d104da7cb60800000000000000
+      internalID: 7766366573305702456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_14
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 336
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 995b4cd7603504220800000000000000
+      internalID: 2468063883143984537
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_15
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 336
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 36566e126dd72fc40800000000000000
+      internalID: 5544632449891722595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 252
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc203a2a57cb16820800000000000000
+      internalID: 2909814047683838671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_17
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 252
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6ed4f53565f2eb60800000000000000
+      internalID: 7774045721840639596
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_18
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 252
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 679fd1066b5554dd0800000000000000
+      internalID: -2502499776149456522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_19
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 252
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd8fd418daf0a4d0800000000000000
+      internalID: -3125222335425049152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_20
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 252
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e87302d6d1868ec0800000000000000
+      internalID: -3565019295370741530
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_21
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 252
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e66278c8e1e5c6ed0800000000000000
+      internalID: -2419455414505101714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_22
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 252
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 174193a84cff44dd0800000000000000
+      internalID: -2502594273313483663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_23
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 252
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a06e04a9f986fe80800000000000000
+      internalID: -8145171170760695647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 168
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b8fc12d79fb88e00800000000000000
+      internalID: 1047297572149721269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_25
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 168
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9d7f4b7f2df507c0800000000000000
+      internalID: -4105597104904241763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_26
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 168
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f736b9b530e3fbc0800000000000000
+      internalID: -3750407543315875853
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_27
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 168
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9aa779cffaeef7180800000000000000
+      internalID: -9115304681150121303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_28
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 168
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7502cf2953bc2cf70800000000000000
+      internalID: 9206144019258417239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_29
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 168
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6db92cdf6b607d870800000000000000
+      internalID: 8707435787555347414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_30
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 168
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47cac4138098725f0800000000000000
+      internalID: -781505342045639564
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_31
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 168
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 179ca850cb4b54f50800000000000000
+      internalID: 6865091926636022129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 84
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3941464ea1d88420800000000000000
+      internalID: 2632584528631253308
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_33
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 84
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f49902fca1e9e8760800000000000000
+      internalID: 7462075470580848975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_34
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 84
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50f0b2d40ce5cc670800000000000000
+      internalID: 8560321171745869573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_35
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 84
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bac8abb6fff456780800000000000000
+      internalID: -8690451947498861397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_36
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 84
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6b89b2adcb7678d0800000000000000
+      internalID: -2848953591136679057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_37
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 84
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6143936e180e75f70800000000000000
+      internalID: 9176049614308586518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_38
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 84
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffaa7c0fe0e32f6a0800000000000000
+      internalID: -6416998285159453953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_39
+      rect:
+        serializedVersion: 2
+        x: 896
+        y: 84
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d423bb8b74a264b80800000000000000
+      internalID: -8410988766537502131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 583d7a7c460f04300800000000000000
+      internalID: 234451496260326277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_41
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 189098625ff501d50800000000000000
+      internalID: 6705965351672809857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_42
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 0
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07eee8a1ed34d5470800000000000000
+      internalID: 8384932702441107056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DUELIST_C3_43
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 128
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0471e13c3f7eef950800000000000000
+      internalID: 6484875547596691264
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f7155fd19a543214fba7c717a20747ac
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DUELIST_C3_0: -4066814642424328609
+      DUELIST_C3_1: -2763568088611543714
+      DUELIST_C3_10: 5080545360818683765
+      DUELIST_C3_11: 7660194423107126288
+      DUELIST_C3_12: -106125237120598192
+      DUELIST_C3_13: 7766366573305702456
+      DUELIST_C3_14: 2468063883143984537
+      DUELIST_C3_15: 5544632449891722595
+      DUELIST_C3_16: 2909814047683838671
+      DUELIST_C3_17: 7774045721840639596
+      DUELIST_C3_18: -2502499776149456522
+      DUELIST_C3_19: -3125222335425049152
+      DUELIST_C3_2: -6691943754358033523
+      DUELIST_C3_20: -3565019295370741530
+      DUELIST_C3_21: -2419455414505101714
+      DUELIST_C3_22: -2502594273313483663
+      DUELIST_C3_23: -8145171170760695647
+      DUELIST_C3_24: 1047297572149721269
+      DUELIST_C3_25: -4105597104904241763
+      DUELIST_C3_26: -3750407543315875853
+      DUELIST_C3_27: -9115304681150121303
+      DUELIST_C3_28: 9206144019258417239
+      DUELIST_C3_29: 8707435787555347414
+      DUELIST_C3_3: 3719990585987145516
+      DUELIST_C3_30: -781505342045639564
+      DUELIST_C3_31: 6865091926636022129
+      DUELIST_C3_32: 2632584528631253308
+      DUELIST_C3_33: 7462075470580848975
+      DUELIST_C3_34: 8560321171745869573
+      DUELIST_C3_35: -8690451947498861397
+      DUELIST_C3_36: -2848953591136679057
+      DUELIST_C3_37: 9176049614308586518
+      DUELIST_C3_38: -6416998285159453953
+      DUELIST_C3_39: -8410988766537502131
+      DUELIST_C3_4: 8253907859635283250
+      DUELIST_C3_40: 234451496260326277
+      DUELIST_C3_41: 6705965351672809857
+      DUELIST_C3_42: 8384932702441107056
+      DUELIST_C3_43: 6484875547596691264
+      DUELIST_C3_44: -4852716657917150453
+      DUELIST_C3_45: 6137841615268815711
+      DUELIST_C3_46: -8818372485156216504
+      DUELIST_C3_47: 2307276490366443241
+      DUELIST_C3_48: -7233441479329050848
+      DUELIST_C3_49: -6044889915309988994
+      DUELIST_C3_5: -2854619215053776201
+      DUELIST_C3_50: 4774540504569669448
+      DUELIST_C3_51: -7692397068402464294
+      DUELIST_C3_52: -6096225578042118739
+      DUELIST_C3_53: 112377773418865268
+      DUELIST_C3_6: -7307149602716088451
+      DUELIST_C3_7: -1498018352300633170
+      DUELIST_C3_8: 9087280286313092928
+      DUELIST_C3_9: -6858537151308744979
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

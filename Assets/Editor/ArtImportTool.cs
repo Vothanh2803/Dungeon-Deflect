@@ -40,6 +40,7 @@ public static class ArtImportTool
         public int cellW;        // 0 = single sprite
         public int cellH;
         public int frames = 1;
+        public int cols;         // 27/10: frames per row (grid sheet, row by row from the top); 0 = one row
         public float pivotX = 0.5f;
         public float pivotY = 0.5f;
         public int[] border = new int[0];   // l, b, r, t (single sprites only)
@@ -233,7 +234,9 @@ public static class ArtImportTool
         return true;
     }
 
-    // Grid by cell size, one row. Existing sprites keep their spriteID (and so their fileID in the clips).
+    // Grid by cell size: one row, or (cols > 0, 27/10) rows of `cols` frames from the top left, row by row - long combo
+    // clips: a 60-frame strip is 9600 px wide, over the 8192 max texture size (Unity scales it down = blurry art).
+    // Existing sprites keep their spriteID (and so their fileID in the clips).
     private static bool SliceStrip(TextureEntry entry, List<string> log)
     {
         TextureImporter importer = AssetImporter.GetAtPath(entry.path) as TextureImporter;
@@ -265,6 +268,8 @@ public static class ArtImportTool
         List<SpriteRect> rects = new List<SpriteRect>();
         int newCount = 0;
 
+        int cols = entry.cols > 0 ? entry.cols : entry.frames;
+        int rows = Mathf.Max(1, (entry.frames + cols - 1) / cols);
         for (int i = 0; i < entry.frames; i++)
         {
             string spriteName = $"{baseName}_{i}";
@@ -276,7 +281,8 @@ public static class ArtImportTool
                 if (known == null) pairs.Add(new SpriteNameFileIdPair(spriteName, id));
                 newCount++;
             }
-            rect.rect = new Rect(i * entry.cellW, 0f, entry.cellW, entry.cellH);
+            int col = i % cols, row = i / cols;                       // texture y goes up: the top row is the last one
+            rect.rect = new Rect(col * entry.cellW, (rows - 1 - row) * entry.cellH, entry.cellW, entry.cellH);
             rect.alignment = isCenter ? SpriteAlignment.Center : SpriteAlignment.Custom;
             rect.pivot = pivot;
             rect.border = Vector4.zero;
@@ -426,12 +432,22 @@ public static class ArtImportTool
         return true;
     }
 
-    // Sprites of a strip ordered by frame (x position). Single sprites -> one entry.
+    // Sprites of a strip ordered by frame. Sliced strips / grids (<file>_<i>): by i; else by x position.
+    // Single sprites -> one entry.
     public static Sprite[] LoadStripSprites(string path)
     {
-        return AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>()
-            .OrderBy(sprite => sprite.rect.y > 0 ? 1 : 0).ThenBy(sprite => sprite.rect.x)
-            .ToArray();
+        Sprite[] sprites = AssetDatabase.LoadAllAssetsAtPath(path).OfType<Sprite>().ToArray();
+        string baseName = Path.GetFileNameWithoutExtension(path);
+        if (sprites.Length > 1 && sprites.All(sprite => FrameIndex(sprite.name, baseName) >= 0))
+            return sprites.OrderBy(sprite => FrameIndex(sprite.name, baseName)).ToArray();
+        return sprites.OrderBy(sprite => sprite.rect.y > 0 ? 1 : 0).ThenBy(sprite => sprite.rect.x).ToArray();
+    }
+
+    // "<baseName>_<i>" -> i, else -1.
+    private static int FrameIndex(string spriteName, string baseName)
+    {
+        if (!spriteName.StartsWith(baseName + "_")) return -1;
+        return int.TryParse(spriteName.Substring(baseName.Length + 1), out int index) ? index : -1;
     }
 
     private static void UpdateHitTime(AnimationClip clip, ClipEntry entry, float frameDuration, List<string> log)

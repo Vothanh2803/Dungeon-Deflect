@@ -69,6 +69,7 @@ public class CounterQTEView : MonoBehaviour
         counterSystem.CounterStarted += HandleCounterStarted;
         counterSystem.CounterExecuted += HandleCounterExecuted;
         counterSystem.CounterMissed += HandleCounterMissed;
+        counterSystem.PausedChanged += HandlePausedChanged;
     }
 
     private void OnDisable()
@@ -78,6 +79,7 @@ public class CounterQTEView : MonoBehaviour
             counterSystem.CounterStarted -= HandleCounterStarted;
             counterSystem.CounterExecuted -= HandleCounterExecuted;
             counterSystem.CounterMissed -= HandleCounterMissed;
+            counterSystem.PausedChanged -= HandlePausedChanged;
         }
         KillSequence();
         HideImmediate();
@@ -98,6 +100,18 @@ public class CounterQTEView : MonoBehaviour
         sequence.Append(ring.rectTransform.DOSizeDelta(Vector2.zero, approachDuration + successWindow).SetEase(Ease.Linear));
         sequence.Insert(0f, group.DOFade(1f, appearDuration));
         sequence.InsertCallback(approachDuration, () => ring.color = ringInsideColor);
+    }
+
+    // Tutorial: the ring stops where it is (fully shown) while the hint is read, then goes on.
+    private void HandlePausedChanged(bool paused)
+    {
+        if (sequence == null) return;
+        if (paused)
+        {
+            sequence.Pause();
+            group.alpha = 1f;
+        }
+        else sequence.Play();
     }
 
     private void HandleCounterExecuted()

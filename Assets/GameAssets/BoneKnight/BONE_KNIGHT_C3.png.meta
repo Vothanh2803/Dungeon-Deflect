@@ -1,0 +1,1743 @@
+fileFormatVersion: 2
+guid: 02544b0478d5f8c419d54d22c1817f57
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 588311360031485148
+    second: BONE_KNIGHT_C3_0
+  - first:
+      213: -3196457907830411058
+    second: BONE_KNIGHT_C3_1
+  - first:
+      213: 1760758963798564194
+    second: BONE_KNIGHT_C3_2
+  - first:
+      213: -3923392185244081844
+    second: BONE_KNIGHT_C3_3
+  - first:
+      213: 7535475923061616525
+    second: BONE_KNIGHT_C3_4
+  - first:
+      213: 5737819790063173271
+    second: BONE_KNIGHT_C3_5
+  - first:
+      213: -455063438568021664
+    second: BONE_KNIGHT_C3_6
+  - first:
+      213: 2469991400671177348
+    second: BONE_KNIGHT_C3_7
+  - first:
+      213: 3363263659504261219
+    second: BONE_KNIGHT_C3_8
+  - first:
+      213: -380770395048168540
+    second: BONE_KNIGHT_C3_9
+  - first:
+      213: -7677125395582225410
+    second: BONE_KNIGHT_C3_10
+  - first:
+      213: 5718091490439511387
+    second: BONE_KNIGHT_C3_11
+  - first:
+      213: -4401665066263040721
+    second: BONE_KNIGHT_C3_12
+  - first:
+      213: 715425478440863634
+    second: BONE_KNIGHT_C3_13
+  - first:
+      213: 1190634655511179886
+    second: BONE_KNIGHT_C3_14
+  - first:
+      213: 3295553826398996947
+    second: BONE_KNIGHT_C3_15
+  - first:
+      213: 118687934003822273
+    second: BONE_KNIGHT_C3_16
+  - first:
+      213: 5488956657525926080
+    second: BONE_KNIGHT_C3_17
+  - first:
+      213: 4443302869401103684
+    second: BONE_KNIGHT_C3_18
+  - first:
+      213: -2117868062574577561
+    second: BONE_KNIGHT_C3_19
+  - first:
+      213: -1188224367522781578
+    second: BONE_KNIGHT_C3_20
+  - first:
+      213: -731069601445798421
+    second: BONE_KNIGHT_C3_21
+  - first:
+      213: 5395294837864061772
+    second: BONE_KNIGHT_C3_22
+  - first:
+      213: -2073632112152664652
+    second: BONE_KNIGHT_C3_23
+  - first:
+      213: 3197774569905090434
+    second: BONE_KNIGHT_C3_24
+  - first:
+      213: -8015756828694532913
+    second: BONE_KNIGHT_C3_25
+  - first:
+      213: 8991599903585688521
+    second: BONE_KNIGHT_C3_26
+  - first:
+      213: 8415733053954975130
+    second: BONE_KNIGHT_C3_27
+  - first:
+      213: 4011510694371239670
+    second: BONE_KNIGHT_C3_28
+  - first:
+      213: -7508505665463705694
+    second: BONE_KNIGHT_C3_29
+  - first:
+      213: -647918955925794029
+    second: BONE_KNIGHT_C3_30
+  - first:
+      213: 7819150119283161761
+    second: BONE_KNIGHT_C3_31
+  - first:
+      213: -1739149061595478448
+    second: BONE_KNIGHT_C3_32
+  - first:
+      213: -3758642352281885278
+    second: BONE_KNIGHT_C3_33
+  - first:
+      213: -3425093239859464885
+    second: BONE_KNIGHT_C3_34
+  - first:
+      213: 4306212101109301548
+    second: BONE_KNIGHT_C3_35
+  - first:
+      213: 8420677922565307830
+    second: BONE_KNIGHT_C3_36
+  - first:
+      213: -53810493546318968
+    second: BONE_KNIGHT_C3_37
+  - first:
+      213: 6197895187915499555
+    second: BONE_KNIGHT_C3_38
+  - first:
+      213: -735127175355860745
+    second: BONE_KNIGHT_C3_39
+  - first:
+      213: 5215983282062143342
+    second: BONE_KNIGHT_C3_40
+  - first:
+      213: -151502059386240036
+    second: BONE_KNIGHT_C3_41
+  - first:
+      213: -5371272196688917284
+    second: BONE_KNIGHT_C3_42
+  - first:
+      213: 6744203287955581647
+    second: BONE_KNIGHT_C3_43
+  - first:
+      213: -3106853891745960062
+    second: BONE_KNIGHT_C3_44
+  - first:
+      213: 898643755562684498
+    second: BONE_KNIGHT_C3_45
+  - first:
+      213: -2051520519311455628
+    second: BONE_KNIGHT_C3_46
+  - first:
+      213: 3259724425544186791
+    second: BONE_KNIGHT_C3_47
+  - first:
+      213: -6097055136377662690
+    second: BONE_KNIGHT_C3_48
+  - first:
+      213: -3532717379533742239
+    second: BONE_KNIGHT_C3_49
+  - first:
+      213: -8401812787335402026
+    second: BONE_KNIGHT_C3_50
+  - first:
+      213: -2792234733570707947
+    second: BONE_KNIGHT_C3_51
+  - first:
+      213: -244635108737901622
+    second: BONE_KNIGHT_C3_52
+  - first:
+      213: 3077680339266572561
+    second: BONE_KNIGHT_C3_53
+  - first:
+      213: 5673265293213035606
+    second: BONE_KNIGHT_C3_54
+  - first:
+      213: -4797515012399414844
+    second: BONE_KNIGHT_C3_55
+  - first:
+      213: -5915931880881815335
+    second: BONE_KNIGHT_C3_56
+  - first:
+      213: 760377062079140167
+    second: BONE_KNIGHT_C3_57
+  - first:
+      213: -5263866483593476776
+    second: BONE_KNIGHT_C3_58
+  - first:
+      213: 1190375863212447665
+    second: BONE_KNIGHT_C3_59
+  - first:
+      213: 2627321189915331090
+    second: BONE_KNIGHT_C3_60
+  - first:
+      213: -8962736007949465611
+    second: BONE_KNIGHT_C3_61
+  - first:
+      213: 1001845855026801975
+    second: BONE_KNIGHT_C3_62
+  - first:
+      213: 2903608148980669053
+    second: BONE_KNIGHT_C3_63
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 588
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdce000a01a1a2800800000000000000
+      internalID: 588311360031485148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 588
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec0b748e776e3a3d0800000000000000
+      internalID: -3196457907830411058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 588
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26d5c4cd2f87f6810800000000000000
+      internalID: 1760758963798564194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 588
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c41abf3389f4d89c0800000000000000
+      internalID: -3923392185244081844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 588
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8fa8976d63639860800000000000000
+      internalID: 7535475923061616525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 588
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79efbe3e2b4d0af40800000000000000
+      internalID: 5737819790063173271
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_6
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 588
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 061a2e1b63a4fa9f0800000000000000
+      internalID: -455063438568021664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_7
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 588
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48a6643a71c274220800000000000000
+      internalID: 2469991400671177348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 504
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3685bbe9a76bcae20800000000000000
+      internalID: 3363263659504261219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_9
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 504
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a33b26d75b37baf0800000000000000
+      internalID: -380770395048168540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_10
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 504
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef3f03cb02f557590800000000000000
+      internalID: -7677125395582225410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_11
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 504
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5db4d03aedba5f40800000000000000
+      internalID: 5718091490439511387
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_12
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 504
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2d252971f42ae2c0800000000000000
+      internalID: -4401665066263040721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_13
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 504
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2974bb1aea3bde900800000000000000
+      internalID: 715425478440863634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_14
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 504
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e62730339ebf58010800000000000000
+      internalID: 1190634655511179886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_15
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 504
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d901b89eb82cbd20800000000000000
+      internalID: 3295553826398996947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 420
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ce3c611c0aa5a100800000000000000
+      internalID: 118687934003822273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_17
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 420
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c8295f8ff0bc2c40800000000000000
+      internalID: 5488956657525926080
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_18
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 420
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44d60280b68c9ad30800000000000000
+      internalID: 4443302869401103684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_19
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 420
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 768f811d732db92e0800000000000000
+      internalID: -2117868062574577561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_20
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 420
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6766754bb34928fe0800000000000000
+      internalID: -1188224367522781578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_21
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 420
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bed9cb32218bad5f0800000000000000
+      internalID: -731069601445798421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_22
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 420
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4bd26dc110ffda40800000000000000
+      internalID: 5395294837864061772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_23
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 420
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b52c40a49af833e0800000000000000
+      internalID: -2073632112152664652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28f68fe5707c06c20800000000000000
+      internalID: 3197774569905090434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_25
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 336
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcc20c332af42c090800000000000000
+      internalID: -8015756828694532913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_26
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 336
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cb59a7097498cc70800000000000000
+      internalID: 8991599903585688521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_27
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 336
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a95ef75cf90bac470800000000000000
+      internalID: 8415733053954975130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_28
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 336
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f6adaef8bfbba730800000000000000
+      internalID: 4011510694371239670
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_29
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 336
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2af170801ed6cc790800000000000000
+      internalID: -7508505665463705694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_30
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 336
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3131dc474212207f0800000000000000
+      internalID: -647918955925794029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_31
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 336
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1aa73591b93338c60800000000000000
+      internalID: 7819150119283161761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 252
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 056c524942d4dd7e0800000000000000
+      internalID: -1739149061595478448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_33
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 252
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a5ef7ad1be96dbc0800000000000000
+      internalID: -3758642352281885278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_34
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 252
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b45b59368df9770d0800000000000000
+      internalID: -3425093239859464885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_35
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 252
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c21cb16371db2cb30800000000000000
+      internalID: 4306212101109301548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_36
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 252
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bdba76b4f14cd470800000000000000
+      internalID: 8420677922565307830
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_37
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 252
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 883bbf624a3d04ff0800000000000000
+      internalID: -53810493546318968
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_38
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 252
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3286ec6e5d8530650800000000000000
+      internalID: 6197895187915499555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_39
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 252
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7f87d289abd4cc5f0800000000000000
+      internalID: -735127175355860745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 168
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6fa0b9d825e26840800000000000000
+      internalID: 5215983282062143342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_41
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 168
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd30b8ffda1c5edf0800000000000000
+      internalID: -151502059386240036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_42
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 168
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cdccc6435686575b0800000000000000
+      internalID: -5371272196688917284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_43
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 168
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fca2d977829389d50800000000000000
+      internalID: 6744203287955581647
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_44
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 168
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28f2175a8dc32e4d0800000000000000
+      internalID: -3106853891745960062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_45
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 168
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 250dfe50cbf987c00800000000000000
+      internalID: 898643755562684498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_46
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 168
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47a040505f88783e0800000000000000
+      internalID: -2051520519311455628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_47
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 168
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7abb932281edc3d20800000000000000
+      internalID: 3259724425544186791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 84
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e131d3438a8e26ba0800000000000000
+      internalID: -6097055136377662690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_49
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 84
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16fda0da24449fec0800000000000000
+      internalID: -3532717379533742239
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_50
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 84
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dde98dd8c3c66b80800000000000000
+      internalID: -8401812787335402026
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_51
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 84
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ea200cd4dff39d0800000000000000
+      internalID: -2792234733570707947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_52
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 84
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acb961c2aa1ea9cf0800000000000000
+      internalID: -244635108737901622
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_53
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 84
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 111103a56fd16ba20800000000000000
+      internalID: 3077680339266572561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_54
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 84
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65ce386d9bc7bbe40800000000000000
+      internalID: 5673265293213035606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_55
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 84
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c14459b38dcb6db0800000000000000
+      internalID: -4797515012399414844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d081ac5c4366eda0800000000000000
+      internalID: -5915931880881815335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_57
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7411598c8e66d8a00800000000000000
+      internalID: 760377062079140167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_58
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 0
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8558354825df2f6b0800000000000000
+      internalID: -5263866483593476776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_59
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 0
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b71afb6a80158010800000000000000
+      internalID: 1190375863212447665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BONE_KNIGHT_C3_60
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 0
+        width: 160
+        height: 84
+      alignment: 9
+      pivot: {x: 0.5, y: 0.26190478}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21a82cbb3be167420800000000000000
+      internalID: 2627321189915331090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2c920e25489cc6e4f9187f75bf2ed465
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BONE_KNIGHT_C3_0: 588311360031485148
+      BONE_KNIGHT_C3_1: -3196457907830411058
+      BONE_KNIGHT_C3_10: -7677125395582225410
+      BONE_KNIGHT_C3_11: 5718091490439511387
+      BONE_KNIGHT_C3_12: -4401665066263040721
+      BONE_KNIGHT_C3_13: 715425478440863634
+      BONE_KNIGHT_C3_14: 1190634655511179886
+      BONE_KNIGHT_C3_15: 3295553826398996947
+      BONE_KNIGHT_C3_16: 118687934003822273
+      BONE_KNIGHT_C3_17: 5488956657525926080
+      BONE_KNIGHT_C3_18: 4443302869401103684
+      BONE_KNIGHT_C3_19: -2117868062574577561
+      BONE_KNIGHT_C3_2: 1760758963798564194
+      BONE_KNIGHT_C3_20: -1188224367522781578
+      BONE_KNIGHT_C3_21: -731069601445798421
+      BONE_KNIGHT_C3_22: 5395294837864061772
+      BONE_KNIGHT_C3_23: -2073632112152664652
+      BONE_KNIGHT_C3_24: 3197774569905090434
+      BONE_KNIGHT_C3_25: -8015756828694532913
+      BONE_KNIGHT_C3_26: 8991599903585688521
+      BONE_KNIGHT_C3_27: 8415733053954975130
+      BONE_KNIGHT_C3_28: 4011510694371239670
+      BONE_KNIGHT_C3_29: -7508505665463705694
+      BONE_KNIGHT_C3_3: -3923392185244081844
+      BONE_KNIGHT_C3_30: -647918955925794029
+      BONE_KNIGHT_C3_31: 7819150119283161761
+      BONE_KNIGHT_C3_32: -1739149061595478448
+      BONE_KNIGHT_C3_33: -3758642352281885278
+      BONE_KNIGHT_C3_34: -3425093239859464885
+      BONE_KNIGHT_C3_35: 4306212101109301548
+      BONE_KNIGHT_C3_36: 8420677922565307830
+      BONE_KNIGHT_C3_37: -53810493546318968
+      BONE_KNIGHT_C3_38: 6197895187915499555
+      BONE_KNIGHT_C3_39: -735127175355860745
+      BONE_KNIGHT_C3_4: 7535475923061616525
+      BONE_KNIGHT_C3_40: 5215983282062143342
+      BONE_KNIGHT_C3_41: -151502059386240036
+      BONE_KNIGHT_C3_42: -5371272196688917284
+      BONE_KNIGHT_C3_43: 6744203287955581647
+      BONE_KNIGHT_C3_44: -3106853891745960062
+      BONE_KNIGHT_C3_45: 898643755562684498
+      BONE_KNIGHT_C3_46: -2051520519311455628
+      BONE_KNIGHT_C3_47: 3259724425544186791
+      BONE_KNIGHT_C3_48: -6097055136377662690
+      BONE_KNIGHT_C3_49: -3532717379533742239
+      BONE_KNIGHT_C3_5: 5737819790063173271
+      BONE_KNIGHT_C3_50: -8401812787335402026
+      BONE_KNIGHT_C3_51: -2792234733570707947
+      BONE_KNIGHT_C3_52: -244635108737901622
+      BONE_KNIGHT_C3_53: 3077680339266572561
+      BONE_KNIGHT_C3_54: 5673265293213035606
+      BONE_KNIGHT_C3_55: -4797515012399414844
+      BONE_KNIGHT_C3_56: -5915931880881815335
+      BONE_KNIGHT_C3_57: 760377062079140167
+      BONE_KNIGHT_C3_58: -5263866483593476776
+      BONE_KNIGHT_C3_59: 1190375863212447665
+      BONE_KNIGHT_C3_6: -455063438568021664
+      BONE_KNIGHT_C3_60: 2627321189915331090
+      BONE_KNIGHT_C3_61: -8962736007949465611
+      BONE_KNIGHT_C3_62: 1001845855026801975
+      BONE_KNIGHT_C3_63: 2903608148980669053
+      BONE_KNIGHT_C3_7: 2469991400671177348
+      BONE_KNIGHT_C3_8: 3363263659504261219
+      BONE_KNIGHT_C3_9: -380770395048168540
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

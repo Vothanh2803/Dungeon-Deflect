@@ -6,6 +6,7 @@
             "cellW": 160,
             "cellH": 84,
             "frames": 8,
+            "cols": 0,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
@@ -16,6 +17,7 @@
             "cellW": 160,
             "cellH": 84,
             "frames": 5,
+            "cols": 0,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
@@ -26,6 +28,7 @@
             "cellW": 160,
             "cellH": 84,
             "frames": 2,
+            "cols": 0,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
@@ -36,6 +39,7 @@
             "cellW": 160,
             "cellH": 84,
             "frames": 6,
+            "cols": 0,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
@@ -46,6 +50,7 @@
             "cellW": 160,
             "cellH": 84,
             "frames": 7,
+            "cols": 0,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
@@ -56,56 +61,51 @@
             "cellW": 160,
             "cellH": 84,
             "frames": 12,
+            "cols": 0,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
         },
         {
-            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_L1.png",
+            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_C1.png",
             "ppu": 100.0,
             "cellW": 160,
             "cellH": 84,
-            "frames": 13,
+            "frames": 52,
+            "cols": 8,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
         },
         {
-            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_L2.png",
+            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_C2.png",
             "ppu": 100.0,
             "cellW": 160,
             "cellH": 84,
-            "frames": 13,
+            "frames": 50,
+            "cols": 8,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
         },
         {
-            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_L3.png",
+            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_C3.png",
             "ppu": 100.0,
             "cellW": 160,
             "cellH": 84,
-            "frames": 18,
+            "frames": 61,
+            "cols": 8,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
         },
         {
-            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_L4.png",
+            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_C4.png",
             "ppu": 100.0,
             "cellW": 160,
             "cellH": 84,
-            "frames": 17,
-            "pivotX": 0.5,
-            "pivotY": 0.261904776096344,
-            "border": []
-        },
-        {
-            "path": "Assets/GameAssets/BoneKnight/BONE_KNIGHT_H1.png",
-            "ppu": 100.0,
-            "cellW": 160,
-            "cellH": 84,
-            "frames": 27,
+            "frames": 34,
+            "cols": 8,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
@@ -116,6 +116,7 @@
             "cellW": 128,
             "cellH": 84,
             "frames": 8,
+            "cols": 0,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
@@ -126,6 +127,7 @@
             "cellW": 128,
             "cellH": 84,
             "frames": 5,
+            "cols": 0,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
@@ -136,6 +138,7 @@
             "cellW": 128,
             "cellH": 84,
             "frames": 2,
+            "cols": 0,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
@@ -146,6 +149,7 @@
             "cellW": 128,
             "cellH": 84,
             "frames": 6,
+            "cols": 0,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
@@ -156,6 +160,7 @@
             "cellW": 128,
             "cellH": 84,
             "frames": 6,
+            "cols": 0,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
@@ -166,66 +171,51 @@
             "cellW": 128,
             "cellH": 84,
             "frames": 12,
+            "cols": 0,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
         },
         {
-            "path": "Assets/GameAssets/Duelist/DUELIST_L1.png",
+            "path": "Assets/GameAssets/Duelist/DUELIST_C1.png",
             "ppu": 100.0,
             "cellW": 128,
             "cellH": 84,
-            "frames": 10,
+            "frames": 35,
+            "cols": 8,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
         },
         {
-            "path": "Assets/GameAssets/Duelist/DUELIST_L2.png",
+            "path": "Assets/GameAssets/Duelist/DUELIST_C2.png",
             "ppu": 100.0,
             "cellW": 128,
             "cellH": 84,
-            "frames": 13,
+            "frames": 52,
+            "cols": 8,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
         },
         {
-            "path": "Assets/GameAssets/Duelist/DUELIST_L3.png",
+            "path": "Assets/GameAssets/Duelist/DUELIST_C3.png",
             "ppu": 100.0,
             "cellW": 128,
             "cellH": 84,
-            "frames": 11,
+            "frames": 44,
+            "cols": 8,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
         },
         {
-            "path": "Assets/GameAssets/Duelist/DUELIST_L4.png",
+            "path": "Assets/GameAssets/Duelist/DUELIST_C4.png",
             "ppu": 100.0,
             "cellW": 128,
             "cellH": 84,
-            "frames": 16,
-            "pivotX": 0.5,
-            "pivotY": 0.261904776096344,
-            "border": []
-        },
-        {
-            "path": "Assets/GameAssets/Duelist/DUELIST_H1.png",
-            "ppu": 100.0,
-            "cellW": 128,
-            "cellH": 84,
-            "frames": 28,
-            "pivotX": 0.5,
-            "pivotY": 0.261904776096344,
-            "border": []
-        },
-        {
-            "path": "Assets/GameAssets/Duelist/DUELIST_H2.png",
-            "ppu": 100.0,
-            "cellW": 128,
-            "cellH": 84,
-            "frames": 22,
+            "frames": 30,
+            "cols": 8,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
             "border": []
@@ -236,6 +226,7 @@
             "cellW": 64,
             "cellH": 120,
             "frames": 17,
+            "cols": 0,
             "pivotX": 0.5,
             "pivotY": 0.5,
             "border": []
@@ -246,6 +237,7 @@
             "cellW": 144,
             "cellH": 120,
             "frames": 8,
+            "cols": 0,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
@@ -256,6 +248,7 @@
             "cellW": 144,
             "cellH": 120,
             "frames": 5,
+            "cols": 0,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
@@ -266,6 +259,7 @@
             "cellW": 144,
             "cellH": 120,
             "frames": 2,
+            "cols": 0,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
@@ -276,6 +270,7 @@
             "cellW": 144,
             "cellH": 120,
             "frames": 6,
+            "cols": 0,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
@@ -286,6 +281,7 @@
             "cellW": 144,
             "cellH": 120,
             "frames": 6,
+            "cols": 0,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
@@ -296,6 +292,7 @@
             "cellW": 144,
             "cellH": 120,
             "frames": 12,
+            "cols": 0,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
@@ -306,6 +303,7 @@
             "cellW": 144,
             "cellH": 120,
             "frames": 13,
+            "cols": 0,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
@@ -316,6 +314,7 @@
             "cellW": 144,
             "cellH": 120,
             "frames": 13,
+            "cols": 0,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
@@ -326,6 +325,7 @@
             "cellW": 144,
             "cellH": 120,
             "frames": 15,
+            "cols": 0,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
@@ -336,6 +336,7 @@
             "cellW": 144,
             "cellH": 120,
             "frames": 18,
+            "cols": 0,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
@@ -346,6 +347,7 @@
             "cellW": 144,
             "cellH": 120,
             "frames": 18,
+            "cols": 0,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
@@ -356,6 +358,7 @@
             "cellW": 144,
             "cellH": 120,
             "frames": 15,
+            "cols": 0,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
@@ -366,6 +369,7 @@
             "cellW": 144,
             "cellH": 120,
             "frames": 28,
+            "cols": 0,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
@@ -376,6 +380,7 @@
             "cellW": 144,
             "cellH": 120,
             "frames": 29,
+            "cols": 0,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
@@ -386,6 +391,7 @@
             "cellW": 144,
             "cellH": 120,
             "frames": 28,
+            "cols": 0,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
@@ -396,6 +402,7 @@
             "cellW": 144,
             "cellH": 120,
             "frames": 5,
+            "cols": 0,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
@@ -406,6 +413,7 @@
             "cellW": 144,
             "cellH": 120,
             "frames": 9,
+            "cols": 0,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
@@ -675,323 +683,11 @@
             "fx": []
         },
         {
-            "clip": "L1_BoneKnight",
+            "clip": "C1_BoneKnight",
             "folder": "Assets/Animations/Enemy/BoneKnight",
             "controller": "Assets/Animations/Enemy/BoneKnight/BoneKnight.controller",
             "sheets": [
-                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_L1.png"
-            ],
-            "frames": [
-                {
-                    "s": 0,
-                    "i": 0
-                },
-                {
-                    "s": 0,
-                    "i": 1
-                },
-                {
-                    "s": 0,
-                    "i": 2
-                },
-                {
-                    "s": 0,
-                    "i": 3
-                },
-                {
-                    "s": 0,
-                    "i": 4
-                },
-                {
-                    "s": 0,
-                    "i": 5
-                },
-                {
-                    "s": 0,
-                    "i": 6
-                },
-                {
-                    "s": 0,
-                    "i": 7
-                },
-                {
-                    "s": 0,
-                    "i": 8
-                },
-                {
-                    "s": 0,
-                    "i": 9
-                },
-                {
-                    "s": 0,
-                    "i": 10
-                },
-                {
-                    "s": 0,
-                    "i": 11
-                },
-                {
-                    "s": 0,
-                    "i": 12
-                }
-            ],
-            "fps": 12.0,
-            "loop": false,
-            "keepSpeed": false,
-            "speedFrom": "",
-            "hitFrame": -1,
-            "events": [],
-            "fx": []
-        },
-        {
-            "clip": "L2_BoneKnight",
-            "folder": "Assets/Animations/Enemy/BoneKnight",
-            "controller": "Assets/Animations/Enemy/BoneKnight/BoneKnight.controller",
-            "sheets": [
-                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_L2.png"
-            ],
-            "frames": [
-                {
-                    "s": 0,
-                    "i": 0
-                },
-                {
-                    "s": 0,
-                    "i": 1
-                },
-                {
-                    "s": 0,
-                    "i": 2
-                },
-                {
-                    "s": 0,
-                    "i": 3
-                },
-                {
-                    "s": 0,
-                    "i": 4
-                },
-                {
-                    "s": 0,
-                    "i": 5
-                },
-                {
-                    "s": 0,
-                    "i": 6
-                },
-                {
-                    "s": 0,
-                    "i": 7
-                },
-                {
-                    "s": 0,
-                    "i": 8
-                },
-                {
-                    "s": 0,
-                    "i": 9
-                },
-                {
-                    "s": 0,
-                    "i": 10
-                },
-                {
-                    "s": 0,
-                    "i": 11
-                },
-                {
-                    "s": 0,
-                    "i": 12
-                }
-            ],
-            "fps": 12.0,
-            "loop": false,
-            "keepSpeed": false,
-            "speedFrom": "",
-            "hitFrame": -1,
-            "events": [],
-            "fx": []
-        },
-        {
-            "clip": "L3_BoneKnight",
-            "folder": "Assets/Animations/Enemy/BoneKnight",
-            "controller": "Assets/Animations/Enemy/BoneKnight/BoneKnight.controller",
-            "sheets": [
-                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_L3.png"
-            ],
-            "frames": [
-                {
-                    "s": 0,
-                    "i": 0
-                },
-                {
-                    "s": 0,
-                    "i": 1
-                },
-                {
-                    "s": 0,
-                    "i": 2
-                },
-                {
-                    "s": 0,
-                    "i": 3
-                },
-                {
-                    "s": 0,
-                    "i": 4
-                },
-                {
-                    "s": 0,
-                    "i": 5
-                },
-                {
-                    "s": 0,
-                    "i": 6
-                },
-                {
-                    "s": 0,
-                    "i": 7
-                },
-                {
-                    "s": 0,
-                    "i": 8
-                },
-                {
-                    "s": 0,
-                    "i": 9
-                },
-                {
-                    "s": 0,
-                    "i": 10
-                },
-                {
-                    "s": 0,
-                    "i": 11
-                },
-                {
-                    "s": 0,
-                    "i": 12
-                },
-                {
-                    "s": 0,
-                    "i": 13
-                },
-                {
-                    "s": 0,
-                    "i": 14
-                },
-                {
-                    "s": 0,
-                    "i": 15
-                },
-                {
-                    "s": 0,
-                    "i": 16
-                },
-                {
-                    "s": 0,
-                    "i": 17
-                }
-            ],
-            "fps": 12.0,
-            "loop": false,
-            "keepSpeed": false,
-            "speedFrom": "",
-            "hitFrame": -1,
-            "events": [],
-            "fx": []
-        },
-        {
-            "clip": "L4_BoneKnight",
-            "folder": "Assets/Animations/Enemy/BoneKnight",
-            "controller": "Assets/Animations/Enemy/BoneKnight/BoneKnight.controller",
-            "sheets": [
-                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_L4.png"
-            ],
-            "frames": [
-                {
-                    "s": 0,
-                    "i": 0
-                },
-                {
-                    "s": 0,
-                    "i": 1
-                },
-                {
-                    "s": 0,
-                    "i": 2
-                },
-                {
-                    "s": 0,
-                    "i": 3
-                },
-                {
-                    "s": 0,
-                    "i": 4
-                },
-                {
-                    "s": 0,
-                    "i": 5
-                },
-                {
-                    "s": 0,
-                    "i": 6
-                },
-                {
-                    "s": 0,
-                    "i": 7
-                },
-                {
-                    "s": 0,
-                    "i": 8
-                },
-                {
-                    "s": 0,
-                    "i": 9
-                },
-                {
-                    "s": 0,
-                    "i": 10
-                },
-                {
-                    "s": 0,
-                    "i": 11
-                },
-                {
-                    "s": 0,
-                    "i": 12
-                },
-                {
-                    "s": 0,
-                    "i": 13
-                },
-                {
-                    "s": 0,
-                    "i": 14
-                },
-                {
-                    "s": 0,
-                    "i": 15
-                },
-                {
-                    "s": 0,
-                    "i": 16
-                }
-            ],
-            "fps": 12.0,
-            "loop": false,
-            "keepSpeed": false,
-            "speedFrom": "",
-            "hitFrame": -1,
-            "events": [],
-            "fx": []
-        },
-        {
-            "clip": "H1_BoneKnight",
-            "folder": "Assets/Animations/Enemy/BoneKnight",
-            "controller": "Assets/Animations/Enemy/BoneKnight/BoneKnight.controller",
-            "sheets": [
-                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_H1.png"
+                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_C1.png"
             ],
             "frames": [
                 {
@@ -1101,6 +797,737 @@
                 {
                     "s": 0,
                     "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
+                },
+                {
+                    "s": 0,
+                    "i": 43
+                },
+                {
+                    "s": 0,
+                    "i": 44
+                },
+                {
+                    "s": 0,
+                    "i": 45
+                },
+                {
+                    "s": 0,
+                    "i": 46
+                },
+                {
+                    "s": 0,
+                    "i": 47
+                },
+                {
+                    "s": 0,
+                    "i": 48
+                },
+                {
+                    "s": 0,
+                    "i": 49
+                },
+                {
+                    "s": 0,
+                    "i": 50
+                },
+                {
+                    "s": 0,
+                    "i": 51
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C2_BoneKnight",
+            "folder": "Assets/Animations/Enemy/BoneKnight",
+            "controller": "Assets/Animations/Enemy/BoneKnight/BoneKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_C2.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
+                },
+                {
+                    "s": 0,
+                    "i": 43
+                },
+                {
+                    "s": 0,
+                    "i": 44
+                },
+                {
+                    "s": 0,
+                    "i": 45
+                },
+                {
+                    "s": 0,
+                    "i": 46
+                },
+                {
+                    "s": 0,
+                    "i": 47
+                },
+                {
+                    "s": 0,
+                    "i": 48
+                },
+                {
+                    "s": 0,
+                    "i": 49
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C3_BoneKnight",
+            "folder": "Assets/Animations/Enemy/BoneKnight",
+            "controller": "Assets/Animations/Enemy/BoneKnight/BoneKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_C3.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
+                },
+                {
+                    "s": 0,
+                    "i": 43
+                },
+                {
+                    "s": 0,
+                    "i": 44
+                },
+                {
+                    "s": 0,
+                    "i": 45
+                },
+                {
+                    "s": 0,
+                    "i": 46
+                },
+                {
+                    "s": 0,
+                    "i": 47
+                },
+                {
+                    "s": 0,
+                    "i": 48
+                },
+                {
+                    "s": 0,
+                    "i": 49
+                },
+                {
+                    "s": 0,
+                    "i": 50
+                },
+                {
+                    "s": 0,
+                    "i": 51
+                },
+                {
+                    "s": 0,
+                    "i": 52
+                },
+                {
+                    "s": 0,
+                    "i": 53
+                },
+                {
+                    "s": 0,
+                    "i": 54
+                },
+                {
+                    "s": 0,
+                    "i": 55
+                },
+                {
+                    "s": 0,
+                    "i": 56
+                },
+                {
+                    "s": 0,
+                    "i": 57
+                },
+                {
+                    "s": 0,
+                    "i": 58
+                },
+                {
+                    "s": 0,
+                    "i": 59
+                },
+                {
+                    "s": 0,
+                    "i": 60
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C4_BoneKnight",
+            "folder": "Assets/Animations/Enemy/BoneKnight",
+            "controller": "Assets/Animations/Enemy/BoneKnight/BoneKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BoneKnight/BONE_KNIGHT_C4.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
                 }
             ],
             "fps": 12.0,
@@ -1370,279 +1797,11 @@
             "fx": []
         },
         {
-            "clip": "L1_Duelist",
+            "clip": "C1_Duelist",
             "folder": "Assets/Animations/Enemy/Duelist",
             "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
             "sheets": [
-                "Assets/GameAssets/Duelist/DUELIST_L1.png"
-            ],
-            "frames": [
-                {
-                    "s": 0,
-                    "i": 0
-                },
-                {
-                    "s": 0,
-                    "i": 1
-                },
-                {
-                    "s": 0,
-                    "i": 2
-                },
-                {
-                    "s": 0,
-                    "i": 3
-                },
-                {
-                    "s": 0,
-                    "i": 4
-                },
-                {
-                    "s": 0,
-                    "i": 5
-                },
-                {
-                    "s": 0,
-                    "i": 6
-                },
-                {
-                    "s": 0,
-                    "i": 7
-                },
-                {
-                    "s": 0,
-                    "i": 8
-                },
-                {
-                    "s": 0,
-                    "i": 9
-                }
-            ],
-            "fps": 12.0,
-            "loop": false,
-            "keepSpeed": false,
-            "speedFrom": "",
-            "hitFrame": -1,
-            "events": [],
-            "fx": []
-        },
-        {
-            "clip": "L2_Duelist",
-            "folder": "Assets/Animations/Enemy/Duelist",
-            "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
-            "sheets": [
-                "Assets/GameAssets/Duelist/DUELIST_L2.png"
-            ],
-            "frames": [
-                {
-                    "s": 0,
-                    "i": 0
-                },
-                {
-                    "s": 0,
-                    "i": 1
-                },
-                {
-                    "s": 0,
-                    "i": 2
-                },
-                {
-                    "s": 0,
-                    "i": 3
-                },
-                {
-                    "s": 0,
-                    "i": 4
-                },
-                {
-                    "s": 0,
-                    "i": 5
-                },
-                {
-                    "s": 0,
-                    "i": 6
-                },
-                {
-                    "s": 0,
-                    "i": 7
-                },
-                {
-                    "s": 0,
-                    "i": 8
-                },
-                {
-                    "s": 0,
-                    "i": 9
-                },
-                {
-                    "s": 0,
-                    "i": 10
-                },
-                {
-                    "s": 0,
-                    "i": 11
-                },
-                {
-                    "s": 0,
-                    "i": 12
-                }
-            ],
-            "fps": 12.0,
-            "loop": false,
-            "keepSpeed": false,
-            "speedFrom": "",
-            "hitFrame": -1,
-            "events": [],
-            "fx": []
-        },
-        {
-            "clip": "L3_Duelist",
-            "folder": "Assets/Animations/Enemy/Duelist",
-            "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
-            "sheets": [
-                "Assets/GameAssets/Duelist/DUELIST_L3.png"
-            ],
-            "frames": [
-                {
-                    "s": 0,
-                    "i": 0
-                },
-                {
-                    "s": 0,
-                    "i": 1
-                },
-                {
-                    "s": 0,
-                    "i": 2
-                },
-                {
-                    "s": 0,
-                    "i": 3
-                },
-                {
-                    "s": 0,
-                    "i": 4
-                },
-                {
-                    "s": 0,
-                    "i": 5
-                },
-                {
-                    "s": 0,
-                    "i": 6
-                },
-                {
-                    "s": 0,
-                    "i": 7
-                },
-                {
-                    "s": 0,
-                    "i": 8
-                },
-                {
-                    "s": 0,
-                    "i": 9
-                },
-                {
-                    "s": 0,
-                    "i": 10
-                }
-            ],
-            "fps": 12.0,
-            "loop": false,
-            "keepSpeed": false,
-            "speedFrom": "",
-            "hitFrame": -1,
-            "events": [],
-            "fx": []
-        },
-        {
-            "clip": "L4_Duelist",
-            "folder": "Assets/Animations/Enemy/Duelist",
-            "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
-            "sheets": [
-                "Assets/GameAssets/Duelist/DUELIST_L4.png"
-            ],
-            "frames": [
-                {
-                    "s": 0,
-                    "i": 0
-                },
-                {
-                    "s": 0,
-                    "i": 1
-                },
-                {
-                    "s": 0,
-                    "i": 2
-                },
-                {
-                    "s": 0,
-                    "i": 3
-                },
-                {
-                    "s": 0,
-                    "i": 4
-                },
-                {
-                    "s": 0,
-                    "i": 5
-                },
-                {
-                    "s": 0,
-                    "i": 6
-                },
-                {
-                    "s": 0,
-                    "i": 7
-                },
-                {
-                    "s": 0,
-                    "i": 8
-                },
-                {
-                    "s": 0,
-                    "i": 9
-                },
-                {
-                    "s": 0,
-                    "i": 10
-                },
-                {
-                    "s": 0,
-                    "i": 11
-                },
-                {
-                    "s": 0,
-                    "i": 12
-                },
-                {
-                    "s": 0,
-                    "i": 13
-                },
-                {
-                    "s": 0,
-                    "i": 14
-                },
-                {
-                    "s": 0,
-                    "i": 15
-                }
-            ],
-            "fps": 12.0,
-            "loop": false,
-            "keepSpeed": false,
-            "speedFrom": "",
-            "hitFrame": -1,
-            "events": [],
-            "fx": []
-        },
-        {
-            "clip": "H1_Duelist",
-            "folder": "Assets/Animations/Enemy/Duelist",
-            "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
-            "sheets": [
-                "Assets/GameAssets/Duelist/DUELIST_H1.png"
+                "Assets/GameAssets/Duelist/DUELIST_C1.png"
             ],
             "frames": [
                 {
@@ -1756,6 +1915,34 @@
                 {
                     "s": 0,
                     "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
                 }
             ],
             "fps": 12.0,
@@ -1767,11 +1954,11 @@
             "fx": []
         },
         {
-            "clip": "H2_Duelist",
+            "clip": "C2_Duelist",
             "folder": "Assets/Animations/Enemy/Duelist",
             "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
             "sheets": [
-                "Assets/GameAssets/Duelist/DUELIST_H2.png"
+                "Assets/GameAssets/Duelist/DUELIST_C2.png"
             ],
             "frames": [
                 {
@@ -1861,6 +2048,456 @@
                 {
                     "s": 0,
                     "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
+                },
+                {
+                    "s": 0,
+                    "i": 43
+                },
+                {
+                    "s": 0,
+                    "i": 44
+                },
+                {
+                    "s": 0,
+                    "i": 45
+                },
+                {
+                    "s": 0,
+                    "i": 46
+                },
+                {
+                    "s": 0,
+                    "i": 47
+                },
+                {
+                    "s": 0,
+                    "i": 48
+                },
+                {
+                    "s": 0,
+                    "i": 49
+                },
+                {
+                    "s": 0,
+                    "i": 50
+                },
+                {
+                    "s": 0,
+                    "i": 51
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C3_Duelist",
+            "folder": "Assets/Animations/Enemy/Duelist",
+            "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
+            "sheets": [
+                "Assets/GameAssets/Duelist/DUELIST_C3.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
+                },
+                {
+                    "s": 0,
+                    "i": 43
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C4_Duelist",
+            "folder": "Assets/Animations/Enemy/Duelist",
+            "controller": "Assets/Animations/Enemy/Duelist/Duelist.controller",
+            "sheets": [
+                "Assets/GameAssets/Duelist/DUELIST_C4.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
                 }
             ],
             "fps": 12.0,

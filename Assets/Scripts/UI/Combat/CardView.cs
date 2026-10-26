@@ -1,11 +1,14 @@
 using System;
+using System.Collections.Generic;
+using System.Text;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// One card face (36x50 art px): frame by type, 30x20 illustration, name, big value.
+// One card face (36x50 art px): frame by type, 30x20 illustration, name (16 pt, white + shadow), stats with captions
+// ("+25%" over POSTURE; 2-3 stats = one "+35% POSTURE" row each) and a keyword line (GUARD BREAK).
 // Tap = Tapped, hold (or right click) = LongPressed (open the card details).
 // Drag (only when IsDraggable, i.e. hand cards): DragStarted / Dragged / DragEnded; a drag is never a tap.
 public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, IPointerExitHandler,
@@ -14,14 +17,30 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
     // Card face layout in art pixels (from the top-left of the 36x50 frame).
     public static readonly Vector2Int FacePixels = new Vector2Int(36, 50);
     private static readonly RectInt ArtWindow = new RectInt(3, 3, 30, 20);
-    private static readonly RectInt NameArea = new RectInt(2, 24, 32, 12);
-    private static readonly RectInt ValueArea = new RectInt(2, 36, 32, 12);
+    private static readonly RectInt NameArea = new RectInt(2, 24, 32, 5);    // dark blue band of the frame, rows 24-28
+    private static readonly RectInt StatArea = new RectInt(2, 29, 32, 18);   // dark band, rows 29-46
+
+    // Galmuri7: 16 pt = half an art px per font px (caps 14 px), 32 pt = one art px per font px (caps 28 px).
+    private const float NameSize = 16f;
+    private const float StatSize = 16f;
+    private const float BigValueSize = 32f;
+    private const float MidValueSize = 24f;   // a single value too wide for 32 pt
+    private const int SingleLinePitch = 19;    // baseline to baseline: 14 px caps + 5 px gap
+    private const int RowLinePitch = 18;       // stat rows: 14 px caps + 4 px gap
+    private const string CaptionColor = "#9AA0B4";
+    private const string KeywordColor = "#FFE08A";
+    private static readonly Color NameShadowColor = new Color32(0x13, 0x13, 0x13, 0xFF);
+    private static readonly List<CardDataSO.CardStat> StatBuffer = new List<CardDataSO.CardStat>();
+    private static readonly StringBuilder StatText = new StringBuilder();
 
     [SerializeField] private CombatUISkinSO skin;
     [SerializeField] private Image frame;
     [SerializeField] private Image art;
     [SerializeField] private Image highlight;
     [SerializeField] private TMP_Text nameText;
+    [Tooltip("Same name 1/2 art px lower, dark (made at runtime when empty).")]
+    [SerializeField] private TMP_Text nameShadow;
+    [Tooltip("All the stats, captions and the keyword (rich text).")]
     [SerializeField] private TMP_Text valueText;
     [SerializeField] private CanvasGroup group;
     [SerializeField, Min(0.1f)] private float longPressTime = 0.4f;
@@ -32,7 +51,7 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
     private bool longPressFired;
     private float pressTime;
     private Tween shakeTween;
-    private float valueFontSize;   // normal size of the value (from the scene)
+    private bool isFaceLaidOut;
 
     public CardInstance Card => card;
     public CardDataSO Data => data;
@@ -71,51 +90,100 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
         art.sprite = cardData != null ? cardData.Art : null;
         art.enabled = art.sprite != null;
 
-        nameText.text = cardData != null ? cardData.DisplayName : "";
-        FitName();
-        valueText.text = cardData != null ? cardData.ValueLabel : "";
-        valueText.color = skin.GetTypeColor(cardData);
-        FitValue();
+        LayOutFace();
+        string displayName = cardData != null ? cardData.DisplayName : "";
+        nameText.text = displayName;
+        TextFit.FitOneLine(nameText, NameSize, NameArea.width * skin.artScale);   // longest name 122 of 128 px
+        nameShadow.text = displayName;
+        nameShadow.fontSize = nameText.fontSize;
+        nameShadow.characterSpacing = nameText.characterSpacing;
+        valueText.text = BuildStatText(cardData);
     }
 
-    // A one-word name a bit wider than the name area ("Immovable", "Whetstone", "Heavenfall") would be cut in the
-    // middle of the word. Let that word use the whole width inside the frame (1 art px each side), and squeeze the
-    // letters by a fraction of a pixel only if it still doesn't fit.
-    private void FitName()
+    // 1 stat: big value in the type colour, caption under it. 2-3 stats: one "VALUE CAPTION" row each.
+    // Keyword (GUARD BREAK) on the last line. Line heights are fixed so the gaps stay whole pixels.
+    private string BuildStatText(CardDataSO cardData)
     {
-        nameText.margin = Vector4.zero;
-        nameText.characterSpacing = 0f;
+        if (cardData == null) return "";
+        cardData.GetStats(StatBuffer);
+        string keyword = cardData.Keyword;
+        string valueColor = "#" + ColorUtility.ToHtmlStringRGB(skin.GetTypeColor(cardData));
+        StatText.Clear();
 
-        string longestWord = "";
-        float longestWidth = 0f;
-        foreach (string word in nameText.text.Split(' '))
+        if (StatBuffer.Count == 1)
         {
-            float width = nameText.GetPreferredValues(word, 9999f, 9999f).x;
-            if (width <= longestWidth) continue;
-            longestWord = word;
-            longestWidth = width;
+            CardDataSO.CardStat stat = StatBuffer[0];
+            int size = FitsWidth(stat.Value, BigValueSize) ? (int)BigValueSize : (int)MidValueSize;   // ints: culture-free text
+            StatText.Append("<line-height=").Append(SingleLinePitch).Append("><size=").Append(size).Append("><color=")
+                    .Append(valueColor).Append('>').Append(stat.Value).Append("</color></size>");
+            if (!string.IsNullOrEmpty(stat.Caption))
+                StatText.Append("\n<color=").Append(CaptionColor).Append('>').Append(stat.Caption).Append("</color>");
+        }
+        else
+        {
+            StatText.Append("<line-height=").Append(RowLinePitch).Append('>');
+            for (int i = 0; i < StatBuffer.Count; i++)
+            {
+                if (i > 0) StatText.Append('\n');
+                StatText.Append("<color=").Append(valueColor).Append('>').Append(StatBuffer[i].Value).Append("</color>");
+                if (string.IsNullOrEmpty(StatBuffer[i].Caption)) continue;
+                StatText.Append("<space=4><color=").Append(CaptionColor).Append('>').Append(StatBuffer[i].Caption).Append("</color>");
+            }
         }
 
-        float areaWidth = nameText.rectTransform.rect.width;
-        if (longestWidth <= areaWidth || longestWord.Length == 0) return;
-
-        float maxWidth = Rect.rect.width - 2f * skin.artScale;   // inside the 1 px frame
-        float extra = Mathf.Max(0f, Mathf.Min(longestWidth, maxWidth) - areaWidth);
-        nameText.margin = new Vector4(-extra * 0.5f, 0f, -extra * 0.5f, 0f);
-        if (longestWidth > maxWidth)
-        {
-            nameText.characterSpacing = -(longestWidth - maxWidth) / longestWord.Length / nameText.fontSize * 100f;
-        }
+        if (!string.IsNullOrEmpty(keyword))
+            StatText.Append("\n<color=").Append(KeywordColor).Append('>').Append(keyword).Append("</color>");
+        return StatText.ToString();
     }
 
-    // A long value ("+0.04s", "+30%+5") would run out of the frame: step down through whole-pixel font sizes
-    // (TextFit) until it fits inside the frame with 1 art px of room on each side.
-    private void FitValue()
+    // Big value at 32 pt only when it keeps 1 art px of room inside the frame on each side ("+0.04s" fits, 108 of 120 px).
+    private bool FitsWidth(string value, float size)
     {
-        if (valueFontSize <= 0f) valueFontSize = valueText.fontSize;   // size from the scene
+        valueText.fontSize = size;
+        float width = valueText.GetPreferredValues(value, 9999f, 9999f).x;
+        valueText.fontSize = StatSize;
+        return width <= (NameArea.width - 2) * skin.artScale;
+    }
+
+    // Places the name, its shadow and the stats (once). Scenes built before 27/10 have no shadow and the old areas:
+    // they get the new layout here, no scene rebuild needed.
+    private void LayOutFace()
+    {
+        if (isFaceLaidOut) return;
+        isFaceLaidOut = true;
+        int s = skin.artScale;
+
+        if (nameShadow == null)
+        {
+            nameShadow = UIFactory.CreateText("NameShadow", transform, skin, "", NameSize, NameShadowColor);
+            nameShadow.transform.SetSiblingIndex(nameText.transform.GetSiblingIndex());   // behind the name
+        }
+        SetUpLine(nameText, NameArea, 0f, Color.white);
+        SetUpLine(nameShadow, NameArea, -0.5f * s, NameShadowColor);   // 1 font px lower
+
+        PlaceArea(valueText.rectTransform, StatArea, s);
+        valueText.fontSize = StatSize;
+        valueText.color = Color.white;   // every part is coloured by rich text
+        valueText.richText = true;
+        valueText.alignment = TextAlignmentOptions.Midline;
+        valueText.textWrappingMode = TextWrappingModes.NoWrap;
+        valueText.overflowMode = TextOverflowModes.Overflow;
+        valueText.lineSpacing = 0f;
         valueText.margin = Vector4.zero;
-        float maxWidth = Rect.rect.width - 4f * skin.artScale;          // 1 px frame + 1 px gap, both sides
-        TextFit.FitOneLine(valueText, valueFontSize, maxWidth);
+        valueText.characterSpacing = 0f;
+    }
+
+    private void SetUpLine(TMP_Text label, RectInt area, float offsetY, Color color)
+    {
+        PlaceArea(label.rectTransform, area, skin.artScale);
+        label.rectTransform.anchoredPosition += new Vector2(0f, offsetY);
+        label.color = color;
+        label.fontSize = NameSize;
+        label.alignment = TextAlignmentOptions.Center;   // line metrics: the same baseline with or without y/g
+        label.textWrappingMode = TextWrappingModes.NoWrap;
+        label.overflowMode = TextOverflowModes.Overflow;
+        label.lineSpacing = 0f;
+        label.margin = Vector4.zero;
     }
 
     public void SetHighlighted(bool isHighlighted)
@@ -229,13 +297,11 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
         art = UIFactory.CreateImage("Art", transform, null);
         PlaceArea(art.rectTransform, ArtWindow, s);
 
-        nameText = UIFactory.CreateText("Name", transform, skin, "Card", skin.fontSmall, skin.text);
-        PlaceArea(nameText.rectTransform, NameArea, s);
-        nameText.lineSpacing = -20f;
-
-        valueText = UIFactory.CreateText("Value", transform, skin, "0", skin.fontLarge, skin.torch);
-        PlaceArea(valueText.rectTransform, ValueArea, s);
-        valueText.textWrappingMode = TextWrappingModes.NoWrap;
+        nameShadow = UIFactory.CreateText("NameShadow", transform, skin, "", NameSize, NameShadowColor);
+        nameText = UIFactory.CreateText("Name", transform, skin, "Card", NameSize, Color.white);
+        valueText = UIFactory.CreateText("Value", transform, skin, "0", StatSize, Color.white);
+        isFaceLaidOut = false;
+        LayOutFace();
     }
 
     private static void PlaceArea(RectTransform rect, RectInt area, int scale)

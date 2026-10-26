@@ -11,8 +11,9 @@ public class PlayerDeflectInput : MonoBehaviour
     [SerializeField, Min(0f)] private float baseTapWindow = 0.35f;
     [Tooltip("The tap window never shrinks below this (developer 22/10: 30 ms).")]
     [SerializeField, Min(0f)] private float minTapWindow = 0.03f;
-    [Tooltip("Each tap within Spam Reset Time of the previous one shrinks the window by this (22/10: 0.1 -> 0.28, 0.18, 0.08, 0.03).")]
-    [SerializeField, Min(0f)] private float reducePerSpam = 0.1f;
+    [Tooltip("Taps within Spam Reset Time of the previous one that bring the window from Base down to Min, in even steps "
+             + "(developer 25/10: 2 -> 0.28, 0.155, 0.03).")]
+    [SerializeField, Min(1)] private int spamTapsToMin = 2;
     [SerializeField, Min(0f)] private float spamResetTime = 0.35f;
 
     [Header("Charge Setting")]
@@ -35,6 +36,8 @@ public class PlayerDeflectInput : MonoBehaviour
     private bool chargeCompletedNotified = false;
 
     public float ChargeTime => chargeTime;
+    public float ChargeTolerance => chargeTolerance;   // HeavyMarkView: when the blood mark shows
+    public float ChargedWindow => chargedWindow;
 
     // Defense cards (Calm Mind...) widen both windows during the Enemy turn.
     private float WindowBonus
@@ -86,7 +89,8 @@ public class PlayerDeflectInput : MonoBehaviour
 
         if (Time.time - spamPressTime < spamResetTime)
         {
-            currentTapWindow = Mathf.Max(currentTapWindow - reducePerSpam, minTapWindow);
+            float step = (baseTapWindow - minTapWindow) / Mathf.Max(1, spamTapsToMin);
+            currentTapWindow = Mathf.Max(currentTapWindow - step, minTapWindow);
         }
         else
         {

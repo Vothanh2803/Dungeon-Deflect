@@ -33,6 +33,7 @@ public class PixelHealthBarView : MonoBehaviour
     [SerializeField, Min(1f)] private float valueBounceScale = 1.4f;
 
     private float shownRatio = 1f;
+    private PlayerShield playerShield;      // player bar: "+8" after the HP number (27/10)
     private EnemyTurnManager turnManager;   // enemy bar: follows the stage's next enemy
     private Tween trailTween;
     private Tween barBounce;
@@ -55,6 +56,8 @@ public class PixelHealthBarView : MonoBehaviour
         }
 
         target.HealthChanged += HandleHealthChanged;
+        if (targetSource == TargetSource.Player) playerShield = target.GetComponent<PlayerShield>();
+        if (playerShield != null) playerShield.AmountChanged += HandleShieldChanged;
         if (nameText != null && !string.IsNullOrEmpty(displayName)) nameText.text = displayName;
 
         shownRatio = GetRatio();
@@ -69,6 +72,7 @@ public class PixelHealthBarView : MonoBehaviour
     {
         if (turnManager != null) turnManager.EnemyChanged -= HandleEnemyChanged;
         if (target != null) target.HealthChanged -= HandleHealthChanged;
+        if (playerShield != null) playerShield.AmountChanged -= HandleShieldChanged;
         trailTween?.Kill();
         barBounce?.Kill();
         valueBounce?.Kill();
@@ -167,8 +171,12 @@ public class PixelHealthBarView : MonoBehaviour
 
     private void UpdateValueText()
     {
-        if (valueText != null) valueText.text = $"{Mathf.CeilToInt(target.CurrentHP)}<color=#657392>/{Mathf.CeilToInt(target.MaxHP)}</color>";
+        if (valueText == null) return;
+        string shield = playerShield != null && playerShield.Amount > 0 ? $" <color=#FFFFFF>+{playerShield.Amount}</color>" : "";
+        valueText.text = $"{Mathf.CeilToInt(target.CurrentHP)}<color=#657392>/{Mathf.CeilToInt(target.MaxHP)}</color>{shield}";
     }
+
+    private void HandleShieldChanged(int oldAmount, int newAmount) => UpdateValueText();
 
     private static void SetRatio(RectTransform bar, float from, float to)
     {

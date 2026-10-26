@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: BUF_DRAW
   displayName: Plan Ahead
-  description: 'Next turn: draw 1 extra card.'
+  description: 'Next turn: draw 2 extra cards.'
   cardType: 2
   components: 
   art: {fileID: 21300000, guid: 979d4dc3454c8274ea3586302a618cff, type: 3}
@@ -23,13 +23,16 @@ MonoBehaviour:
   hitDamages: 
   momentumPerHit: 0
   breaksGuard: 0
+  shieldAmount: 0
   damageReduction: 0
   postureGainBonus: 0
   deflectWindowBonus: 0
   tapDeflectsHeavy: 0
   buffKind: 4
-  buffValue: 1
+  buffValue: 2
   regenPerTurn: 0
   regenTurns: 0
   boostedHits: 0
   boostPercent: 0
+  lastingSharpen: 0
+  posturePerHit: 0

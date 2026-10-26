@@ -20,6 +20,7 @@ public class EnemyTurnManager : MonoBehaviour
     public event Action EnemyTurnFinished;
     public event Action EnemyDied;
     public event Action<EnemyController> EnemyChanged;   // a new enemy signed in (stage: the next fight)
+    public event Action<int> EnemyComboStarted;          // a combo starts (its number of hits)
 
     public void SignIn(EnemyController newEnemy)
     {
@@ -34,6 +35,7 @@ public class EnemyTurnManager : MonoBehaviour
         attackController.EnemyComboFinished += HandleComboFinished;
         attackController.AttackHit += HandleAttackHit;
         attackController.AttackStarted += HandleAttackStarted;
+        attackController.ComboStarted += HandleComboStarted;
         health.Died += HandleEnemyDied;
         EnemyChanged?.Invoke(currentEnemy);
     }
@@ -45,6 +47,7 @@ public class EnemyTurnManager : MonoBehaviour
             attackController.EnemyComboFinished -= HandleComboFinished;
             attackController.AttackHit -= HandleAttackHit; 
             attackController.AttackStarted -= HandleAttackStarted;
+            attackController.ComboStarted -= HandleComboStarted;
         }  
 
         if (health != null) health.Died -= HandleEnemyDied;
@@ -140,6 +143,7 @@ public class EnemyTurnManager : MonoBehaviour
     }
 
     private void HandleAttackStarted(ComboStep step) => EnemyAttackStarted?.Invoke(step);
+    private void HandleComboStarted(int hits) => EnemyComboStarted?.Invoke(hits);
 
     private void HandleAttackHit(ComboStep step)
     {

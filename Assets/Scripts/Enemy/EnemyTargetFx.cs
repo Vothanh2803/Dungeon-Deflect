@@ -4,6 +4,9 @@ using UnityEngine;
 // An effect that one enemy attack spawns AT THE PLAYER (rule 26 of the enemy template). Duelist H2 "Dia Kiem":
 // DUELIST_FX_GROUNDBLADE, the cursed sigil opens under the player's feet and the energy blade erupts on the hit.
 // Added to the prefab by Tools > Project D > Setup Everything (EnemySetupTool).
+// 27/10: the attack may be ONE HIT of a combo clip (Combo Hit >= 0, e.g. Duelist C3 hit 4 = Dia Kiem): the runtime hit
+// data the combo sends (AttackDataSO.ComboSource / ComboHitIndex) is matched, and its Hit Time is the lead from the
+// moment it starts (the previous hit) to the hit.
 //   - spawned eruptFrame frames before the hit (12 fps x the enemy's Animation Speed), at the player's sprite position
 //     (the strip's floor row is as far under its pivot as the player's soles: claude/DUELIST_CONCEPT.md);
 //   - the eruption frame is forced on the hit itself (AttackHit), so slow motion / hitstop never pull them apart;
@@ -13,6 +16,8 @@ public class EnemyTargetFx : MonoBehaviour
 {
     [Tooltip("The attack that spawns the effect (e.g. H2_Duelist).")]
     [SerializeField] private AttackDataSO attack;
+    [Tooltip("Attack is a combo clip: the hit that spawns the effect (0 = first hit). -1 = Attack is a normal attack.")]
+    [SerializeField] private int comboHit = -1;
     [SerializeField] private Sprite[] frames = new Sprite[0];
     [SerializeField, Min(1f)] private float fps = 12f;
     [Tooltip("Frame of the effect that lands on the attack's hit.")]
@@ -28,6 +33,7 @@ public class EnemyTargetFx : MonoBehaviour
     private SpriteRenderer playerSprite;
 
     private SpriteRenderer fx;
+    private AttackDataSO current;   // the attack data of the running effect (the runtime hit for a combo clip)
     private Coroutine routine;
     private int frame;
     private bool hasHit;
@@ -65,14 +71,15 @@ public class EnemyTargetFx : MonoBehaviour
 
     private void HandleAttackStarted(ComboStep step)
     {
-        if (step == null || step.AttackData != attack) return;
+        if (step == null || !Matches(step.AttackData)) return;
         RemoveFx();
+        current = step.AttackData;
         routine = StartCoroutine(PlayRoutine());
     }
 
     private void HandleAttackHit(ComboStep step)
     {
-        if (step == null || step.AttackData != attack || fx == null) return;
+        if (step == null || fx == null || !Matches(step.AttackData)) return;
         hasHit = true;
         frame = eruptFrame;
         Show();
@@ -81,10 +88,12 @@ public class EnemyTargetFx : MonoBehaviour
     // Raised right after AttackHit in the same frame (PlayerDefense listens to the hit).
     private void HandleDeflected(AttackDataSO deflected)
     {
-        if (deflected == attack && fx != null && hasHit) wasDeflected = true;
+        if (deflected != null && deflected == current && fx != null && hasHit) wasDeflected = true;
     }
 
     private void HandleDied() => RemoveFx();
+
+    private bool Matches(AttackDataSO data) => data != null && data.Is(attack, comboHit);
 
     private IEnumerator PlayRoutine()
     {
@@ -92,7 +101,7 @@ public class EnemyTargetFx : MonoBehaviour
         wasDeflected = false;
         float speed = Mathf.Max(0.01f, attackController.AnimationSpeed);
         float frameTime = 1f / (fps * speed);
-        float lead = attack.HitTime / speed - eruptFrame * frameTime;
+        float lead = current.HitTime / speed - eruptFrame * frameTime;
         if (lead > 0f) yield return new WaitForSeconds(lead);
 
         Spawn();
@@ -142,9 +151,10 @@ public class EnemyTargetFx : MonoBehaviour
     }
 
 #if UNITY_EDITOR
-    public void EditorSetup(AttackDataSO spawnedBy, Sprite[] strip, int erupt, int crack)
+    public void EditorSetup(AttackDataSO spawnedBy, Sprite[] strip, int erupt, int crack, int hitIndex = -1)
     {
         attack = spawnedBy;
+        comboHit = hitIndex;
         frames = strip ?? new Sprite[0];
         eruptFrame = erupt;
         crackFrame = crack;

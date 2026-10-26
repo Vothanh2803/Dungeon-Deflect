@@ -14,15 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: ATK_3
   displayName: Heavy Cleave
-  description: Deal 12 damage.
+  description: Deal 14 damage.
   cardType: 0
   components: 03000000i
   art: {fileID: 21300000, guid: 58a4ad45b41d2174fa3417b91c26c994, type: 3}
   valueLabel: 
   animationState: CardAttack3
-  hitDamages: 0c000000i
+  hitDamages: 0e000000i
   momentumPerHit: 0
   breaksGuard: 0
+  shieldAmount: 0
   damageReduction: 0
   postureGainBonus: 0
   deflectWindowBonus: 0
@@ -33,3 +34,5 @@ MonoBehaviour:
   regenTurns: 0
   boostedHits: 0
   boostPercent: 0
+  lastingSharpen: 0
+  posturePerHit: 0

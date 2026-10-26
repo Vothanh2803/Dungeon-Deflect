@@ -14,7 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: DEF_12
   displayName: Thorn Shield
-  description: 'Next enemy turn: take 30% less damage, deflects build 35% more Posture.'
+  description: 'Gain 10 Shield.
+
+    Next enemy turn: deflects build 35% more Posture.'
   cardType: 1
   components: 0100000002000000i
   art: {fileID: 21300000, guid: 3f85d74cca74ee0498bbc12efc4ac5b4, type: 3}
@@ -23,7 +25,8 @@ MonoBehaviour:
   hitDamages: 
   momentumPerHit: 0
   breaksGuard: 0
-  damageReduction: 0.3
+  shieldAmount: 10
+  damageReduction: 0
   postureGainBonus: 0.35
   deflectWindowBonus: 0
   tapDeflectsHeavy: 0
@@ -33,3 +36,5 @@ MonoBehaviour:
   regenTurns: 0
   boostedHits: 0
   boostPercent: 0
+  lastingSharpen: 0
+  posturePerHit: 0

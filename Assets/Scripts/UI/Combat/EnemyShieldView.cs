@@ -1,4 +1,5 @@
 using System.Collections;
+using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,7 +8,8 @@ using UnityEngine.UI;
 //   shield up  : steel ring behind the bar (2 art px around it), the iron frame turns to polished steel, a tower shield
 //                is pinned over the LEFT cap;
 //   raised     : the shield drops in from 6 art px above and bounces, the frame flashes white for one frame;
-//   broken     : the icon becomes fx_shield_break (flash, crack, split, shards fall), frame + ring back to normal from F2.
+//   broken     : the icon becomes fx_shield_break (flash, crack, split, shards fall), frame + ring back to normal from F2;
+//   count      : the shields stacked (EnemyShield.Charges, 27/10: max 1 for now), 32 pt white, left of the icon.
 // 12 fps, unscaled time (plays during hitstop / slow motion). Follows the stage's next enemy (EnemyTurnManager.EnemyChanged).
 public class EnemyShieldView : MonoBehaviour
 {
@@ -20,6 +22,7 @@ public class EnemyShieldView : MonoBehaviour
     [SerializeField] private Image ring;
     [SerializeField] private Image icon;
     [SerializeField] private Image breakFx;
+    [SerializeField] private TMP_Text countText;
     [SerializeField] private Sprite normalFrame;
     [SerializeField] private Sprite guardFrame;
     [SerializeField] private Sprite flashFrame;
@@ -56,6 +59,7 @@ public class EnemyShieldView : MonoBehaviour
         {
             shield.Raised += HandleRaised;
             shield.Broken += HandleBroken;
+            shield.ChargesChanged += HandleChargesChanged;
         }
         StopPlaying();
         ShowShield(shield != null && shield.IsUp);
@@ -66,11 +70,13 @@ public class EnemyShieldView : MonoBehaviour
         if (shield == null) return;
         shield.Raised -= HandleRaised;
         shield.Broken -= HandleBroken;
+        shield.ChargesChanged -= HandleChargesChanged;
         shield = null;
     }
 
     private void HandleRaised() => Play(RaiseRoutine());
     private void HandleBroken() => Play(BreakRoutine());
+    private void HandleChargesChanged(int charges) => SetCount(charges);
 
     private IEnumerator RaiseRoutine()
     {
@@ -80,6 +86,7 @@ public class EnemyShieldView : MonoBehaviour
             SetIcon(true, RaiseOffsets[i]);
             bool isLanded = i >= 2;   // F2: the shield hits the bar -> ring on, frame flashes
             SetRing(isLanded);
+            SetCountVisible(isLanded);
             SetFrame(i == 2 ? flashFrame : (isLanded ? guardFrame : normalFrame));
             yield return new WaitForSecondsRealtime(FrameTime);
         }
@@ -90,6 +97,7 @@ public class EnemyShieldView : MonoBehaviour
     private IEnumerator BreakRoutine()
     {
         SetIcon(false, 0);
+        SetCountVisible(false);
         if (breakFx != null && breakFrames.Length > 0)
         {
             breakFx.gameObject.SetActive(true);
@@ -102,7 +110,7 @@ public class EnemyShieldView : MonoBehaviour
                 yield return new WaitForSecondsRealtime(FrameTime);
             }
         }
-        ShowShield(false);
+        ShowShield(shield != null && shield.IsUp);   // more shields left: still up
         playing = null;
     }
 
@@ -125,7 +133,19 @@ public class EnemyShieldView : MonoBehaviour
         SetIcon(isUp, 0);
         SetRing(isUp);
         SetFrame(isUp ? guardFrame : normalFrame);
+        SetCount(shield != null ? shield.Charges : 0);
+        SetCountVisible(isUp);
         if (breakFx != null) breakFx.gameObject.SetActive(false);
+    }
+
+    private void SetCount(int charges)
+    {
+        if (countText != null && charges > 0) countText.text = charges.ToString();
+    }
+
+    private void SetCountVisible(bool isVisible)
+    {
+        if (countText != null) countText.gameObject.SetActive(isVisible);
     }
 
     private void SetIcon(bool isVisible, int offsetPixels)
@@ -151,7 +171,7 @@ public class EnemyShieldView : MonoBehaviour
     // Parts made by an earlier run are replaced; nothing else of the bar is touched.
     public void BuildDefaultLayout(CombatUISkinSO skin, Sprite[] fxFrames)
     {
-        foreach (string part in new[] { "ShieldRing", "ShieldIcon", "ShieldBreakFx" })
+        foreach (string part in new[] { "ShieldRing", "ShieldIcon", "ShieldBreakFx", "ShieldCount" })
         {
             Transform old = transform.Find(part);
             if (old == null) continue;
@@ -182,9 +202,15 @@ public class EnemyShieldView : MonoBehaviour
         UIFactory.Place(breakFx.rectTransform, UIFactory.Left, UIFactory.Center, new Vector2(0f, -2f * artScale),
                         new Vector2(20, 24) * artScale);
 
+        // Count: right edge 2 art px left of the icon (its left edge is 7 art px left of the bar).
+        countText = UIFactory.CreateText("ShieldCount", transform, skin, "1", skin.fontMedium, Color.white, TextAlignmentOptions.Right);
+        UIFactory.Place(countText.rectTransform, UIFactory.Left, new Vector2(1f, 0.5f), new Vector2(-9f * artScale, 0f), new Vector2(120f, 40f));
+        countText.textWrappingMode = TextWrappingModes.NoWrap;
+
         ring.gameObject.SetActive(false);
         icon.gameObject.SetActive(false);
         breakFx.gameObject.SetActive(false);
+        countText.gameObject.SetActive(false);
         if (frame != null && normalFrame != null) frame.sprite = normalFrame;
     }
 }

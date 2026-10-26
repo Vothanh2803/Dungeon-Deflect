@@ -70,7 +70,7 @@ public class PlayerCombatModifiers : MonoBehaviour
         else if (card.CardType == CardType.Buff)
         {
             if (card.BuffKind == BuffKind.Momentum) momentumBonuses.Add(card.BuffValue);
-            else if (card.BuffKind == BuffKind.Draw) extraDraws.Add(card.BuffValue);
+            else if (card.BuffKind == BuffKind.Draw || card.BuffKind == BuffKind.Recycle) extraDraws.Add(card.BuffValue);
             else return;   // Heal / Sharpen are applied right away by the ChainExecutor
         }
         else return;

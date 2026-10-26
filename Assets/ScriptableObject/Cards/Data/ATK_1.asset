@@ -14,15 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: ATK_1
   displayName: Quick Slash
-  description: Deal 6 damage.
+  description: Deal 7 damage.
   cardType: 0
   components: 01000000i
   art: {fileID: 21300000, guid: 6ef6b4d23e616774c9605b9d2d2c4f76, type: 3}
   valueLabel: 
   animationState: CardAttack1
-  hitDamages: 06000000i
+  hitDamages: 07000000i
   momentumPerHit: 0
   breaksGuard: 0
+  shieldAmount: 0
   damageReduction: 0
   postureGainBonus: 0
   deflectWindowBonus: 0
@@ -33,3 +34,5 @@ MonoBehaviour:
   regenTurns: 0
   boostedHits: 0
   boostPercent: 0
+  lastingSharpen: 0
+  posturePerHit: 0

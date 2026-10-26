@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: BUF_SHARPEN
   displayName: Whetstone
-  description: Attacks AFTER this card in the chain deal +3 damage per hit.
+  description: 'This chain: your Attacks deal +20% damage.'
   cardType: 2
   components: 03000000i
   art: {fileID: 21300000, guid: d8bd00c22e9352e4992707e31f20300a, type: 3}
@@ -23,13 +23,16 @@ MonoBehaviour:
   hitDamages: 
   momentumPerHit: 0
   breaksGuard: 0
+  shieldAmount: 0
   damageReduction: 0
   postureGainBonus: 0
   deflectWindowBonus: 0
   tapDeflectsHeavy: 0
   buffKind: 2
-  buffValue: 3
+  buffValue: 20
   regenPerTurn: 0
   regenTurns: 0
   boostedHits: 0
   boostPercent: 0
+  lastingSharpen: 0
+  posturePerHit: 0

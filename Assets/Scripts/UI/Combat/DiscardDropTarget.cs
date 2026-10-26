@@ -34,7 +34,7 @@ public class DiscardDropTarget : MonoBehaviour, IDropHandler, IPointerEnterHandl
         SetHovered(false);
         CardView view = GetDraggedCard(eventData);
         if (turn == null || view == null) return;
-        MomentumGainFxView.SetNextSource((RectTransform)transform);   // the "+2 ★" rises from the pile
+        MomentumGainFxView.SetNextSource((RectTransform)transform);   // the "+1 ★" rises from the pile
         if (!turn.TryDiscardFromHand(view.Card)) view.Shake();
     }
 

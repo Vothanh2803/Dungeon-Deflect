@@ -32,13 +32,16 @@ public static class CardDataTool
         public int[] hits;
         public int momentumPerHit;
         public bool guardBreak;
-        public float reduction, window;
+        public float reduction, window;   // reduction: no card since 27/10 (Shield instead)
+        public int shield;                 // 27/10: Shield (PlayerShield)
         public float posture;   // 18/10: Posture gain bonus (was Counter damage +)
         public bool tapHeavy;
         public BuffKind buff;
         public int buffValue;
         public int regenPerTurn, regenTurns, boostedHits;
         public int boostPercent;
+        public int lastingSharpen;
+        public int posturePerHit;
         public int deckCount;
     }
 
@@ -49,71 +52,87 @@ public static class CardDataTool
                               deckCount = deckCount, momentumPerHit = momentumPerHit, guardBreak = guardBreak };
     }
 
-    private static CardSpec Defense(string id, string name, int[] numbers, float reduction, float posture, float window, string text,
+    private static CardSpec Defense(string id, string name, int[] numbers, int shield, float posture, float window, string text,
                                     int deckCount = 0, bool tapHeavy = false)
     {
         string anim = "DefenseCard_" + string.Concat(numbers);
-        return new CardSpec { id = id, name = name, type = CardType.Defense, numbers = numbers, anim = anim, reduction = reduction,
+        return new CardSpec { id = id, name = name, type = CardType.Defense, numbers = numbers, anim = anim, shield = shield,
                               posture = posture, window = window, text = text, deckCount = deckCount, tapHeavy = tapHeavy };
     }
 
     // numbers: null = never compiles (Battle Rhythm, Plan Ahead); {n} = base Buff that compiles; {a, b} = Buff compile.
     // Base Buffs go in the deck once, compile results never.
     private static CardSpec Buff(string id, string name, BuffKind kind, int value, string anim, string text, int[] numbers = null,
-                                 int regenPerTurn = 0, int regenTurns = 0, int boostedHits = 0, int boostPercent = 0)
+                                 int regenPerTurn = 0, int regenTurns = 0, int boostedHits = 0, int boostPercent = 0,
+                                 int lastingSharpen = 0, int posturePerHit = 0)
     {
         numbers = numbers ?? new int[0];
         return new CardSpec { id = id, name = name, type = CardType.Buff, numbers = numbers, anim = anim, buff = kind,
                               buffValue = value, text = text, deckCount = numbers.Length > 1 ? 0 : 1,
                               regenPerTurn = regenPerTurn, regenTurns = regenTurns, boostedHits = boostedHits,
-                              boostPercent = boostPercent };
+                              boostPercent = boostPercent, lastingSharpen = lastingSharpen, posturePerHit = posturePerHit };
     }
 
     // In-game text is English. Vietnamese design names: claude/CARD_DESIGN.md.
     private static readonly CardSpec[] Specs =
     {
-        Attack("ATK_1", "Quick Slash", new[] { 1 }, "CardAttack1", new[] { 6 }, "Deal 6 damage.", 2),
-        Attack("ATK_2", "Twin Slash", new[] { 2 }, "CardAttack2", new[] { 4, 4 }, "Deal 4 damage twice.", 2),
-        Attack("ATK_3", "Heavy Cleave", new[] { 3 }, "CardAttack3", new[] { 12 }, "Deal 12 damage.", 2),
-        Attack("ATK_12", "Blade Whirl", new[] { 1, 2 }, "Compile12", new[] { 9, 9 },
-               "Deal 9 damage twice.\nGain 1 Momentum per hit.", momentumPerHit: 1),
-        Attack("ATK_13", "Cross Slash", new[] { 1, 3 }, "Compile13", new[] { 8, 8, 7 },
-               "Deal 8 + 8 + 7 damage.\nGuard Break: the enemy's next combo loses its first attack.", guardBreak: true),
+        // 27/10 (developer): single cards a little stronger, compiles a little weaker (Quick 6 -> 7, Twin 4x2 -> 5x2,
+        // Heavy 12 -> 14; compile premium over the cards played apart: 1+2 +12%, 1+3 +5% + Guard Break, 2+3 +8%, 1+2+3 +23%).
+        Attack("ATK_1", "Quick Slash", new[] { 1 }, "CardAttack1", new[] { 7 }, "Deal 7 damage.", 2),
+        Attack("ATK_2", "Twin Slash", new[] { 2 }, "CardAttack2", new[] { 5, 5 }, "Deal 5 damage twice.", 2),
+        Attack("ATK_3", "Heavy Cleave", new[] { 3 }, "CardAttack3", new[] { 14 }, "Deal 14 damage.", 2),
+        // 25/10 (developer): attacks never give Momentum -> 9x2 +1★/hit became 10x2 (Quick + Twin apart = 14).
+        Attack("ATK_12", "Blade Whirl", new[] { 1, 2 }, "Compile12", new[] { 10, 9 },
+               "Deal 10 + 9 damage."),
+        Attack("ATK_13", "Cross Slash", new[] { 1, 3 }, "Compile13", new[] { 8, 7, 7 },
+               "Deal 8 + 7 + 7 damage.\nGuard Break: pierces the enemy's shield.", guardBreak: true),
         Attack("ATK_23", "Skyward Slash", new[] { 2, 3 }, "Compile23", new[] { 13, 13 }, "Deal 13 damage twice."),
-        Attack("ATK_123", "Heavenfall", new[] { 1, 2, 3 }, "Compile123", new[] { 30, 13 },
-               "Deal 30 + 13 damage.\nGuard Break.", guardBreak: true),
+        Attack("ATK_123", "Heavenfall", new[] { 1, 2, 3 }, "Compile123", new[] { 27, 11 },
+               "Deal 27 + 11 damage.\nGuard Break: pierces the enemy's shield.", guardBreak: true),
 
         // 18/10 (claude/POSTURE_DESIGN.md): the Counter damage bonus became a Posture gain bonus.
-        Defense("DEF_1", "Guard Stance", new[] { 1 }, 0.2f, 0f, 0f, "Next enemy turn: take 20% less damage.", 2),
-        Defense("DEF_2", "Riposte", new[] { 2 }, 0f, 0.25f, 0f, "Next enemy turn: your deflects build 25% more enemy Posture.", 2),
-        Defense("DEF_3", "Calm Mind", new[] { 3 }, 0f, 0f, 0.04f, "Next enemy turn: deflect time +0.04s.\nDeflecting gets easier.", 2),
-        Defense("DEF_12", "Thorn Shield", new[] { 1, 2 }, 0.3f, 0.35f, 0f, "Next enemy turn: take 30% less damage, deflects build 35% more Posture."),
-        Defense("DEF_13", "Steady Shield", new[] { 1, 3 }, 0.3f, 0f, 0.05f, "Next enemy turn: take 30% less damage, deflect time +0.05s."),
-        Defense("DEF_23", "Ready Stance", new[] { 2, 3 }, 0f, 0.35f, 0.05f, "Next enemy turn: deflects build 35% more Posture, deflect time +0.05s."),
-        Defense("DEF_123", "Immovable", new[] { 1, 2, 3 }, 0.4f, 0.5f, 0.06f,
-                "Next enemy turn: take 40% less damage, deflects build 50% more Posture, deflect time +0.06s.\nA tap also deflects Heavy attacks (no counter).", tapHeavy: true),
+        // 27/10 (developer): Guard Stance (-20% damage next enemy turn) -> Bulwark: Shield takes the damage before your HP
+        // and stays until it is used up (max = your max HP). Every compile with card I gives Shield instead of "% less".
+        // Bulwark 6 ~ one Light hit + a bit and is never wasted (Second Wind heals 10 but not over max HP). Compiles beat the
+        // cards played apart: 1+2 = 10 + 35% (apart 6 + 25%), 1+3 = 10 + 0.05s, 1+2+3 = 16 + 50% + 0.06s.
+        Defense("DEF_1", "Bulwark", new[] { 1 }, 6, 0f, 0f, "Gain 6 Shield.\nShield takes damage before your HP and stays until it breaks.", 2),
+        Defense("DEF_2", "Riposte", new[] { 2 }, 0, 0.25f, 0f, "Next enemy turn: your deflects build 25% more enemy Posture.", 2),
+        Defense("DEF_3", "Calm Mind", new[] { 3 }, 0, 0f, 0.04f, "Next enemy turn: deflect time +0.04s.\nDeflecting gets easier.", 2),
+        Defense("DEF_12", "Thorn Shield", new[] { 1, 2 }, 10, 0.35f, 0f, "Gain 10 Shield.\nNext enemy turn: deflects build 35% more Posture."),
+        Defense("DEF_13", "Steady Shield", new[] { 1, 3 }, 10, 0f, 0.05f, "Gain 10 Shield.\nNext enemy turn: deflect time +0.05s."),
+        Defense("DEF_23", "Ready Stance", new[] { 2, 3 }, 0, 0.35f, 0.05f, "Next enemy turn: deflects build 35% more Posture, deflect time +0.05s."),
+        Defense("DEF_123", "Immovable", new[] { 1, 2, 3 }, 16, 0.5f, 0.06f,
+                "Gain 16 Shield.\nNext enemy turn: deflects build 50% more Posture, deflect time +0.06s."),   // 27/10: no tap-Heavy
 
         // Buff compiles (10/10): Second Wind 1 + Mending 2 = Renewal, Whetstone 3 + Focus 4 = Fury.
         // Second Wind 12 -> 10 (developer 10/10). Regen ticks at the start of the next Player turns.
         Buff("BUF_HEAL", "Second Wind", BuffKind.Heal, 10, "BuffCard_Heal", "Heal 10 HP.", new[] { 1 }),
         Buff("BUF_REGEN", "Mending", BuffKind.Regen, 5, "BuffCard_Regen",
              "Heal 5 HP now and 5 HP at the start of each of your next 2 turns.", new[] { 2 }, regenPerTurn: 5, regenTurns: 2),
-        // Renewal 10 + 4x2 -> 12 + 6x2 = 24 (10/10): close to playing both cards (10 + 15 = 25) for one slot + 4★.
-        Buff("BUF_RENEWAL", "Renewal", BuffKind.Regen, 12, "BuffCard_Renewal",
-             "Heal 12 HP now and 6 HP at the start of each of your next 2 turns.", new[] { 1, 2 }, regenPerTurn: 6, regenTurns: 2),
-        Buff("BUF_SHARPEN", "Whetstone", BuffKind.Sharpen, 3, "BuffCard_Sharpen", "Attacks AFTER this card in the chain deal +3 damage per hit.",
+        // Renewal 14 + 6x2 = 26 (25/10): a compile still takes both slots, so it must beat the two cards played
+        // apart (10 + 15 = 25) to be worth its 4★ (it was 12 + 6x2 = 24).
+        Buff("BUF_RENEWAL", "Renewal", BuffKind.Regen, 14, "BuffCard_Renewal",
+             "Heal 14 HP now and 6 HP at the start of each of your next 2 turns.", new[] { 1, 2 }, regenPerTurn: 6, regenTurns: 2),
+        // 27/10 (developer): the attack buffs remade, they work on the WHOLE chain (wherever they sit; same cards stack at half
+        // strength): Whetstone = chain damage %, Focus = Posture per Attack hit, Fury (3+4) = more of both. % adds to the
+        // ATTACK upgrade % (never multiplied). Old: Whetstone +3/hit after it, Focus 1 hit +60%+4 (too strong), Fury weaker
+        // than the two apart.
+        Buff("BUF_SHARPEN", "Whetstone", BuffKind.Sharpen, 20, "BuffCard_Sharpen", "This chain: your Attacks deal +20% damage.",
              new[] { 3 }),
-        // Focus: % of the next hit (developer 10/10: the bigger the hit, the bigger the boost). 100% was too much;
-        // 60% (10/10): placed before Heavy Cleave (12) it gives +7, about Whetstone over 2-3 hits; Heavenfall +18.
-        Buff("BUF_FOCUS", "Focus", BuffKind.Empower, 0, "BuffCard_Focus",
-             "The next hit AFTER this card in the chain deals +60% damage.", new[] { 4 }, boostedHits: 1, boostPercent: 60),
-        // Fury (developer 10/10: % AND flat): each of the next 3 hits = damage + 30% + 5. About +19 (Twin + Quick) to +30
-        // (Heavenfall + Quick), avg ~+24 = Whetstone + Focus played apart (~+16..29) for one slot + 4★.
-        Buff("BUF_FURY", "Fury", BuffKind.Empower, 5, "BuffCard_Fury",
-             "The next 3 hits AFTER this card in the chain deal +30% damage, then +5 more.", new[] { 3, 4 }, boostedHits: 3, boostPercent: 30),
+        // +3 per hit: a 4-hit chain = +12 Posture (Riposte on a 3 Light + 1 Heavy combo: ~+12); added after the per-hit cap.
+        Buff("BUF_FOCUS", "Focus", BuffKind.Sharpen, 0, "BuffCard_Focus", "This chain: every Attack hit builds +3 enemy Posture.",
+             new[] { 4 }, posturePerHit: 3),
+        // Fury must beat Whetstone + Focus played apart (+20%, +3): +25%, +4.
+        Buff("BUF_FURY", "Fury", BuffKind.Sharpen, 25, "BuffCard_Fury",
+             "This chain: your Attacks deal +25% damage and every hit builds +4 enemy Posture.", new[] { 3, 4 }, posturePerHit: 4),
         Buff("BUF_MOMENTUM", "Battle Rhythm", BuffKind.Momentum, 1, "BuffCard_Momentum", "Next enemy turn: +1 Momentum for every successful deflect."),
-        // Next turn draws DrawPerTurn + 1 cards (2 + 1; the hand holds at most CardDatabaseSO.MaxHandSize = 8).
-        Buff("BUF_DRAW", "Plan Ahead", BuffKind.Draw, 1, "BuffCard_Draw", "Next turn: draw 1 extra card."),
+        // Next turn draws DrawPerTurn + 2 cards (2 + 2; the hand holds at most CardDatabaseSO.MaxHandSize = 8).
+        // 27/10 (developer): 1 -> 2 extra cards.
+        Buff("BUF_DRAW", "Plan Ahead", BuffKind.Draw, 2, "BuffCard_Draw", "Next turn: draw 2 extra cards."),
+        // 27/10 (developer): the discard pile back into the deck now (the cards fly back) + 1 extra card next turn.
+        // Weaker draw than Plan Ahead (1 vs 2) for the reshuffle; one copy, never compiles. Plays Plan Ahead's animation.
+        Buff("BUF_REGROUP", "Regroup", BuffKind.Recycle, 1, "BuffCard_Draw",
+             "Shuffle your discard pile back into your deck.\nNext turn: draw 1 extra card."),
     };
 
     [MenuItem("Tools/Project D/Advanced/2. Create Card Data + UI Skin", priority = 102)]
@@ -154,8 +173,9 @@ public static class CardDataTool
 
             card.EditorSetup(spec.id, spec.name, spec.text, spec.type, spec.numbers, spec.anim);
             card.EditorSetAttack(spec.hits ?? new int[0], spec.momentumPerHit, spec.guardBreak);
-            card.EditorSetDefense(spec.reduction, spec.posture, spec.window, spec.tapHeavy);
-            card.EditorSetBuff(spec.buff, spec.buffValue, spec.regenPerTurn, spec.regenTurns, spec.boostedHits, spec.boostPercent);
+            card.EditorSetDefense(spec.reduction, spec.posture, spec.window, spec.tapHeavy, spec.shield);
+            card.EditorSetBuff(spec.buff, spec.buffValue, spec.regenPerTurn, spec.regenTurns, spec.boostedHits, spec.boostPercent, spec.lastingSharpen,
+                           spec.posturePerHit);
 
             Sprite art = AssetDatabase.LoadAssetAtPath<Sprite>($"{CardArtFolder}/CARD_ART_{spec.id}.png");
             if (art == null) missingArt++;

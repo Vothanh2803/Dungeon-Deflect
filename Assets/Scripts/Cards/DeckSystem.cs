@@ -4,7 +4,8 @@ using UnityEngine;
 
 // Draw pile / hand / discard pile.
 //  - Built from CardDatabaseSO.StarterDeck at the start of the fight, then shuffled.
-//  - Draw: when the draw pile is empty the discard pile is shuffled into a new draw pile.
+//  - Draw: when the draw pile is empty the discard pile is shuffled into a new draw pile (HandView: the cards fly back).
+//  - Regroup (27/10, RecycleDiscard): the discard pile goes back into the draw pile at once, shuffled with what is left.
 //  - The hand holds at most CardDatabaseSO.MaxHandSize cards (8): draws stop there, the rest stays in the draw pile.
 //  - Cards placed in the Chain leave the hand (TakeFromHand) and come back if taken out (ReturnToHand).
 //  - After the chain runs, its cards go to the discard pile (Discard). Cards still in the hand stay for the next turn.
@@ -28,7 +29,7 @@ public class DeckSystem : MonoBehaviour
 
     public event Action HandChanged;
     public event Action PilesChanged;
-    public event Action DeckReshuffled;
+    public event Action<int> DeckReshuffled;   // cards moved from the discard pile into the draw pile
     public event Action<int> DrawBlocked;   // a draw stopped because the hand is full: how many cards were not drawn
 
     private void Awake()
@@ -135,14 +136,24 @@ public class DeckSystem : MonoBehaviour
         PilesChanged?.Invoke();
     }
 
+    // Regroup: returns how many cards went back (0 = the discard pile was empty).
+    public int RecycleDiscard()
+    {
+        int count = discardPile.Count;
+        if (!ReshuffleDiscardIntoDrawPile()) return 0;
+        PilesChanged?.Invoke();
+        return count;
+    }
+
     private bool ReshuffleDiscardIntoDrawPile()
     {
         if (discardPile.Count == 0) return false;
 
+        int count = discardPile.Count;
         drawPile.AddRange(discardPile);
         discardPile.Clear();
         Shuffle(drawPile);
-        DeckReshuffled?.Invoke();
+        DeckReshuffled?.Invoke(count);
         return true;
     }
 

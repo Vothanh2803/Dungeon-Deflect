@@ -196,6 +196,8 @@ MonoBehaviour:
   lightDeflectGain: 10
   heavyChargedGain: 20
   hitTakenLoss: 5
+  attackHitRatio: 0.4
+  attackHitCap: 8
 --- !u!114 &4039062518663543750
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208,3 +210,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 87499a481d584654c97cb64752327757, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyShield
+  maxCharges: 1

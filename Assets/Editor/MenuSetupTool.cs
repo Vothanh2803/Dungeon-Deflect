@@ -70,7 +70,6 @@ public static class MenuSetupTool
     // ---------- Combat scene (open) ----------
 
     public const float MinTapWindow = 0.03f;    // deflect spam penalty (22/10)
-    public const float ReducePerSpam = 0.1f;
 
     public static string SetupCombatScene()
     {
@@ -159,16 +158,15 @@ public static class MenuSetupTool
             }
         }
 
-        // 2c. Spam penalty of the tap deflect (22/10): floor 30 ms, -0.1 s per spammed tap (only made harsher, never softer).
+        // 2c. Spam penalty of the tap deflect (22/10): floor 30 ms (only made harsher, never softer). The step is
+        //     PlayerDeflectInput.spamTapsToMin (25/10: 2 spammed taps reach the floor).
         PlayerDeflectInput deflectInput = Object.FindAnyObjectByType<PlayerDeflectInput>(FindObjectsInactive.Include);
         if (deflectInput != null)
         {
             SerializedObject data = new SerializedObject(deflectInput);
             SerializedProperty floor = data.FindProperty("minTapWindow");
-            SerializedProperty step = data.FindProperty("reducePerSpam");
             string changed = "";
             if (floor != null && floor.floatValue > MinTapWindow + 0.0001f) { changed += $"minTapWindow {floor.floatValue:0.###} -> {MinTapWindow}  "; floor.floatValue = MinTapWindow; }
-            if (step != null && step.floatValue < ReducePerSpam - 0.0001f) { changed += $"reducePerSpam {step.floatValue:0.###} -> {ReducePerSpam}"; step.floatValue = ReducePerSpam; }
             data.ApplyModifiedProperties();
             if (changed.Length > 0) report.AppendLine("Deflect spam: " + changed);
         }

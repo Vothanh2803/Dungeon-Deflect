@@ -25,6 +25,11 @@ public class PlayerCounterSystem : MonoBehaviour
     private bool isActive;
     public bool IsActive => isActive;
 
+    // Tutorial (25/10): the QTE can be held still while a hint is read. Its clock does not run and presses are ignored.
+    private bool isPaused;
+    public bool IsPaused => isPaused;
+    public event Action<bool> PausedChanged;
+
     public event Action<float, float> CounterStarted;
     public event Action CounterExecuted;
     public event Action CounterMissed;
@@ -47,6 +52,11 @@ public class PlayerCounterSystem : MonoBehaviour
 
     void Update()
     {
+        if (isActive && isPaused)
+        {
+            startTime += Time.unscaledDeltaTime;   // the clock stands still
+            return;
+        }
         if (isActive && Time.unscaledTime >= VanishTime)
         {
             Resolve(false);
@@ -59,12 +69,23 @@ public class PlayerCounterSystem : MonoBehaviour
 
         startTime = Time.unscaledTime;
         isActive = true;
+        isPaused = false;
         CounterStarted?.Invoke(approachDuration, successWindow);
+    }
+
+    public void Pause() => SetPaused(true);
+    public void Resume() => SetPaused(false);
+
+    private void SetPaused(bool paused)
+    {
+        if (!isActive || isPaused == paused) return;
+        isPaused = paused;
+        PausedChanged?.Invoke(paused);
     }
 
     public void TryPress()
     {
-        if (!isActive) return;
+        if (!isActive || isPaused) return;
 
         float pressTime = Time.unscaledTime;
         Resolve(pressTime >= TouchTime - earlyTolerance && pressTime < VanishTime);
@@ -75,6 +96,7 @@ public class PlayerCounterSystem : MonoBehaviour
         if (!isActive) return;
 
         isActive = false;
+        isPaused = false;
 
         if (isSuccess) CounterExecuted?.Invoke();
         else CounterMissed?.Invoke();

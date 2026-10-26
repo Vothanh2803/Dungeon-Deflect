@@ -34,14 +34,17 @@ public class EnemyAttackController : MonoBehaviour
     private bool isHeld;
     private Coroutine reactionCoroutine;
 
-    // Guard Break (cards Cross Slash / Heavenfall): the next combo skips its first attack.
-    private bool isGuardBroken;
-    public bool IsGuardBroken => isGuardBroken;
-
     // Raise Shield steps (AttackDataSO.RaisesShield). Null for enemies without a shield.
     private EnemyShield shield;
+    // Combo clips (AttackDataSO.IsComboClip, 27/10): one runtime step per hit, built once per clip.
+    private readonly System.Collections.Generic.Dictionary<AttackDataSO, ComboStep[]> comboClipHits =
+        new System.Collections.Generic.Dictionary<AttackDataSO, ComboStep[]>();
+    // ComboDataSO.PostureFullWeight: picks change while the Posture bar is full.
+    private EnemyPosture posture;
 
     public float AnimationSpeed => animationSpeed;
+    // The sprite the clips animate (HeavyMarkView reads its frame to place the blood mark).
+    public SpriteRenderer BodySprite => animator != null ? animator.GetComponent<SpriteRenderer>() : GetComponent<SpriteRenderer>();
 
     // Seconds from the attack start to its hit, at this enemy's speed (SFX, tutorial hints).
     public float GetHitDelay(AttackDataSO attack, int hit) => attack.GetHitTime(hit) / animationSpeed;
@@ -55,12 +58,14 @@ public class EnemyAttackController : MonoBehaviour
     public event Action<ComboStep> AttackStarted;   // the attack animation starts (SFX: the swing sound leads the hit)
     public event Action<ComboStep> AttackHit;   // the step carries AttackData + CanCounter
     public event Action EnemyComboFinished;
+    public event Action<int> ComboStarted;   // a combo starts: how many hits it will send (27/10: the PERFECT reward)
 
     private void Awake()
     {
         if (animator == null) animator = GetComponent<Animator>();
         if (animator != null) animator.speed = animationSpeed;
         shield = GetComponent<EnemyShield>();
+        posture = GetComponent<EnemyPosture>();
 
         enemyName = gameObject.name.Replace("(Clone)", "").Trim();
     }
@@ -71,19 +76,31 @@ public class EnemyAttackController : MonoBehaviour
         for (int i = 0; i < comboWeights.Length; i++) comboWeights[i] = baseWeight;
     }
 
+    // Weight of combo i for this pick: the rotation weight x the combo's own Pick Weight (x Posture Full Weight while
+    // the bar is full).
+    private float PickWeightOf(int i)
+    {
+        ComboDataSO combo = comboDataList[i];
+        if (combo == null) return 0f;
+        float weight = comboWeights[i] * combo.PickWeight;
+        if (posture != null && posture.IsFull) weight *= combo.PostureFullWeight;
+        return weight;
+    }
+
     private ComboDataSO ChooseRandomCombo()
     {
         if (comboWeights == null || comboWeights.Length != comboDataList.Length) ResetComboWeights();
 
         float total = 0f;
-        for (int i = 0; i < comboWeights.Length; i++) total += comboWeights[i];
+        for (int i = 0; i < comboWeights.Length; i++) total += PickWeightOf(i);
 
         float roll = UnityEngine.Random.Range(0f, total);
         int chosen = comboWeights.Length - 1;
         for (int i = 0; i < comboWeights.Length; i++)
         {
-            if (roll < comboWeights[i]) { chosen = i; break; }
-            roll -= comboWeights[i];
+            float weight = PickWeightOf(i);
+            if (roll < weight) { chosen = i; break; }
+            roll -= weight;
         }
 
         UpdateComboWeights(chosen);
@@ -174,20 +191,11 @@ public class EnemyAttackController : MonoBehaviour
         queuedCombo = combo;
     }
 
-    // Guard Break: consumed by the next PlayRandomCombo.
-    public void BreakGuard()
-    {
-        isGuardBroken = true;
-    }
-
     private IEnumerator PlayComboRoutine(ComboDataSO comboData, float extraRest = 0f) {
+        ComboStarted?.Invoke(CountHits(comboData));
         yield return Wait(1f + extraRest); //sau khi player danh xong thi doi 1 khoang thoi gian enemy moi danh, tam thoi fix nhu vay, sau nay sua sau
 
-        // Guard Break: skip the opening attack (a 1-attack combo keeps it, so the enemy never loses its whole turn).
-        int firstStep = isGuardBroken && comboData.ComboSteps.Length > 1 ? 1 : 0;
-        isGuardBroken = false;
-
-        for (int stepIndex = firstStep; stepIndex < comboData.ComboSteps.Length; stepIndex++)
+        for (int stepIndex = 0; stepIndex < comboData.ComboSteps.Length; stepIndex++)
         {
             ComboStep step = comboData.ComboSteps[stepIndex];
             if (stopRequested) break;
@@ -196,6 +204,13 @@ public class EnemyAttackController : MonoBehaviour
             if (attackData.RaisesShield)
             {
                 yield return RaiseShieldRoutine(attackData);
+                if (stopRequested) break;
+                yield return Wait(step.RecoveryAfterAttack);
+                continue;
+            }
+            if (attackData.IsComboClip)
+            {
+                yield return ComboClipRoutine(attackData);
                 if (stopRequested) break;
                 yield return Wait(step.RecoveryAfterAttack);
                 continue;
@@ -259,6 +274,78 @@ public class EnemyAttackController : MonoBehaviour
             yield break;
         }
         EnemyComboFinished?.Invoke();
+    }
+
+    // Hits a combo sends (one AttackHit each): every hit of a combo clip, every hit of an attack, none for Raise Shield.
+    public static int CountHits(ComboDataSO combo)
+    {
+        if (combo == null || combo.ComboSteps == null) return 0;
+        int hits = 0;
+        foreach (ComboStep step in combo.ComboSteps)
+        {
+            AttackDataSO attack = step != null ? step.AttackData : null;
+            if (attack == null || attack.RaisesShield) continue;
+            hits += attack.IsComboClip ? attack.ComboHitCount : attack.HitCount;
+        }
+        return hits;
+    }
+
+    // COMBO CLIP (27/10, Bone Knight C1-C4): the whole combo is ONE clip. It plays once; every hit is sent as its own
+    // step (runtime AttackData with that hit's type / damage, Can Counter of the hit): AttackStarted right after the
+    // previous hit (or at the clip start) with HitTime = the time left to the hit, then AttackHit on the hit - so the
+    // SFX, the heavy blood mark, the deflect, Posture and Momentum treat each hit like a normal attack. A countered
+    // hit ends the clip (missed counter: Recover is back to Idle).
+    private IEnumerator ComboClipRoutine(AttackDataSO clipData)
+    {
+        AnimationClip animClip = clipData.AnimClip;
+        float clipLength = animClip != null ? animClip.length : 0f;
+        if (animClip != null) animator.Play(animClip.name, 0, 0f);
+
+        ComboStep[] hits = GetComboClipHits(clipData);
+        float clipTime = 0f;
+        for (int i = 0; i < hits.Length; i++)
+        {
+            float hitTime = Mathf.Clamp(clipData.GetComboHit(i).Time, clipTime, Mathf.Max(clipTime, clipLength));
+            AttackStarted?.Invoke(hits[i]);
+            yield return Wait(hitTime - clipTime);
+            clipTime = hitTime;
+            if (stopRequested) yield break;
+            AttackHit?.Invoke(hits[i]);
+
+            bool wasHeld = false;
+            while (isHeld)
+            {
+                wasHeld = true;
+                yield return null;
+            }
+            if (wasHeld || stopRequested) yield break;
+        }
+        if (clipLength > clipTime) yield return Wait(clipLength - clipTime);
+        PlayState("Idle");
+    }
+
+    private ComboStep[] GetComboClipHits(AttackDataSO clipData)
+    {
+        if (comboClipHits.TryGetValue(clipData, out ComboStep[] hits)) return hits;
+        hits = new ComboStep[clipData.ComboHitCount];
+        float previous = 0f;
+        for (int i = 0; i < hits.Length; i++)
+        {
+            ComboHit hit = clipData.GetComboHit(i);
+            AttackDataSO data = AttackDataSO.CreateComboHit(clipData, i, Mathf.Max(0f, hit.Time - previous));
+            hits[i] = new ComboStep(data, 0f, hit.AttackType == AttackType.Heavy && hit.CanCounter);
+            previous = Mathf.Max(previous, hit.Time);
+        }
+        comboClipHits.Add(clipData, hits);
+        return hits;
+    }
+
+    private void OnDestroy()
+    {
+        foreach (ComboStep[] hits in comboClipHits.Values)
+            foreach (ComboStep hit in hits)
+                if (hit.AttackData != null) Destroy(hit.AttackData);
+        comboClipHits.Clear();
     }
 
     // "Raise Shield" step: no hit, no warning, no deflect (AttackStarted / AttackHit are not sent). The shield goes up

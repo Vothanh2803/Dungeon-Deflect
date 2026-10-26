@@ -29,4 +29,13 @@ public class PlayerController : MonoBehaviour
     public PlayerAnimationController PlayerAnimationController => GetCached(ref playerAnimationController);
     public PlayerCombatModifiers PlayerCombatModifiers => GetCached(ref playerCombatModifiers);   // may be null (old scenes)
     public MomentumSystem MomentumSystem => GetCached(ref momentumSystem);                       // may be null (old scenes)
+    public PlayerShield PlayerShield => GetCached(ref playerShield);
+
+    private PlayerShield playerShield;
+
+    private void Awake()
+    {
+        // 27/10: the Shield of Bulwark & co. Added here so every scene has it without a rebuild.
+        if (GetComponent<PlayerShield>() == null) gameObject.AddComponent<PlayerShield>();
+    }
 }

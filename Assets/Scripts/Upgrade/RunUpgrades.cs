@@ -74,10 +74,10 @@ public static class RunUpgrades
         return entry != null ? entry.GetPercent(level) : 0f;
     }
 
-    // One hit of an Attack card (after Sharpen, before the Empower boosts).
-    public static int ApplyAttack(int damage)
+    // One hit of an Attack card: damage x (1 + ATTACK upgrade % + chain buff %). 27/10: the % add up, never multiply.
+    public static int ApplyAttack(int damage, float extraPercent = 0f)
     {
-        float bonus = Percent(UpgradeKind.Attack);
+        float bonus = Percent(UpgradeKind.Attack) + Mathf.Max(0f, extraPercent);
         return bonus > 0f ? Mathf.RoundToInt(damage * (1f + bonus)) : damage;
     }
 

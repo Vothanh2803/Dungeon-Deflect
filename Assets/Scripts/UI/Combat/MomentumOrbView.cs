@@ -44,6 +44,8 @@ public class MomentumOrbView : MonoBehaviour
 
     private RectTransform Root => (RectTransform)transform;
     private RectTransform BounceTarget => flask != null ? flask : Root;
+    // The flask + its number (tutorial frame; the view's own rect is wider).
+    public RectTransform[] HighlightRects => valueText != null ? new[] { BounceTarget, valueText.rectTransform } : new[] { BounceTarget };
     private float PixelSize => Root.rect.height / OrbPixels;   // canvas units per art pixel
     private int DisplayedValue => Mathf.Max(0, momentum.Current - gainInFlight);
 

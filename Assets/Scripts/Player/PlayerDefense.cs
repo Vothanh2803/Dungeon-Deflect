@@ -82,7 +82,13 @@ public class PlayerDefense : MonoBehaviour
         {
             // Getting hit cancels any hold / charge and clears the tap spam penalty (before Hurt plays).
             playerController.PlayerDeflectInput.InterruptHold();
-            if (!IsDamageIgnored) playerController.PlayerHealth.TakeDamage(GetDamageTaken(enemyAttackData.Damage, modifiers));
+            if (!IsDamageIgnored)
+            {
+                float damage = GetDamageTaken(enemyAttackData.Damage, modifiers);
+                PlayerShield shield = playerController.PlayerShield;
+                if (shield != null) damage = shield.Absorb(damage);   // 27/10: Shield first, the rest to the HP
+                playerController.PlayerHealth.TakeDamage(damage);      // 0: nothing happens
+            }
             HitTaken?.Invoke(enemyAttackData);
         }
     }

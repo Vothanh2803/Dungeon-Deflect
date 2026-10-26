@@ -4,6 +4,7 @@ using UnityEngine;
 // Enemy Posture (claude/POSTURE_DESIGN.md, developer 18/10).
 //   Deflect Light (tap or charged) +lightDeflectGain · charged deflect Heavy +heavyChargedGain
 //   (x (1 + Defense card Posture bonus), rounded up) · player hit -hitTakenLoss.
+//   Attack card hits (developer 25/10): + damage x attackHitRatio, at most attackHitCap per hit (below a Light deflect).
 //   No loss at turn changes (developer 18/10): the bar keeps its value between turns.
 //   Full = locked: deflects add nothing (a hit still takes some).
 // The Counter only opens when the bar is full (PlayerDefense asks IsFull AFTER raising Deflected, so the deflect that
@@ -16,6 +17,10 @@ public class EnemyPosture : MonoBehaviour
     [Tooltip("Charged deflect of a Heavy attack. A tap on a Heavy (Immovable) gives the Light amount.")]
     [SerializeField, Min(0)] private int heavyChargedGain = 20;
     [SerializeField, Min(0)] private int hitTakenLoss = 10;
+    [Tooltip("Posture per point of damage of an Attack card hit (rounded). Quick Slash 6 -> 2, Heavy Cleave 12 -> 5.")]
+    [SerializeField, Min(0f)] private float attackHitRatio = 0.4f;
+    [Tooltip("Most Posture one Attack hit can give: keep it below the Light deflect gain.")]
+    [SerializeField, Min(0)] private int attackHitCap = 8;
 
     private int current;
     private PlayerController player;
@@ -72,6 +77,14 @@ public class EnemyPosture : MonoBehaviour
         int before = current;
         current = 0;
         PostureBroken?.Invoke(before);
+    }
+
+    // ChainExecutor, on every Attack hit that dealt damage (a blocked hit gives nothing). Full = locked, as for deflects.
+    // bonus: Focus / Fury Posture per hit (27/10), added after the per-hit cap.
+    public void AddFromAttack(int damage, int bonus = 0)
+    {
+        if (IsFull || damage <= 0) return;
+        SetCurrent(current + Mathf.Min(attackHitCap, Mathf.RoundToInt(damage * attackHitRatio)) + Mathf.Max(0, bonus));
     }
 
     // Tutorial: set the bar directly (clamped 0..max), with the usual PostureChanged animation.

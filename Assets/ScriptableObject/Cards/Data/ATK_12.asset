@@ -14,17 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: ATK_12
   displayName: Blade Whirl
-  description: 'Deal 9 damage twice.
-
-    Gain 1 Momentum per hit.'
+  description: Deal 10 + 9 damage.
   cardType: 0
   components: 0100000002000000i
   art: {fileID: 21300000, guid: af52a3006acec9341a8c9308106cb4e9, type: 3}
   valueLabel: 
   animationState: Compile12
-  hitDamages: 0900000009000000i
-  momentumPerHit: 1
+  hitDamages: 0a00000009000000i
+  momentumPerHit: 0
   breaksGuard: 0
+  shieldAmount: 0
   damageReduction: 0
   postureGainBonus: 0
   deflectWindowBonus: 0
@@ -35,3 +34,5 @@ MonoBehaviour:
   regenTurns: 0
   boostedHits: 0
   boostPercent: 0
+  lastingSharpen: 0
+  posturePerHit: 0

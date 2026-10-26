@@ -15,5 +15,11 @@ public static class FrameRateSettings
         QualitySettings.vSyncCount = 0;
 #endif
         Application.targetFrameRate = TargetFrameRate;
+#if !UNITY_EDITOR
+        // 27/10: release builds write no log. Every Debug.Log also builds a stack trace (Player Settings: Script Only),
+        // and some run on every enemy hit / turn change (EnemyTurnManager, GameStateManager) = a small hitch right on
+        // the hit. Development builds keep their logs.
+        Debug.unityLogger.logEnabled = Debug.isDebugBuild;
+#endif
     }
 }

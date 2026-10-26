@@ -145,12 +145,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackController
   comboDataList:
-  - {fileID: 11400000, guid: a9a772ffe70022941b297170a996edc0, type: 2}
-  - {fileID: 11400000, guid: 4bdb686a8a551724fa3e6b36b5e2f4c6, type: 2}
-  - {fileID: 11400000, guid: 917bd6fee0f016944bbeb16b4448e4db, type: 2}
-  - {fileID: 11400000, guid: cea3d5fcd8813a14ca4bbd27fccd1ec5, type: 2}
-  - {fileID: 11400000, guid: 985a5083adecb7942bfc5f84905a588c, type: 2}
-  - {fileID: 11400000, guid: ae6b88b461f86be47b6fb1b0e18dc2c7, type: 2}
+  - {fileID: 11400000, guid: 418d6d835c1d8ec49a4fb3d98bd1d6fc, type: 2}
+  - {fileID: 11400000, guid: 98f3250ec58fc684487a97c603f1d731, type: 2}
+  - {fileID: 11400000, guid: c70cf293eeac64c48ab68e9c06d66c85, type: 2}
+  - {fileID: 11400000, guid: b5abd2c297ede0246806ef2a4dc6f5e5, type: 2}
   currentComboData: {fileID: 0}
   animator: {fileID: 8172898361430177631}
   enemyName: 
@@ -190,7 +188,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3606951b2526874499f37fa7ae43e3f2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyPosture
-  maxPosture: 80
+  maxPosture: 120
   lightDeflectGain: 10
   heavyChargedGain: 20
   hitTakenLoss: 5
+  attackHitRatio: 0.4
+  attackHitCap: 8

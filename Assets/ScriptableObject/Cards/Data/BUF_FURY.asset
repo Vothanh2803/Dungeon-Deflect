@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: BUF_FURY
   displayName: Fury
-  description: The next 3 hits AFTER this card in the chain deal +30% damage, then +5 more.
+  description: 'This chain: your Attacks deal +25% damage and every hit builds +4 enemy Posture.'
   cardType: 2
   components: 0300000004000000i
   art: {fileID: 21300000, guid: f9cadda808d529a4aaa6b068596b9a37, type: 3}
@@ -23,13 +23,16 @@ MonoBehaviour:
   hitDamages: 
   momentumPerHit: 0
   breaksGuard: 0
+  shieldAmount: 0
   damageReduction: 0
   postureGainBonus: 0
   deflectWindowBonus: 0
   tapDeflectsHeavy: 0
-  buffKind: 6
-  buffValue: 5
+  buffKind: 2
+  buffValue: 25
   regenPerTurn: 0
   regenTurns: 0
-  boostedHits: 3
-  boostPercent: 30
+  boostedHits: 0
+  boostPercent: 0
+  lastingSharpen: 0
+  posturePerHit: 4

@@ -35,6 +35,7 @@ public static class ProjectSetupTool
                 ArtImportTool.Import(ArtImportTool.NewManifestPath, out _);
             report.AppendLine(PostureSetupTool.ImportArt());
             report.AppendLine(ShieldSetupTool.ImportArt());
+            report.AppendLine(HeavyMarkSetupTool.ImportArt());
             report.AppendLine(MenuSetupTool.ImportBackgrounds());
             report.AppendLine("ENEMIES\n" + EnemySetupTool.SetupAll());
             report.AppendLine(StageSetupTool.EnsureStage1());
@@ -53,6 +54,7 @@ public static class ProjectSetupTool
 
             report.AppendLine("POSTURE\n" + PostureSetupTool.SetupOpenScene());
             report.AppendLine("SHIELD\n" + ShieldSetupTool.SetupOpenScene());
+            report.AppendLine("HEAVY MARK\n" + HeavyMarkSetupTool.SetupOpenScene());
             report.AppendLine("STAGE\n" + StageSetupTool.SetupOpenScene());
             report.AppendLine("MENU / TUTORIAL (combat scene)\n" + MenuSetupTool.SetupCombatScene());
             report.AppendLine(UpgradeSetupTool.SetupOpenScene());

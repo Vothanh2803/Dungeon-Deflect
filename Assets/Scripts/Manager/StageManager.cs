@@ -2,12 +2,14 @@ using System;
 using System.Collections;
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.UI;
 
 // Runs a StageDataSO in one scene, fight after fight:
 //   Awake: the enemy placed in the scene is only a stand-in; it is removed and encounter 0 is spawned at its spot.
 //   Enemy killed (GameStateManager asks TryStartNextEncounter): state Intermission -> wait for the death animation and
 //   the end of the chain -> heal the player healOnClear of max HP -> the dead enemy fades out -> BetweenEncounters
-//   (CHOOSE AN UPGRADE, UpgradeDirector) -> the next one walks in
+//   (CHOOSE AN UPGRADE, UpgradeDirector) -> the screen fades to black (developer 27/10) -> the next enemy is spawned and
+//   the dead one removed while it is dark -> the screen lights up while the next one walks in
 //   -> a new Player turn (hand, deck, Momentum and HP are kept). After the last encounter GameStateManager sets Win.
 // Views that show the enemy follow EnemyTurnManager.EnemyChanged; the progress bar and the background follow EncounterStarted.
 // The stage played is the one picked in the main menu (StageSession.Selected), else Stage Data below (Play in this scene).
@@ -28,12 +30,18 @@ public class StageManager : MonoBehaviour
     [SerializeField, Min(0f)] private float walkInDuration = 0.8f;
     [SerializeField, Min(0f)] private float delayBeforeNextTurn = 0.4f;
 
+    [Header("Between fights: screen fade (real seconds, 0 = off)")]
+    [SerializeField, Min(0f)] private float fadeToBlackTime = 0.35f;
+    [SerializeField, Min(0f)] private float blackHoldTime = 0.25f;
+    [SerializeField, Min(0f)] private float fadeFromBlackTime = 0.45f;
+
     private int currentIndex = -1;
     private EnemyController currentEnemy;
     private Vector3 spawnPoint;
     private Transform spawnParent;
     private bool isAdvancing;
     private GameStateManager gameState;
+    private Image fadeImage;
 
     public StageDataSO StageData => stageData;
     public int CurrentIndex => currentIndex;
@@ -120,8 +128,15 @@ public class StageManager : MonoBehaviour
         if (BetweenEncounters != null) yield return BetweenEncounters(currentIndex);
         if (IsMatchOver()) yield break;
 
+        bool isFading = fadeToBlackTime + fadeFromBlackTime > 0f;
+        if (isFading) yield return FadeTo(1f, fadeToBlackTime);
         Spawn(currentIndex + 1, true);
         if (dead != null) Destroy(dead.gameObject);
+        if (isFading)
+        {
+            if (blackHoldTime > 0f) yield return new WaitForSecondsRealtime(blackHoldTime);
+            yield return FadeTo(0f, fadeFromBlackTime);   // the next enemy is already walking in
+        }
 
         float wait = walkInDuration + delayBeforeNextTurn;
         if (wait > 0f) yield return new WaitForSeconds(wait);
@@ -138,6 +153,27 @@ public class StageManager : MonoBehaviour
         if (encounter.MaxHPOverride > 0f) currentEnemy.EnemyHealth.ResetMaxHP(encounter.MaxHPOverride);
         if (combatStage != null) combatStage.SetEnemy(currentEnemy.transform, walkIn ? walkInDistance : 0f, walkInDuration);
         EncounterStarted?.Invoke(index);
+    }
+
+    // Black full-screen image above every canvas (sorting order 9990, under SceneTransition's 9999). Blocks clicks while
+    // it is not clear. Made at runtime: no scene object to keep in sync.
+    private IEnumerator FadeTo(float alpha, float time)
+    {
+        if (fadeImage == null)
+        {
+            GameObject root = new GameObject("StageFade", typeof(RectTransform), typeof(Canvas), typeof(GraphicRaycaster));
+            root.transform.SetParent(transform, false);
+            Canvas canvas = root.GetComponent<Canvas>();
+            canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+            canvas.sortingOrder = 9990;
+            fadeImage = UIFactory.CreateImage("Black", root.transform, null, new Color(0f, 0f, 0f, 0f));
+            UIFactory.Stretch(fadeImage.rectTransform);
+        }
+        fadeImage.raycastTarget = true;
+        fadeImage.DOKill();
+        if (time > 0f) yield return fadeImage.DOFade(alpha, time).SetEase(Ease.InOutQuad).SetUpdate(true).SetLink(fadeImage.gameObject).WaitForCompletion();
+        fadeImage.color = new Color(0f, 0f, 0f, alpha);
+        fadeImage.raycastTarget = alpha > 0f;
     }
 
     private static bool IsMatchOver()

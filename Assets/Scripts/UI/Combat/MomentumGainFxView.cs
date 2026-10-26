@@ -27,6 +27,9 @@ public class MomentumGainFxView : MonoBehaviour
     [Header("Start point")]
     [Tooltip("From the player's position (world units).")]
     [SerializeField] private Vector3 playerOffset = new Vector3(0.6f, 2.9f, 0f);
+    [Tooltip("PERFECT! (whole combo deflected, 27/10): the gain of that deflect starts this much lower (world units) so the "
+             + "stars don't cover the banner above the player's head.")]
+    [SerializeField, Min(0f)] private float perfectDrop = 0.8f;
     [Tooltip("Random horizontal spread so quick deflects don't stack on one spot (canvas units).")]
     [SerializeField, Min(0f)] private float xJitter = 24f;
 
@@ -50,6 +53,8 @@ public class MomentumGainFxView : MonoBehaviour
 
     private readonly Stack<Gain> pool = new Stack<Gain>();
     private PlayerController player;
+    private MomentumSystem momentum;
+    private int perfectFrame = -1;
     private Canvas canvas;
     private RectTransform nextSource;
     private int nextSourceFrame = -1;
@@ -70,13 +75,19 @@ public class MomentumGainFxView : MonoBehaviour
     private void OnDestroy()
     {
         if (instance == this) instance = null;
+        if (momentum != null) momentum.PerfectCombo -= HandlePerfectCombo;
     }
 
     private void Start()
     {
         player = FindAnyObjectByType<PlayerController>();
         canvas = GetComponentInParent<Canvas>();
+        momentum = player != null ? player.MomentumSystem : null;
+        if (momentum != null) momentum.PerfectCombo += HandlePerfectCombo;
     }
+
+    // MomentumSystem tells PERFECT before adding the gain (same frame).
+    private void HandlePerfectCombo(int bonus) => perfectFrame = Time.frameCount;
 
     // The next gain in this frame starts from this rect instead of the player (DiscardDropTarget: the pile).
     public static void SetNextSource(RectTransform source)
@@ -177,6 +188,7 @@ public class MomentumGainFxView : MonoBehaviour
         {
             Camera worldCamera = Camera.main;
             Vector3 world = player != null ? player.transform.position + playerOffset : Vector3.zero;
+            if (perfectFrame == Time.frameCount) world.y -= perfectDrop;   // under the PERFECT! banner
             Vector2 screen = worldCamera != null ? RectTransformUtility.WorldToScreenPoint(worldCamera, world) : Vector2.zero;
             Camera uiCamera = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
             RectTransformUtility.ScreenPointToLocalPointInRectangle(root, screen, uiCamera, out Vector2 local);

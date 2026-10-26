@@ -81,6 +81,10 @@ public class ContextPanel : MonoBehaviour
         SetShown(ShouldShow(), false, slide: false);
     }
 
+    // Code-side override of the Inspector rule (scenes built earlier keep their old setting otherwise).
+    // Call it in Awake (before this panel's Start), or it applies at the next state change.
+    public void SetShowInEnemyTurn(bool show) => showInEnemyTurn = show;
+
     // Keeps the panel shown whatever the game state says, until released (then it follows the state again).
     public void SetHeld(bool held)
     {

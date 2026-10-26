@@ -5,6 +5,8 @@ using UnityEngine;
 // (chain slots 4-5, compile links, the DRAW 1 button). Lives on the Player.
 //   Tap deflect +1 · Charged deflect Light +2 · Charged deflect Heavy +3 · Counter success +5 · Hit taken +1 (21/10)
 //   + PlayerCombatModifiers.MomentumPerDeflectBonus for every deflect (Battle Rhythm card).
+//   PERFECT (27/10, developer): every hit of an enemy combo deflected (none taken) -> +perfectComboGain the moment the
+//   last hit is deflected (PerfectCombo: FloatingTextSpawner shows PERFECT!). Combos shorter than perfectMinHits don't count.
 // It can't go above maxMomentum: what is gained past the cap is lost (MomentumCapped).
 public class MomentumSystem : MonoBehaviour
 {
@@ -17,6 +19,10 @@ public class MomentumSystem : MonoBehaviour
     [SerializeField, Min(0)] private int counterGain = 5;
     [Tooltip("Hit by an enemy attack (Light or Heavy, every hit of a multi-hit attack): developer 21/10.")]
     [SerializeField, Min(0)] private int hitTakenGain = 1;
+    [Tooltip("Every hit of an enemy combo deflected (none taken): developer 27/10.")]
+    [SerializeField, Min(0)] private int perfectComboGain = 3;
+    [Tooltip("A combo needs at least this many hits to give PERFECT (a lone Heavy does not).")]
+    [SerializeField, Min(1)] private int perfectMinHits = 2;
 
     [Header("Limits")]
     [SerializeField, Min(0)] private int startingMomentum = 0;
@@ -28,6 +34,9 @@ public class MomentumSystem : MonoBehaviour
     private PlayerDefense defense;
     private PlayerCounterSystem counterSystem;
     private PlayerCombatModifiers modifiers;
+    private EnemyTurnManager enemyTurns;
+    private int comboHitsLeft;    // hits of the running enemy combo not deflected yet
+    private bool isComboClean;    // no hit taken in the running combo
 
     public int Current => current;
     public int MaxMomentum => maxMomentum;
@@ -37,6 +46,8 @@ public class MomentumSystem : MonoBehaviour
     public event Action<int, int> MomentumChanged;
     // A gain hit the cap: (amount lost).
     public event Action<int> MomentumCapped;
+    // A whole enemy combo deflected: (Momentum given).
+    public event Action<int> PerfectCombo;
 
     private void Awake()
     {
@@ -74,6 +85,17 @@ public class MomentumSystem : MonoBehaviour
         if (counterSystem != null) counterSystem.CounterExecuted -= HandleCounterExecuted;
     }
 
+    private void Start()
+    {
+        enemyTurns = FindAnyObjectByType<EnemyTurnManager>();
+        if (enemyTurns != null) enemyTurns.EnemyComboStarted += HandleComboStarted;
+    }
+
+    private void OnDestroy()
+    {
+        if (enemyTurns != null) enemyTurns.EnemyComboStarted -= HandleComboStarted;
+    }
+
     public bool CanAfford(int cost) => cost <= current;
 
     public bool TrySpend(int cost)
@@ -109,10 +131,34 @@ public class MomentumSystem : MonoBehaviour
         else gain = attack.AttackType == AttackType.Heavy ? chargedHeavyGain : chargedLightGain;
 
         if (modifiers != null) gain += modifiers.MomentumPerDeflectBonus;
-        Add(gain);
+
+        // The deflect that completes a clean combo: PERFECT! first (MomentumGainFxView starts its "+N" lower, under the
+        // banner), then ONE gain = this deflect + the bonus (developer 27/10: one "+5", not "+2" and "+3" on top of each other).
+        bool isPerfect = false;
+        if (isComboClean && comboHitsLeft > 0)
+        {
+            comboHitsLeft--;
+            if (comboHitsLeft == 0)
+            {
+                isComboClean = false;         // once per combo
+                isPerfect = true;
+                PerfectCombo?.Invoke(perfectComboGain);
+            }
+        }
+        Add(isPerfect ? gain + perfectComboGain : gain);
+    }
+
+    private void HandleComboStarted(int hits)
+    {
+        comboHitsLeft = hits;
+        isComboClean = hits >= perfectMinHits;
     }
 
     private void HandleCounterExecuted() => Add(counterGain);
 
-    private void HandleHitTaken(AttackDataSO attack) => Add(hitTakenGain);
+    private void HandleHitTaken(AttackDataSO attack)
+    {
+        isComboClean = false;
+        Add(hitTakenGain);
+    }
 }

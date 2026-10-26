@@ -14,17 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: ATK_13
   displayName: Cross Slash
-  description: 'Deal 8 + 8 + 7 damage.
+  description: 'Deal 8 + 7 + 7 damage.
 
-    Guard Break: the enemy''s next combo loses its first attack.'
+    Guard Break: pierces the enemy''s shield.'
   cardType: 0
   components: 0100000003000000i
   art: {fileID: 21300000, guid: e3becfc09bd09a645be03b0cdbc559b5, type: 3}
   valueLabel: 
   animationState: Compile13
-  hitDamages: 080000000800000007000000i
+  hitDamages: 080000000700000007000000i
   momentumPerHit: 0
   breaksGuard: 1
+  shieldAmount: 0
   damageReduction: 0
   postureGainBonus: 0
   deflectWindowBonus: 0
@@ -35,3 +36,5 @@ MonoBehaviour:
   regenTurns: 0
   boostedHits: 0
   boostPercent: 0
+  lastingSharpen: 0
+  posturePerHit: 0

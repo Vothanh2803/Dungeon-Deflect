@@ -292,7 +292,6 @@ public static class CombatDemoSceneBuilder
         // "Trung bình" preset (PROJECT_CONTEXT §2), charge tolerance from SampleScene.
         SetFloat(deflectInput, "baseTapWindow", 0.28f);
         SetFloat(deflectInput, "minTapWindow", MenuSetupTool.MinTapWindow);       // 22/10: harsher spam penalty
-        SetFloat(deflectInput, "reducePerSpam", MenuSetupTool.ReducePerSpam);
         SetFloat(deflectInput, "spamResetTime", 0.45f);
         SetFloat(deflectInput, "chargeTime", 0.35f);
         SetFloat(deflectInput, "chargeTolerance", ChargeTolerance);
@@ -380,6 +379,7 @@ public static class CombatDemoSceneBuilder
         PixelHealthBarView playerBar = CreateView<PixelHealthBarView>("PlayerHealth", hud);
         playerBar.BuildDefaultLayout(skin, PixelHealthBarView.TargetSource.Player, "", false);
         UIFactory.Place((RectTransform)playerBar.transform, UIFactory.TopLeft, new Vector2(102f, -24f), ((RectTransform)playerBar.transform).sizeDelta);
+        if (skin.iconEnemyShield != null) ShieldSetupTool.AddPlayerView(playerBar, skin);   // 27/10 player Shield
 
         StatusEffectsView status = CreateView<StatusEffectsView>("StatusEffects", hud);
         status.BuildDefaultLayout(skin);
@@ -389,7 +389,7 @@ public static class CombatDemoSceneBuilder
         StageProgressView progress = CreateView<StageProgressView>("FloorProgress", hud);
         progress.BuildDefaultLayout(skin);
         UIFactory.Place((RectTransform)progress.transform, UIFactory.Top, new Vector2(0f, -18f), ((RectTransform)progress.transform).sizeDelta);
-        progress.gameObject.AddComponent<ContextPanel>().Configure(true, false, false, true, new Vector2(0f, 160f));
+        progress.gameObject.AddComponent<ContextPanel>().Configure(true, false, true, true, new Vector2(0f, 160f));   // shown in the Enemy turn too (22/10)
 
         TurnIndicatorView turnIndicator = CreateView<TurnIndicatorView>("TurnIndicator", hud);
         turnIndicator.BuildDefaultLayout(skin);

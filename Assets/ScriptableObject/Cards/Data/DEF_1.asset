@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: DEF_1
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: DEF_1
-  displayName: Guard Stance
-  description: 'Next enemy turn: take 20% less damage.'
+  displayName: Bulwark
+  description: 'Gain 6 Shield.
+
+    Shield takes damage before your HP and stays until it breaks.'
   cardType: 1
   components: 01000000i
   art: {fileID: 21300000, guid: 8984aaf7486ad1d4caa81ff45cc4068a, type: 3}
@@ -23,7 +25,8 @@ MonoBehaviour:
   hitDamages: 
   momentumPerHit: 0
   breaksGuard: 0
-  damageReduction: 0.2
+  shieldAmount: 6
+  damageReduction: 0
   postureGainBonus: 0
   deflectWindowBonus: 0
   tapDeflectsHeavy: 0
@@ -33,3 +36,5 @@ MonoBehaviour:
   regenTurns: 0
   boostedHits: 0
   boostPercent: 0
+  lastingSharpen: 0
+  posturePerHit: 0

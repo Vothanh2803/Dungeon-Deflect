@@ -14,6 +14,9 @@ using UnityEngine.UI;
 //   the other cards close the gap while one is dragged; a card that can't go in shakes, the Momentum flask flashes.
 //   DRAW 1 shows "FULL" while the hand holds the max number of cards (CardDatabaseSO.MaxHandSize).
 // The hand is kept from turn to turn. New cards fly in from the deck; cards played fly to the chain bar.
+// Reshuffle (27/10): when the discard pile goes back into the deck (empty deck on a draw, or Regroup), card backs fly
+// one after another from DISCARD over the hand into the deck, the counts tick with them; cards drawn in the same moment
+// wait in the deck until the last one has landed.
 // EXECUTE (22/10): the leftover hand, DRAW 1, the deck and the hand-size tab sink away; the panel stays up while
 // ChainPlaybackView (built here at runtime) plays the chain cards, then slides away as before.
 public class HandView : MonoBehaviour
@@ -46,6 +49,14 @@ public class HandView : MonoBehaviour
     [Tooltip("Finger movement (millimetres) before a press becomes a drag. Keeps taps working on high-dpi phones.")]
     [SerializeField, Min(0.5f)] private float dragThresholdMm = 2.5f;
 
+    [Header("Reshuffle: discard pile -> deck (real seconds)")]
+    [Tooltip("Card backs shown flying; more cards than this share the last flights.")]
+    [SerializeField, Min(1)] private int reshuffleMaxCards = 10;
+    [SerializeField, Min(0f)] private float reshuffleInterval = 0.05f;
+    [SerializeField, Min(0.05f)] private float reshuffleFlyTime = 0.4f;
+    [Tooltip("How high the flight arcs over the hand (canvas units).")]
+    [SerializeField] private float reshuffleArcHeight = 260f;
+
     [Header("EXECUTE (real seconds)")]
     [Tooltip("Leftover hand / DRAW / deck fade out this fast when the chain starts.")]
     [SerializeField, Min(0f)] private float hideDuration = 0.15f;
@@ -61,10 +72,18 @@ public class HandView : MonoBehaviour
     private bool isExpandedByDrag;
     private readonly List<CanvasGroup> planningParts = new List<CanvasGroup>();   // hidden while the chain cards play
     private Vector2 cardAreaHome;
+    private float reshuffleEndTime = -999f;        // unscaled time the last card back lands
+    private int shownDeckCount, shownDiscardCount;
+    private readonly HashSet<CardView> waitingViews = new HashSet<CardView>();   // drawn during a reshuffle: wait
+    private Tween deckBounce;
+
+    private bool IsReshuffling => Time.unscaledTime < reshuffleEndTime;
 
     public event System.Action CardDenied;   // a tap / DRAW 1 that can't be done (CombatUISFXController: a dull "bup")
 
     public void SetChainTarget(RectTransform target) => chainTarget = target;
+    public RectTransform DiscardRect => discardAnchor;
+    public RectTransform DrawButtonRect => drawButton != null ? (RectTransform)drawButton.transform : null;
 
     // The view of a hand card (tutorial arrows). Null when it is not in the hand.
     public RectTransform GetCardRect(CardInstance card) => card != null && views.TryGetValue(card, out CardView view) ? view.Rect : null;
@@ -83,6 +102,7 @@ public class HandView : MonoBehaviour
         cardTemplate.gameObject.SetActive(false);
         deck.HandChanged += RefreshHand;
         deck.PilesChanged += RefreshPiles;
+        deck.DeckReshuffled += PlayReshuffle;
         turn.DrawOneChanged += RefreshDrawButton;
         turn.ActionFilterChanged += RefreshDimming;
         turn.Chain.ChainChanged += ForgetPlayedCards;
@@ -103,7 +123,9 @@ public class HandView : MonoBehaviour
         {
             deck.HandChanged -= RefreshHand;
             deck.PilesChanged -= RefreshPiles;
+            deck.DeckReshuffled -= PlayReshuffle;
         }
+        deckBounce?.Kill();
         if (turn != null)
         {
             turn.DrawOneChanged -= RefreshDrawButton;
@@ -160,7 +182,8 @@ public class HandView : MonoBehaviour
     private void RefreshDimming()
     {
         foreach (KeyValuePair<CardInstance, CardView> pair in views)
-            pair.Value.SetDimmed(turn.ActionFilter != null && !turn.Allows(TurnAction.AddCard, pair.Key));
+            pair.Value.SetDimmed(turn.ActionFilter != null && !turn.Allows(TurnAction.AddCard, pair.Key)
+                                 && !turn.Allows(TurnAction.DiscardCard, pair.Key));   // the tutorial's card to throw away stays lit
     }
 
     // Hand order with a slight fan. A dragged card stays under the finger, on top.
@@ -180,9 +203,10 @@ public class HandView : MonoBehaviour
             Vector2 target = new Vector2(offset * step, -offset * offset * fanDrop);
             view.Rect.SetSiblingIndex(i);
             view.Rect.DOKill();
-            view.Rect.DOAnchorPos(target, moveDuration).SetEase(Ease.OutCubic).SetUpdate(true).SetLink(view.gameObject);
-            view.Rect.DOLocalRotate(new Vector3(0f, 0f, -offset * fanAngle), moveDuration).SetUpdate(true).SetLink(view.gameObject);
-            view.Rect.DOScale(1f, moveDuration).SetUpdate(true).SetLink(view.gameObject);
+            float delay = GetWaitDelay(view);   // drawn during a reshuffle: leaves the deck once the last card is in
+            view.Rect.DOAnchorPos(target, moveDuration).SetEase(Ease.OutCubic).SetDelay(delay).SetUpdate(true).SetLink(view.gameObject);
+            view.Rect.DOLocalRotate(new Vector3(0f, 0f, -offset * fanAngle), moveDuration).SetDelay(delay).SetUpdate(true).SetLink(view.gameObject);
+            view.Rect.DOScale(1f, moveDuration).SetDelay(delay).SetUpdate(true).SetLink(view.gameObject);
         }
         if (draggedView != null) draggedView.Rect.SetAsLastSibling();
     }
@@ -204,10 +228,100 @@ public class HandView : MonoBehaviour
         view.Dragged += HandleCardDragged;
         view.DragEnded += HandleCardDragEnded;
 
-        // Start on the deck (or the chain), small.
+        // Start on the deck (or the chain), small. Hidden in the deck while the discard pile is still flying back.
         view.Rect.position = from != null ? from.position : view.Rect.position;
         view.Rect.localScale = Vector3.one * 0.5f;
+        if (from == deckAnchor && IsReshuffling)
+        {
+            waitingViews.Add(view);
+            view.Group.alpha = 0f;
+        }
         return view;
+    }
+
+    private float GetWaitDelay(CardView view)
+    {
+        if (!waitingViews.Contains(view)) return 0f;
+        float delay = Mathf.Max(0f, reshuffleEndTime - Time.unscaledTime);
+        view.Group.DOKill();
+        if (delay <= 0f)
+        {
+            waitingViews.Remove(view);
+            view.Group.alpha = 1f;
+        }
+        else view.Group.DOFade(1f, 0.01f).SetDelay(delay).SetUpdate(true).SetLink(view.gameObject)
+                 .OnComplete(() => waitingViews.Remove(view));
+        return delay;
+    }
+
+    // ---------- Reshuffle ----------
+
+    // count cards went from the discard pile into the deck: card backs fly over the hand, one after another.
+    private void PlayReshuffle(int count)
+    {
+        if (count <= 0 || discardAnchor == null || deckAnchor == null) return;
+        int flights = Mathf.Min(count, reshuffleMaxCards);
+        float start = Mathf.Max(Time.unscaledTime, reshuffleEndTime);   // a second reshuffle waits for the first
+        float lead = start - Time.unscaledTime;
+        reshuffleEndTime = start + (flights - 1) * reshuffleInterval + reshuffleFlyTime;
+
+        if (lead <= 0f)
+        {
+            shownDiscardCount = count;
+            shownDeckCount = Mathf.Max(0, deck.DrawPileCount - count);
+        }
+        else shownDiscardCount += count;
+        ShowCounts();
+
+        RectTransform root = (RectTransform)transform;
+        Vector3 from = root.InverseTransformPoint(discardAnchor.position);
+        Vector3 to = root.InverseTransformPoint(deckAnchor.position);
+        Vector2 fromSize = discardAnchor.rect.size, toSize = deckAnchor.rect.size;
+        float peak = Mathf.Max(from.y, to.y) + reshuffleArcHeight;
+
+        for (int i = 0; i < flights; i++)
+        {
+            int carried = i < flights - 1 ? 1 : count - (flights - 1);
+            Image back = UIFactory.CreateImage("ReshuffleCard", transform, skin != null ? skin.cardBack : null);
+            back.raycastTarget = false;
+            RectTransform rect = back.rectTransform;
+            rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+            rect.sizeDelta = fromSize;
+            rect.localPosition = from;
+            rect.SetAsLastSibling();
+            back.gameObject.SetActive(false);
+
+            float delay = lead + i * reshuffleInterval;
+            float half = reshuffleFlyTime * 0.5f;
+            Sequence flight = DOTween.Sequence().SetUpdate(true).SetLink(back.gameObject);
+            flight.AppendInterval(delay);
+            flight.AppendCallback(() =>
+            {
+                back.gameObject.SetActive(true);
+                shownDiscardCount -= carried;
+                ShowCounts();
+            });
+            flight.Append(rect.DOLocalMoveX(to.x, reshuffleFlyTime).SetEase(Ease.InOutSine));
+            flight.Join(rect.DOSizeDelta(toSize, reshuffleFlyTime).SetEase(Ease.InQuad));
+            flight.Join(rect.DOLocalRotate(new Vector3(0f, 0f, -360f), reshuffleFlyTime, RotateMode.FastBeyond360).SetEase(Ease.InOutSine));
+            flight.Join(rect.DOLocalMoveY(peak, half).SetEase(Ease.OutQuad));            // up over the hand...
+            flight.Insert(delay + half, rect.DOLocalMoveY(to.y, half).SetEase(Ease.InQuad));   // ...and down into the deck
+            flight.OnComplete(() =>
+            {
+                shownDeckCount += carried;
+                ShowCounts();
+                deckBounce?.Kill(true);
+                deckBounce = UITween.Bounce(deckAnchor, 1.08f);
+                Destroy(back.gameObject);
+                if (!IsReshuffling) RefreshPiles();   // the last one: the real counts (cards drawn meanwhile)
+            });
+        }
+    }
+
+    private void ShowCounts()
+    {
+        if (deckCountText != null) deckCountText.text = Mathf.Max(0, shownDeckCount).ToString();
+        if (discardCountText != null) discardCountText.text = Mathf.Max(0, shownDiscardCount).ToString();
     }
 
     private void FlyAwayAndDestroy(CardView view, RectTransform target, bool toChain)
@@ -367,6 +481,7 @@ public class HandView : MonoBehaviour
 
     private void RefreshPiles()
     {
+        if (IsReshuffling) return;   // the flying card backs count it themselves, then call this
         if (deckCountText != null) deckCountText.text = deck.DrawPileCount.ToString();
         if (discardCountText != null) discardCountText.text = deck.DiscardPileCount.ToString();
     }

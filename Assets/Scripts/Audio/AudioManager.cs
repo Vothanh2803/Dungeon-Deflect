@@ -18,6 +18,7 @@ public class AudioManager : MonoBehaviour
     private const string MusicVolumeKey = "BGM_Volume_Save";   // same key as the jam game
     private const string SfxVolumeKey = "SFX_Volume_Save";
     private const float VolumeStep = 0.1f;
+    public const float DefaultMusicVolume = 0.25f;   // first launch (nothing saved yet), developer 22/10
 
     [Header("Music")]
     [Tooltip("Optional. Created on this object when empty.")]
@@ -32,7 +33,7 @@ public class AudioManager : MonoBehaviour
     private readonly List<AudioSource> sfxSources = new List<AudioSource>();
     private int nextStealIndex;
     private Transform sfxRoot;
-    private float musicVolume = 1f;
+    private float musicVolume = DefaultMusicVolume;
     private float sfxVolume = 1f;
 
     private SceneBGM.BGMTrack[] playlist;
@@ -64,7 +65,7 @@ public class AudioManager : MonoBehaviour
         sfxRoot.SetParent(transform, false);
         for (int i = 0; i < initialSfxSources; i++) CreateSfxSource();
 
-        musicVolume = PlayerPrefs.GetFloat(MusicVolumeKey, 1f);
+        musicVolume = PlayerPrefs.GetFloat(MusicVolumeKey, DefaultMusicVolume);
         sfxVolume = PlayerPrefs.GetFloat(SfxVolumeKey, 1f);
     }
 

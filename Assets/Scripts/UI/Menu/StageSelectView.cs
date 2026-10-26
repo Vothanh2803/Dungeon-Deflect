@@ -19,6 +19,12 @@ public class StageSelectView : MonoBehaviour
     private const float CardHeight = 700f;
     private const float CardGap = 80f;
     private const float RouteGap = 104f;
+    // 22/10 (developer, phone): the cards shrink to fit between the SELECT STAGE banner and the "Selected" line, with
+    // FitMargin of room above and below; never bigger than MaxCardScale. The number chip sticks out ChipRise above.
+    private const float MaxCardScale = 0.85f;
+    private const float MinCardScale = 0.4f;
+    private const float FitMargin = 28f;
+    private const float ChipRise = 40f;
 
     private class Card
     {
@@ -73,6 +79,7 @@ public class StageSelectView : MonoBehaviour
         SetVisible(true);
         Refresh();
         Select(FindDefaultSelection());
+        FitCards();
     }
 
     public void Close()
@@ -150,6 +157,42 @@ public class StageSelectView : MonoBehaviour
             card.status.text = locked ? "LOCKED" : cleared ? "CLEARED" : "NEW";
             card.status.color = locked ? skin.stoneLight : cleared ? skin.heal : skin.momentumLight;
         }
+    }
+
+    // ---------- Fit (phone / PC) ----------
+
+    private void OnRectTransformDimensionsChange()
+    {
+        if (isOpen) FitCards();
+    }
+
+    private void FitCards()
+    {
+        if (cardsRoot == null) return;
+        RectTransform root = (RectTransform)transform;
+        float top = root.rect.yMax;
+        float bottom = root.rect.yMin;
+        RectTransform banner = transform.Find("Banner") as RectTransform;
+        if (banner != null) top = Mathf.Min(top, LocalY(banner, false));
+        if (selectedText != null) bottom = Mathf.Max(bottom, LocalY(selectedText.rectTransform, true));
+
+        float bandTop = top - FitMargin;
+        float bandBottom = bottom + FitMargin;
+        float scale = Mathf.Clamp((bandTop - bandBottom) / (CardHeight + ChipRise), MinCardScale, MaxCardScale);
+        cardsRoot.localScale = new Vector3(scale, scale, 1f);
+        // The block (chip + card) is centred in the band; the card itself sits ChipRise/2 lower.
+        float centerY = (bandTop + bandBottom) * 0.5f - ChipRise * scale * 0.5f;
+        cardsRoot.anchoredPosition = new Vector2(cardsRoot.anchoredPosition.x, Mathf.Round(centerY));
+    }
+
+    // Top (or bottom) edge of a rect in this view's local space.
+    private float LocalY(RectTransform rect, bool isTop)
+    {
+        Vector3[] corners = new Vector3[4];
+        rect.GetWorldCorners(corners);
+        float a = transform.InverseTransformPoint(corners[0]).y;
+        float b = transform.InverseTransformPoint(corners[1]).y;
+        return isTop ? Mathf.Max(a, b) : Mathf.Min(a, b);
     }
 
     // ---------- Cards (runtime) ----------

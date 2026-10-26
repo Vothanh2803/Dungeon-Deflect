@@ -19,14 +19,22 @@ using UnityEngine;
 //      only those still equal to the old design, and the new ones added to its prefab list;
 //   4. prefab Assets/Prefab/Enemy/<Name>.prefab (created when missing; an existing one only gets what it lacks).
 //      The Warden gets EnemyShield (Raise Shield step -> its shield blocks the player's next attack action, BLOCK clip).
-//      The Duelist gets EnemyTargetFx: H2 spawns FX_GROUNDBLADE under the player (the blade erupts on the hit).
+//      The Duelist gets EnemyTargetFx: C3's heavy (hit 4, Dia Kiem) spawns FX_GROUNDBLADE under the player (the blade
+//      erupts on the hit). 27/10: the Duelist is combo clips too (C1-C4).
 // The fights and their order: Stage1 (StageSetupTool / StageManager).
+// 27/10 COMBO CLIPS (claude/bone_knight_combo.py): an enemy with comboClips gets, per clip, the strip <PREFIX>_C<n>.png
+// -> clip C<n>_<Name>, one AttackData (AttackDataSO.comboHits: time / type / damage / Can Counter per hit) and one
+// ComboData (C<n>_<Name>, a single step, Pick Weight / Posture Full Weight). Its prefab list becomes exactly those.
+// removedSheets / removedCombos: the old design, deleted once (strip, clip + Animator state, AttackData, ComboData).
 public static class EnemySetupTool
 {
     public const string ManifestPath = "Assets/GameAssets/_Manifests/art_manifest_enemies.json";
     private const float Fps = 12f;
     private const float RecoveryAfterAttack = 0.2f;
     private const float WorldScale = 9f;   // 1 art px = 0.09 units, like the Dark Knight
+    // 27/10: combo clip sheets are grids of this many frames per row (a one-row strip of a long combo is wider than the
+    // 8192 px max texture size and gets scaled down = blurry). claude/bone_knight_combo.py writes them.
+    public const int ComboSheetCols = 8;
 
     private class Attack
     {
@@ -42,6 +50,7 @@ public static class EnemySetupTool
         public int cellW, cellH;
         public float pivotX, pivotY;
         public float maxHP; public int maxPosture;
+        public int oldMaxPosture;     // 27/10: an existing prefab still at this value gets maxPosture (tuned values kept)
         public float attackOffsetX;   // EnemyController: attack spot vs the scene's (Dark Knight) spot
         public bool hasShield;        // EnemyShield on the prefab (needed by Raise Shield steps)
         public Attack[] attacks;
@@ -50,14 +59,33 @@ public static class EnemySetupTool
         public TargetFx targetFx;                         // effect spawned at the player by one attack (EnemyTargetFx)
         public string[] extraSheets = new string[0];   // SHEET -> Action (imported, not in combos)
         public string[] fxSheets = new string[0];      // strips without a clip (sliced only)
+        public ComboClip[] comboClips = new ComboClip[0];   // 27/10: whole combos drawn as one clip each
+        public string[] removedSheets = new string[0];      // old attacks to delete (strip, clip, state, AttackData)
+        public string[] removedCombos = new string[0];      // old ComboData asset names to delete
     }
 
     private class TargetFx
     {
         public string attackId, sheet; public int erupt, crack;
+        public int hitIndex = -1;   // attackId is a combo clip: the hit that spawns it (27/10)
         public TargetFx(string attackId, string sheet, int erupt, int crack)
         { this.attackId = attackId; this.sheet = sheet; this.erupt = erupt; this.crack = crack; }
     }
+
+    private class ComboHitDef
+    {
+        public int frame; public AttackType type; public float damage;
+        public ComboHitDef(int frame, AttackType type, float damage) { this.frame = frame; this.type = type; this.damage = damage; }
+    }
+
+    private class ComboClip
+    {
+        public string id; public ComboHitDef[] hits; public float pickWeight = 1f, postureFullWeight = 1f;
+        public ComboClip(string id, params ComboHitDef[] hits) { this.id = id; this.hits = hits; }
+    }
+
+    private static ComboHitDef CL(int frame, float damage) => new ComboHitDef(frame, AttackType.Light, damage);
+    private static ComboHitDef CH(int frame, float damage) => new ComboHitDef(frame, AttackType.Heavy, damage);
 
     private static Attack L(string id, float damage, int chainOut, params int[] hits) => new Attack(id, AttackType.Light, damage, chainOut, hits);
     private static Attack H(string id, float damage, int chainOut, params int[] hits) => new Attack(id, AttackType.Heavy, damage, chainOut, hits);
@@ -70,39 +98,38 @@ public static class EnemySetupTool
         new Enemy
         {
             name = "BoneKnight", prefix = "BONE_KNIGHT", displayName = "BONE KNIGHT", cellW = 160, cellH = 84,
-            pivotX = 0.5f, pivotY = 22f / 84f, maxHP = 90f, maxPosture = 80, attackOffsetX = -0.9f,
-            attacks = new[] { L("L1", 5, 10, 8), L("L2", 5, 10, 8), L("L3", 4, 15, 7, 13), L("L4", 6, 14, 12), H("H1", 10, 25, 15) },   // H1 21/10: no fall, step back, shorter run, 27 frames
-            // 22/10 (developer): longer combos, 3-4 attacks each; H1 in one more combo (3 of 6 instead of 2)
-            combos = new[]
+            pivotX = 0.5f, pivotY = 22f / 84f, maxHP = 90f, maxPosture = 120, oldMaxPosture = 80, attackOffsetX = -0.9f,
+            // 27/10 (developer): the combos are whole clips (claude/bone_knight_combo.py, BONE_KNIGHT_CONCEPT "Combo một
+            // clip"); the old L1-L4 / H1 attacks and their 6 combos are removed. Hit frames at 12 fps.
+            attacks = new Attack[0],
+            combos = new string[0][],
+            comboClips = new[]
             {
-                new[] { "L1", "L2", "L3" }, new[] { "L1", "L2", "L1", "L4" }, new[] { "L2", "L1", "H1" },
-                new[] { "L3", "L1", "L2" }, new[] { "L1", "L4", "H1" }, new[] { "L3", "L4", "L2", "H1" },
+                new ComboClip("C1", CL(10, 4), CL(14, 4), CL(25, 5), CH(43, 10)),    // Quét đôi
+                new ComboClip("C2", CL(12, 4), CL(20, 4), CL(36, 6), CL(45, 5)),     // Khớp kẹt
+                new ComboClip("C3", CL(10, 5), CL(19, 4), CL(29, 5), CH(49, 10)),    // Cào sàn
+                new ComboClip("C4", CH(15, 22)) { pickWeight = 0.35f, postureFullWeight = 6f },   // Nhảy bổ: the lone heavy
             },
-            oldCombos = new[]
-            {
-                new[] { "L1", "L2" }, new[] { "L1", "L2", "L1" }, new[] { "L2", "H1" },
-                new[] { "L3", "L1" }, new[] { "L1", "L4", "H1" }, new[] { "L3", "L4", "L2" },
-            },
+            removedSheets = new[] { "L1", "L2", "L3", "L4", "H1" },
+            removedCombos = new[] { "Combo01", "Combo02", "Combo03", "Combo04", "Combo05", "Combo06" },
         },
         new Enemy
         {
             name = "Duelist", prefix = "DUELIST", displayName = "HOLLOW DUELIST", cellW = 128, cellH = 84,
-            pivotX = 0.5f, pivotY = 22f / 84f, maxHP = 110f, maxPosture = 60, attackOffsetX = 0.2f,
-            attacks = new[] { L("L1", 5, 7, 5), L("L2", 4, 10, 5, 8), L("L3", 6, 8, 6), L("L4", 6, 13, 11),
-                              H("H1", 14, 24, 21), H("H2", 15, 18, 15) },
-            // 21/10 (developer): longer combos, 3-4 attacks each (claude/DUELIST_CONCEPT.md §6)
-            combos = new[]
+            pivotX = 0.5f, pivotY = 22f / 84f, maxHP = 110f, maxPosture = 100, oldMaxPosture = 60, attackOffsetX = 0.2f,
+            // 27/10 (developer): the combos are whole clips (claude/duelist_combo.py, DUELIST_CONCEPT "Combo một clip").
+            // The old L1-L4 / H1-H2 attacks and Combo01-06 are no longer used (their files are kept). Hit frames at 12 fps.
+            attacks = new Attack[0],
+            combos = new string[0][],
+            comboClips = new[]
             {
-                new[] { "L1", "L1", "L3" }, new[] { "L2", "L3", "L1", "H2" }, new[] { "L1", "L4", "L1", "H1" },
-                new[] { "L3", "L2", "L4" }, new[] { "L4", "L1", "L2", "H2" }, new[] { "L3", "L4", "L1", "H1" },
-            },
-            oldCombos = new[]
-            {
-                new[] { "L1", "L3" }, new[] { "L2", "L1" }, new[] { "L1", "L4", "H1" },
-                new[] { "L3", "L2", "H2" }, new[] { "L4", "L1", "H2" },
+                new ComboClip("C1", CL(11, 4), CL(18, 4), CL(25, 4), CL(29, 5)),     // Đâm ngực: 4 thrusts, the last 2 doubled
+                new ComboClip("C2", CL(8, 5), CL(19, 5), CL(25, 4), CH(45, 13)),     // Chém bổ: cut, late thrust, sweep, Xuyên tâm
+                new ComboClip("C3", CL(11, 4), CL(15, 4), CL(19, 4), CH(37, 14)),    // Đâm liên tục: dash flurry, Địa Kiếm
+                new ComboClip("C4", CH(22, 24)) { pickWeight = 0.35f, postureFullWeight = 6f },   // Sao băng: the lone heavy
             },
             fxSheets = new[] { "DUELIST_FX_GROUNDBLADE:64:120" },
-            targetFx = new TargetFx("H2", "FX_GROUNDBLADE", 11, 13),   // erupts on H2's hit, cracks when deflected
+            targetFx = new TargetFx("C3", "FX_GROUNDBLADE", 11, 13) { hitIndex = 3 },   // C3 hit 4 (Địa Kiếm)
         },
         new Enemy
         {
@@ -152,7 +179,12 @@ public static class EnemySetupTool
         }
         if (ready.Count == 0) return report.ToString();
 
-        foreach (Enemy enemy in ready) EnsureController(enemy);
+        foreach (Enemy enemy in ready)
+        {
+            EnsureController(enemy);
+            string removed = RemoveOldDesign(enemy);
+            if (removed.Length > 0) report.AppendLine(removed);
+        }
         WriteManifest(ready);
         AssetDatabase.ImportAsset(ManifestPath, ImportAssetOptions.ForceUpdate);
         if (!ArtImportTool.Import(ManifestPath, out string importReport)) report.AppendLine("Art import had problems:\n" + importReport);
@@ -162,6 +194,7 @@ public static class EnemySetupTool
             SetDefaultIdle(enemy);
             Dictionary<string, AttackDataSO> attacks = SetupAttacks(enemy);
             List<ComboDataSO> combos = SetupCombos(enemy, attacks, out int shieldStepsAdded, out int redesigned);
+            combos.AddRange(SetupComboClips(enemy));
             string prefab = SetupPrefab(enemy, combos, attacks);
             report.AppendLine($"{enemy.name}: {attacks.Count} attacks, {combos.Count} combos, {prefab}");
             if (redesigned > 0) report.AppendLine($"{enemy.name}: {redesigned} unchanged combos rewritten to the new design.");
@@ -213,14 +246,18 @@ public static class EnemySetupTool
             List<string[]> sheets = new List<string[]>(Reactions);   // Idle first: the controller's default state
             foreach (Attack attack in enemy.attacks)
                 if (!attack.raisesShield) sheets.Add(new[] { attack.id, attack.id });   // shield clips: extraSheets
+            foreach (ComboClip comboClip in enemy.comboClips) sheets.Add(new[] { comboClip.id, comboClip.id });
             foreach (string extra in enemy.extraSheets) sheets.Add(extra.Split(':'));
 
             foreach (string[] sheet in sheets)
             {
                 string path = SheetPath(enemy, sheet[0]);
-                int frames = ReadPngWidth(path) / enemy.cellW;
+                bool isGrid = System.Array.Exists(enemy.comboClips, c => c.id == sheet[0]);
+                int frames = isGrid ? CountGridFrames(path, enemy.cellW, enemy.cellH) : ReadPngWidth(path) / enemy.cellW;
                 if (frames <= 0) continue;
-                textures.Add(Texture(path, enemy.cellW, enemy.cellH, frames, enemy.pivotX, enemy.pivotY));
+                ArtImportTool.TextureEntry texture = Texture(path, enemy.cellW, enemy.cellH, frames, enemy.pivotX, enemy.pivotY);
+                if (isGrid) texture.cols = ComboSheetCols;
+                textures.Add(texture);
 
                 ArtImportTool.ClipEntry clip = new ArtImportTool.ClipEntry
                 {
@@ -256,6 +293,36 @@ public static class EnemySetupTool
         {
             path = path, ppu = 100f, cellW = cellW, cellH = cellH, frames = frames, pivotX = pivotX, pivotY = pivotY,
         };
+    }
+
+    // Frames of a grid sheet (ComboSheetCols per row, row by row from the top left): up to the last cell that is not
+    // empty (combo clips always end on IDLE F0, so no trailing empty frame is lost). 0 when the file is missing.
+    private static int CountGridFrames(string path, int cellW, int cellH)
+    {
+        if (!File.Exists(path)) return 0;
+        Texture2D texture = new Texture2D(2, 2, TextureFormat.RGBA32, false);
+        try
+        {
+            if (!texture.LoadImage(File.ReadAllBytes(path))) return 0;
+            int rows = texture.height / cellH;
+            Color32[] pixels = texture.GetPixels32();
+            int last = -1;
+            for (int i = 0; i < rows * ComboSheetCols; i++)
+            {
+                int x0 = (i % ComboSheetCols) * cellW, y0 = texture.height - (i / ComboSheetCols + 1) * cellH;
+                if (x0 + cellW > texture.width) continue;
+                bool any = false;
+                for (int y = y0; y < y0 + cellH && !any; y++)
+                    for (int x = x0; x < x0 + cellW; x++)
+                        if (pixels[y * texture.width + x].a > 0) { any = true; break; }
+                if (any) last = i;
+            }
+            return last + 1;
+        }
+        finally
+        {
+            Object.DestroyImmediate(texture);
+        }
     }
 
     // PNG header: the width is the big-endian int at byte 16. 0 when the file is missing.
@@ -403,6 +470,118 @@ public static class EnemySetupTool
         return true;
     }
 
+    // ---------- Combo clips (27/10) ----------
+
+    // One AttackData + one single-step ComboData per combo clip. AttackData: clip and hit times always refreshed; hit types
+    // and damage written when new or when the number of hits changed (tuned damage is kept otherwise). ComboData:
+    // created when missing (weights set then; edit them freely afterwards), its step always points at the clip.
+    private static List<ComboDataSO> SetupComboClips(Enemy enemy)
+    {
+        List<ComboDataSO> result = new List<ComboDataSO>();
+        if (enemy.comboClips.Length == 0) return result;
+        string attackFolder = DataFolder(enemy, "AttackData");
+        string comboFolder = DataFolder(enemy, "ComboData");
+        ArtImportTool.CreateFolders(attackFolder);
+        ArtImportTool.CreateFolders(comboFolder);
+        foreach (ComboClip def in enemy.comboClips)
+        {
+            AnimationClip clip = AssetDatabase.LoadAssetAtPath<AnimationClip>($"{AnimFolder(enemy)}/{def.id}_{enemy.name}.anim");
+            if (clip == null) continue;
+
+            string attackPath = $"{attackFolder}/{def.id}_{enemy.name}.asset";
+            AttackDataSO data = AssetDatabase.LoadAssetAtPath<AttackDataSO>(attackPath);
+            if (data == null)
+            {
+                data = ScriptableObject.CreateInstance<AttackDataSO>();
+                AssetDatabase.CreateAsset(data, attackPath);
+            }
+            SerializedObject serialized = new SerializedObject(data);
+            bool isHeavy = System.Array.Exists(def.hits, h => h.type == AttackType.Heavy);
+            float total = 0f;
+            foreach (ComboHitDef h in def.hits) total += h.damage;
+            serialized.FindProperty("animClip").objectReferenceValue = clip;
+            serialized.FindProperty("attackType").enumValueIndex = (int)(isHeavy ? AttackType.Heavy : AttackType.Light);
+            serialized.FindProperty("damage").floatValue = total;                       // overview only
+            serialized.FindProperty("hitTime").floatValue = Seconds(def.hits[0].frame);
+            serialized.FindProperty("chainOutTime").floatValue = 0f;
+            serialized.FindProperty("raisesShield").boolValue = false;
+            SerializedProperty extra = serialized.FindProperty("extraHitTimes");
+            extra.arraySize = def.hits.Length - 1;
+            for (int i = 1; i < def.hits.Length; i++) extra.GetArrayElementAtIndex(i - 1).floatValue = Seconds(def.hits[i].frame);
+            SerializedProperty hits = serialized.FindProperty("comboHits");
+            bool rewrite = hits.arraySize != def.hits.Length;
+            hits.arraySize = def.hits.Length;
+            for (int i = 0; i < def.hits.Length; i++)
+            {
+                SerializedProperty hit = hits.GetArrayElementAtIndex(i);
+                hit.FindPropertyRelative("time").floatValue = Seconds(def.hits[i].frame);
+                hit.FindPropertyRelative("attackType").enumValueIndex = (int)def.hits[i].type;
+                hit.FindPropertyRelative("canCounter").boolValue = def.hits[i].type == AttackType.Heavy;
+                if (rewrite) hit.FindPropertyRelative("damage").floatValue = def.hits[i].damage;
+            }
+            serialized.ApplyModifiedPropertiesWithoutUndo();
+
+            string comboPath = $"{comboFolder}/{def.id}_{enemy.name}.asset";
+            ComboDataSO combo = AssetDatabase.LoadAssetAtPath<ComboDataSO>(comboPath);
+            bool isNew = combo == null;
+            if (isNew)
+            {
+                combo = ScriptableObject.CreateInstance<ComboDataSO>();
+                AssetDatabase.CreateAsset(combo, comboPath);
+            }
+            SerializedObject comboData = new SerializedObject(combo);
+            SerializedProperty steps = comboData.FindProperty("comboSteps");
+            steps.arraySize = 1;
+            SerializedProperty step = steps.GetArrayElementAtIndex(0);
+            step.FindPropertyRelative("attackData").objectReferenceValue = data;
+            if (isNew) step.FindPropertyRelative("recoveryAfterAttack").floatValue = RecoveryAfterAttack;
+            step.FindPropertyRelative("canCounter").boolValue = false;                 // per hit: comboHits
+            if (isNew)
+            {
+                comboData.FindProperty("pickWeight").floatValue = def.pickWeight;
+                comboData.FindProperty("postureFullWeight").floatValue = def.postureFullWeight;
+            }
+            comboData.ApplyModifiedPropertiesWithoutUndo();
+            result.Add(combo);
+        }
+        return result;
+    }
+
+    // The old design of an enemy redrawn as combo clips: strips, clips, Animator states, AttackData and ComboData are
+    // deleted (developer 27/10: "bỏ hoàn toàn animation cũ"). Nothing happens once they are gone.
+    private static string RemoveOldDesign(Enemy enemy)
+    {
+        List<string> removed = new List<string>();
+        AnimatorController controller = AssetDatabase.LoadAssetAtPath<AnimatorController>(ControllerPath(enemy));
+        foreach (string sheet in enemy.removedSheets)
+        {
+            string state = $"{sheet}_{enemy.name}";
+            if (controller != null)
+            {
+                AnimatorStateMachine machine = controller.layers[0].stateMachine;
+                foreach (ChildAnimatorState child in machine.states)
+                {
+                    if (child.state.name != state) continue;
+                    machine.RemoveState(child.state);
+                    EditorUtility.SetDirty(controller);
+                    removed.Add($"state {state}");
+                    break;
+                }
+            }
+            foreach (string path in new[] { $"{AnimFolder(enemy)}/{state}.anim", $"{DataFolder(enemy, "AttackData")}/{state}.asset",
+                                            SheetPath(enemy, sheet) })
+                if (AssetDatabase.LoadMainAssetAtPath(path) != null && AssetDatabase.DeleteAsset(path)) removed.Add(path);
+        }
+        foreach (string combo in enemy.removedCombos)
+        {
+            string path = $"{DataFolder(enemy, "ComboData")}/{combo}_{enemy.name}.asset";
+            if (AssetDatabase.LoadMainAssetAtPath(path) != null && AssetDatabase.DeleteAsset(path)) removed.Add(path);
+        }
+        if (removed.Count == 0) return "";
+        AssetDatabase.SaveAssets();
+        return $"{enemy.name}: old design removed ({removed.Count}): " + string.Join(", ", removed);
+    }
+
     private static string SetupPrefab(Enemy enemy, List<ComboDataSO> combos, Dictionary<string, AttackDataSO> attacks)
     {
         string path = PrefabPath(enemy.name);
@@ -431,6 +610,8 @@ public static class EnemySetupTool
                 posture = root.AddComponent<EnemyPosture>();
                 posture.EditorSetMax(enemy.maxPosture);
             }
+            else if (enemy.oldMaxPosture > 0 && posture.Max == enemy.oldMaxPosture)   // 27/10: combo clips fill it faster
+                posture.EditorSetMax(enemy.maxPosture);
 
             if (isNew) SetFloat(health, "maxHP", enemy.maxHP);
             SerializedObject attackData = new SerializedObject(attackController);
@@ -441,7 +622,12 @@ public static class EnemySetupTool
             bool isDesignStart = list.arraySize < combos.Count;
             for (int i = 0; i < list.arraySize && isDesignStart; i++)
                 isDesignStart = list.GetArrayElementAtIndex(i).objectReferenceValue == combos[i];
-            if (isDesignStart)
+            if (enemy.comboClips.Length > 0)                       // combo clips: the list is exactly the design
+            {
+                list.arraySize = combos.Count;
+                for (int i = 0; i < combos.Count; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = combos[i];
+            }
+            else if (isDesignStart)
             {
                 int from = list.arraySize;
                 list.arraySize = combos.Count;
@@ -449,11 +635,16 @@ public static class EnemySetupTool
             }
             attackData.ApplyModifiedPropertiesWithoutUndo();
 
-            if (enemy.targetFx != null && attacks.TryGetValue(enemy.targetFx.attackId, out AttackDataSO fxAttack))
+            AttackDataSO fxAttack = null;
+            if (enemy.targetFx != null && !attacks.TryGetValue(enemy.targetFx.attackId, out fxAttack))   // a combo clip
+                fxAttack = AssetDatabase.LoadAssetAtPath<AttackDataSO>(
+                    DataFolder(enemy, "AttackData") + "/" + enemy.targetFx.attackId + "_" + enemy.name + ".asset");
+            if (fxAttack != null)
             {
                 Sprite[] strip = ArtImportTool.LoadStripSprites(SheetPath(enemy, enemy.targetFx.sheet));
                 if (strip.Length > 0)
-                    GetOrAdd<EnemyTargetFx>(root).EditorSetup(fxAttack, strip, enemy.targetFx.erupt, enemy.targetFx.crack);
+                    GetOrAdd<EnemyTargetFx>(root).EditorSetup(fxAttack, strip, enemy.targetFx.erupt, enemy.targetFx.crack,
+                                                              enemy.targetFx.hitIndex);
             }
 
             SerializedObject controllerData = new SerializedObject(enemyController);

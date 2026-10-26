@@ -6,12 +6,13 @@ using UnityEngine.InputSystem;
 
 // Step-by-step tutorial (claude/TUTORIAL_SCRIPT.md, 7 beats). Runs only when the stage is a tutorial
 // (StageDataSO.IsTutorial: Stage0, the forest gate with the tutorial Goblin), otherwise it switches itself off.
-//   P1  add 2 cards to the CHAIN, open the chain details (order, damage preview, Momentum), take a card back, EXECUTE;
-//   E1  tap-deflect a Light attack, Momentum + Posture explained;
+//   P1  add 2 cards to the CHAIN, open the chain details (order), take a card back, EXECUTE;
+//   E1  tap-deflect a Light attack (the Goblin retries quickly); the game freezes to explain Momentum, then Posture;
 //   P2  compile: hold the link (what it makes), link (4★), EXECUTE;
-//   E2  charged deflect of a Heavy (red mark: hold F, release on the strike);
-//   P3  free chain, the Posture bar is full and stays full;
-//   E3  charged deflect of a Heavy on a full Posture bar -> BREAK -> Counter QTE -> the Counter finishes the Goblin;
+//   E2  charged deflect of a Heavy (red glow = Heavy; the blood mark = start holding F, release on the strike);
+//   P3  the Posture bar is full and stays full; throw a card onto DISCARD (+1★); DRAW 1 (★); free chain;
+//   E3  charged deflect of a Heavy on a full Posture bar -> BREAK -> the QTE waits (game frozen) while its hint is
+//       read, a tap starts it -> the Counter finishes the Goblin;
 //   end TUTORIAL COMPLETE -> The Castle unlocked -> CONTINUE = main menu on the stage select.
 // Deflect lessons run at normal speed with the hint always on screen: the Goblin attacks once, rests, attacks again
 // (same Enemy turn, NextComboInTurn) until the player gets it right; lesson hits deal no damage (PlayerDefense.IsDamageIgnored).
@@ -37,6 +38,8 @@ public class TutorialDirector : MonoBehaviour
     [SerializeField, Min(0)] private int startingMomentum = 1;
     [Tooltip("Extra rest (seconds, x Goblin speed) before the Goblin tries a lesson attack again.")]
     [SerializeField, Min(0f)] private float restBetweenAttempts = 1.2f;
+    [Tooltip("Same, in the tap-deflect lesson (developer 25/10: shorter, the Light attack comes back quickly).")]
+    [SerializeField, Min(0f)] private float tapRestBetweenAttempts = 0.4f;
     [Tooltip("Stage opened by CONTINUE on the stage select (the stage this tutorial unlocks).")]
     [SerializeField] private string unlockedStageId = "castle";
 
@@ -57,7 +60,8 @@ public class TutorialDirector : MonoBehaviour
     private EnemyTurnManager enemyTurns;
     private EnemyController enemy;
     private ResultView result;
-    private RectTransform deflectButton, postureBar, enemyHpBar, momentumOrb, qteRect;
+    private RectTransform deflectButton, postureBar, qteRect;
+    private RectTransform[] momentumRects;   // the flask + its number
 
     // progress
     private Lesson lesson;
@@ -71,6 +75,8 @@ public class TutorialDirector : MonoBehaviour
     private bool chargeReady;
     private bool compileDetailsShown;
     private bool counterHit;         // the Counter connected
+    private bool momentumExplained;  // after the first tap deflect
+    private bool qteExplained;       // first QTE: held still until its hint is read
     private int attempts;
     private int attackInCombo;
     private bool isFinished;
@@ -125,11 +131,9 @@ public class TutorialDirector : MonoBehaviour
         PostureBarView posture = FindAnyObjectByType<PostureBarView>();
         postureBar = posture != null ? (RectTransform)posture.transform : null;
         MomentumOrbView orb = FindAnyObjectByType<MomentumOrbView>();
-        momentumOrb = orb != null ? (RectTransform)orb.transform : null;
+        momentumRects = orb != null ? orb.HighlightRects : null;
         CounterQTEView qte = FindAnyObjectByType<CounterQTEView>();
         qteRect = qte != null ? (RectTransform)qte.transform : null;
-        foreach (PixelHealthBarView bar in FindObjectsByType<PixelHealthBarView>(FindObjectsSortMode.None))
-            if (enemy != null && bar.Target == enemy.EnemyHealth) enemyHpBar = (RectTransform)bar.transform;
 
         return gameState != null && turn != null && deck != null && chain != null && hand != null && expanded != null
                && player != null && enemy != null && overlay != null;
@@ -295,9 +299,7 @@ public class TutorialDirector : MonoBehaviour
 
         Allow((a, c, s) => false);
         yield return overlay.Tap("Your cards run in order, from your sword to the enemy.", expanded.GetSlotRect(0), expanded.GetSlotRect(1));
-        yield return overlay.Tap("This is the damage your chain will deal.\nThe striped part of the enemy HP bar is what it takes.",
-                                 expanded.SummaryDamageRect, enemyHpBar);
-        yield return overlay.Tap("Momentum before > after this chain.\nMore cards and compiles cost Momentum.", expanded.SummaryMomentumRect);
+        // developer 25/10: no more steps on the enemy HP preview and the Momentum before > after
 
         Allow((a, c, s) => a == TurnAction.RemoveCard && c == second);
         overlay.Show("Tap a card on the path to take it back.", expanded.GetSlotRect(1));
@@ -326,7 +328,7 @@ public class TutorialDirector : MonoBehaviour
         {
             Allow((a, c, s) => false);
             momentum.Add(linkCost - momentum.Current);
-            yield return overlay.Tap($"Deflects pay for compiles. Here are {linkCost} Momentum.", momentumOrb);
+            yield return overlay.Tap($"Deflects pay for compiles. Here are {linkCost} Momentum.", momentumRects);
         }
 
         Allow((a, c, s) => a == TurnAction.AddCard && (c == first || c == second));
@@ -369,12 +371,47 @@ public class TutorialDirector : MonoBehaviour
         yield return WaitForPlanning();
         Allow((a, c, s) => false);
         FillPosture();   // the lessons give 10 + 20 of 60: the tutorial fills the rest
-        yield return overlay.Tap("Deflects fill the Goblin's POSTURE. Now it is full,\nand it stays full between turns.\n" +
+        yield return overlay.Tap("Deflects (and your attacks, a little) fill the Goblin's POSTURE.\nNow it is full, and it stays full between turns.\n" +
                                  "Charge-deflect its next Heavy attack to BREAK it.", postureBar);
+        yield return TeachDiscardAndDraw();
         Allow(null);
         overlay.Show("Build your own chain, then EXECUTE.");
         yield return Until(() => hasExecuted);
         overlay.Hide();
+    }
+
+    // developer 25/10: throw a card away (+★), then DRAW 1 (costs ★).
+    private IEnumerator TeachDiscardAndDraw()
+    {
+        int discarded = deck.DiscardPileCount;
+        // developer 25/10: one card glows and stays lit (the others are dimmed): that is the card to drag
+        CardInstance pick = SuggestedDiscard();
+        Allow((a, c, s) => a == TurnAction.DiscardCard && (pick == null || c == pick));
+        RectTransform pickRect = hand.GetCardRect(pick);
+        CardView suggested = pickRect != null ? pickRect.GetComponent<CardView>() : null;
+        if (suggested != null) suggested.SetHighlighted(true);
+        overlay.Show($"Don't need a card? DRAG it onto DISCARD: +{deck.Database.DiscardMomentum}★.", hand.DiscardRect);
+        yield return Until(() => deck.DiscardPileCount > discarded);
+
+        MomentumSystem momentum = player.MomentumSystem;
+        int cost = turn.DrawOneCost;
+        if (momentum.Current < cost) momentum.Add(cost - momentum.Current);
+        Allow((a, c, s) => a == TurnAction.DrawOne);
+        if (!turn.CanDrawOne) yield break;   // no card left to draw: skip
+        int drawPile = deck.DrawPileCount;
+        overlay.Show($"Need another card? Tap DRAW 1 ({cost}★, a bit more each time in a turn).", hand.DrawButtonRect);
+        yield return Until(() => deck.DrawPileCount < drawPile);
+        overlay.Hide();
+    }
+
+    // A Defense card if the hand has one (the least needed in this turn), else the first card.
+    private CardInstance SuggestedDiscard()
+    {
+        CardInstance pick = null;
+        foreach (CardInstance card in deck.Hand)
+            if (card.Data != null && card.Data.CardType == CardType.Defense) { pick = card; break; }
+        if (pick == null && deck.Hand.Count > 0) pick = deck.Hand[0];
+        return pick;
     }
 
     // ---------- Enemy turns ----------
@@ -383,6 +420,7 @@ public class TutorialDirector : MonoBehaviour
     {
         lesson = nextLesson;
         player.PlayerDefense.IsDamageIgnored = true;   // lesson hits never cost HP
+        enemy.EnemyAttackController.RepeatRest = nextLesson == Lesson.Tap ? tapRestBetweenAttempts : restBetweenAttempts;
         if (combo != null) enemy.EnemyAttackController.QueueCombo(combo);
     }
 
@@ -396,7 +434,7 @@ public class TutorialDirector : MonoBehaviour
         switch (lesson)
         {
             case Lesson.Tap: return "Tap F the moment the blow lands!";
-            case Lesson.Charge: return "RED MARK = HEAVY. A tap can't stop it.\n" + Hold + " F, and RELEASE on the strike!";
+            case Lesson.Charge: return "RED GLOW = HEAVY. A tap can't stop it.\n" + Hold + " F when the BLOOD MARK appears, RELEASE on the strike!";
             case Lesson.Counter: return "POSTURE FULL! " + Hold + " F, RELEASE on the strike to BREAK it!";
         }
         return "";
@@ -441,16 +479,29 @@ public class TutorialDirector : MonoBehaviour
         yield return UntilReal(() => resolvedHits != before || isFinished, 10f);
         if (isFinished) yield break;
         if (deflectsThisTurn > deflectsBefore)
-            overlay.Flash("Deflected! You got Momentum ★, and the Goblin's Posture rises.", 3f, momentumOrb, postureBar);
+        {
+            if (momentumExplained)
+            {
+                overlay.Flash("Deflected!", 1.5f);
+                yield break;
+            }
+            // developer 25/10: the game stops while this is read; one frame each, Momentum then Posture.
+            momentumExplained = true;
+            overlay.Hide();
+            yield return new WaitForSecondsRealtime(0.4f);   // the deflect spark plays first
+            yield return FrozenTap("Deflected! You got Momentum ★.\nMomentum pays for more cards and compiles.", momentumRects);
+            yield return FrozenTap("Each deflect also fills the Goblin's POSTURE.", postureBar);
+        }
         else
             overlay.Show("Too early or too late. Get ready, it attacks again!\n" + hint, deflectButton);
     }
 
-    // Heavy: the red mark shows from the start; HOLD during it, RELEASE on the strike.
+    // Heavy: the red glow shows from the start; HOLD when the blood mark appears (HeavyMarkView), RELEASE on the strike.
     private IEnumerator TeachHeavy()
     {
         bool isCounterLesson = lesson == Lesson.Counter;
-        string hold = isCounterLesson ? "POSTURE FULL! " + Hold + " F..." : "RED MARK = HEAVY. A tap can't stop it.\n" + Hold + " F...";
+        string hold = isCounterLesson ? "POSTURE FULL! " + Hold + " F at the BLOOD MARK..."
+                                      : "RED GLOW = HEAVY. A tap can't stop it.\n" + Hold + " F when the BLOOD MARK appears...";
         const string release = "...and RELEASE F on the strike!";
         int before = resolvedHits;
         bool shownCharged = chargeReady;
@@ -471,13 +522,31 @@ public class TutorialDirector : MonoBehaviour
         if (!isCounterLesson && heavyChargedThisTurn)
             overlay.Flash("Charged deflect! More Momentum ★ and a big Posture hit.", 3f, postureBar);
         else
-            overlay.Show(Hold + " F during the red mark and RELEASE right on the strike.\nGet ready, it attacks again!", deflectButton);
+            overlay.Show(Hold + " F when the blood mark appears and RELEASE right on the strike.\nGet ready, it attacks again!", deflectButton);
     }
 
     private void HandleCounterStarted(float approach, float window)
     {
         enemy.EnemyHealth.MinHP = 0f;   // the Counter may finish it
+        if (lesson == Lesson.Counter && !qteExplained)
+        {
+            qteExplained = true;
+            StartCoroutine(ExplainQte());
+            return;
+        }
         overlay.Show("BREAK! Click when the ring meets the circle!", qteRect);
+    }
+
+    // developer 25/10: the first QTE waits (game frozen, ring still) until its hint is read; a tap starts it.
+    private IEnumerator ExplainQte()
+    {
+        PlayerCounterSystem counter = player.PlayerCounterSystem;
+        yield return new WaitForSecondsRealtime(0.15f);   // the ring fades in
+        if (!counter.IsActive) yield break;
+        counter.Pause();
+        yield return FrozenTap("BREAK! Time for a COUNTER.\nThe ring closes in: click (or tap) the moment it meets the circle.", qteRect);
+        counter.Resume();
+        if (counter.IsActive) overlay.Show("Click when the ring meets the circle!", qteRect);
     }
 
     private void HandleCounterExecuted()
@@ -514,6 +583,14 @@ public class TutorialDirector : MonoBehaviour
     // ---------- Helpers ----------
 
     private void Allow(Func<TurnAction, CardInstance, int, bool> rule) => turn.SetActionFilter(rule);
+
+    // The whole game stops (timeScale 0) while the hint is read; a tap (or Enter / Space) goes on.
+    private IEnumerator FrozenTap(string text, params RectTransform[] pointAt)
+    {
+        SlowMotionController.SetGameFrozen(true);
+        yield return overlay.Tap(text, pointAt);
+        SlowMotionController.SetGameFrozen(false);
+    }
 
     // A press (mouse / touch) this frame that is not on `target`.
     private static bool PressedOutside(RectTransform target)

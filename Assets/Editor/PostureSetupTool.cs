@@ -82,7 +82,8 @@ public static class PostureSetupTool
         string name = enemyName.ToLowerInvariant().Replace(" ", "");
         if (name.Contains("darkknight")) return 180;
         if (name.Contains("warden")) return 140;
-        if (name.Contains("duelist")) return 60;
+        if (name.Contains("duelist")) return 100;    // 27/10: 60 -> 100 (4-hit combo clips filled it in ~1 turn)
+        if (name.Contains("boneknight")) return 120; // 27/10: 80 -> 120
         if (name.Contains("goblin")) return 60;
         return 80;   // Bone Knight and anything else
     }

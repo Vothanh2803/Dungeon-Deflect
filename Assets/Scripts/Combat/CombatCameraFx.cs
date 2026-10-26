@@ -44,6 +44,10 @@ public class CombatCameraFx : MonoBehaviour
     [SerializeField, Min(0f)] private float killOutTime = 0.7f;
     [SerializeField, Range(0f, 1f)] private float flashAlpha = 0.7f;
     [SerializeField, Min(0f)] private float flashTime = 0.25f;
+    [Tooltip("Counter hit (developer 27/10: a bit softer than a kill, it was too bright): white at this alpha, held, then fading.")]
+    [SerializeField, Range(0f, 1f)] private float counterFlashPeak = 0.45f;
+    [SerializeField, Min(0f)] private float counterFlashHoldTime = 0f;
+    [SerializeField, Min(0f)] private float counterFlashFadeTime = 0.3f;
     [Tooltip("Music volume during the kill (1 = no duck).")]
     [SerializeField, Range(0f, 1f)] private float musicDuck = 0.3f;
     [SerializeField, Min(0f)] private float musicDuckTime = 2.2f;
@@ -175,6 +179,7 @@ public class CombatCameraFx : MonoBehaviour
     {
         if (Time.unscaledTime - lastFinisherTime < 0.3f) return;
         lastFinisherTime = Time.unscaledTime;
+        bool isCounterHit = counterTimeout != null;   // a QTE hit is waiting for its Counter hit (also when it kills)
         counterTimeout?.Kill();
         counterTimeout = null;
         EnemyController enemy = enemyTurns != null ? enemyTurns.CurrentEnemy : null;
@@ -194,19 +199,20 @@ public class CombatCameraFx : MonoBehaviour
             isKilling = false;
         }, ignoreTimeScale: true).SetLink(gameObject);
 
-        Flash();
+        if (isCounterHit) Flash(counterFlashPeak, counterFlashHoldTime, counterFlashFadeTime);
+        else Flash(flashAlpha, 0f, flashTime);
         DuckMusic();
     }
 
-    private void Flash()
+    private void Flash(float alpha, float hold, float fadeTime)
     {
-        if (flashAlpha <= 0f) return;
+        if (alpha <= 0f) return;
         if (flash == null) BuildFlash();
         if (flash == null) return;
         flash.DOKill();
         flash.transform.SetAsLastSibling();
-        flash.color = new Color(1f, 1f, 1f, flashAlpha);
-        flash.DOFade(0f, flashTime).SetEase(Ease.OutQuad).SetUpdate(true).SetLink(flash.gameObject);
+        flash.color = new Color(1f, 1f, 1f, alpha);
+        flash.DOFade(0f, fadeTime).SetDelay(hold).SetEase(Ease.OutQuad).SetUpdate(true).SetLink(flash.gameObject);
     }
 
     private void DuckMusic()

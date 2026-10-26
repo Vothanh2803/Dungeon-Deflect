@@ -48,12 +48,12 @@ public class UpgradePickView : MonoBehaviour
 
     // ---------- Show ----------
 
-    public void Show(IList<UpgradeKind> kinds, string defeatedName, Action<UpgradeKind> picked)
+    public void Show(IList<UpgradeKind> kinds, string subtitleText, Action<UpgradeKind> picked)
     {
         choices.Clear();
         choices.AddRange(kinds);
         onPicked = picked;
-        subtitle.text = string.IsNullOrEmpty(defeatedName) ? "" : defeatedName.ToUpperInvariant() + " DEFEATED";
+        subtitle.text = string.IsNullOrEmpty(subtitleText) ? "" : subtitleText;   // "<ENEMY> DEFEATED" / before the first fight
         selected = -1;
 
         for (int i = 0; i < slots.Count; i++)

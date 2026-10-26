@@ -3,7 +3,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// SETTINGS screen of the pause menu: MUSIC and SFX volume sliders (0-100%) + BACK.
+// SETTINGS screen of the pause menu: MUSIC and SFX volume sliders (0-100%) + FPS: ON/OFF + BACK.
+// 27/10: the FPS button (FpsCounter) is a copy of BACK made at runtime, so no scene has to be rebuilt: FPS bottom-left,
+// BACK bottom-right.
 // Dragging changes AudioManager's volume live (music: the playing track at once; SFX: a short preview click while
 // dragging); PlayerPrefs are written once, when the panel closes. Real time (works while paused).
 // Built by PauseMenuView.BuildDefaultLayout (tool 3) or Tools > Project D > 6. Add Settings Panel To Open Scene.
@@ -22,6 +24,9 @@ public class SettingsPanelView : MonoBehaviour
     [SerializeField] private AudioClip previewClip;
     [SerializeField, Min(0.02f)] private float previewInterval = 0.12f;
 
+    private const float FpsButtonOffset = 200f;   // BACK moves this far right, FPS sits as far left
+    private Button fpsButton;
+    private TMP_Text fpsLabel;
     private CanvasGroup group;
     private bool isOpen;
     private bool isDirty;   // volume changed since the last save
@@ -39,7 +44,9 @@ public class SettingsPanelView : MonoBehaviour
     {
         if (musicSlider != null) musicSlider.onValueChanged.AddListener(HandleMusicChanged);
         if (sfxSlider != null) sfxSlider.onValueChanged.AddListener(HandleSfxChanged);
+        CreateFpsButton();   // before BACK gets its listener (the copy must not close the panel)
         if (backButton != null) backButton.onClick.AddListener(Close);
+        if (fpsButton != null) fpsButton.onClick.AddListener(ToggleFps);
     }
 
     private void OnDisable() => SaveIfDirty();
@@ -49,6 +56,7 @@ public class SettingsPanelView : MonoBehaviour
         if (isOpen) return;
         isOpen = true;
         ReadVolumes();
+        ShowFpsState();
         SetVisible(true, false);
     }
 
@@ -60,12 +68,39 @@ public class SettingsPanelView : MonoBehaviour
         SetVisible(false, false);
     }
 
+    // ---------- FPS counter ----------
+
+    private void CreateFpsButton()
+    {
+        if (backButton == null || fpsButton != null) return;
+        fpsButton = Instantiate(backButton, backButton.transform.parent);
+        fpsButton.name = "Fps";
+        fpsButton.onClick = new Button.ButtonClickedEvent();
+        RectTransform back = (RectTransform)backButton.transform;
+        RectTransform fps = (RectTransform)fpsButton.transform;
+        fps.anchoredPosition = back.anchoredPosition + new Vector2(-FpsButtonOffset, 0f);
+        back.anchoredPosition += new Vector2(FpsButtonOffset, 0f);
+        fpsLabel = fpsButton.GetComponentInChildren<TMP_Text>(true);
+        ShowFpsState();
+    }
+
+    private void ToggleFps()
+    {
+        FpsCounter.SetOn(!FpsCounter.IsOn);
+        ShowFpsState();
+    }
+
+    private void ShowFpsState()
+    {
+        if (fpsLabel != null) fpsLabel.text = FpsCounter.IsOn ? "FPS: ON" : "FPS: OFF";
+    }
+
     // ---------- Volumes ----------
 
     private void ReadVolumes()
     {
         AudioManager audio = AudioManager.Instance;
-        float music = audio != null ? audio.MusicVolume : 1f;
+        float music = audio != null ? audio.MusicVolume : AudioManager.DefaultMusicVolume;
         float sfx = audio != null ? audio.SfxVolume : 1f;
         if (musicSlider != null) musicSlider.SetValueWithoutNotify(music);
         if (sfxSlider != null) sfxSlider.SetValueWithoutNotify(sfx);
