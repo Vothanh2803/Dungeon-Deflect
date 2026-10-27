@@ -174,6 +174,8 @@ public class CardDataSO : ScriptableObject
             case BuffKind.Momentum:
                 stats.Add(new CardStat($"+{buffValue}★", "PER DEFLECT"));
                 break;
+            case BuffKind.Loop:
+                break;   // no number: CardView writes LOOP CHAIN + the card's curse
             case BuffKind.Draw:
             case BuffKind.Recycle:
                 stats.Add(new CardStat($"+{buffValue}", "CARDS DRAWN"));

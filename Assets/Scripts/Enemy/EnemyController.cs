@@ -14,10 +14,34 @@ public class EnemyController : MonoBehaviour
              "Enemies differ in body size and reach: the values put every body front at the same distance from the " +
              "player (Dark Knight 0, the spot tuned in the scene).")]
     [SerializeField] private float attackOffsetX;
+    [Tooltip("Enemy intent (27/10): top-centre of the head in the idle frame, from the body sprite's pivot, in its local "
+             + "units. Measured from the idle sprite by Tools > Project D > Advanced > 18 (0, 0 = not measured).")]
+    [SerializeField] private Vector2 headOffset;
 
     public EnemyAttackController EnemyAttackController => enemyAttackController;
     public Health EnemyHealth => enemyHealth;
     public float AttackOffsetX => attackOffsetX;
+
+    // The body: the SpriteRenderer on this object, else the first one under it.
+    public SpriteRenderer BodySprite
+    {
+        get
+        {
+            SpriteRenderer sprite = GetComponent<SpriteRenderer>();
+            if (sprite == null) sprite = GetComponentInChildren<SpriteRenderer>();
+            return sprite;
+        }
+    }
+
+    // World point on top of the head (EnemyIntentView). False when not measured.
+    public bool TryGetHeadPoint(out Vector3 point)
+    {
+        point = default;
+        SpriteRenderer sprite = BodySprite;
+        if (headOffset == Vector2.zero || sprite == null) return false;
+        point = sprite.transform.TransformPoint(new Vector3(sprite.flipX ? -headOffset.x : headOffset.x, headOffset.y, 0f));
+        return true;
+    }
     public EnemyPosture EnemyPosture
     {
         get

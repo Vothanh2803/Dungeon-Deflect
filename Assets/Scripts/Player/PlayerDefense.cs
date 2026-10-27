@@ -84,7 +84,7 @@ public class PlayerDefense : MonoBehaviour
             playerController.PlayerDeflectInput.InterruptHold();
             if (!IsDamageIgnored)
             {
-                float damage = GetDamageTaken(enemyAttackData.Damage, modifiers);
+                float damage = GetDamageTaken(GetComboDamage(enemyAttackData.Damage), modifiers);
                 PlayerShield shield = playerController.PlayerShield;
                 if (shield != null) damage = shield.Absorb(damage);   // 27/10: Shield first, the rest to the HP
                 playerController.PlayerHealth.TakeDamage(damage);      // 0: nothing happens
@@ -101,12 +101,21 @@ public class PlayerDefense : MonoBehaviour
         return posture == null || posture.IsFull;
     }
 
-    // Defense cards: damage x (1 - reduction), rounded, at least 1.
+    // The combo's Damage Scale (ComboDataSO, 27/10: Cursed Knight's 18-hit combo), rounded, at least 1.
+    private float GetComboDamage(float damage)
+    {
+        EnemyController enemy = enemyTurnManager != null ? enemyTurnManager.CurrentEnemy : null;
+        float scale = enemy != null && enemy.EnemyAttackController != null ? enemy.EnemyAttackController.CurrentDamageScale : 1f;
+        return Mathf.Approximately(scale, 1f) ? damage : Mathf.Max(1f, Mathf.Round(damage * scale));
+    }
+
+    // Defense cards: x (1 - reduction); Loop curse (27/10): x (1 + damage taken bonus). Rounded, at least 1.
     private static float GetDamageTaken(float damage, PlayerCombatModifiers modifiers)
     {
         float reduction = modifiers != null ? modifiers.DamageReduction : 0f;
-        if (reduction <= 0f) return damage;
-        return Mathf.Max(1f, Mathf.Round(damage * (1f - reduction)));
+        float bonus = modifiers != null ? modifiers.DamageTakenBonus : 0f;
+        if (reduction <= 0f && bonus <= 0f) return damage;
+        return Mathf.Max(1f, Mathf.Round(damage * (1f - reduction) * (1f + bonus)));
     }
 
     void HandleDeflectTapped(float tapTime, float tapWindow)

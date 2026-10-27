@@ -38,11 +38,13 @@ public static class ProjectSetupTool
             report.AppendLine(HeavyMarkSetupTool.ImportArt());
             report.AppendLine(MenuSetupTool.ImportBackgrounds());
             report.AppendLine("ENEMIES\n" + EnemySetupTool.SetupAll());
+            report.AppendLine(EnemyBalanceTool.Apply());
             report.AppendLine(StageSetupTool.EnsureStage1());
             report.AppendLine(StageSetupTool.UpdateCastlePresentation());
             report.AppendLine("TUTORIAL\n" + TutorialSetupTool.EnsureTutorial());
             report.AppendLine("CARDS\n" + CardDataTool.CreateAll());
             report.AppendLine("UPGRADES\n" + UpgradeSetupTool.ImportAndEnsure());
+            report.AppendLine("PLAYER SETTINGS\n" + PlayerSettingsTool.Optimize());
 
             if (System.IO.File.Exists(CombatDemoSceneBuilder.ScenePath))
             {
@@ -54,6 +56,7 @@ public static class ProjectSetupTool
 
             report.AppendLine("POSTURE\n" + PostureSetupTool.SetupOpenScene());
             report.AppendLine("SHIELD\n" + ShieldSetupTool.SetupOpenScene());
+            report.AppendLine("INTENT\n" + IntentSetupTool.MeasureEnemyHeads() + "\n" + IntentSetupTool.SetupOpenScene());
             report.AppendLine("HEAVY MARK\n" + HeavyMarkSetupTool.SetupOpenScene());
             report.AppendLine("STAGE\n" + StageSetupTool.SetupOpenScene());
             report.AppendLine("MENU / TUTORIAL (combat scene)\n" + MenuSetupTool.SetupCombatScene());

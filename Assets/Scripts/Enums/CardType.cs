@@ -16,5 +16,6 @@ public enum BuffKind
     Draw,       // Plan Ahead: draw extra cards at the start of the next Player turn
     Regen,      // Mending / Renewal: heal now + heal at the start of the next Player turns
     Empower,    // (old Focus / Fury before 27/10, no longer used: no effect)
-    Recycle     // Regroup (27/10): the discard pile back into the deck NOW + draw extra cards next Player turn
+    Recycle,    // Regroup (27/10): the discard pile back into the deck NOW + draw extra cards next Player turn
+    Loop        // Loop (27/10): the chain replays every action before it once; a curse rolled when drawn (CardInstance)
 }

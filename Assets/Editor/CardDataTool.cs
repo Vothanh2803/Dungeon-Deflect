@@ -95,14 +95,15 @@ public static class CardDataTool
         // and stays until it is used up (max = your max HP). Every compile with card I gives Shield instead of "% less".
         // Bulwark 6 ~ one Light hit + a bit and is never wasted (Second Wind heals 10 but not over max HP). Compiles beat the
         // cards played apart: 1+2 = 10 + 35% (apart 6 + 25%), 1+3 = 10 + 0.05s, 1+2+3 = 16 + 50% + 0.06s.
-        Defense("DEF_1", "Bulwark", new[] { 1 }, 6, 0f, 0f, "Gain 6 Shield.\nShield takes damage before your HP and stays until it breaks.", 2),
+        // 27/10 (developer): Shield nerfed with the enemies hitting ~1.8x harder: Bulwark 6 -> 4, 1+2 / 1+3 10 -> 7, 1+2+3 16 -> 11.
+        Defense("DEF_1", "Bulwark", new[] { 1 }, 4, 0f, 0f, "Gain 4 Shield.\nShield takes damage before your HP and stays until it breaks.", 2),
         Defense("DEF_2", "Riposte", new[] { 2 }, 0, 0.25f, 0f, "Next enemy turn: your deflects build 25% more enemy Posture.", 2),
         Defense("DEF_3", "Calm Mind", new[] { 3 }, 0, 0f, 0.04f, "Next enemy turn: deflect time +0.04s.\nDeflecting gets easier.", 2),
-        Defense("DEF_12", "Thorn Shield", new[] { 1, 2 }, 10, 0.35f, 0f, "Gain 10 Shield.\nNext enemy turn: deflects build 35% more Posture."),
-        Defense("DEF_13", "Steady Shield", new[] { 1, 3 }, 10, 0f, 0.05f, "Gain 10 Shield.\nNext enemy turn: deflect time +0.05s."),
+        Defense("DEF_12", "Thorn Shield", new[] { 1, 2 }, 7, 0.35f, 0f, "Gain 7 Shield.\nNext enemy turn: deflects build 35% more Posture."),
+        Defense("DEF_13", "Steady Shield", new[] { 1, 3 }, 7, 0f, 0.05f, "Gain 7 Shield.\nNext enemy turn: deflect time +0.05s."),
         Defense("DEF_23", "Ready Stance", new[] { 2, 3 }, 0, 0.35f, 0.05f, "Next enemy turn: deflects build 35% more Posture, deflect time +0.05s."),
-        Defense("DEF_123", "Immovable", new[] { 1, 2, 3 }, 16, 0.5f, 0.06f,
-                "Gain 16 Shield.\nNext enemy turn: deflects build 50% more Posture, deflect time +0.06s."),   // 27/10: no tap-Heavy
+        Defense("DEF_123", "Immovable", new[] { 1, 2, 3 }, 11, 0.5f, 0.06f,
+                "Gain 11 Shield.\nNext enemy turn: deflects build 50% more Posture, deflect time +0.06s."),   // 27/10: no tap-Heavy
 
         // Buff compiles (10/10): Second Wind 1 + Mending 2 = Renewal, Whetstone 3 + Focus 4 = Fury.
         // Second Wind 12 -> 10 (developer 10/10). Regen ticks at the start of the next Player turns.
@@ -133,6 +134,12 @@ public static class CardDataTool
         // Weaker draw than Plan Ahead (1 vs 2) for the reshuffle; one copy, never compiles. Plays Plan Ahead's animation.
         Buff("BUF_REGROUP", "Regroup", BuffKind.Recycle, 1, "BuffCard_Draw",
              "Shuffle your discard pile back into your deck.\nNext turn: draw 1 extra card."),
+        // 27/10 (developer): replays every card before it in the chain once (in slot 1: nothing). Strong, so a curse,
+        // rolled each time it is drawn and printed on the card (LoopCurses). One copy, never compiles.
+        Buff("BUF_LOOP", "Loop", BuffKind.Loop, 0, "BuffCard_Momentum",
+             "Every card before it in the chain plays again, but you get <color=#C64524>one of these 3 curses:</color>\n"
+             + "<indent=2em><color=#C64524>Lose 20% HP.\nTake 50% more damage next enemy turn.\n"
+             + "Gain no Momentum next enemy turn.</color></indent>"),
     };
 
     [MenuItem("Tools/Project D/Advanced/2. Create Card Data + UI Skin", priority = 102)]

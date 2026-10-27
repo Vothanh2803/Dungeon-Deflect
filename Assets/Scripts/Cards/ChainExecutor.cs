@@ -47,6 +47,7 @@ public class ChainExecutor : MonoBehaviour
 
     public bool IsRunning => isRunning;
     public int CurrentActionIndex { get; private set; } = -1;
+    public bool IsLastStep { get; private set; }   // the action running is the last one (Loop: after its replays)
     public float ChainDamagePercent => chainDamagePercent;
     public int ChainPosturePerHit => chainPosturePerHit;
 
@@ -110,10 +111,13 @@ public class ChainExecutor : MonoBehaviour
         ChainStarted?.Invoke(actions);
         if (delayBeforeChain > 0f) yield return new WaitForSeconds(delayBeforeChain);
 
-        for (int i = 0; i < actions.Count; i++)
+        List<int> order = BuildOrder(actions);   // Loop: the actions before it again, right after it
+        for (int step = 0; step < order.Count; step++)
         {
             if (IsEnemyDead || IsPlayerDead) break;
 
+            int i = order[step];
+            IsLastStep = step == order.Count - 1;
             currentAction = actions[i];
             CurrentActionIndex = i;
             hitsLanded = 0;
@@ -129,6 +133,7 @@ public class ChainExecutor : MonoBehaviour
 
         currentAction = null;
         CurrentActionIndex = -1;
+        IsLastStep = false;
 
         // Always back home, also after a kill: in a stage the next enemy walks in at its home spot (StageManager waits
         // for the chain to end).
@@ -255,10 +260,49 @@ public class ChainExecutor : MonoBehaviour
             if (data.CardType == CardType.Defense && data.ShieldAmount > 0 && player.PlayerShield != null)
                 player.PlayerShield.Add(data.ShieldAmount);
             if (isBuff && data.BuffKind == BuffKind.Recycle && deck != null) deck.RecycleDiscard();   // Regroup, now
+            if (isBuff && data.BuffKind == BuffKind.Loop) ApplyLoopCurse(action);
             if (modifiers != null) modifiers.ApplyCard(data);
         }
 
         EffectApplied?.Invoke(action);
+    }
+
+    // Loop (developer 27/10): the FIRST Loop that is not in slot 1 replays every action before it once, right after
+    // itself, then the chain goes on. The replays are the same actions (same index: the views light the same cards).
+    public static List<int> BuildOrder(IReadOnlyList<ChainAction> actions)
+    {
+        List<int> order = new List<int>(actions.Count * 2);
+        bool hasLooped = false;
+        for (int i = 0; i < actions.Count; i++)
+        {
+            order.Add(i);
+            if (hasLooped || i == 0 || !IsLoop(actions[i].Data)) continue;
+            hasLooped = true;
+            for (int j = 0; j < i; j++) order.Add(j);
+        }
+        return order;
+    }
+
+    public static bool IsLoop(CardDataSO data) => data != null && data.CardType == CardType.Buff && data.BuffKind == BuffKind.Loop;
+
+    // The price, only when the Loop really replays something (not in slot 1, once per chain).
+    private void ApplyLoopCurse(ChainAction action)
+    {
+        if (CurrentActionIndex <= 0 || action.Cards.Count == 0) return;
+        switch (action.Cards[0].Curse)
+        {
+            case LoopCurse.LoseHealth:
+                Health health = player.PlayerHealth;
+                float cost = Mathf.Min(Mathf.Round(health.MaxHP * LoopCurses.HealthCost), health.CurrentHP - 1f);   // never kills
+                if (cost > 0f) health.TakeDamage(cost);   // straight to the HP, the Shield doesn't take it
+                break;
+            case LoopCurse.Vulnerable:
+                if (modifiers != null) modifiers.AddDamageTaken(LoopCurses.DamageTakenBonus);
+                break;
+            case LoopCurse.NoMomentum:
+                if (modifiers != null) modifiers.BlockMomentum();
+                break;
+        }
     }
 
     // Chain buffs (27/10) anywhere in the chain: Whetstone / Fury % damage, Focus / Fury Posture per hit. Several cards

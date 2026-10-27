@@ -29,6 +29,8 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
     private const int RowLinePitch = 18;       // stat rows: 14 px caps + 4 px gap
     private const string CaptionColor = "#9AA0B4";
     private const string KeywordColor = "#FFE08A";
+    private const string CurseColor = "#C64524";   // Loop: its curse (dark red), from the card instance
+    private const string LoopColor = "#B783FF";    // Loop: "LOOP CHAIN" (momentum purple)
     private static readonly Color NameShadowColor = new Color32(0x13, 0x13, 0x13, 0xFF);
     private static readonly List<CardDataSO.CardStat> StatBuffer = new List<CardDataSO.CardStat>();
     private static readonly StringBuilder StatText = new StringBuilder();
@@ -106,7 +108,13 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
     {
         if (cardData == null) return "";
         cardData.GetStats(StatBuffer);
+        if (cardData.CardType == CardType.Buff && cardData.BuffKind == BuffKind.Loop)   // LOOP CHAIN + curse lines
+        {
+            LoopCurse curse = card != null && card.Data == cardData ? card.Curse : LoopCurse.None;
+            return $"<line-height={RowLinePitch}><color={LoopColor}>LOOP CHAIN</color>\n<color={CurseColor}>{LoopCurses.FaceText(curse)}</color>";
+        }
         string keyword = cardData.Keyword;
+        string keywordColor = KeywordColor;
         string valueColor = "#" + ColorUtility.ToHtmlStringRGB(skin.GetTypeColor(cardData));
         StatText.Clear();
 
@@ -132,7 +140,7 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
         }
 
         if (!string.IsNullOrEmpty(keyword))
-            StatText.Append("\n<color=").Append(KeywordColor).Append('>').Append(keyword).Append("</color>");
+            StatText.Append("\n<color=").Append(keywordColor).Append('>').Append(keyword).Append("</color>");
         return StatText.ToString();
     }
 

@@ -90,6 +90,7 @@ public class DeckSystem : MonoBehaviour
 
             CardInstance card = drawPile[drawPile.Count - 1];
             drawPile.RemoveAt(drawPile.Count - 1);
+            card.RollCurse();   // Loop: a new curse every draw
             hand.Add(card);
             drawn++;
         }

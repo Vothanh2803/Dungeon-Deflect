@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::AttackDataSO
   animClip: {fileID: 7400000, guid: bae1cdd2d08563b40b4aa98000de8e31, type: 2}
   attackType: 0
-  damage: 19
+  damage: 35
   hitTime: 1
   chainOutTime: 0
   extraHitTimes:
@@ -25,17 +25,17 @@ MonoBehaviour:
   comboHits:
   - time: 1
     attackType: 0
-    damage: 4
+    damage: 8
     canCounter: 0
   - time: 1.6667
     attackType: 0
-    damage: 4
+    damage: 8
     canCounter: 0
   - time: 3
     attackType: 0
-    damage: 6
+    damage: 10
     canCounter: 0
   - time: 3.75
     attackType: 0
-    damage: 5
+    damage: 9
     canCounter: 0

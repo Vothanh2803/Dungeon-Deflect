@@ -58,6 +58,8 @@ public class EnemyAttackController : MonoBehaviour
     public event Action<ComboStep> AttackStarted;   // the attack animation starts (SFX: the swing sound leads the hit)
     public event Action<ComboStep> AttackHit;   // the step carries AttackData + CanCounter
     public event Action EnemyComboFinished;
+    public float CurrentDamageScale => currentComboData != null ? currentComboData.DamageScale : 1f;   // ComboDataSO
+    public ComboDataSO PlannedCombo => queuedCombo;   // the next combo, once planned (intent) or queued (tutorial)
     public event Action<int> ComboStarted;   // a combo starts: how many hits it will send (27/10: the PERFECT reward)
 
     private void Awake()
@@ -184,6 +186,45 @@ public class EnemyAttackController : MonoBehaviour
     {
         StartReaction(BlockRoutine(endsEnemyTurn));
     }
+
+    // Enemy intent (27/10): the next combo is picked at the start of the Player turn (EnemyTurnManager) and locked: the
+    // Enemy turn plays exactly it (PlayRandomCombo takes the queued combo). A combo already queued (tutorial) is kept.
+    public ComboDataSO PlanNextCombo()
+    {
+        if (queuedCombo == null && comboDataList != null && comboDataList.Length > 0) queuedCombo = ChooseRandomCombo();
+        return queuedCombo;
+    }
+
+    // Total damage of a combo as it will hit (Damage Scale included, before the player's Shield / Defense cards) and
+    // whether any of its hits is Heavy.
+    public static void Describe(ComboDataSO combo, out int damage, out bool hasHeavy)
+    {
+        damage = 0;
+        hasHeavy = false;
+        if (combo == null || combo.ComboSteps == null) return;
+        float scale = combo.DamageScale;
+        foreach (ComboStep step in combo.ComboSteps)
+        {
+            AttackDataSO attack = step != null ? step.AttackData : null;
+            if (attack == null || attack.RaisesShield) continue;
+            if (attack.IsComboClip)
+            {
+                for (int i = 0; i < attack.ComboHitCount; i++)
+                {
+                    ComboHit hit = attack.GetComboHit(i);
+                    damage += Scaled(hit.Damage, scale);
+                    hasHeavy |= hit.AttackType == AttackType.Heavy;
+                }
+                continue;
+            }
+            damage += Scaled(attack.Damage, scale) * attack.HitCount;
+            hasHeavy |= attack.AttackType == AttackType.Heavy;
+        }
+    }
+
+    // Same rounding as PlayerDefense.GetComboDamage.
+    private static int Scaled(float damage, float scale) =>
+        Mathf.RoundToInt(Mathf.Approximately(scale, 1f) ? damage : Mathf.Max(1f, Mathf.Round(damage * scale)));
 
     // Tutorial: the next Enemy turn plays this combo (once), not a random one.
     public void QueueCombo(ComboDataSO combo)

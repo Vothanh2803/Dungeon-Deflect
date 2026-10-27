@@ -234,8 +234,9 @@ public class ChainSystem : MonoBehaviour
         List<ChainAction> actions = BuildActions();
         ChainExecutor.ReadChainBuffs(actions, out float damagePercent, out int _);   // same rule as ChainExecutor
         hitCount = 0;
-        foreach (ChainAction action in actions)
+        foreach (int index in ChainExecutor.BuildOrder(actions))   // Loop: the attacks before it count twice
         {
+            ChainAction action = actions[index];
             CardDataSO data = action.Data;
             if (data.CardType != CardType.Attack) continue;
 

@@ -36,6 +36,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c46f93d6940be9e4a9b7c3963af4cbad, type: 2}
   - {fileID: 11400000, guid: e40e0cc9c8116334d98dbff45662b940, type: 2}
   - {fileID: 11400000, guid: 7ae4a4139df6dc246b8de1a986b01ac1, type: 2}
+  - {fileID: 11400000, guid: 9940ad15eea80574d94a02ae8e1fe4fe, type: 2}
   starterDeck:
   - card: {fileID: 11400000, guid: 51bce1535e953a146b6e769f95f1b11b, type: 2}
     count: 2
@@ -62,6 +63,8 @@ MonoBehaviour:
   - card: {fileID: 11400000, guid: e40e0cc9c8116334d98dbff45662b940, type: 2}
     count: 1
   - card: {fileID: 11400000, guid: 7ae4a4139df6dc246b8de1a986b01ac1, type: 2}
+    count: 1
+  - card: {fileID: 11400000, guid: 9940ad15eea80574d94a02ae8e1fe4fe, type: 2}
     count: 1
   startingHandSize: 4
   drawPerTurn: 2

@@ -21,6 +21,27 @@ public class EnemyTurnManager : MonoBehaviour
     public event Action EnemyDied;
     public event Action<EnemyController> EnemyChanged;   // a new enemy signed in (stage: the next fight)
     public event Action<int> EnemyComboStarted;          // a combo starts (its number of hits)
+    public event Action<ComboDataSO> EnemyComboPlanned;  // Player turn start: the combo of the next Enemy turn (intent)
+
+    private GameStateManager gameState;
+
+    private void Start()
+    {
+        gameState = GameStateManager.Instance;
+        if (gameState != null) gameState.StateChanged += HandleStateChanged;
+    }
+
+    private void OnDestroy()
+    {
+        if (gameState != null) gameState.StateChanged -= HandleStateChanged;
+    }
+
+    // Enemy intent (27/10): every Player turn the enemy picks (and locks) its next combo, EnemyIntentView shows it.
+    private void HandleStateChanged(GameState state)
+    {
+        if (state != GameState.Player || attackController == null || health == null || health.IsDead) return;
+        EnemyComboPlanned?.Invoke(attackController.PlanNextCombo());
+    }
 
     public void SignIn(EnemyController newEnemy)
     {

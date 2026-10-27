@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: DEF_1
   displayName: Bulwark
-  description: 'Gain 6 Shield.
+  description: 'Gain 4 Shield.
 
     Shield takes damage before your HP and stays until it breaks.'
   cardType: 1
@@ -25,7 +25,7 @@ MonoBehaviour:
   hitDamages: 
   momentumPerHit: 0
   breaksGuard: 0
-  shieldAmount: 6
+  shieldAmount: 4
   damageReduction: 0
   postureGainBonus: 0
   deflectWindowBonus: 0

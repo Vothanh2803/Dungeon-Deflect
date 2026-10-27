@@ -39,6 +39,7 @@ public class ChainPlaybackView : MonoBehaviour
         public bool isMerged;
         public bool isSharpened;
         public int hits;
+        public bool isDone;   // finished once: a Loop replay lights it again
     }
 
     private struct Target
@@ -97,6 +98,7 @@ public class ChainPlaybackView : MonoBehaviour
     private readonly List<Group> groups = new List<Group>();
     private bool isHeld;
     private bool isSwept;
+    private bool hasLooped;   // only the first Loop (not in slot 1) replays, like ChainExecutor.BuildOrder
     private Tween releaseTween;
 
     public void Setup(CombatUISkinSO uiSkin, PlayerTurnController turnController, CardView cardTemplate,
@@ -260,8 +262,44 @@ public class ChainPlaybackView : MonoBehaviour
     {
         Group group = Find(action);
         if (group == null) return;
+        if (group.isDone) Revive(group);   // Loop replay
         if (group.cards.Count > 1) Merge(group);
         else if (group.cards.Count == 1) Lift(group.cards[0], group.slot);
+    }
+
+    // A card played once comes back for the Loop replay: no check, not dimmed, back up in its slot (as before it played).
+    private void Revive(Group group)
+    {
+        group.isDone = false;
+        group.hits = 0;
+        for (int i = 0; i < group.cards.Count; i++)
+        {
+            Card card = group.cards[i];
+            if (card.view == null) continue;
+            Transform check = card.motion.Find("Done");
+            if (check != null) Destroy(check.gameObject);
+            card.view.SetDimmed(false);
+            card.view.Group.DOKill();
+            card.view.Group.alpha = 1f;
+
+            RectTransform rect = card.view.Rect;
+            rect.DOKill();
+            rect.DOAnchorPos(FanPosition(group, i, group.cards.Count), liftDuration).SetEase(Ease.OutCubic).SetLink(rect.gameObject);
+            rect.DOScale(1f, liftDuration).SetLink(rect.gameObject);
+        }
+    }
+
+    // The Loop is done: the cards before it go back to how they were, ready to play again.
+    private void ReviveBefore(Group loop)
+    {
+        foreach (Group group in groups)
+        {
+            if (group == loop) break;
+            if (!group.isDone) continue;
+            Revive(group);
+            foreach (Card card in group.cards)
+                if (card.view != null) Flash(card, 0.35f, 0.12f);
+        }
     }
 
     private void Lift(Card card, Vector2 slot)
@@ -403,6 +441,7 @@ public class ChainPlaybackView : MonoBehaviour
         Group group = Find(action);
         if (group == null) return;
         Current(group);
+        group.isDone = true;
 
         foreach (Card card in group.cards)
         {
@@ -421,7 +460,13 @@ public class ChainPlaybackView : MonoBehaviour
                             UIFactory.ArtSize(skin, skin.iconCheck, new Vector2(12, 12)) * 0.75f);
         }
 
-        if (index == groups.Count - 1) Sweep();
+        bool isLast = executor != null ? executor.IsLastStep : index == groups.Count - 1;
+        if (!hasLooped && index > 0 && ChainExecutor.IsLoop(action.Data))
+        {
+            hasLooped = true;
+            if (!isLast) ReviveBefore(group);   // the replays come right after it
+        }
+        if (isLast) Sweep();   // Loop: after its replays
     }
 
     private void HandleChainFinished()
@@ -481,6 +526,7 @@ public class ChainPlaybackView : MonoBehaviour
         foreach (Group group in groups) group.merge?.Kill();
         groups.Clear();
         isSwept = false;
+        hasLooped = false;
         for (int i = transform.childCount - 1; i >= 0; i--) Destroy(transform.GetChild(i).gameObject);
     }
 
@@ -521,6 +567,8 @@ public class ChainPlaybackView : MonoBehaviour
             case BuffKind.Momentum:
                 targets.Add(StatusTarget(3, skin.iconStar));
                 break;
+            case BuffKind.Loop:
+                break;   // pops on the card only
             default:
                 targets.Add(StatusTarget(4, skin.iconCard));
                 break;

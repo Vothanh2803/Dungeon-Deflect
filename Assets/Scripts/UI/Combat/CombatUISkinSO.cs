@@ -50,6 +50,8 @@ public class CombatUISkinSO : ScriptableObject
     public Sprite hpbarFrameGuardFlash;
     public Sprite hpbarGuardRing;
     public Sprite iconEnemyShield;
+    public Sprite iconIntentLight;    // enemy intent (27/10): next combo only Light
+    public Sprite iconIntentHeavy;    // next combo has a Heavy
 
     [Header("Cards")]
     public Sprite cardAtk;
@@ -152,7 +154,8 @@ public class CombatUISkinSO : ScriptableObject
             case BuffKind.Regen: return cardHeal;
             case BuffKind.Sharpen:
             case BuffKind.Empower: return cardSharpen;
-            case BuffKind.Momentum: return cardMomentum;
+            case BuffKind.Momentum:
+            case BuffKind.Loop: return cardMomentum;
             default: return cardDraw;
         }
     }
@@ -178,6 +181,7 @@ public class CombatUISkinSO : ScriptableObject
             case BuffKind.Sharpen:
             case BuffKind.Empower: return iconFlame;
             case BuffKind.Momentum: return iconStar;
+            case BuffKind.Loop: return iconLink;
             default: return iconCard;
         }
     }
@@ -193,7 +197,8 @@ public class CombatUISkinSO : ScriptableObject
             case BuffKind.Regen: return heal;
             case BuffKind.Sharpen:
             case BuffKind.Empower: return dangerLight;
-            case BuffKind.Momentum: return momentumLight;
+            case BuffKind.Momentum:
+            case BuffKind.Loop: return momentumLight;
             default: return text;
         }
     }

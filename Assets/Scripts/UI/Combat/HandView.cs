@@ -103,6 +103,7 @@ public class HandView : MonoBehaviour
         deck.HandChanged += RefreshHand;
         deck.PilesChanged += RefreshPiles;
         deck.DeckReshuffled += PlayReshuffle;
+        MatchDiscardToDeck();
         turn.DrawOneChanged += RefreshDrawButton;
         turn.ActionFilterChanged += RefreshDimming;
         turn.Chain.ChainChanged += ForgetPlayedCards;
@@ -252,6 +253,14 @@ public class HandView : MonoBehaviour
         else view.Group.DOFade(1f, 0.01f).SetDelay(delay).SetUpdate(true).SetLink(view.gameObject)
                  .OnComplete(() => waitingViews.Remove(view));
         return delay;
+    }
+
+    // DISCARD as big as DECK (developer 27/10; scenes built before had it at 3/4). Only the size: it grows around its
+    // centre, so a pile placed by hand stays where it is.
+    private void MatchDiscardToDeck()
+    {
+        if (discardAnchor == null || deckAnchor == null) return;
+        discardAnchor.sizeDelta = deckAnchor.rect.size;
     }
 
     // ---------- Reshuffle ----------
@@ -544,7 +553,7 @@ public class HandView : MonoBehaviour
         // Discard pile (left)
         Image discard = UIFactory.CreateImage("Discard", transform, skin.slotEmpty, skin.slotEmpty != null ? Color.white : skin.stoneDark, true);
         discard.gameObject.AddComponent<DiscardDropTarget>().Setup(turnController);   // drop a hand card here = throw it away
-        Vector2 discardSize = new Vector2(FacePixels(s).x * 0.75f, FacePixels(s).y * 0.75f);
+        Vector2 discardSize = new Vector2(FacePixels(s).x, FacePixels(s).y);   // as big as the deck (27/10)
         // Pivot in the middle: it grows from its centre while a card is dragged over it.
         UIFactory.Place(discard.rectTransform, UIFactory.BottomLeft, new Vector2(0.5f, 0.5f), new Vector2(56f, 46f) + discardSize * 0.5f, discardSize);
         discardAnchor = discard.rectTransform;

@@ -3,9 +3,10 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// SETTINGS screen of the pause menu: MUSIC and SFX volume sliders (0-100%) + FPS: ON/OFF + BACK.
-// 27/10: the FPS button (FpsCounter) is a copy of BACK made at runtime, so no scene has to be rebuilt: FPS bottom-left,
-// BACK bottom-right.
+// SETTINGS screen of the pause menu: MUSIC and SFX volume sliders (0-100%), MAX FPS (30 / 60 / 120) + SHOW FPS: ON/OFF
+// + BACK. 27/10: made at runtime, so no scene has to be rebuilt: the FPS counter button is a copy of BACK (bottom-left,
+// BACK bottom-right); the MAX FPS row is a copy of the SFX row with 3 stops, the numbers under the stops (the panel
+// grows 80, MUSIC / SFX move up). MAX FPS applies at once (FrameRateSettings, saved).
 // Dragging changes AudioManager's volume live (music: the playing track at once; SFX: a short preview click while
 // dragging); PlayerPrefs are written once, when the panel closes. Real time (works while paused).
 // Built by PauseMenuView.BuildDefaultLayout (tool 3) or Tools > Project D > 6. Add Settings Panel To Open Scene.
@@ -25,8 +26,14 @@ public class SettingsPanelView : MonoBehaviour
     [SerializeField, Min(0.02f)] private float previewInterval = 0.12f;
 
     private const float FpsButtonOffset = 200f;   // BACK moves this far right, FPS sits as far left
+    private const float MaxFpsRowExtra = 80f;     // the panel grows this much for the MAX FPS row
+    private static readonly Color MaxFpsFill = new Color32(0x00, 0x98, 0xdc, 0xff);    // defense blue
+    private static readonly Color MaxFpsLight = new Color32(0x5f, 0xd3, 0xff, 0xff);
+    private static readonly Color MaxFpsDim = new Color32(0x65, 0x73, 0x92, 0xff);
     private Button fpsButton;
     private TMP_Text fpsLabel;
+    private Slider maxFpsSlider;
+    private TMP_Text[] maxFpsLabels;
     private CanvasGroup group;
     private bool isOpen;
     private bool isDirty;   // volume changed since the last save
@@ -45,6 +52,7 @@ public class SettingsPanelView : MonoBehaviour
         if (musicSlider != null) musicSlider.onValueChanged.AddListener(HandleMusicChanged);
         if (sfxSlider != null) sfxSlider.onValueChanged.AddListener(HandleSfxChanged);
         CreateFpsButton();   // before BACK gets its listener (the copy must not close the panel)
+        CreateMaxFpsRow();   // a copy of the SFX row (its copied listeners are replaced)
         if (backButton != null) backButton.onClick.AddListener(Close);
         if (fpsButton != null) fpsButton.onClick.AddListener(ToggleFps);
     }
@@ -57,6 +65,7 @@ public class SettingsPanelView : MonoBehaviour
         isOpen = true;
         ReadVolumes();
         ShowFpsState();
+        ShowMaxFps();
         SetVisible(true, false);
     }
 
@@ -92,7 +101,99 @@ public class SettingsPanelView : MonoBehaviour
 
     private void ShowFpsState()
     {
-        if (fpsLabel != null) fpsLabel.text = FpsCounter.IsOn ? "FPS: ON" : "FPS: OFF";
+        if (fpsLabel != null) fpsLabel.text = FpsCounter.IsOn ? "SHOW FPS: ON" : "SHOW FPS: OFF";
+    }
+
+    // ---------- MAX FPS ----------
+
+    // Copy of the SFX row under it: label MAX FPS, a 3-stop slider (0 / 1 / 2 = 30 / 60 / 120) in defense blue, a notch
+    // on the track at each stop, the stop numbers under the track; the % value is hidden.
+    private void CreateMaxFpsRow()
+    {
+        if (sfxSlider == null || maxFpsSlider != null) return;
+        RectTransform sfxRow = (RectTransform)sfxSlider.transform.parent;
+        RectTransform panel = (RectTransform)sfxRow.parent;
+        RectTransform musicRow = musicSlider != null ? (RectTransform)musicSlider.transform.parent : null;
+
+        RectTransform row = Instantiate(sfxRow, panel);
+        row.name = "MaxFps";
+        row.SetSiblingIndex(sfxRow.GetSiblingIndex() + 1);
+
+        // Room: the panel grows 80 (title / buttons follow its top / bottom), MUSIC and SFX move up.
+        panel.sizeDelta += new Vector2(0f, MaxFpsRowExtra);
+        float sfxY = sfxRow.anchoredPosition.y;
+        if (musicRow != null) musicRow.anchoredPosition += new Vector2(0f, 70f);
+        sfxRow.anchoredPosition += new Vector2(0f, 80f);
+        row.anchoredPosition = new Vector2(sfxRow.anchoredPosition.x, sfxY - 15f);
+
+        Transform label = row.Find("Label");
+        if (label != null) label.GetComponent<TMP_Text>().text = "MAX FPS";
+        Transform value = row.Find("Value");
+        TMP_Text template = value != null ? value.GetComponent<TMP_Text>() : null;
+        if (value != null) value.gameObject.SetActive(false);
+
+        maxFpsSlider = row.GetComponentInChildren<Slider>(true);
+        maxFpsSlider.onValueChanged = new Slider.SliderEvent();
+        maxFpsSlider.minValue = 0f;
+        maxFpsSlider.maxValue = FrameRateSettings.Stops.Length - 1;
+        maxFpsSlider.wholeNumbers = true;
+        maxFpsSlider.interactable = true;
+        if (maxFpsSlider.fillRect != null) maxFpsSlider.fillRect.GetComponent<Image>().color = MaxFpsFill;
+        if (maxFpsSlider.targetGraphic != null) maxFpsSlider.targetGraphic.color = MaxFpsLight;
+
+        RectTransform area = (RectTransform)maxFpsSlider.transform;
+        float width = area.rect.width > 0f ? area.rect.width : 460f;
+        maxFpsLabels = new TMP_Text[FrameRateSettings.Stops.Length];
+        for (int i = 0; i < FrameRateSettings.Stops.Length; i++)
+        {
+            float x = -width * 0.5f + 16f + i / (float)(FrameRateSettings.Stops.Length - 1) * (width - 32f);   // handle centres
+
+            Image notch = UIFactory.CreateImage("Notch" + i, area, null, new Color32(0x13, 0x13, 0x13, 0xff));
+            UIFactory.Place(notch.rectTransform, UIFactory.Center, new Vector2(x, 0f), new Vector2(4f, 36f));
+            notch.rectTransform.pivot = new Vector2(0.5f, 0.5f);
+            notch.rectTransform.anchoredPosition = new Vector2(x, 0f);
+            Transform track = area.Find("Track");   // over the track, under the fill and the handle
+            if (track != null) notch.transform.SetSiblingIndex(track.GetSiblingIndex() + 1);
+
+            if (template == null) continue;
+            TMP_Text number = Instantiate(template, area);
+            number.name = "Stop" + i;
+            number.gameObject.SetActive(true);
+            number.text = FrameRateSettings.Stops[i].ToString();
+            number.fontSize = 24f;
+            number.alignment = TextAlignmentOptions.Center;
+            number.textWrappingMode = TextWrappingModes.NoWrap;
+            RectTransform rect = number.rectTransform;
+            rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+            rect.sizeDelta = new Vector2(120f, 40f);
+            rect.anchoredPosition = new Vector2(x, -52f);
+            maxFpsLabels[i] = number;
+        }
+
+        maxFpsSlider.onValueChanged.AddListener(HandleMaxFpsChanged);
+        ShowMaxFps();
+    }
+
+    private void ShowMaxFps()
+    {
+        if (maxFpsSlider == null) return;
+        int index = FrameRateSettings.StopIndex;
+        maxFpsSlider.SetValueWithoutNotify(index);
+        ColorStops(index);
+    }
+
+    private void HandleMaxFpsChanged(float value)
+    {
+        int index = Mathf.Clamp(Mathf.RoundToInt(value), 0, FrameRateSettings.Stops.Length - 1);
+        FrameRateSettings.SetMaxFps(FrameRateSettings.Stops[index]);
+        ColorStops(index);
+    }
+
+    private void ColorStops(int selected)
+    {
+        if (maxFpsLabels == null) return;
+        for (int i = 0; i < maxFpsLabels.Length; i++)
+            if (maxFpsLabels[i] != null) maxFpsLabels[i].color = i == selected ? MaxFpsLight : MaxFpsDim;
     }
 
     // ---------- Volumes ----------
@@ -109,6 +210,7 @@ public class SettingsPanelView : MonoBehaviour
         bool hasAudio = audio != null;
         if (musicSlider != null) musicSlider.interactable = hasAudio;
         if (sfxSlider != null) sfxSlider.interactable = hasAudio;
+        if (maxFpsSlider != null) maxFpsSlider.interactable = true;   // not an audio setting
     }
 
     private void HandleMusicChanged(float value)

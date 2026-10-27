@@ -24,6 +24,8 @@ public class PlayerCombatModifiers : MonoBehaviour
     public bool TapDeflectsHeavy { get; private set; }                   // Immovable
     public int MomentumPerDeflectBonus => momentumBonuses.TotalRounded;  // Battle Rhythm
     public int ExtraDrawNextTurn => extraDraws.TotalRounded;             // Plan Ahead (used by the next Player turn)
+    public float DamageTakenBonus { get; private set; }                  // Loop curse: 0.5 = take 50% more damage
+    public bool IsMomentumBlocked { get; private set; }                  // Loop curse: no Momentum gained
 
     private struct RegenEffect
     {
@@ -78,6 +80,20 @@ public class PlayerCombatModifiers : MonoBehaviour
         ModifiersChanged?.Invoke();
     }
 
+    // Loop curses (27/10): until the next Player turn starts.
+    public void AddDamageTaken(float bonus)
+    {
+        if (bonus <= 0f) return;
+        DamageTakenBonus += bonus;
+        ModifiersChanged?.Invoke();
+    }
+
+    public void BlockMomentum()
+    {
+        IsMomentumBlocked = true;
+        ModifiersChanged?.Invoke();
+    }
+
     public void AddRegen(int perTurn, int turns)
     {
         if (perTurn <= 0 || turns <= 0) return;
@@ -112,6 +128,8 @@ public class PlayerCombatModifiers : MonoBehaviour
         windowBonuses.Clear();
         TapDeflectsHeavy = false;
         momentumBonuses.Clear();
+        DamageTakenBonus = 0f;
+        IsMomentumBlocked = false;
         extraDraws.Clear();
 
         ModifiersChanged?.Invoke();

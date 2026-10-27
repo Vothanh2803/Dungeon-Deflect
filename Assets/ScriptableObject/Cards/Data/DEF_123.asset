@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: DEF_123
   displayName: Immovable
-  description: 'Gain 16 Shield.
+  description: 'Gain 11 Shield.
 
     Next enemy turn: deflects build 50% more Posture, deflect time +0.06s.'
   cardType: 1
@@ -25,7 +25,7 @@ MonoBehaviour:
   hitDamages: 
   momentumPerHit: 0
   breaksGuard: 0
-  shieldAmount: 16
+  shieldAmount: 11
   damageReduction: 0
   postureGainBonus: 0.5
   deflectWindowBonus: 0.06

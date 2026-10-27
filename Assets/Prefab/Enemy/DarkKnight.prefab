@@ -177,6 +177,7 @@ MonoBehaviour:
   enemyPosture: {fileID: 0}
   enemyShield: {fileID: 0}
   attackOffsetX: 0
+  headOffset: {x: -0.055, y: 0.55}
 --- !u!114 &7920611543334838244
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -193,3 +194,5 @@ MonoBehaviour:
   lightDeflectGain: 10
   heavyChargedGain: 20
   hitTakenLoss: 5
+  attackHitRatio: 0.4
+  attackHitCap: 8

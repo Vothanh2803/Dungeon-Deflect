@@ -67,3 +67,6 @@ MonoBehaviour:
   - attackData: {fileID: 11400000, guid: 6e697996597169f4db4cb0559335fb4f, type: 2}
     recoveryAfterAttack: 0.5
     canCounter: 1
+  pickWeight: 1
+  postureFullWeight: 1
+  damageScale: 0.35

@@ -46,6 +46,7 @@ public class MomentumSystem : MonoBehaviour
     public event Action<int, int> MomentumChanged;
     // A gain hit the cap: (amount lost).
     public event Action<int> MomentumCapped;
+    public event Action<int> MomentumBlocked;   // a gain lost to the Loop curse "no Momentum" (amount)
     // A whole enemy combo deflected: (Momentum given).
     public event Action<int> PerfectCombo;
 
@@ -112,6 +113,11 @@ public class MomentumSystem : MonoBehaviour
     public void Add(int amount)
     {
         if (amount <= 0) return;
+        if (modifiers != null && modifiers.IsMomentumBlocked)   // Loop curse (27/10), until the next Player turn
+        {
+            MomentumBlocked?.Invoke(amount);
+            return;
+        }
 
         int gained = Mathf.Clamp(maxMomentum - current, 0, amount);
         if (gained > 0)

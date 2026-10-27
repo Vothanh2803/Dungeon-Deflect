@@ -105,10 +105,11 @@ public static class EnemySetupTool
             combos = new string[0][],
             comboClips = new[]
             {
-                new ComboClip("C1", CL(10, 4), CL(14, 4), CL(25, 5), CH(43, 10)),    // Quét đôi
-                new ComboClip("C2", CL(12, 4), CL(20, 4), CL(36, 6), CL(45, 5)),     // Khớp kẹt
-                new ComboClip("C3", CL(10, 5), CL(19, 4), CL(29, 5), CH(49, 10)),    // Cào sàn
-                new ComboClip("C4", CH(15, 22)) { pickWeight = 0.35f, postureFullWeight = 6f },   // Nhảy bổ: the lone heavy
+                // 27/10 damage x~1.75 (EnemyBalanceTool): 3 Enemy turns without a deflect
+                new ComboClip("C1", CL(10, 7), CL(14, 7), CL(25, 8), CH(43, 18)),    // Quét đôi
+                new ComboClip("C2", CL(12, 8), CL(20, 8), CL(36, 10), CL(45, 9)),    // Khớp kẹt
+                new ComboClip("C3", CL(10, 8), CL(19, 7), CL(29, 8), CH(49, 19)),    // Cào sàn
+                new ComboClip("C4", CH(15, 38)) { pickWeight = 0.35f, postureFullWeight = 6f },   // Nhảy bổ: the lone heavy
             },
             removedSheets = new[] { "L1", "L2", "L3", "L4", "H1" },
             removedCombos = new[] { "Combo01", "Combo02", "Combo03", "Combo04", "Combo05", "Combo06" },
@@ -123,10 +124,10 @@ public static class EnemySetupTool
             combos = new string[0][],
             comboClips = new[]
             {
-                new ComboClip("C1", CL(11, 4), CL(18, 4), CL(25, 4), CL(29, 5)),     // Đâm ngực: 4 thrusts, the last 2 doubled
-                new ComboClip("C2", CL(8, 5), CL(19, 5), CL(25, 4), CH(45, 13)),     // Chém bổ: cut, late thrust, sweep, Xuyên tâm
-                new ComboClip("C3", CL(11, 4), CL(15, 4), CL(19, 4), CH(37, 14)),    // Đâm liên tục: dash flurry, Địa Kiếm
-                new ComboClip("C4", CH(22, 24)) { pickWeight = 0.35f, postureFullWeight = 6f },   // Sao băng: the lone heavy
+                new ComboClip("C1", CL(11, 8), CL(18, 8), CL(25, 9), CL(29, 10)),    // Đâm ngực: 4 thrusts, the last 2 doubled
+                new ComboClip("C2", CL(8, 8), CL(19, 8), CL(25, 7), CH(45, 22)),     // Chém bổ: cut, late thrust, sweep, Xuyên tâm
+                new ComboClip("C3", CL(11, 7), CL(15, 7), CL(19, 7), CH(37, 24)),    // Đâm liên tục: dash flurry, Địa Kiếm
+                new ComboClip("C4", CH(22, 42)) { pickWeight = 0.35f, postureFullWeight = 6f },   // Sao băng: the lone heavy
             },
             fxSheets = new[] { "DUELIST_FX_GROUNDBLADE:64:120" },
             targetFx = new TargetFx("C3", "FX_GROUNDBLADE", 11, 13) { hitIndex = 3 },   // C3 hit 4 (Địa Kiếm)
@@ -135,9 +136,10 @@ public static class EnemySetupTool
         {
             name = "Warden", prefix = "WARDEN", displayName = "GATE WARDEN", cellW = 144, cellH = 120,
             pivotX = 0.5417f, pivotY = 0.0667f, maxHP = 220f, maxPosture = 140, attackOffsetX = 0.8f, hasShield = true,
-            attacks = new[] { L("L1", 8, 10, 8), L("L2", 8, 10, 8), L("L3", 9, 11, 9), L("L4", 9, 15, 13),
-                              L("L5", 4, 15, 7, 10, 13), L("L6", 9, 11, 9),
-                              H("H1", 18, 22, 19), H("H2", 20, 24, 21), H("H3", 22, 25, 16),
+            // 27/10 (EnemyBalanceTool): mini boss, 2-3 Enemy turns without a deflect (combos 34-66)
+            attacks = new[] { L("L1", 17, 10, 8), L("L2", 17, 10, 8), L("L3", 16, 11, 9), L("L4", 16, 15, 13),
+                              L("L5", 6, 15, 7, 10, 13), L("L6", 16, 11, 9),
+                              H("H1", 26, 22, 19), H("H2", 30, 24, 21), H("H3", 32, 25, 16),
                               Shield("RaiseShield", 2) },   // RAISE_SHIELD F2 = the shield is up (WARDEN_CONCEPT §7)
             combos = new[]
             {

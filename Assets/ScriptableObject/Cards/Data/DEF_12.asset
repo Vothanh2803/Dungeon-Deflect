@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: DEF_12
   displayName: Thorn Shield
-  description: 'Gain 10 Shield.
+  description: 'Gain 7 Shield.
 
     Next enemy turn: deflects build 35% more Posture.'
   cardType: 1
@@ -25,7 +25,7 @@ MonoBehaviour:
   hitDamages: 
   momentumPerHit: 0
   breaksGuard: 0
-  shieldAmount: 10
+  shieldAmount: 7
   damageReduction: 0
   postureGainBonus: 0.35
   deflectWindowBonus: 0

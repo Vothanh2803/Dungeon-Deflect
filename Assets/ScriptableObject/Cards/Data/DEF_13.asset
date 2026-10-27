@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: DEF_13
   displayName: Steady Shield
-  description: 'Gain 10 Shield.
+  description: 'Gain 7 Shield.
 
     Next enemy turn: deflect time +0.05s.'
   cardType: 1
@@ -25,7 +25,7 @@ MonoBehaviour:
   hitDamages: 
   momentumPerHit: 0
   breaksGuard: 0
-  shieldAmount: 10
+  shieldAmount: 7
   damageReduction: 0
   postureGainBonus: 0
   deflectWindowBonus: 0.05

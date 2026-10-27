@@ -45,6 +45,8 @@ public class CardDetailView : MonoBehaviour
     private CanvasGroup group;
     private Entry current;
     private float bodyFontSize;   // normal size of the description (from the scene)
+    private Vector2 relatedLabelBase;   // scene positions of the related section, before ShowBody pushes it down
+    private Vector2[] relatedCellBase;
     private bool isOpen;
 
     public bool IsOpen => isOpen;
@@ -177,7 +179,31 @@ public class CardDetailView : MonoBehaviour
 
         RectTransform box = bodyText.rectTransform;
         float height = bodyText.GetPreferredValues(description, box.rect.width, 0f).y;
-        if (height > box.rect.height && skin != null) bodyText.fontSize = Mathf.Min(bodyFontSize, skin.fontSmall);
+        if (height > box.rect.height && skin != null)
+        {
+            bodyText.fontSize = Mathf.Min(bodyFontSize, skin.fontSmall);
+            height = bodyText.GetPreferredValues(description, box.rect.width, 0f).y;
+        }
+        PushRelatedDown(Mathf.Max(0f, height - box.rect.height));
+    }
+
+    // Still too long at the small size (Loop and its curse list): move the related section down so the text doesn't
+    // run over "THIS CARD DOESN'T COMPILE". Offsets start from the scene positions, so hand-placed layouts are kept.
+    private void PushRelatedDown(float overflow)
+    {
+        if (relatedLabel == null) return;
+        if (relatedCellBase == null)
+        {
+            relatedLabelBase = relatedLabel.rectTransform.anchoredPosition;
+            relatedCellBase = new Vector2[relatedCards.Length];
+            for (int i = 0; i < relatedCards.Length; i++)
+                if (relatedCards[i] != null) relatedCellBase[i] = ((RectTransform)relatedCards[i].Rect.parent).anchoredPosition;
+        }
+
+        Vector2 shift = new Vector2(0f, -Mathf.Ceil(overflow));
+        relatedLabel.rectTransform.anchoredPosition = relatedLabelBase + shift;
+        for (int i = 0; i < relatedCards.Length; i++)
+            if (relatedCards[i] != null) ((RectTransform)relatedCards[i].Rect.parent).anchoredPosition = relatedCellBase[i] + shift;
     }
 
     private void ShowRelatedCards(CardDataSO data)

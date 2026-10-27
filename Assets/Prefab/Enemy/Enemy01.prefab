@@ -132,6 +132,10 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::EnemyController
   enemyAttackController: {fileID: 0}
   enemyHealth: {fileID: 0}
+  enemyPosture: {fileID: 0}
+  enemyShield: {fileID: 0}
+  attackOffsetX: 0
+  headOffset: {x: 0.02, y: 0.15}
 --- !u!114 &7530155772615211080
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -149,11 +153,13 @@ MonoBehaviour:
   currentComboData: {fileID: 0}
   animator: {fileID: 7973871234369416674}
   enemyName: 
+  animationSpeed: 1
   baseWeight: 1
   usedWeightMultiplier: 0.3
   unusedWeightGain: 0.5
   minWeight: 0.05
   maxWeight: 3
+  staggerDelay: 0.12
 --- !u!114 &1415161267131923004
 MonoBehaviour:
   m_ObjectHideFlags: 0

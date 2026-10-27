@@ -46,6 +46,8 @@ MonoBehaviour:
   hpbarFrameGuardFlash: {fileID: 21300000, guid: be35071324fdd0548a9526ce69a723e3, type: 3}
   hpbarGuardRing: {fileID: 21300000, guid: df7b661c8dbaa8645a354563e755e0dc, type: 3}
   iconEnemyShield: {fileID: 21300000, guid: 2741cdb7fd84deb4fa02f803030a0938, type: 3}
+  iconIntentLight: {fileID: 21300000, guid: 8edce12c73be7904ca2a323238c463c2, type: 3}
+  iconIntentHeavy: {fileID: 21300000, guid: f6f2953b635ff244ba9584b6d07cdca6, type: 3}
   cardAtk: {fileID: 21300000, guid: 3b3c9e1c7c76f954ea3653865827fb90, type: 3}
   cardDef: {fileID: 21300000, guid: c040b51db2c420a44926bb1f46bf599e, type: 3}
   cardHeal: {fileID: 21300000, guid: e9f5d9b21e2754242915787d634bebbd, type: 3}

@@ -93,6 +93,7 @@ public class FloatingTextSpawner : MonoBehaviour
             {
                 player.MomentumSystem.MomentumChanged += HandleMomentumChanged;
                 player.MomentumSystem.MomentumCapped += HandleMomentumCapped;
+                player.MomentumSystem.MomentumBlocked += HandleMomentumBlocked;
                 player.MomentumSystem.PerfectCombo += HandlePerfectCombo;
             }
         }
@@ -133,6 +134,7 @@ public class FloatingTextSpawner : MonoBehaviour
             {
                 player.MomentumSystem.MomentumChanged -= HandleMomentumChanged;
                 player.MomentumSystem.MomentumCapped -= HandleMomentumCapped;
+                player.MomentumSystem.MomentumBlocked -= HandleMomentumBlocked;
                 player.MomentumSystem.PerfectCombo -= HandlePerfectCombo;
             }
         }
@@ -170,6 +172,9 @@ public class FloatingTextSpawner : MonoBehaviour
         if (delta > 0 && !MomentumGainFxView.Exists) Spawn(PlayerPoint() + Vector3.up * 0.6f, $"+{delta} <color=#b783ff>MOMENTUM</color>", skin.momentumLight, skin.fontMedium, -60f);
     }
 
+    private void HandleMomentumBlocked(int lostAmount) =>   // Loop curse
+        Spawn(PlayerPoint() + Vector3.up * 0.6f, "NO MOMENTUM", skin.textDim, skin.fontSmall, -60f);
+
     private void HandleMomentumCapped(int lostAmount) =>
         Spawn(PlayerPoint() + Vector3.up * 1.2f, "MOMENTUM MAX", skin.momentumLight, skin.fontMedium, 60f);
 
@@ -179,8 +184,14 @@ public class FloatingTextSpawner : MonoBehaviour
 
     private void HandleEffectApplied(ChainAction action)
     {
-        string label = GetEffectLabel(action.Data);
+        string label = ChainExecutor.IsLoop(action.Data) ? GetLoopLabel(action) : GetEffectLabel(action.Data);
         if (!string.IsNullOrEmpty(label)) Spawn(PlayerPoint() + Vector3.up * 0.4f, label, skin.GetTypeColor(action.Data), skin.fontMedium, 0f);
+    }
+
+    private string GetLoopLabel(ChainAction action)
+    {
+        if (executor == null || executor.CurrentActionIndex <= 0 || action.Cards.Count == 0) return "NOTHING TO LOOP";
+        return "LOOP!\n<color=#c64524>" + LoopCurses.Text(action.Cards[0].Curse) + "</color>";
     }
 
     private static string GetEffectLabel(CardDataSO data)
