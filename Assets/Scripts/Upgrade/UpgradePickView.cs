@@ -144,7 +144,7 @@ public class UpgradePickView : MonoBehaviour
         bool canTake = selected >= 0;
         takeButton.interactable = canTake;
         UIFactory.SetSprite(takeImage, canTake ? skin.btnTorch : skin.btnDisabled);
-        takeLabel.color = canTake ? skin.torchLight : skin.textDim;
+        takeLabel.color = canTake ? skin.buttonTextTorch : skin.textDim;
     }
 
     // ---------- Layout ----------
@@ -161,7 +161,7 @@ public class UpgradePickView : MonoBehaviour
 
         Image banner = UIFactory.CreateImage("Banner", root, skin.panelBanner, skin.panelBanner != null ? Color.white : skin.stoneDark);
         UIFactory.Place(banner.rectTransform, UIFactory.Top, new Vector2(0f, -60f), new Vector2(880f, 160f));
-        TextMeshProUGUI title = UIFactory.CreateText("Title", banner.transform, skin, "CHOOSE AN UPGRADE", skin.fontLarge, skin.torchLight);
+        TextMeshProUGUI title = UIFactory.CreateText("Title", banner.transform, skin, "CHOOSE AN UPGRADE", skin.fontLarge, skin.buttonTextTorch);
         UIFactory.Place(title.rectTransform, UIFactory.Top, new Vector2(0f, -36f), new Vector2(840f, 60f));
         subtitle = UIFactory.CreateText("Subtitle", banner.transform, skin, "", skin.fontSmall, skin.textDim);
         UIFactory.Place(subtitle.rectTransform, UIFactory.Top, new Vector2(0f, -96f), new Vector2(840f, 32f));

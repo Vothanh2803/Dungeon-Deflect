@@ -17,7 +17,9 @@ using UnityEngine.UI;
 public class TutorialOverlayView : MonoBehaviour
 {
     private const float FramePadding = 14f;
-    private const float PanelWidth = 860f;
+    private const float PanelWidth = 860f;      // widest hint box; a shorter hint gets a box as wide as its text (08/12)
+    private const float TextPadding = 64f;      // text margins inside the box (32 + 32)
+    private const float MinPanelWidth = 160f;
     // Hint with nothing to point at: its BOTTOM edge sits here (from the screen centre), above the cards of the
     // expanded chain (22/10, was centred at 250 and covered them). Taller hints grow upward.
     private const float NoTargetBottom = 332f;
@@ -42,6 +44,7 @@ public class TutorialOverlayView : MonoBehaviour
     private RectTransform root;
     private readonly List<RectTransform> targets = new List<RectTransform>();
     private bool isWaitingTap;
+    private bool isFrameOnly;   // Highlight: only the blinking frame, no box, no arrow
     private bool wasTapped;
     private float hideAt = -1f;
     private Action endContinue;
@@ -61,6 +64,16 @@ public class TutorialOverlayView : MonoBehaviour
     }
 
     // ---------- Hints ----------
+
+    // 05/11: just the blinking gold frame on the targets - no text, no arrow, nothing blocked.
+    public void Highlight(params RectTransform[] pointAt)
+    {
+        Hide();
+        if (pointAt != null)
+            foreach (RectTransform target in pointAt) if (target != null) targets.Add(target);
+        isFrameOnly = targets.Count > 0;
+        LateUpdate();
+    }
 
     public void Show(string text, params RectTransform[] pointAt)
     {
@@ -94,6 +107,7 @@ public class TutorialOverlayView : MonoBehaviour
     public void Hide()
     {
         isWaitingTap = false;
+        isFrameOnly = false;
         targets.Clear();
         hideAt = -1f;
         if (hintPanel != null) hintPanel.gameObject.SetActive(false);
@@ -105,6 +119,7 @@ public class TutorialOverlayView : MonoBehaviour
     private void SetHint(string text, bool waitTap, RectTransform[] pointAt)
     {
         isWaitingTap = waitTap;
+        isFrameOnly = false;
         targets.Clear();
         if (pointAt != null)
             foreach (RectTransform target in pointAt) if (target != null) targets.Add(target);
@@ -113,9 +128,16 @@ public class TutorialOverlayView : MonoBehaviour
         continueText.gameObject.SetActive(waitTap);
         hintPanel.gameObject.SetActive(true);
         tapCatcher.gameObject.SetActive(waitTap);
-        Vector2 textSize = hintText.GetPreferredValues(text, PanelWidth - 64f, 0f);
+        // 08/12 (developer): the box fits the text - as wide as its longest line (and "TAP TO CONTINUE"), up to PanelWidth.
+        float step = skin.artScale;
+        float width = Mathf.Ceil(hintText.GetPreferredValues(text, PanelWidth - TextPadding, 0f).x) + TextPadding + step;
+        if (waitTap) width = Mathf.Max(width, Mathf.Ceil(continueText.GetPreferredValues(continueText.text).x) + TextPadding);
+        width = Mathf.Ceil(Mathf.Clamp(width, MinPanelWidth, PanelWidth) / step) * step;
+        Vector2 textSize = hintText.GetPreferredValues(text, width - TextPadding, 0f);
         float height = Mathf.Ceil(textSize.y) + (waitTap ? 92f : 52f);
-        hintPanel.sizeDelta = new Vector2(PanelWidth, Mathf.Ceil(height / skin.artScale) * skin.artScale);
+        hintPanel.sizeDelta = new Vector2(width, Mathf.Ceil(height / step) * step);
+        RectTransform continueRect = continueText.rectTransform;
+        continueRect.sizeDelta = new Vector2(width - TextPadding, continueRect.sizeDelta.y);
         LateUpdate();
     }
 
@@ -123,9 +145,22 @@ public class TutorialOverlayView : MonoBehaviour
     {
         if (hideAt > 0f && Time.unscaledTime >= hideAt) Hide();
         group.alpha = HideWhen != null && HideWhen() ? 0f : 1f;
+        float pulse = 0.55f + 0.45f * Mathf.Sin(Time.unscaledTime * 6f);
+        if (isFrameOnly)
+        {
+            bool hasFrame = TryGetTargetBounds(out Rect area);
+            frame.gameObject.SetActive(hasFrame);
+            arrow.gameObject.SetActive(false);
+            if (!hasFrame) return;
+            area.xMin -= FramePadding; area.xMax += FramePadding;
+            area.yMin -= FramePadding; area.yMax += FramePadding;
+            frame.anchoredPosition = Snap(area.center);
+            frame.sizeDelta = Snap(area.size);
+            foreach (Image side in frameSides) side.color = new Color(skin.torchLight.r, skin.torchLight.g, skin.torchLight.b, pulse);
+            return;
+        }
         if (hintPanel == null || !hintPanel.gameObject.activeSelf) return;
 
-        float pulse = 0.55f + 0.45f * Mathf.Sin(Time.unscaledTime * 6f);
         bool hasTarget = TryGetTargetBounds(out Rect bounds);
         frame.gameObject.SetActive(hasTarget);
         arrow.gameObject.SetActive(hasTarget);
@@ -155,12 +190,13 @@ public class TutorialOverlayView : MonoBehaviour
         if (continueText.gameObject.activeSelf) continueText.alpha = 0.5f + 0.5f * pulse;
     }
 
+    private readonly Vector3[] corners = new Vector3[4];   // reused by TryGetTargetBounds (runs every LateUpdate)
+
     // Union of the targets' rectangles, in this view's local space (same canvas).
     private bool TryGetTargetBounds(out Rect bounds)
     {
         bounds = default;
         bool any = false;
-        Vector3[] corners = new Vector3[4];
         foreach (RectTransform target in targets)
         {
             if (target == null || !target.gameObject.activeInHierarchy) continue;

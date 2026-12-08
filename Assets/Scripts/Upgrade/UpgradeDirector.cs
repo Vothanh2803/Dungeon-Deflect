@@ -25,6 +25,9 @@ public class UpgradeDirector : MonoBehaviour
     private UpgradePickView pickView;
     private float baseMaxHP;
     private bool isPicked;
+    // Light-only stages (TRAINING I, THE VILLAGE, developer 08/12): no Posture / Counter there, so never offered.
+    private static readonly UpgradeKind[] LightOnlyExcluded = { UpgradeKind.Posture, UpgradeKind.Counter };
+    private UpgradeKind[] excludedKinds = new UpgradeKind[0];
 
     private void Awake()
     {
@@ -42,6 +45,7 @@ public class UpgradeDirector : MonoBehaviour
             return;
         }
         baseMaxHP = player.PlayerHealth.MaxHP;
+        if (StageProgress.IsLightOnly(stage.StageData)) excludedKinds = LightOnlyExcluded;
         stage.BetweenEncounters = PickRoutine;
         gameState = GameStateManager.Instance;
         if (pickBeforeFirstFight && gameState != null && stage.StageData != null && !stage.StageData.IsTutorial)
@@ -89,7 +93,7 @@ public class UpgradeDirector : MonoBehaviour
     private IEnumerator Pick(string subtitle)
     {
         if (pickView == null || player.PlayerHealth.IsDead) yield break;
-        List<UpgradeKind> kinds = RunUpgrades.Roll(choiceCount);
+        List<UpgradeKind> kinds = RunUpgrades.Roll(choiceCount, excludedKinds);
         if (kinds.Count == 0) yield break;
 
         isPicked = false;

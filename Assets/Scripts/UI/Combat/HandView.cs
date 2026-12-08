@@ -57,6 +57,15 @@ public class HandView : MonoBehaviour
     [Tooltip("How high the flight arcs over the hand (canvas units).")]
     [SerializeField] private float reshuffleArcHeight = 260f;
 
+    [Header("Deal: cards drawn at the start of a turn (real seconds)")]
+    [Tooltip("Wait once the panel starts sliding in: the cards kept from last turn show first.")]
+    [SerializeField, Min(0f)] private float dealDelay = 0.3f;
+    [Tooltip("Time between two drawn cards leaving the deck.")]
+    [SerializeField, Min(0.02f)] private float dealInterval = 0.14f;
+    [SerializeField, Min(0.05f)] private float dealFlyTime = 0.26f;
+    [Tooltip("Regroup during the chain: how long the deck stays shown after the last card back lands.")]
+    [SerializeField, Min(0f)] private float reshuffleDeckLinger = 0.35f;
+
     [Header("EXECUTE (real seconds)")]
     [Tooltip("Leftover hand / DRAW / deck fade out this fast when the chain starts.")]
     [SerializeField, Min(0f)] private float hideDuration = 0.15f;
@@ -64,6 +73,10 @@ public class HandView : MonoBehaviour
     [SerializeField] private float hideDrop = 90f;
 
     private readonly Dictionary<CardInstance, CardView> views = new Dictionary<CardInstance, CardView>();
+    // 08/12 perf: played / discarded card views wait here (inactive) for the next draw instead of Destroy + Instantiate
+    // (a card is ~20 UI graphics: instantiating 5 at the turn start hitched the deal on phones).
+    private readonly Stack<CardView> pooledViews = new Stack<CardView>();
+    private const int MaxPooledViews = 12;
     private readonly List<CardInstance> removed = new List<CardInstance>();
     private readonly HashSet<CardInstance> cardsInChain = new HashSet<CardInstance>();   // taken back from the chain -> fly from it
     private DeckSystem deck;
@@ -75,11 +88,18 @@ public class HandView : MonoBehaviour
     private float reshuffleEndTime = -999f;        // unscaled time the last card back lands
     private int shownDeckCount, shownDiscardCount;
     private readonly HashSet<CardView> waitingViews = new HashSet<CardView>();   // drawn during a reshuffle: wait
+    private readonly List<CardView> dealQueue = new List<CardView>();   // drawn at turn start: leave the deck one by one
+    private Sequence dealSequence;
+    private CanvasGroup deckGroup;   // hidden with the hand while the chain plays
     private Tween deckBounce;
 
     private bool IsReshuffling => Time.unscaledTime < reshuffleEndTime;
 
     public event System.Action CardDenied;   // a tap / DRAW 1 that can't be done (CombatUISFXController: a dull "bup")
+    // 08/12: a card leaves the deck into the hand - the turn-start deal (index 0, 1, 2... within that deal) or DRAW 1 (0).
+    // CombatUISFXController plays the card tap sound, one step higher per card.
+    public event System.Action<int> CardDealt;
+    private int dealIndex;
 
     public void SetChainTarget(RectTransform target) => chainTarget = target;
     public RectTransform DiscardRect => discardAnchor;
@@ -161,6 +181,7 @@ public class HandView : MonoBehaviour
         {
             CardView view = views[card];
             views.Remove(card);
+            dealQueue.Remove(view);
             bool toChain = turn.Chain.Contains(card);
             if (toChain) cardsInChain.Add(card);
             FlyAwayAndDestroy(view, toChain ? chainTarget : discardAnchor, toChain);
@@ -172,7 +193,10 @@ public class HandView : MonoBehaviour
         {
             if (views.ContainsKey(hand[i])) continue;
             bool isReturning = cardsInChain.Remove(hand[i]);
-            views[hand[i]] = CreateView(hand[i], isReturning ? chainTarget : deckAnchor);
+            CardView view = CreateView(hand[i], isReturning ? chainTarget : deckAnchor);
+            views[hand[i]] = view;
+            if (!isReturning && !turn.IsPlanning) QueueDeal(view);   // turn start: dealt once the panel is in
+            else if (!isReturning && !IsReshuffling) CardDealt?.Invoke(0);   // DRAW 1
         }
 
         LayOutHand();
@@ -188,12 +212,14 @@ public class HandView : MonoBehaviour
     }
 
     // Hand order with a slight fan. A dragged card stays under the finger, on top.
-    private void LayOutHand()
+    // dealt: the card just leaving the deck (flies a little slower).
+    private void LayOutHand(CardView dealt = null)
     {
         IReadOnlyList<CardInstance> hand = deck.Hand;
         List<CardView> laid = new List<CardView>(hand.Count);
         foreach (CardInstance card in hand)
-            if (views.TryGetValue(card, out CardView handView) && handView != draggedView) laid.Add(handView);   // the dragged one leaves a gap no more
+            if (views.TryGetValue(card, out CardView handView) && handView != draggedView   // the dragged one leaves a gap no more
+                && !dealQueue.Contains(handView)) laid.Add(handView);                         // not dealt yet: no room for it
         int count = laid.Count;
         float step = count > 1 ? Mathf.Min(cardSpacing, maxHandWidth / (count - 1)) : 0f;
         float middle = (count - 1) * 0.5f;
@@ -205,9 +231,10 @@ public class HandView : MonoBehaviour
             view.Rect.SetSiblingIndex(i);
             view.Rect.DOKill();
             float delay = GetWaitDelay(view);   // drawn during a reshuffle: leaves the deck once the last card is in
-            view.Rect.DOAnchorPos(target, moveDuration).SetEase(Ease.OutCubic).SetDelay(delay).SetUpdate(true).SetLink(view.gameObject);
-            view.Rect.DOLocalRotate(new Vector3(0f, 0f, -offset * fanAngle), moveDuration).SetDelay(delay).SetUpdate(true).SetLink(view.gameObject);
-            view.Rect.DOScale(1f, moveDuration).SetDelay(delay).SetUpdate(true).SetLink(view.gameObject);
+            float duration = view == dealt ? dealFlyTime : moveDuration;
+            view.Rect.DOAnchorPos(target, duration).SetEase(Ease.OutCubic).SetDelay(delay).SetUpdate(true).SetLink(view.gameObject);
+            view.Rect.DOLocalRotate(new Vector3(0f, 0f, -offset * fanAngle), duration).SetDelay(delay).SetUpdate(true).SetLink(view.gameObject);
+            view.Rect.DOScale(1f, duration).SetDelay(delay).SetUpdate(true).SetLink(view.gameObject);
         }
         if (draggedView != null) draggedView.Rect.SetAsLastSibling();
     }
@@ -217,12 +244,27 @@ public class HandView : MonoBehaviour
 
     private CardView CreateView(CardInstance card, RectTransform from)
     {
-        CardView view = Instantiate(cardTemplate, cardArea);
+        CardView view = null;
+        while (view == null && pooledViews.Count > 0) view = pooledViews.Pop();
+        bool isReused = view != null;
+        if (!isReused) view = Instantiate(cardTemplate, cardArea);
         view.name = $"Card_{card.Data.CardId}_{card.Id}";
         view.gameObject.SetActive(true);
         view.Show(card);
         view.IsDraggable = true;
-        view.gameObject.AddComponent<CardFeel>().Setup(skin != null ? skin.artScale : 4);
+        if (isReused)
+        {
+            view.Rect.SetAsLastSibling();
+            view.Rect.localRotation = Quaternion.identity;
+            view.Group.alpha = 1f;
+            view.Group.blocksRaycasts = true;
+            view.SetDimmed(false);
+            view.SetHighlighted(false);
+            CardFeel feel = view.GetComponent<CardFeel>();
+            if (feel != null) feel.ResetFeel();
+            else view.gameObject.AddComponent<CardFeel>().Setup(skin != null ? skin.artScale : 4);
+        }
+        else view.gameObject.AddComponent<CardFeel>().Setup(skin != null ? skin.artScale : 4);
         view.Tapped += HandleCardTapped;
         view.LongPressed += HandleCardLongPressed;
         view.DragStarted += HandleCardDragStarted;
@@ -239,6 +281,72 @@ public class HandView : MonoBehaviour
         }
         return view;
     }
+
+    // ---------- Deal (turn start) ----------
+
+    // Drawn while the panel is away (turn start): hidden in the deck until ShowPlanningParts deals it.
+    private void QueueDeal(CardView view)
+    {
+        waitingViews.Remove(view);
+        view.Group.DOKill();
+        view.Group.alpha = 0f;
+        view.Group.blocksRaycasts = false;
+        dealQueue.Add(view);
+    }
+
+    // The kept cards are already in place when the panel slides in; the new ones leave the deck one after another
+    // (after a reshuffle's card backs have landed).
+    private void StartDeal()
+    {
+        dealSequence?.Kill();
+        if (dealQueue.Count == 0) return;
+        float wait = Mathf.Max(dealDelay, reshuffleEndTime - Time.unscaledTime);
+        dealSequence = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
+        dealSequence.AppendInterval(wait);
+        dealIndex = 0;
+        for (int i = 0; i < dealQueue.Count; i++)
+        {
+            if (i > 0) dealSequence.AppendInterval(dealInterval);
+            dealSequence.AppendCallback(DealNext);
+        }
+    }
+
+    private void DealNext()
+    {
+        while (dealQueue.Count > 0)
+        {
+            CardView view = dealQueue[0];
+            dealQueue.RemoveAt(0);
+            if (view == null) continue;
+
+            view.Group.DOKill();
+            view.Group.alpha = 1f;
+            view.Group.blocksRaycasts = true;
+            if (deckAnchor != null) view.Rect.position = deckAnchor.position;
+            view.Rect.localScale = Vector3.one * 0.5f;
+            view.Rect.localRotation = Quaternion.identity;
+            if (deckAnchor != null)
+            {
+                deckBounce?.Kill(true);
+                deckBounce = UITween.Bounce(deckAnchor, 1.06f);
+            }
+            LayOutHand(view);
+            if (!isFinishingDeal) CardDealt?.Invoke(dealIndex++);
+            return;
+        }
+    }
+
+    // EXECUTE before the deal is over: the rest goes in at once.
+    private void FinishDeal()
+    {
+        dealSequence?.Kill();
+        dealSequence = null;
+        isFinishingDeal = true;   // all at once: no burst of deal sounds
+        while (dealQueue.Count > 0) DealNext();
+        isFinishingDeal = false;
+    }
+
+    private bool isFinishingDeal;
 
     private float GetWaitDelay(CardView view)
     {
@@ -273,6 +381,7 @@ public class HandView : MonoBehaviour
         float start = Mathf.Max(Time.unscaledTime, reshuffleEndTime);   // a second reshuffle waits for the first
         float lead = start - Time.unscaledTime;
         reshuffleEndTime = start + (flights - 1) * reshuffleInterval + reshuffleFlyTime;
+        ShowDeckDuringChain();
 
         if (lead <= 0f)
         {
@@ -327,6 +436,19 @@ public class HandView : MonoBehaviour
         }
     }
 
+    // Regroup while the chain plays: the deck is hidden with the hand, show it while the discard pile flies in, then
+    // hide it again. The next Player turn (ShowPlanningParts) kills this and shows it for good.
+    private void ShowDeckDuringChain()
+    {
+        if (deckGroup == null || turn == null || turn.IsPlanning) return;
+        deckGroup.DOKill();
+        float shown = Mathf.Max(0f, reshuffleEndTime - Time.unscaledTime - hideDuration) + reshuffleDeckLinger;
+        Sequence sequence = DOTween.Sequence().SetUpdate(true).SetTarget(deckGroup).SetLink(deckGroup.gameObject);
+        sequence.Append(deckGroup.DOFade(1f, hideDuration).SetEase(Ease.OutQuad));
+        sequence.AppendInterval(shown);
+        sequence.Append(deckGroup.DOFade(0f, hideDuration).SetEase(Ease.InQuad));
+    }
+
     private void ShowCounts()
     {
         if (deckCountText != null) deckCountText.text = Mathf.Max(0, shownDeckCount).ToString();
@@ -349,7 +471,26 @@ public class HandView : MonoBehaviour
         sequence.Append(view.Rect.DOMove(targetPosition, 0.22f).SetEase(Ease.InCubic));
         sequence.Join(view.Rect.DOScale(toChain ? 0.35f : 0.45f, 0.22f));
         sequence.Join(view.Group.DOFade(0f, 0.22f).SetEase(Ease.InQuad));
-        sequence.OnComplete(() => Destroy(view.gameObject));
+        sequence.OnComplete(() => ReleaseView(view));
+    }
+
+    // The card has flown away: back to the pool (still being dragged / pool full: destroyed like before).
+    private void ReleaseView(CardView view)
+    {
+        if (view == null) return;
+        waitingViews.Remove(view);
+        CardFeel feel = view.GetComponent<CardFeel>();
+        bool isBusy = view == draggedView || (feel != null && feel.IsDragging);
+        if (isBusy || pooledViews.Count >= MaxPooledViews)
+        {
+            Destroy(view.gameObject);
+            return;
+        }
+        view.DragEnded -= HandleCardDragEnded;
+        view.Rect.DOKill();
+        view.Group.DOKill();
+        view.gameObject.SetActive(false);
+        pooledViews.Push(view);
     }
 
     private void HandleCardTapped(CardView view)
@@ -435,7 +576,11 @@ public class HandView : MonoBehaviour
         planningParts.Clear();
         AddPlanningPart(cardArea);
         if (drawButton != null) AddPlanningPart(drawButton.transform);
-        if (deckAnchor != null) AddPlanningPart(deckAnchor);
+        if (deckAnchor != null)
+        {
+            AddPlanningPart(deckAnchor);
+            deckGroup = deckAnchor.GetComponent<CanvasGroup>();
+        }
         Transform pips = transform.Find("HandPips");
         if (pips != null) AddPlanningPart(pips);
 
@@ -459,6 +604,7 @@ public class HandView : MonoBehaviour
 
     private void HidePlanningParts()
     {
+        FinishDeal();
         foreach (CanvasGroup part in planningParts)
         {
             if (part == null) continue;
@@ -481,6 +627,7 @@ public class HandView : MonoBehaviour
             part.alpha = 1f;
             part.blocksRaycasts = true;
         }
+        StartDeal();
         if (cardArea == null) return;
         cardArea.DOKill();
         cardArea.anchoredPosition = cardAreaHome;

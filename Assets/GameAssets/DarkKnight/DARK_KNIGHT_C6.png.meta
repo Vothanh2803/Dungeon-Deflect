@@ -1,0 +1,1060 @@
+fileFormatVersion: 2
+guid: 743601436c272ab4b89dcce89228b767
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3171408493192522999
+    second: DARK_KNIGHT_C6_0
+  - first:
+      213: -7274706994304970473
+    second: DARK_KNIGHT_C6_1
+  - first:
+      213: 1929369408172251909
+    second: DARK_KNIGHT_C6_2
+  - first:
+      213: 5984933646662426576
+    second: DARK_KNIGHT_C6_3
+  - first:
+      213: -1024878056262397089
+    second: DARK_KNIGHT_C6_4
+  - first:
+      213: 6300387714311419317
+    second: DARK_KNIGHT_C6_5
+  - first:
+      213: -6584828483587384347
+    second: DARK_KNIGHT_C6_6
+  - first:
+      213: -4144503114310390723
+    second: DARK_KNIGHT_C6_7
+  - first:
+      213: -2799180143544229362
+    second: DARK_KNIGHT_C6_8
+  - first:
+      213: 1877776871792173884
+    second: DARK_KNIGHT_C6_9
+  - first:
+      213: 3744430666378881042
+    second: DARK_KNIGHT_C6_10
+  - first:
+      213: 1462973236073000881
+    second: DARK_KNIGHT_C6_11
+  - first:
+      213: -9078324970031490488
+    second: DARK_KNIGHT_C6_12
+  - first:
+      213: -5664540359842750442
+    second: DARK_KNIGHT_C6_13
+  - first:
+      213: -5417866083049106754
+    second: DARK_KNIGHT_C6_14
+  - first:
+      213: -235203983393760517
+    second: DARK_KNIGHT_C6_15
+  - first:
+      213: 366663480373863859
+    second: DARK_KNIGHT_C6_16
+  - first:
+      213: -79056095451809134
+    second: DARK_KNIGHT_C6_17
+  - first:
+      213: -7823451392116331601
+    second: DARK_KNIGHT_C6_18
+  - first:
+      213: 4080439861994648353
+    second: DARK_KNIGHT_C6_19
+  - first:
+      213: 7308564242949246788
+    second: DARK_KNIGHT_C6_20
+  - first:
+      213: 6888823562096235650
+    second: DARK_KNIGHT_C6_21
+  - first:
+      213: -6723632844263289723
+    second: DARK_KNIGHT_C6_22
+  - first:
+      213: 4923923108235229098
+    second: DARK_KNIGHT_C6_23
+  - first:
+      213: 284934424888803532
+    second: DARK_KNIGHT_C6_24
+  - first:
+      213: 3851965916179347217
+    second: DARK_KNIGHT_C6_25
+  - first:
+      213: 7477833031946571028
+    second: DARK_KNIGHT_C6_26
+  - first:
+      213: 2615942657387414336
+    second: DARK_KNIGHT_C6_27
+  - first:
+      213: 7584244938728144078
+    second: DARK_KNIGHT_C6_28
+  - first:
+      213: -6129398971580637932
+    second: DARK_KNIGHT_C6_29
+  - first:
+      213: 4380012886651715740
+    second: DARK_KNIGHT_C6_30
+  - first:
+      213: 8786656499916531265
+    second: DARK_KNIGHT_C6_31
+  - first:
+      213: -5317319742426821979
+    second: DARK_KNIGHT_C6_32
+  - first:
+      213: 7023131314176022445
+    second: DARK_KNIGHT_C6_33
+  - first:
+      213: -3206878263558882336
+    second: DARK_KNIGHT_C6_34
+  - first:
+      213: 3183330472578894700
+    second: DARK_KNIGHT_C6_35
+  - first:
+      213: -1650116032277243348
+    second: DARK_KNIGHT_C6_36
+  - first:
+      213: 6860895982862664268
+    second: DARK_KNIGHT_C6_37
+  - first:
+      213: 2885049857518651588
+    second: DARK_KNIGHT_C6_38
+  - first:
+      213: -3247847923770085559
+    second: DARK_KNIGHT_C6_39
+  - first:
+      213: 7675013868948893320
+    second: DARK_KNIGHT_C6_40
+  - first:
+      213: 8270036730684982107
+    second: DARK_KNIGHT_C6_41
+  - first:
+      213: -8557778210932906713
+    second: DARK_KNIGHT_C6_42
+  - first:
+      213: 236251889148210357
+    second: DARK_KNIGHT_C6_43
+  - first:
+      213: 5562331588960676590
+    second: DARK_KNIGHT_C6_44
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9035a9d37c4ecf3d0800000000000000
+      internalID: -3171408493192522999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 512
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 711176f188c0b0b90800000000000000
+      internalID: -7274706994304970473
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 512
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50bdc96214f76ca10800000000000000
+      internalID: 1929369408172251909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 512
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dfd89d2171ce0350800000000000000
+      internalID: 5984933646662426576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 512
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f53136e76d6e6c1f0800000000000000
+      internalID: -1024878056262397089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 512
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b574cace397f6750800000000000000
+      internalID: 6300387714311419317
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_6
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 512
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eb56e0d16dfd94a0800000000000000
+      internalID: -6584828483587384347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_7
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 512
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3c67054064cb76c0800000000000000
+      internalID: -4144503114310390723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0228b97d705729d0800000000000000
+      internalID: -2799180143544229362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_9
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 384
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c33ed92bd143f0a10800000000000000
+      internalID: 1877776871792173884
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_10
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 384
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 218a79b2ad3e6f330800000000000000
+      internalID: 3744430666378881042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_11
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 384
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bfe80438668d4410800000000000000
+      internalID: 1462973236073000881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_12
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 384
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84ad6bde98f430280800000000000000
+      internalID: -9078324970031490488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_13
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 384
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 610a5b30e828361b0800000000000000
+      internalID: -5664540359842750442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_14
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 384
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb29837a08fdfc4b0800000000000000
+      internalID: -5417866083049106754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_15
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 384
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bfade0829336cbcf0800000000000000
+      internalID: -235203983393760517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b5eac32e76a61500800000000000000
+      internalID: 366663480373863859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_17
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 256
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29af34966e227eef0800000000000000
+      internalID: -79056095451809134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_18
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 256
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fabee57c8648d6390800000000000000
+      internalID: -7823451392116331601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_19
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 256
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 123f8857f62a0a830800000000000000
+      internalID: 4080439861994648353
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_20
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 256
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44f8c1fd47c3d6560800000000000000
+      internalID: 7308564242949246788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_21
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 256
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 284561bf7840a9f50800000000000000
+      internalID: 6888823562096235650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_22
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 256
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58c898d2d8bd0b2a0800000000000000
+      internalID: -6723632844263289723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_23
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 256
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa7b2b79af9455440800000000000000
+      internalID: 4923923108235229098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc007cb895a44f300800000000000000
+      internalID: 284934424888803532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_25
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 128
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11738c8979ee47530800000000000000
+      internalID: 3851965916179347217
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_26
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 128
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41d8bd6f58996c760800000000000000
+      internalID: 7477833031946571028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_27
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 128
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0434e5eacf1bd4420800000000000000
+      internalID: 2615942657387414336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_28
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 128
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eccf176b696a04960800000000000000
+      internalID: 7584244938728144078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_29
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 128
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41d9a4c3c1000faa0800000000000000
+      internalID: -6129398971580637932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_30
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 128
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c90428c938ee8cc30800000000000000
+      internalID: 4380012886651715740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_31
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 128
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 146e6e0788970f970800000000000000
+      internalID: 8786656499916531265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5aa4a7bddd51536b0800000000000000
+      internalID: -5317319742426821979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DARK_KNIGHT_C6_33
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 160
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da7526858bc277160800000000000000
+      internalID: 7023131314176022445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: e1b3e3601b245384bacf0c25cdd82d64
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DARK_KNIGHT_C6_0: -3171408493192522999
+      DARK_KNIGHT_C6_1: -7274706994304970473
+      DARK_KNIGHT_C6_10: 3744430666378881042
+      DARK_KNIGHT_C6_11: 1462973236073000881
+      DARK_KNIGHT_C6_12: -9078324970031490488
+      DARK_KNIGHT_C6_13: -5664540359842750442
+      DARK_KNIGHT_C6_14: -5417866083049106754
+      DARK_KNIGHT_C6_15: -235203983393760517
+      DARK_KNIGHT_C6_16: 366663480373863859
+      DARK_KNIGHT_C6_17: -79056095451809134
+      DARK_KNIGHT_C6_18: -7823451392116331601
+      DARK_KNIGHT_C6_19: 4080439861994648353
+      DARK_KNIGHT_C6_2: 1929369408172251909
+      DARK_KNIGHT_C6_20: 7308564242949246788
+      DARK_KNIGHT_C6_21: 6888823562096235650
+      DARK_KNIGHT_C6_22: -6723632844263289723
+      DARK_KNIGHT_C6_23: 4923923108235229098
+      DARK_KNIGHT_C6_24: 284934424888803532
+      DARK_KNIGHT_C6_25: 3851965916179347217
+      DARK_KNIGHT_C6_26: 7477833031946571028
+      DARK_KNIGHT_C6_27: 2615942657387414336
+      DARK_KNIGHT_C6_28: 7584244938728144078
+      DARK_KNIGHT_C6_29: -6129398971580637932
+      DARK_KNIGHT_C6_3: 5984933646662426576
+      DARK_KNIGHT_C6_30: 4380012886651715740
+      DARK_KNIGHT_C6_31: 8786656499916531265
+      DARK_KNIGHT_C6_32: -5317319742426821979
+      DARK_KNIGHT_C6_33: 7023131314176022445
+      DARK_KNIGHT_C6_34: -3206878263558882336
+      DARK_KNIGHT_C6_35: 3183330472578894700
+      DARK_KNIGHT_C6_36: -1650116032277243348
+      DARK_KNIGHT_C6_37: 6860895982862664268
+      DARK_KNIGHT_C6_38: 2885049857518651588
+      DARK_KNIGHT_C6_39: -3247847923770085559
+      DARK_KNIGHT_C6_4: -1024878056262397089
+      DARK_KNIGHT_C6_40: 7675013868948893320
+      DARK_KNIGHT_C6_41: 8270036730684982107
+      DARK_KNIGHT_C6_42: -8557778210932906713
+      DARK_KNIGHT_C6_43: 236251889148210357
+      DARK_KNIGHT_C6_44: 5562331588960676590
+      DARK_KNIGHT_C6_5: 6300387714311419317
+      DARK_KNIGHT_C6_6: -6584828483587384347
+      DARK_KNIGHT_C6_7: -4144503114310390723
+      DARK_KNIGHT_C6_8: -2799180143544229362
+      DARK_KNIGHT_C6_9: 1877776871792173884
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

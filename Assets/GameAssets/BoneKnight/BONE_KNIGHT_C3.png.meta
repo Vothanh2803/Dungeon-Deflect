@@ -237,7 +237,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 0
-  spriteMeshType: 0
+  spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -321,7 +321,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 588
+        y: 336
         width: 160
         height: 84
       alignment: 9
@@ -343,7 +343,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 160
-        y: 588
+        y: 336
         width: 160
         height: 84
       alignment: 9
@@ -365,7 +365,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 588
+        y: 336
         width: 160
         height: 84
       alignment: 9
@@ -387,7 +387,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 480
-        y: 588
+        y: 336
         width: 160
         height: 84
       alignment: 9
@@ -409,7 +409,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 640
-        y: 588
+        y: 336
         width: 160
         height: 84
       alignment: 9
@@ -431,7 +431,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 800
-        y: 588
+        y: 336
         width: 160
         height: 84
       alignment: 9
@@ -453,7 +453,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 960
-        y: 588
+        y: 336
         width: 160
         height: 84
       alignment: 9
@@ -475,7 +475,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1120
-        y: 588
+        y: 336
         width: 160
         height: 84
       alignment: 9
@@ -497,7 +497,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 504
+        y: 252
         width: 160
         height: 84
       alignment: 9
@@ -519,7 +519,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 160
-        y: 504
+        y: 252
         width: 160
         height: 84
       alignment: 9
@@ -541,7 +541,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 504
+        y: 252
         width: 160
         height: 84
       alignment: 9
@@ -563,7 +563,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 480
-        y: 504
+        y: 252
         width: 160
         height: 84
       alignment: 9
@@ -585,7 +585,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 640
-        y: 504
+        y: 252
         width: 160
         height: 84
       alignment: 9
@@ -607,7 +607,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 800
-        y: 504
+        y: 252
         width: 160
         height: 84
       alignment: 9
@@ -629,7 +629,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 960
-        y: 504
+        y: 252
         width: 160
         height: 84
       alignment: 9
@@ -651,7 +651,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1120
-        y: 504
+        y: 252
         width: 160
         height: 84
       alignment: 9
@@ -673,7 +673,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 420
+        y: 168
         width: 160
         height: 84
       alignment: 9
@@ -695,7 +695,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 160
-        y: 420
+        y: 168
         width: 160
         height: 84
       alignment: 9
@@ -717,7 +717,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 420
+        y: 168
         width: 160
         height: 84
       alignment: 9
@@ -739,7 +739,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 480
-        y: 420
+        y: 168
         width: 160
         height: 84
       alignment: 9
@@ -761,7 +761,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 640
-        y: 420
+        y: 168
         width: 160
         height: 84
       alignment: 9
@@ -783,7 +783,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 800
-        y: 420
+        y: 168
         width: 160
         height: 84
       alignment: 9
@@ -805,7 +805,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 960
-        y: 420
+        y: 168
         width: 160
         height: 84
       alignment: 9
@@ -827,7 +827,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1120
-        y: 420
+        y: 168
         width: 160
         height: 84
       alignment: 9
@@ -849,7 +849,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 336
+        y: 84
         width: 160
         height: 84
       alignment: 9
@@ -871,7 +871,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 160
-        y: 336
+        y: 84
         width: 160
         height: 84
       alignment: 9
@@ -893,7 +893,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 336
+        y: 84
         width: 160
         height: 84
       alignment: 9
@@ -915,7 +915,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 480
-        y: 336
+        y: 84
         width: 160
         height: 84
       alignment: 9
@@ -937,7 +937,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 640
-        y: 336
+        y: 84
         width: 160
         height: 84
       alignment: 9
@@ -959,7 +959,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 800
-        y: 336
+        y: 84
         width: 160
         height: 84
       alignment: 9
@@ -981,7 +981,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 960
-        y: 336
+        y: 84
         width: 160
         height: 84
       alignment: 9
@@ -1003,7 +1003,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 1120
-        y: 336
+        y: 84
         width: 160
         height: 84
       alignment: 9
@@ -1025,7 +1025,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 252
+        y: 0
         width: 160
         height: 84
       alignment: 9
@@ -1047,7 +1047,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 160
-        y: 252
+        y: 0
         width: 160
         height: 84
       alignment: 9
@@ -1069,7 +1069,7 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 320
-        y: 252
+        y: 0
         width: 160
         height: 84
       alignment: 9
@@ -1082,578 +1082,6 @@ TextureImporter:
       bones: []
       spriteID: b45b59368df9770d0800000000000000
       internalID: -3425093239859464885
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_35
-      rect:
-        serializedVersion: 2
-        x: 480
-        y: 252
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: c21cb16371db2cb30800000000000000
-      internalID: 4306212101109301548
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_36
-      rect:
-        serializedVersion: 2
-        x: 640
-        y: 252
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6bdba76b4f14cd470800000000000000
-      internalID: 8420677922565307830
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_37
-      rect:
-        serializedVersion: 2
-        x: 800
-        y: 252
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 883bbf624a3d04ff0800000000000000
-      internalID: -53810493546318968
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_38
-      rect:
-        serializedVersion: 2
-        x: 960
-        y: 252
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 3286ec6e5d8530650800000000000000
-      internalID: 6197895187915499555
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_39
-      rect:
-        serializedVersion: 2
-        x: 1120
-        y: 252
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7f87d289abd4cc5f0800000000000000
-      internalID: -735127175355860745
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_40
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 168
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e6fa0b9d825e26840800000000000000
-      internalID: 5215983282062143342
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_41
-      rect:
-        serializedVersion: 2
-        x: 160
-        y: 168
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cd30b8ffda1c5edf0800000000000000
-      internalID: -151502059386240036
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_42
-      rect:
-        serializedVersion: 2
-        x: 320
-        y: 168
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: cdccc6435686575b0800000000000000
-      internalID: -5371272196688917284
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_43
-      rect:
-        serializedVersion: 2
-        x: 480
-        y: 168
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: fca2d977829389d50800000000000000
-      internalID: 6744203287955581647
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_44
-      rect:
-        serializedVersion: 2
-        x: 640
-        y: 168
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 28f2175a8dc32e4d0800000000000000
-      internalID: -3106853891745960062
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_45
-      rect:
-        serializedVersion: 2
-        x: 800
-        y: 168
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 250dfe50cbf987c00800000000000000
-      internalID: 898643755562684498
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_46
-      rect:
-        serializedVersion: 2
-        x: 960
-        y: 168
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 47a040505f88783e0800000000000000
-      internalID: -2051520519311455628
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_47
-      rect:
-        serializedVersion: 2
-        x: 1120
-        y: 168
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7abb932281edc3d20800000000000000
-      internalID: 3259724425544186791
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_48
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 84
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: e131d3438a8e26ba0800000000000000
-      internalID: -6097055136377662690
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_49
-      rect:
-        serializedVersion: 2
-        x: 160
-        y: 84
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 16fda0da24449fec0800000000000000
-      internalID: -3532717379533742239
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_50
-      rect:
-        serializedVersion: 2
-        x: 320
-        y: 84
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 6dde98dd8c3c66b80800000000000000
-      internalID: -8401812787335402026
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_51
-      rect:
-        serializedVersion: 2
-        x: 480
-        y: 84
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 51ea200cd4dff39d0800000000000000
-      internalID: -2792234733570707947
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_52
-      rect:
-        serializedVersion: 2
-        x: 640
-        y: 84
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: acb961c2aa1ea9cf0800000000000000
-      internalID: -244635108737901622
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_53
-      rect:
-        serializedVersion: 2
-        x: 800
-        y: 84
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 111103a56fd16ba20800000000000000
-      internalID: 3077680339266572561
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_54
-      rect:
-        serializedVersion: 2
-        x: 960
-        y: 84
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 65ce386d9bc7bbe40800000000000000
-      internalID: 5673265293213035606
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_55
-      rect:
-        serializedVersion: 2
-        x: 1120
-        y: 84
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 4c14459b38dcb6db0800000000000000
-      internalID: -4797515012399414844
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_56
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 0
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 9d081ac5c4366eda0800000000000000
-      internalID: -5915931880881815335
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_57
-      rect:
-        serializedVersion: 2
-        x: 160
-        y: 0
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 7411598c8e66d8a00800000000000000
-      internalID: 760377062079140167
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_58
-      rect:
-        serializedVersion: 2
-        x: 320
-        y: 0
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 8558354825df2f6b0800000000000000
-      internalID: -5263866483593476776
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_59
-      rect:
-        serializedVersion: 2
-        x: 480
-        y: 0
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 1b71afb6a80158010800000000000000
-      internalID: 1190375863212447665
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: BONE_KNIGHT_C3_60
-      rect:
-        serializedVersion: 2
-        x: 640
-        y: 0
-        width: 160
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 21a82cbb3be167420800000000000000
-      internalID: 2627321189915331090
       vertices: []
       indices: 
       edges: []

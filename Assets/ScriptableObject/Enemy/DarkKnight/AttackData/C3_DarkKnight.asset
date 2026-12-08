@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9a903943902ac75409f6f930f9bd83be, type: 3}
+  m_Name: C3_DarkKnight
+  m_EditorClassIdentifier: Assembly-CSharp::AttackDataSO
+  animClip: {fileID: 7400000, guid: e012a71a56976824f9e02e9410372105, type: 2}
+  attackType: 1
+  damage: 52
+  hitTime: 0.9167
+  chainOutTime: 0
+  extraHitTimes:
+  - 1.6667
+  - 3.75
+  raisesShield: 0
+  comboHits:
+  - time: 0.9167
+    attackType: 0
+    damage: 12
+    canCounter: 0
+  - time: 1.6667
+    attackType: 0
+    damage: 10
+    canCounter: 0
+  - time: 3.75
+    attackType: 1
+    damage: 30
+    canCounter: 1

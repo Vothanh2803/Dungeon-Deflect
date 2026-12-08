@@ -8,7 +8,7 @@ using UnityEngine.UI;
 //   the number right of it = the combo's total damage (Damage Scale included, before Shield / Defense cards), 24 pt,
 //   grey for Light, dark red for Heavy, with a dark shadow 1 font px down.
 // The combo is picked at the start of the Player turn and locked (EnemyAttackController.PlanNextCombo, through
-// EnemyTurnManager.EnemyComboPlanned). Hidden in the Enemy turn, between fights, while the chain runs, and in the tutorial.
+// EnemyTurnManager.EnemyComboPlanned). Hidden in the Enemy turn, between fights and while the chain runs (05/11: shown in the tutorial too).
 // Built under the HUD canvas by Tools > Project D > Advanced > 18 (or Setup Everything). Sketch: claude/intent_icons.py.
 public class EnemyIntentView : MonoBehaviour
 {
@@ -34,7 +34,6 @@ public class EnemyIntentView : MonoBehaviour
     private ChainExecutor executor;
     private EnemyController enemy;
     private Vector3 headOffset;     // from the enemy's position to the top-centre of its sprite (measured when shown)
-    private bool isTutorial;
     private Canvas canvas;
 
     private void Start()
@@ -43,8 +42,6 @@ public class EnemyIntentView : MonoBehaviour
         turnManager = FindAnyObjectByType<EnemyTurnManager>();
         gameState = GameStateManager.Instance;
         executor = FindAnyObjectByType<ChainExecutor>();
-        StageManager stage = FindAnyObjectByType<StageManager>();
-        isTutorial = stage != null && stage.StageData != null && stage.StageData.IsTutorial;
 
         if (turnManager != null) turnManager.EnemyComboPlanned += HandleComboPlanned;
         if (gameState != null) gameState.StateChanged += HandleStateChanged;
@@ -62,7 +59,7 @@ public class EnemyIntentView : MonoBehaviour
 
     private void HandleComboPlanned(ComboDataSO combo)
     {
-        if (isTutorial || combo == null || turnManager == null || turnManager.CurrentEnemy == null) { Hide(); return; }
+        if (combo == null || turnManager == null || turnManager.CurrentEnemy == null) { Hide(); return; }
         if (gameState != null && gameState.CurrentState != GameState.Player) { Hide(); return; }
 
         enemy = turnManager.CurrentEnemy;
@@ -128,6 +125,14 @@ public class EnemyIntentView : MonoBehaviour
             headOffset = head - enemy.transform.position;
             return;
         }
+        // 08/12: enemies whose prefab has no measured head yet (Village / Training: Apprentice, Woodcutter, Bramble Knight,
+        // Master-at-Arms): the top of the body sprite's TIGHT mesh = its top opaque pixels, not the top of its cell (the
+        // cells leave room for the attacks, so the intent went up behind the HUD and was never seen).
+        if (TryGetTightTop(enemy.BodySprite, out Vector3 top))
+        {
+            headOffset = top - enemy.transform.position;
+            return;
+        }
         bool hasBounds = false;
         Bounds bounds = default;
         foreach (SpriteRenderer sprite in enemy.GetComponentsInChildren<SpriteRenderer>())
@@ -137,6 +142,29 @@ public class EnemyIntentView : MonoBehaviour
             else bounds.Encapsulate(sprite.bounds);
         }
         if (hasBounds) headOffset = new Vector3(bounds.center.x, bounds.max.y, 0f) - enemy.transform.position;
+    }
+
+    // Top-centre of the sprite's opaque pixels (Mesh Type Tight: its vertices hug them): the highest vertex, x = the middle
+    // of the vertices in the top 6 px.
+    private static bool TryGetTightTop(SpriteRenderer body, out Vector3 point)
+    {
+        point = default;
+        if (body == null || body.sprite == null) return false;
+        Vector2[] vertices = body.sprite.vertices;
+        if (vertices == null || vertices.Length == 0) return false;
+        float top = float.MinValue;
+        foreach (Vector2 vertex in vertices) top = Mathf.Max(top, vertex.y);
+        float band = 6f / body.sprite.pixelsPerUnit;
+        float minX = float.MaxValue, maxX = float.MinValue;
+        foreach (Vector2 vertex in vertices)
+        {
+            if (vertex.y < top - band) continue;
+            minX = Mathf.Min(minX, vertex.x);
+            maxX = Mathf.Max(maxX, vertex.x);
+        }
+        float x = (minX + maxX) * 0.5f;
+        point = body.transform.TransformPoint(new Vector3(body.flipX ? -x : x, top, 0f));
+        return true;
     }
 
     private void Place()

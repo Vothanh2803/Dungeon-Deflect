@@ -5,12 +5,19 @@ using UnityEngine.UI;
 // Small chips under the player HP bar: the Defense / Buff effects active for the next Enemy turn.
 // shield -20% · posture +25% (chip "CounterBonus", 18/10) · eye +0.04s · star +1 per deflect · card +1 next turn · heart +5 x2 (Regen: HP per turn x turns left)
 // Scenes built before the Regen chip existed: Tools > Project D > 8 adds it (AddMissingChips) without rebuilding the scene.
+// 08/12 (developer): icon + value centred in the chip, and the chip as wide as its value needs (FitChip, at run time:
+// the chips in the scene keep their place in the row, only their width and the icon / value positions change).
 public class StatusEffectsView : MonoBehaviour
 {
     [SerializeField] private GameObject[] chips = new GameObject[6];
     [SerializeField] private TMP_Text[] values = new TMP_Text[6];
 
     private PlayerCombatModifiers modifiers;
+
+    // panel_dark: 1 art px outline + 2 art px light ring = 12 canvas units. Content starts 1 art px inside that, on both sides.
+    private const float ChipPadding = 16f;
+    private const float IconGap = 6f;              // icon -> first glyph of the value
+    private const float ChipWidthStep = 4f;        // chip widths stay on the 4-unit art grid (1 art px)
 
     private void Start()
     {
@@ -51,7 +58,48 @@ public class StatusEffectsView : MonoBehaviour
     {
         if (chips == null || index >= chips.Length || chips[index] == null) return;
         chips[index].SetActive(isActive);
-        if (isActive && values[index] != null) values[index].text = text;
+        if (!isActive || values[index] == null) return;
+        values[index].text = text;
+        FitChip(index);
+    }
+
+    // Measures the value's glyphs (not its advance, so a trailing letter spacing doesn't count), then: chip width =
+    // padding + icon + gap + glyphs + padding (rounded up to the art grid, the extra split on both sides), icon and
+    // glyphs vertically centred on the chip.
+    private void FitChip(int index)
+    {
+        RectTransform chip = (RectTransform)chips[index].transform;
+        TMP_Text value = values[index];
+        RectTransform valueRect = value.rectTransform;
+        RectTransform icon = chip.Find("Icon") as RectTransform;
+        float iconWidth = icon != null ? icon.sizeDelta.x : 0f;
+
+        value.textWrappingMode = TextWrappingModes.NoWrap;
+        value.horizontalAlignment = HorizontalAlignmentOptions.Left;
+        valueRect.sizeDelta = new Vector2(400f, valueRect.sizeDelta.y);   // room enough: nothing truncated while measuring
+        value.ForceMeshUpdate(true);
+        Bounds glyphs = value.textBounds;
+        if (glyphs.size.x <= 0f) return;
+
+        float content = iconWidth + IconGap + glyphs.size.x;
+        float width = Mathf.Ceil((content + 2f * ChipPadding) / ChipWidthStep) * ChipWidthStep;
+        float left = Mathf.Round((width - content) * 0.5f);
+        chip.sizeDelta = new Vector2(width, chip.sizeDelta.y);
+
+        if (icon != null)
+        {
+            icon.anchorMin = icon.anchorMax = new Vector2(0f, 0.5f);
+            icon.pivot = new Vector2(0f, 0.5f);
+            icon.anchoredPosition = new Vector2(left, 0f);
+        }
+
+        // valueRect: anchored left / middle with pivot (0, 0.5), so glyph x in the chip = position.x + glyphs.min.x.
+        valueRect.anchorMin = valueRect.anchorMax = new Vector2(0f, 0.5f);
+        valueRect.pivot = new Vector2(0f, 0.5f);
+        valueRect.anchoredPosition = new Vector2(Mathf.Round(left + iconWidth + IconGap - glyphs.min.x), Mathf.Round(-glyphs.center.y));
+        valueRect.sizeDelta = new Vector2(Mathf.Ceil(glyphs.max.x) + 2f, valueRect.sizeDelta.y);
+
+        LayoutRebuilder.MarkLayoutForRebuild((RectTransform)transform);
     }
 
     public void BuildDefaultLayout(CombatUISkinSO skin)

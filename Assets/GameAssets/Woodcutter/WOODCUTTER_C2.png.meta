@@ -1,0 +1,1630 @@
+fileFormatVersion: 2
+guid: 8d62fef65d3ab9543b6eb3ad8b7aa4d0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 6966414945320317405
+    second: WOODCUTTER_C2_0
+  - first:
+      213: 2250856315206889522
+    second: WOODCUTTER_C2_1
+  - first:
+      213: -5130959430816494007
+    second: WOODCUTTER_C2_2
+  - first:
+      213: -142205295522149908
+    second: WOODCUTTER_C2_3
+  - first:
+      213: 3343914576150257442
+    second: WOODCUTTER_C2_4
+  - first:
+      213: -3440741658405687509
+    second: WOODCUTTER_C2_5
+  - first:
+      213: -1466353785510134528
+    second: WOODCUTTER_C2_6
+  - first:
+      213: -1104764426580499294
+    second: WOODCUTTER_C2_7
+  - first:
+      213: -4630244058770620789
+    second: WOODCUTTER_C2_8
+  - first:
+      213: -1940465297345163696
+    second: WOODCUTTER_C2_9
+  - first:
+      213: -4044555261003784768
+    second: WOODCUTTER_C2_10
+  - first:
+      213: -6826462079484813744
+    second: WOODCUTTER_C2_11
+  - first:
+      213: -2157288110444444639
+    second: WOODCUTTER_C2_12
+  - first:
+      213: 595739996366326683
+    second: WOODCUTTER_C2_13
+  - first:
+      213: 4031041969033672927
+    second: WOODCUTTER_C2_14
+  - first:
+      213: -5304814152853405272
+    second: WOODCUTTER_C2_15
+  - first:
+      213: -1576887853145444580
+    second: WOODCUTTER_C2_16
+  - first:
+      213: -3418300598326191395
+    second: WOODCUTTER_C2_17
+  - first:
+      213: -8750749017833839377
+    second: WOODCUTTER_C2_18
+  - first:
+      213: -2094889806567590108
+    second: WOODCUTTER_C2_19
+  - first:
+      213: -396487170565032445
+    second: WOODCUTTER_C2_20
+  - first:
+      213: -5277598327514450879
+    second: WOODCUTTER_C2_21
+  - first:
+      213: 6358007757980934937
+    second: WOODCUTTER_C2_22
+  - first:
+      213: 7058164069822621109
+    second: WOODCUTTER_C2_23
+  - first:
+      213: 4214182397534298999
+    second: WOODCUTTER_C2_24
+  - first:
+      213: -3293435728689361511
+    second: WOODCUTTER_C2_25
+  - first:
+      213: -3466011792672572081
+    second: WOODCUTTER_C2_26
+  - first:
+      213: 8528183507191805600
+    second: WOODCUTTER_C2_27
+  - first:
+      213: -8182077243941174058
+    second: WOODCUTTER_C2_28
+  - first:
+      213: -3346238400441644989
+    second: WOODCUTTER_C2_29
+  - first:
+      213: -1436577743869787551
+    second: WOODCUTTER_C2_30
+  - first:
+      213: -291326120381856600
+    second: WOODCUTTER_C2_31
+  - first:
+      213: 9145762557170696854
+    second: WOODCUTTER_C2_32
+  - first:
+      213: 3750839413962173347
+    second: WOODCUTTER_C2_33
+  - first:
+      213: 5644411749421600193
+    second: WOODCUTTER_C2_34
+  - first:
+      213: -3930249028816438997
+    second: WOODCUTTER_C2_35
+  - first:
+      213: 760801732210986996
+    second: WOODCUTTER_C2_36
+  - first:
+      213: 8880669762343369750
+    second: WOODCUTTER_C2_37
+  - first:
+      213: -4232318581550642274
+    second: WOODCUTTER_C2_38
+  - first:
+      213: 3451831466600392729
+    second: WOODCUTTER_C2_39
+  - first:
+      213: -4667674674062830748
+    second: WOODCUTTER_C2_40
+  - first:
+      213: 1186846731938214490
+    second: WOODCUTTER_C2_41
+  - first:
+      213: -8673938811666870024
+    second: WOODCUTTER_C2_42
+  - first:
+      213: 5590642333413311280
+    second: WOODCUTTER_C2_43
+  - first:
+      213: 3447538281667283923
+    second: WOODCUTTER_C2_44
+  - first:
+      213: -1540223648566915122
+    second: WOODCUTTER_C2_45
+  - first:
+      213: -8963050500486531947
+    second: WOODCUTTER_C2_46
+  - first:
+      213: 5011984008716328665
+    second: WOODCUTTER_C2_47
+  - first:
+      213: -8080350137640234263
+    second: WOODCUTTER_C2_48
+  - first:
+      213: 6290504614830329033
+    second: WOODCUTTER_C2_49
+  - first:
+      213: -6258394005459888141
+    second: WOODCUTTER_C2_50
+  - first:
+      213: 635037028914084704
+    second: WOODCUTTER_C2_51
+  - first:
+      213: -1347430005431407036
+    second: WOODCUTTER_C2_52
+  - first:
+      213: 8082259760497909070
+    second: WOODCUTTER_C2_53
+  - first:
+      213: -2451841921442778180
+    second: WOODCUTTER_C2_54
+  - first:
+      213: 787628630705117265
+    second: WOODCUTTER_C2_55
+  - first:
+      213: -1954624117731142171
+    second: WOODCUTTER_C2_56
+  - first:
+      213: 3822067806005799015
+    second: WOODCUTTER_C2_57
+  - first:
+      213: 2045952465861130434
+    second: WOODCUTTER_C2_58
+  - first:
+      213: 7566213227968316929
+    second: WOODCUTTER_C2_59
+  - first:
+      213: 7012834141923139862
+    second: WOODCUTTER_C2_60
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 784
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd13acdab7dada060800000000000000
+      internalID: 6966414945320317405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_1
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 784
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 230f954a4e5ac3f10800000000000000
+      internalID: 2250856315206889522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_2
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 784
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94e0e39259b2bc8b0800000000000000
+      internalID: -5130959430816494007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_3
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 784
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce909338909c60ef0800000000000000
+      internalID: -142205295522149908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_4
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 784
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22fdfa61798f76e20800000000000000
+      internalID: 3343914576150257442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_5
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 784
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2f27d601b70040d0800000000000000
+      internalID: -3440741658405687509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_6
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 784
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00d7e9b400776abe0800000000000000
+      internalID: -1466353785510134528
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_7
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 784
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a46e297b961ba0f0800000000000000
+      internalID: -1104764426580499294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 672
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8e3d958f811ebfb0800000000000000
+      internalID: -4630244058770620789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_9
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 672
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05ec4c4d7151215e0800000000000000
+      internalID: -1940465297345163696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_10
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 672
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0cd9e694b6aded7c0800000000000000
+      internalID: -4044555261003784768
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_11
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 672
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05e12a728e88341a0800000000000000
+      internalID: -6826462079484813744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_12
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 672
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12409c2b4e5cf02e0800000000000000
+      internalID: -2157288110444444639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_13
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 672
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9b48edce5e744800800000000000000
+      internalID: 595739996366326683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_14
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 672
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd871fe305321f730800000000000000
+      internalID: 4031041969033672927
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_15
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 672
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a145b352a38166b0800000000000000
+      internalID: -5304814152853405272
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 560
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1f23ae2ad4cd1ae0800000000000000
+      internalID: -1576887853145444580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_17
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 560
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dda134d77b1cf80d0800000000000000
+      internalID: -3418300598326191395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_18
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 560
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe46a69b1281f8680800000000000000
+      internalID: -8750749017833839377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_19
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 560
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 427b3f3f1d47de2e0800000000000000
+      internalID: -2094889806567590108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_20
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 560
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 306b870e4056f7af0800000000000000
+      internalID: -396487170565032445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_21
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 560
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1443e45784432c6b0800000000000000
+      internalID: -5277598327514450879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_22
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 560
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 913a1a5ae5e2c3850800000000000000
+      internalID: 6358007757980934937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_23
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 560
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b5e33463d2a3f160800000000000000
+      internalID: 7058164069822621109
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 448
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7736cb71098cb7a30800000000000000
+      internalID: 4214182397534298999
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_25
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 448
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99d04e477ad5b42d0800000000000000
+      internalID: -3293435728689361511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_26
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 448
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4dbf6663a046efc0800000000000000
+      internalID: -3466011792672572081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_27
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 448
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a6338d27b13a5670800000000000000
+      internalID: 8528183507191805600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_28
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 448
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d4441ed81c637e80800000000000000
+      internalID: -8182077243941174058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_29
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 448
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34887e767e5cf81d0800000000000000
+      internalID: -3346238400441644989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_30
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 448
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 162c86c3720401ce0800000000000000
+      internalID: -1436577743869787551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_31
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 448
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a4c8d0ef6005fbf0800000000000000
+      internalID: -291326120381856600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 336
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6924a34e6964cee70800000000000000
+      internalID: 9145762557170696854
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_33
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 336
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3abefbef298ad0430800000000000000
+      internalID: 3750839413962173347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_34
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 336
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cdc05aa49af45e40800000000000000
+      internalID: 5644411749421600193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_35
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 336
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b297296e453f479c0800000000000000
+      internalID: -3930249028816438997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_36
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 336
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ff00f00529ee8a00800000000000000
+      internalID: 760801732210986996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_37
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 336
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61c7708d81a7e3b70800000000000000
+      internalID: 8880669762343369750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_38
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 336
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9b83628ca8c345c0800000000000000
+      internalID: -4232318581550642274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_39
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 336
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9186b372e6e57ef20800000000000000
+      internalID: 3451831466600392729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 224
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 463d5654d96193fb0800000000000000
+      internalID: -4667674674062830748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_41
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 224
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a52b20480d6887010800000000000000
+      internalID: 1186846731938214490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_42
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 224
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f05f177b9aff9780800000000000000
+      internalID: -8673938811666870024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_43
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 224
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0338c5de493f59d40800000000000000
+      internalID: 5590642333413311280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_44
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 224
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dbc6542dcd18df20800000000000000
+      internalID: 3447538281667283923
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_45
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 224
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecf438880c600aae0800000000000000
+      internalID: -1540223648566915122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_46
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 224
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 594fc9ede09dc9380800000000000000
+      internalID: -8963050500486531947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_47
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 224
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9de997bb6e42e8540800000000000000
+      internalID: 5011984008716328665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 112
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e2dc218c54dcdf80800000000000000
+      internalID: -8080350137640234263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_49
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 112
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cccae06e9c5c4750800000000000000
+      internalID: 6290504614830329033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_50
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 112
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f711287fc7b529a0800000000000000
+      internalID: -6258394005459888141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_51
+      rect:
+        serializedVersion: 2
+        x: 480
+        y: 112
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06bb4af20da10d800800000000000000
+      internalID: 635037028914084704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_52
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 112
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44eee8e8c87fc4de0800000000000000
+      internalID: -1347430005431407036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_53
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 112
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4d59e63e64f92070800000000000000
+      internalID: 8082259760497909070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_54
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 112
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb3fdfa43ce49fdd0800000000000000
+      internalID: -2451841921442778180
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_55
+      rect:
+        serializedVersion: 2
+        x: 1120
+        y: 112
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1581b1c01183eea00800000000000000
+      internalID: 787628630705117265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: WOODCUTTER_C2_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 160
+        height: 112
+      alignment: 9
+      pivot: {x: 0.5, y: 0.071428575}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e5593198b7cfd4e0800000000000000
+      internalID: -1954624117731142171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 070619820086c4f498686e0297c99393
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      WOODCUTTER_C2_0: 6966414945320317405
+      WOODCUTTER_C2_1: 2250856315206889522
+      WOODCUTTER_C2_10: -4044555261003784768
+      WOODCUTTER_C2_11: -6826462079484813744
+      WOODCUTTER_C2_12: -2157288110444444639
+      WOODCUTTER_C2_13: 595739996366326683
+      WOODCUTTER_C2_14: 4031041969033672927
+      WOODCUTTER_C2_15: -5304814152853405272
+      WOODCUTTER_C2_16: -1576887853145444580
+      WOODCUTTER_C2_17: -3418300598326191395
+      WOODCUTTER_C2_18: -8750749017833839377
+      WOODCUTTER_C2_19: -2094889806567590108
+      WOODCUTTER_C2_2: -5130959430816494007
+      WOODCUTTER_C2_20: -396487170565032445
+      WOODCUTTER_C2_21: -5277598327514450879
+      WOODCUTTER_C2_22: 6358007757980934937
+      WOODCUTTER_C2_23: 7058164069822621109
+      WOODCUTTER_C2_24: 4214182397534298999
+      WOODCUTTER_C2_25: -3293435728689361511
+      WOODCUTTER_C2_26: -3466011792672572081
+      WOODCUTTER_C2_27: 8528183507191805600
+      WOODCUTTER_C2_28: -8182077243941174058
+      WOODCUTTER_C2_29: -3346238400441644989
+      WOODCUTTER_C2_3: -142205295522149908
+      WOODCUTTER_C2_30: -1436577743869787551
+      WOODCUTTER_C2_31: -291326120381856600
+      WOODCUTTER_C2_32: 9145762557170696854
+      WOODCUTTER_C2_33: 3750839413962173347
+      WOODCUTTER_C2_34: 5644411749421600193
+      WOODCUTTER_C2_35: -3930249028816438997
+      WOODCUTTER_C2_36: 760801732210986996
+      WOODCUTTER_C2_37: 8880669762343369750
+      WOODCUTTER_C2_38: -4232318581550642274
+      WOODCUTTER_C2_39: 3451831466600392729
+      WOODCUTTER_C2_4: 3343914576150257442
+      WOODCUTTER_C2_40: -4667674674062830748
+      WOODCUTTER_C2_41: 1186846731938214490
+      WOODCUTTER_C2_42: -8673938811666870024
+      WOODCUTTER_C2_43: 5590642333413311280
+      WOODCUTTER_C2_44: 3447538281667283923
+      WOODCUTTER_C2_45: -1540223648566915122
+      WOODCUTTER_C2_46: -8963050500486531947
+      WOODCUTTER_C2_47: 5011984008716328665
+      WOODCUTTER_C2_48: -8080350137640234263
+      WOODCUTTER_C2_49: 6290504614830329033
+      WOODCUTTER_C2_5: -3440741658405687509
+      WOODCUTTER_C2_50: -6258394005459888141
+      WOODCUTTER_C2_51: 635037028914084704
+      WOODCUTTER_C2_52: -1347430005431407036
+      WOODCUTTER_C2_53: 8082259760497909070
+      WOODCUTTER_C2_54: -2451841921442778180
+      WOODCUTTER_C2_55: 787628630705117265
+      WOODCUTTER_C2_56: -1954624117731142171
+      WOODCUTTER_C2_57: 3822067806005799015
+      WOODCUTTER_C2_58: 2045952465861130434
+      WOODCUTTER_C2_59: 7566213227968316929
+      WOODCUTTER_C2_6: -1466353785510134528
+      WOODCUTTER_C2_60: 7012834141923139862
+      WOODCUTTER_C2_7: -1104764426580499294
+      WOODCUTTER_C2_8: -4630244058770620789
+      WOODCUTTER_C2_9: -1940465297345163696
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

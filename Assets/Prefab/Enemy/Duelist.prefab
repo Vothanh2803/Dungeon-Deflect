@@ -209,7 +209,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyTargetFx
   attack: {fileID: 11400000, guid: 5dd4196a516cf1a4b90be78517223372, type: 2}
-  comboHit: 3
+  comboHit: 2
   frames:
   - {fileID: 6941589429572671550, guid: bb5a8965b3103b443b09a7154fc47b59, type: 3}
   - {fileID: 2767901924596130694, guid: bb5a8965b3103b443b09a7154fc47b59, type: 3}

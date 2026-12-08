@@ -10,12 +10,16 @@ using UnityEngine.UI;
 //   - drop a hand card on a slot  -> the card goes there (ChainDropTarget); anywhere else on the arena = at the end
 //   - preview: striped part on the enemy HP bar, summary (actions · -HP · ★ before > after)
 // The arena is only dimmed a little (the fighters stay visible). The hand stays usable to add cards.
+// 05/11 (developer): it IS the planning view - opens by itself when the Player turn's planning starts, can't be closed
+// (no collapse button, the dim doesn't close it), closes on EXECUTE. A link that can be compiled now blinks softly and
+// bobs; once linked it stays fully lit and still; one that can't (no Momentum) stays dark and still.
 // Draw order inside the path: dots (bottom) < slots / cards < link buttons.
 // Lit dots: each stretch has the border colour of the card it leads to (slightly darker, dotBrightness).
 [RequireComponent(typeof(CanvasGroup))]
 public class ChainExpandedView : MonoBehaviour
 {
     private const int SlotCount = 5;
+    private const float CostY = -26f;   // link cost under the link button (05/11: was -34)
     private static readonly float[] SlotT = { 0.14f, 0.32f, 0.5f, 0.68f, 0.86f };
 
     [SerializeField] private CombatUISkinSO skin;
@@ -26,12 +30,23 @@ public class ChainExpandedView : MonoBehaviour
     [Header("Path (world offsets from the fighters)")]
     [SerializeField] private Vector3 playerSwordOffset = new Vector3(1.2f, 0.2f, 0f);
     [SerializeField] private Vector3 enemyTargetOffset = new Vector3(-0.4f, 2.6f, 0f);
+    [Tooltip("05/11: the path ends on the enemy's body, not its face - this high between its feet (0) and the top of its "
+             + "head (1, EnemyController head point). Enemies without a measured head use Enemy Target Offset x this.")]
+    [SerializeField, Range(0f, 1f)] private float enemyBodyHeight = 0.5f;
     [Tooltip("How high the curve bends (canvas units).")]
     [SerializeField] private float arcHeight = 240f;
     [SerializeField, Range(0f, 1f)] private float cardTilt = 0.5f;
     [SerializeField, Min(8f)] private float dotSpacing = 30f;
     [Tooltip("Lit dots take the border colour of the card they lead to, a little darker (1 = same brightness).")]
     [SerializeField, Range(0.5f, 1.2f)] private float dotBrightness = 0.85f;
+
+    [Header("Compile link that can be linked now (developer 05/11)")]
+    [Tooltip("Colour at the top of the float = the brightest moment (05/11: between the lit and a near-white purple).")]
+    [SerializeField] private Color linkPeakColor = new Color32(0xD0, 0xAA, 0xFF, 0xFF);
+    [Tooltip("Float + glow cycles per second, together: brightest at the top (05/11).")]
+    [SerializeField, Min(0.05f)] private float linkFloatSpeed = 0.45f;
+    [Tooltip("Float height each way, canvas units (4 = 1 art px).")]
+    [SerializeField, Min(0f)] private float linkFloatHeight = 4f;
 
     [Header("Parts (Build Default Layout fills these)")]
     [SerializeField] private Button dimButton;
@@ -59,6 +74,8 @@ public class ChainExpandedView : MonoBehaviour
     private ChainSystem chain;
     private bool isOpen;
     private Vector2 pathStart, pathControl, pathEnd;
+    private readonly Vector2[] linkHome = new Vector2[SlotCount - 1];
+    private readonly ChainSystem.LinkState[] linkStates = new ChainSystem.LinkState[SlotCount - 1];
 
     public bool IsOpen => isOpen;
     public event System.Action<bool> OpenChanged;   // opened (true) / closed (false): ChainBarView hides meanwhile
@@ -86,11 +103,18 @@ public class ChainExpandedView : MonoBehaviour
         chain = turn.Chain;
         chain.ChainChanged += Refresh;
         turn.PlanningEnded += Close;
+        turn.PlanningStarted += Open;   // 05/11: the planning view, always open
         if (chain.Momentum != null) chain.Momentum.MomentumChanged += HandleMomentumChanged;
 
-        dimButton.onClick.AddListener(RequestClose);
-        collapseButton.onClick.AddListener(RequestClose);
+        if (collapseButton != null) collapseButton.gameObject.SetActive(false);   // can't be closed by hand
         executeButton.onClick.AddListener(HandleExecuteClicked);
+        foreach (TMP_Text cost in linkCosts)   // 05/11: the cost sits 2 art px higher (scenes built before)
+        {
+            if (cost == null) continue;
+            Vector2 position = cost.rectTransform.anchoredPosition;
+            if (Mathf.Approximately(position.y, -34f)) cost.rectTransform.anchoredPosition = new Vector2(position.x, CostY);
+        }
+        if (turn.IsPlanning) Open();
         for (int i = 0; i < SlotCount; i++)
         {
             slotCards[i].Tapped += HandleSlotCardTapped;
@@ -112,7 +136,11 @@ public class ChainExpandedView : MonoBehaviour
             chain.ChainChanged -= Refresh;
             if (chain.Momentum != null) chain.Momentum.MomentumChanged -= HandleMomentumChanged;
         }
-        if (turn != null) turn.PlanningEnded -= Close;
+        if (turn != null)
+        {
+            turn.PlanningEnded -= Close;
+            turn.PlanningStarted -= Open;
+        }
     }
 
     public void Open()
@@ -125,11 +153,8 @@ public class ChainExpandedView : MonoBehaviour
         OpenChanged?.Invoke(true);
     }
 
-    // Dim / collapse button (the tutorial can keep the details open).
-    public void RequestClose()
-    {
-        if (turn == null || turn.Allows(TurnAction.CloseChain)) Close();
-    }
+    // 05/11: the chain can't be closed by hand any more (kept for callers; does nothing).
+    public void RequestClose() { }
 
     public void Close()
     {
@@ -166,7 +191,15 @@ public class ChainExpandedView : MonoBehaviour
     private void HandleLinkClicked(int index)
     {
         if (index < linkPresses.Length && linkPresses[index] != null && linkPresses[index].ConsumeLongPress()) return;   // was a hold
-        if (turn.TryToggleLink(index)) return;
+        RectTransform link = GetLinkRect(index);
+        bool wasLinked = chain.IsLinked(index);
+        if (wasLinked) MomentumGainFxView.SetNextSource(link);   // unlink: the refunded stars fly back from the link
+        if (turn.TryToggleLink(index))
+        {
+            // compiled (08/12): the stars it cost fly from the Momentum flask into the link, which bounces when they land
+            if (!wasLinked && link != null) MomentumGainFxView.PlaySpend(link, chain.LinkCost, () => UITween.Bounce(link, 1.25f));
+            return;
+        }
         if (chain.GetLinkState(index) != ChainSystem.LinkState.Unaffordable) return;
         FloatingTextSpawner.Toast($"Compile needs {chain.LinkCost} Momentum");
         MomentumOrbView.FlashLackingInScene();
@@ -197,7 +230,7 @@ public class ChainExpandedView : MonoBehaviour
         pathStart = new Vector2(-560f, -60f);
         pathEnd = new Vector2(420f, 40f);
         if (cam != null && player != null) pathStart = WorldToLocal(root, cam, player.transform.position + playerSwordOffset);
-        if (cam != null && enemy != null) pathEnd = WorldToLocal(root, cam, enemy.transform.position + enemyTargetOffset);
+        if (cam != null && enemy != null) pathEnd = WorldToLocal(root, cam, EnemyAimPoint(enemy));
         pathControl = (pathStart + pathEnd) * 0.5f + new Vector2(0f, arcHeight);
 
         for (int i = 0; i < SlotCount; i++)
@@ -210,7 +243,8 @@ public class ChainExpandedView : MonoBehaviour
         }
         for (int i = 0; i < linkButtons.Length; i++)
         {
-            ((RectTransform)linkButtons[i].transform).anchoredPosition = Bezier((SlotT[i] + SlotT[i + 1]) * 0.5f) + new Vector2(0f, 64f);
+            linkHome[i] = Bezier((SlotT[i] + SlotT[i + 1]) * 0.5f) + new Vector2(0f, 64f);
+            ((RectTransform)linkButtons[i].transform).anchoredPosition = linkHome[i];
         }
 
         reticle.rectTransform.anchoredPosition = pathEnd;
@@ -233,6 +267,14 @@ public class ChainExpandedView : MonoBehaviour
             dots.Add(dot);
             dotT.Add(t);
         }
+    }
+
+    // On the body: feet + (head - feet) x enemyBodyHeight, a little toward the player.
+    private Vector3 EnemyAimPoint(EnemyController enemy)
+    {
+        Vector3 feet = enemy.transform.position;
+        float height = enemy.TryGetHeadPoint(out Vector3 head) ? head.y - feet.y : enemyTargetOffset.y;
+        return feet + new Vector3(enemyTargetOffset.x, height * enemyBodyHeight, 0f);
     }
 
     private Vector2 Bezier(float t)
@@ -284,6 +326,7 @@ public class ChainExpandedView : MonoBehaviour
         for (int i = 0; i < linkButtons.Length; i++)
         {
             ChainSystem.LinkState state = chain.GetLinkState(i);
+            linkStates[i] = state;
             bool isVisible = state == ChainSystem.LinkState.Available || state == ChainSystem.LinkState.Unaffordable || state == ChainSystem.LinkState.Linked;
             linkButtons[i].gameObject.SetActive(isVisible);
             if (!isVisible) continue;
@@ -317,6 +360,27 @@ public class ChainExpandedView : MonoBehaviour
         summaryDamageText.text = damage > 0 ? $"-{damage} HP" : "0 HP";
         summaryMomentumText.text = $"{momentumBefore} > {momentumNow}";
         executeButton.interactable = turn.IsPlanning;
+    }
+
+    // Links that can be compiled now: soft blink (normal <-> lit colour) and a small bob, real time.
+    private void Update()
+    {
+        if (!isOpen || chain == null) return;
+        float wave = Mathf.Sin(Time.unscaledTime * linkFloatSpeed * Mathf.PI * 2f);
+        float blink = 0.5f + 0.5f * wave;     // brightest at the top of the float
+        float bob = wave * linkFloatHeight;   // smooth (not snapped to art px)
+        for (int i = 0; i < linkButtons.Length; i++)
+        {
+            if (linkButtons[i] == null || !linkButtons[i].gameObject.activeSelf) continue;
+            RectTransform rect = (RectTransform)linkButtons[i].transform;
+            if (linkStates[i] != ChainSystem.LinkState.Available)
+            {
+                if (rect.anchoredPosition != linkHome[i]) rect.anchoredPosition = linkHome[i];   // 08/12 perf: no write when still
+                continue;
+            }
+            ((Image)linkButtons[i].targetGraphic).color = Color.Lerp(skin.momentum, linkPeakColor, blink);
+            rect.anchoredPosition = linkHome[i] + new Vector2(0f, bob);
+        }
     }
 
     // Index of the first slot at or after this point of the curve.
@@ -422,7 +486,7 @@ public class ChainExpandedView : MonoBehaviour
             ((RectTransform)linkButtons[i].transform).sizeDelta = UIFactory.ArtSize(skin, skin.iconLink, new Vector2(12, 12)) * 1.25f;
             linkPresses[i] = linkButtons[i].gameObject.AddComponent<LongPressTrigger>();
             linkCosts[i] = UIFactory.CreateText("Cost", linkButtons[i].transform, skin, "4", skin.fontSmall, skin.momentumLight);
-            UIFactory.Place(linkCosts[i].rectTransform, UIFactory.Bottom, new Vector2(0f, -34f), new Vector2(120f, 30f));
+            UIFactory.Place(linkCosts[i].rectTransform, UIFactory.Bottom, new Vector2(0f, CostY), new Vector2(120f, 30f));
             linkButtons[i].gameObject.SetActive(false);
         }
 

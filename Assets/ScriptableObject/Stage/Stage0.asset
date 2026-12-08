@@ -13,21 +13,22 @@ MonoBehaviour:
   m_Name: Stage0
   m_EditorClassIdentifier: Assembly-CSharp::StageDataSO
   stageId: tutorial
-  displayName: TUTORIAL
-  numberLabel: 0
+  displayName: TRAINING I
+  numberLabel: T1
   preview: {fileID: 21300000, guid: 81f41903ce3b5ff4d94c613999cf6ba1, type: 3}
   descriptionLines:
   - 1 fight - the forest gate
-  - 'Learn: Chain, Compile, Deflect,'
-  - Charged Deflect, Counter
+  - 'Learn: Chain, Compile, Deflect'
+  - <color=#ff7a52>The Master-at-Arms</color>
   lockedUntilCleared: 
   isTutorial: 1
+  tutorialPart: 1
   floor: 0
   encounters:
-  - enemyPrefab: {fileID: 9155596085502126552, guid: a46f11d518978574d9a3e722b81b0e1b, type: 3}
-    displayName: GATE GOBLIN
+  - enemyPrefab: {fileID: 4699082188640355128, guid: 51b9f0100603f7149aa3bc52c2d60ae2, type: 3}
+    displayName: MASTER-AT-ARMS
     kind: 0
-    maxHPOverride: 0
+    maxHPOverride: 60
     background: {fileID: 0}
     torches: []
   healOnClear: 0

@@ -1,85 +1,68 @@
-using System.Collections.Generic;
 using System.Text;
 using UnityEditor;
 using UnityEngine;
 
-// Tutorial data (21/10, claude/TUTORIAL_SCRIPT.md). Run by Tools > Project D > Setup Everything. Everything is created
-// only when missing (tune the assets freely afterwards):
-//   - AttackData L1 / L2 / H1 of the tutorial Goblin: copies of the Goblin's (same clips and hit times), low damage 3 / 3 / 5;
-//   - ComboData: Tutorial_Light (L1), Tutorial_Heavy (H1, no counter), Tutorial_Counter (H1, counter): one attack per
-//     try, the Goblin repeats it until the player gets it right (bản 4; Tutorial_Tap / Tutorial_Charge are no longer used),
-//     Tutorial_Free01 / 02 (after the lessons, if the Counter did not finish the Goblin);
-//   - prefab Assets/Prefab/Enemy/Tutorial/Goblin.prefab: the Goblin art on a child (its sprites are centred: the child
-//     sits 20 art px up, so the root is at the feet like every other enemy), x9, HP 80, Posture 60, speed 0.8;
-//   - Assets/ScriptableObject/Stage/Stage0.asset: TUTORIAL, the forest gate (bg_forest), that Goblin.
+// The two tutorials (08/12, claude/TUTORIAL_2STAGES_0812.md; replaces the Goblin tutorial of 21/10 - 05/11).
+// Run by Tools > Project D > Setup Everything after the enemy setup (the Master-at-Arms prefab + its AttackData
+// C1 = LIGHT, C2 = HEAVY come from EnemySetupTool). Created only when missing / filled only while empty:
+//   - ComboData Assets/ScriptableObject/Enemy/MasterAtArms/Tutorial/Tutorial_<name>: Light, Light2, Light3, Heavy,
+//     LightLightHeavy, LightHeavy (TutorialDirector plans them; tune the recoveries freely);
+//   - Stage0.asset (TRAINING I: THE BASICS, id "tutorial", forest gate, part 1): the old tutorial Goblin is replaced by
+//     the Master-at-Arms once (only while the stage still has the Goblin and the old texts);
+//   - StageTraining2.asset (TRAINING II: THE HEAVY BLOW, id "tutorial2", outer gate, part 2), locked until The Village.
+// The Castle's lock (-> tutorial2) is set by StageVillageSetupTool.RelinkCastle.
 public static class TutorialSetupTool
 {
     public const string StagePath = "Assets/ScriptableObject/Stage/Stage0.asset";
     public const string StageId = "tutorial";
-    public const string PrefabPath = "Assets/Prefab/Enemy/Tutorial/Goblin.prefab";
-    private const string DataFolder = "Assets/ScriptableObject/Enemy/GoblinTutorial";
-    private const string GoblinData = "Assets/ScriptableObject/Enemy/Goblin/AttackData";
-    private const string GoblinPrefab = "Assets/Prefab/Enemy/Goblin.prefab";
+    public const string Stage2Path = "Assets/ScriptableObject/Stage/StageTraining2.asset";
+    public const string Stage2Id = "tutorial2";
     public const string ForestPath = "Assets/GameAssets/Background/bg_forest.png";
+    private const string GatePath = "Assets/GameAssets/Background/bg_outer_gate.png";
+    private static readonly Vector2[] GateTorches = { new Vector2(108.5f, 58f), new Vector2(164.5f, 58f) };
 
-    private const float MaxHP = 80f;
-    private const int MaxPosture = 60;
-    private const float Speed = 0.8f;
-    private const float Recovery = 0.35f;
+    private const string Knight = "MasterAtArms";
+    private const string KnightName = "MASTER";   // 08/12 (developer): was MASTER-AT-ARMS - existing stages are renamed too
+    private const string AttackFolder = "Assets/ScriptableObject/Enemy/MasterAtArms/AttackData";
+    private const string ComboFolder = "Assets/ScriptableObject/Enemy/MasterAtArms/Tutorial";
+    private const string OldGoblinPrefab = "Assets/Prefab/Enemy/Tutorial/Goblin.prefab";
+    private const float PartOneHP = 60f;
+    private const float PartTwoHP = 90f;
 
-    public static string ComboPath(string name) => $"{DataFolder}/ComboData/Tutorial_{name}.asset";
+    public static string ComboPath(string name) => $"{ComboFolder}/Tutorial_{name}.asset";
+    public static ComboDataSO LoadCombo(string name) => AssetDatabase.LoadAssetAtPath<ComboDataSO>(ComboPath(name));
 
     public static string EnsureTutorial()
     {
         StringBuilder report = new StringBuilder();
-        Dictionary<string, AttackDataSO> attacks = new Dictionary<string, AttackDataSO>
-        {
-            ["L1"] = EnsureAttack("L1", 3f, report),
-            ["L2"] = EnsureAttack("L2", 3f, report),
-            ["H1"] = EnsureAttack("H1", 5f, report),
-        };
-        foreach (AttackDataSO attack in attacks.Values)
-            if (attack == null) return report + "Tutorial: the Goblin's L1 / L2 / H1 AttackData are missing.";
+        GameObject prefab = AssetDatabase.LoadAssetAtPath<GameObject>(EnemySetupTool.PrefabPath(Knight));
+        EnemyController knight = prefab != null ? prefab.GetComponent<EnemyController>() : null;
+        AttackDataSO light = AssetDatabase.LoadAssetAtPath<AttackDataSO>($"{AttackFolder}/C1_{Knight}.asset");
+        AttackDataSO heavy = AssetDatabase.LoadAssetAtPath<AttackDataSO>($"{AttackFolder}/C2_{Knight}.asset");
+        if (knight == null || light == null || heavy == null)
+            return "Tutorial: no Master-at-Arms prefab / AttackData yet (run the enemy setup first): tutorials kept.";
 
-        ComboDataSO free1 = EnsureCombo("Free01", report, (attacks["L1"], false), (attacks["H1"], true));
-        ComboDataSO free2 = EnsureCombo("Free02", report, (attacks["L2"], false), (attacks["L1"], false), (attacks["H1"], true));
-        EnsureCombo("Light", report, (attacks["L1"], false));
-        EnsureCombo("Heavy", report, (attacks["H1"], false));
-        EnsureCombo("Counter", report, (attacks["H1"], true));
+        // recovery = rest after each clip before the next one (the clip itself is 1.33 s LIGHT / 2.33 s HEAVY)
+        EnsureCombo("Light", report, (light, 0.35f));
+        EnsureCombo("Light2", report, (light, 0.3f), (light, 0.35f));                    // one beat (1.6 s)
+        EnsureCombo("Light3", report, (light, 0.2f), (light, 0.2f), (light, 0.35f));
+        EnsureCombo("Heavy", report, (heavy, 0.35f));
+        EnsureCombo("LightLightHeavy", report, (light, 0.3f), (light, 0.4f), (heavy, 0.35f));
+        EnsureCombo("LightHeavy", report, (light, 0.4f), (heavy, 0.35f));
 
-        EnemyController prefab = EnsurePrefab(new[] { free1, free2 }, report);
-        if (prefab == null) return report.ToString();
-        report.AppendLine(EnsureStage(prefab));
+        report.AppendLine(EnsurePartOne(knight));
+        report.AppendLine(EnsurePartTwo(knight));
         AssetDatabase.SaveAssets();
         return report.ToString();
     }
 
-    private static AttackDataSO EnsureAttack(string id, float damage, StringBuilder report)
-    {
-        string path = $"{DataFolder}/AttackData/{id}_GoblinTutorial.asset";
-        AttackDataSO data = AssetDatabase.LoadAssetAtPath<AttackDataSO>(path);
-        if (data != null) return data;
-
-        AttackDataSO original = AssetDatabase.LoadAssetAtPath<AttackDataSO>($"{GoblinData}/{id}_Goblin.asset");
-        if (original == null) return null;
-        ArtImportTool.CreateFolders($"{DataFolder}/AttackData");
-        data = Object.Instantiate(original);
-        AssetDatabase.CreateAsset(data, path);
-        SerializedObject serialized = new SerializedObject(data);
-        serialized.FindProperty("damage").floatValue = damage;
-        serialized.ApplyModifiedPropertiesWithoutUndo();
-        report.AppendLine($"Tutorial: {id}_GoblinTutorial created (damage {damage}).");
-        return data;
-    }
-
-    private static ComboDataSO EnsureCombo(string name, StringBuilder report, params (AttackDataSO attack, bool canCounter)[] steps)
+    private static void EnsureCombo(string name, StringBuilder report, params (AttackDataSO attack, float recovery)[] steps)
     {
         string path = ComboPath(name);
-        ComboDataSO combo = AssetDatabase.LoadAssetAtPath<ComboDataSO>(path);
-        if (combo != null) return combo;
+        if (AssetDatabase.LoadAssetAtPath<ComboDataSO>(path) != null) return;
 
-        ArtImportTool.CreateFolders($"{DataFolder}/ComboData");
-        combo = ScriptableObject.CreateInstance<ComboDataSO>();
+        ArtImportTool.CreateFolders(ComboFolder);
+        ComboDataSO combo = ScriptableObject.CreateInstance<ComboDataSO>();
         AssetDatabase.CreateAsset(combo, path);
         SerializedObject serialized = new SerializedObject(combo);
         SerializedProperty list = serialized.FindProperty("comboSteps");
@@ -88,80 +71,15 @@ public static class TutorialSetupTool
         {
             SerializedProperty step = list.GetArrayElementAtIndex(i);
             step.FindPropertyRelative("attackData").objectReferenceValue = steps[i].attack;
-            step.FindPropertyRelative("recoveryAfterAttack").floatValue = Recovery;
-            step.FindPropertyRelative("canCounter").boolValue = steps[i].canCounter;
+            step.FindPropertyRelative("recoveryAfterAttack").floatValue = steps[i].recovery;
+            step.FindPropertyRelative("canCounter").boolValue = false;   // combo clips: per hit (AttackData comboHits)
         }
         serialized.ApplyModifiedPropertiesWithoutUndo();
         report.AppendLine($"Tutorial: combo {name} created.");
-        return combo;
     }
 
-    private static EnemyController EnsurePrefab(ComboDataSO[] freeCombos, StringBuilder report)
-    {
-        GameObject existing = AssetDatabase.LoadAssetAtPath<GameObject>(PrefabPath);
-        if (existing != null) return existing.GetComponent<EnemyController>();
-
-        GameObject goblin = AssetDatabase.LoadAssetAtPath<GameObject>(GoblinPrefab);
-        Animator goblinAnimator = goblin != null ? goblin.GetComponentInChildren<Animator>() : null;
-        RuntimeAnimatorController controller = goblinAnimator != null ? goblinAnimator.runtimeAnimatorController : null;
-        if (controller == null)
-        {
-            report.AppendLine($"Tutorial: no Animator controller on {GoblinPrefab}: tutorial Goblin not made.");
-            return null;
-        }
-        Sprite idle = ArtImportTool.LoadStripSprites("Assets/GameAssets/Goblin/GOBLIN_IDLE.png") is { Length: > 0 } frames ? frames[0] : null;
-
-        // Root name = "Goblin": EnemyAttackController builds its Animator state names from it (Idle_Goblin...).
-        GameObject root = new GameObject("Goblin");
-        try
-        {
-            root.transform.localScale = Vector3.one * 9f;
-            GameObject body = new GameObject("Body");
-            body.transform.SetParent(root.transform, false);
-            body.transform.localPosition = new Vector3(0f, 0.2f, 0f);   // 20 art px: centred sprites, feet on the root
-            SpriteRenderer sprite = body.AddComponent<SpriteRenderer>();
-            sprite.sprite = idle;
-            sprite.sortingOrder = 5;
-            Animator animator = body.AddComponent<Animator>();
-            animator.runtimeAnimatorController = controller;
-
-            Health health = root.AddComponent<Health>();
-            EnemyAttackController attackController = root.AddComponent<EnemyAttackController>();
-            EnemyController enemyController = root.AddComponent<EnemyController>();
-            EnemyPosture posture = root.AddComponent<EnemyPosture>();
-            posture.EditorSetMax(MaxPosture);
-
-            SerializedObject healthData = new SerializedObject(health);
-            healthData.FindProperty("maxHP").floatValue = MaxHP;
-            healthData.ApplyModifiedPropertiesWithoutUndo();
-
-            SerializedObject attackData = new SerializedObject(attackController);
-            attackData.FindProperty("animator").objectReferenceValue = animator;
-            attackData.FindProperty("animationSpeed").floatValue = Speed;
-            SerializedProperty list = attackData.FindProperty("comboDataList");
-            list.arraySize = freeCombos.Length;
-            for (int i = 0; i < freeCombos.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = freeCombos[i];
-            attackData.ApplyModifiedPropertiesWithoutUndo();
-
-            SerializedObject controllerData = new SerializedObject(enemyController);
-            controllerData.FindProperty("enemyAttackController").objectReferenceValue = attackController;
-            controllerData.FindProperty("enemyHealth").objectReferenceValue = health;
-            controllerData.FindProperty("enemyPosture").objectReferenceValue = posture;
-            controllerData.FindProperty("attackOffsetX").floatValue = -0.3f;   // body front 28 art px vs the Dark Knight's 31
-            controllerData.ApplyModifiedPropertiesWithoutUndo();
-
-            ArtImportTool.CreateFolders("Assets/Prefab/Enemy/Tutorial");
-            GameObject saved = PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
-            report.AppendLine("Tutorial: Goblin prefab created (HP 80, Posture 60, speed 0.8).");
-            return saved != null ? saved.GetComponent<EnemyController>() : null;
-        }
-        finally
-        {
-            Object.DestroyImmediate(root);
-        }
-    }
-
-    private static string EnsureStage(EnemyController goblin)
+    // TRAINING I at the forest gate. A Stage0 made for the Goblin (the 05/11 tutorial) is switched over once.
+    private static string EnsurePartOne(EnemyController knight)
     {
         Sprite forest = AssetDatabase.LoadAssetAtPath<Sprite>(ForestPath);
         StageDataSO stage = AssetDatabase.LoadAssetAtPath<StageDataSO>(StagePath);
@@ -171,23 +89,86 @@ public static class TutorialSetupTool
             ArtImportTool.CreateFolders("Assets/ScriptableObject/Stage");
             stage = ScriptableObject.CreateInstance<StageDataSO>();
             AssetDatabase.CreateAsset(stage, StagePath);
-            stage.EditorSetup(0, new[] { new StageDataSO.Encounter(goblin, "GATE GOBLIN", StageProgressView.RoundKind.Monster) }, 0f);
-            stage.EditorSetSelect(StageId, "TUTORIAL", "0", forest,
-                                  new[] { "1 fight - the forest gate", "Learn: Chain, Compile, Deflect,", "Charged Deflect, Counter" }, "", true);
-            stage.EditorSetArena(forest, new Vector2[0]);
         }
-        else
+
+        GameObject oldGoblin = AssetDatabase.LoadAssetAtPath<GameObject>(OldGoblinPrefab);
+        StageDataSO.Encounter fight = stage.Get(0);
+        bool hasOldGoblin = fight != null && fight.EnemyPrefab != null && oldGoblin != null
+                            && fight.EnemyPrefab.gameObject == oldGoblin;
+        string result = "Stage0 (TRAINING I): kept.";
+        if (isNew || stage.Count == 0 || fight == null || fight.EnemyPrefab == null || hasOldGoblin)
         {
-            if (stage.Preview == null || stage.GetBackground(0) == null)
-            {
-                stage.EditorSetSelect(stage.StageId, stage.DisplayName, stage.NumberLabel, stage.Preview != null ? stage.Preview : forest,
-                                      stage.DescriptionLines, stage.LockedUntilCleared, stage.IsTutorial);
-                if (stage.GetBackground(0) == null) stage.EditorSetArena(forest, new Vector2[0]);
-            }
+            stage.EditorSetup(0, new[] { new StageDataSO.Encounter(knight, KnightName, StageProgressView.RoundKind.Monster, PartOneHP) }, 0f);
+            result = isNew ? "Stage0 (TRAINING I) created: the Master-at-Arms at the forest gate."
+                           : "Stage0: the tutorial Goblin replaced by the Master-at-Arms (TRAINING I).";
         }
+        bool hasOldTexts = isNew || stage.StageId == "stage" || string.IsNullOrEmpty(stage.StageId) || stage.DisplayName == "TUTORIAL";
+        if (hasOldTexts)
+            stage.EditorSetSelect(StageId, "TRAINING I", "T1", stage.Preview != null ? stage.Preview : forest,
+                                  new[] { "1 fight - the forest gate", "Learn: Chain, Compile, Deflect", "<color=#ff7a52>The Master</color>" },
+                                  "", true);
+        else if (stage.Preview == null && forest != null)
+            stage.EditorSetSelect(stage.StageId, stage.DisplayName, stage.NumberLabel, forest, stage.DescriptionLines,
+                                  stage.LockedUntilCleared, true);
+        if (stage.GetBackground(0) == null && forest != null) stage.EditorSetArena(forest, new Vector2[0]);
+        if (isNew || hasOldGoblin) stage.EditorSetTutorialPart(1);
+        Rename(stage);
         EditorUtility.SetDirty(stage);
-        return isNew ? "Stage0 (TUTORIAL) created." : "Stage0: kept.";
+        return result;
     }
 
-    public static ComboDataSO LoadCombo(string name) => AssetDatabase.LoadAssetAtPath<ComboDataSO>(ComboPath(name));
+    // 08/12 (developer: "đổi tên kỵ sĩ thành Master"): the HP bar name and the stage select line of an existing stage.
+    private static void Rename(StageDataSO stage)
+    {
+        StageDataSO.Encounter fight = stage.Get(0);
+        if (fight != null && fight.DisplayName == "MASTER-AT-ARMS") fight.EditorSetName(KnightName);
+        string[] lines = stage.DescriptionLines;
+        if (lines != null)
+        {
+            bool changed = false;
+            for (int i = 0; i < lines.Length; i++)
+                if (lines[i] != null && lines[i].Contains("The Master-at-Arms"))
+                {
+                    lines[i] = lines[i].Replace("The Master-at-Arms", "The Master");
+                    changed = true;
+                }
+            if (changed) stage.EditorSetSelect(stage.StageId, stage.DisplayName, stage.NumberLabel, stage.Preview, lines,
+                                               stage.LockedUntilCleared, true);
+        }
+        EditorUtility.SetDirty(stage);
+    }
+
+    // TRAINING II at the outer gate, after The Village.
+    private static string EnsurePartTwo(EnemyController knight)
+    {
+        Sprite gate = AssetDatabase.LoadAssetAtPath<Sprite>(GatePath);
+        StageDataSO stage = AssetDatabase.LoadAssetAtPath<StageDataSO>(Stage2Path);
+        bool isNew = stage == null;
+        if (isNew)
+        {
+            ArtImportTool.CreateFolders("Assets/ScriptableObject/Stage");
+            stage = ScriptableObject.CreateInstance<StageDataSO>();
+            AssetDatabase.CreateAsset(stage, Stage2Path);
+        }
+        string result = "StageTraining2 (TRAINING II): kept.";
+        StageDataSO.Encounter fight = stage.Get(0);
+        if (isNew || fight == null || fight.EnemyPrefab == null)
+        {
+            stage.EditorSetup(0, new[] { new StageDataSO.Encounter(knight, KnightName, StageProgressView.RoundKind.Monster, PartTwoHP) }, 0f);
+            stage.EditorSetTutorialPart(2);
+            result = isNew ? "StageTraining2 created: TRAINING II, the Master-at-Arms at the outer gate."
+                           : "StageTraining2: fight filled again.";
+        }
+        Rename(stage);
+        if (isNew || stage.StageId == "stage" || string.IsNullOrEmpty(stage.StageId))
+            stage.EditorSetSelect(Stage2Id, "TRAINING II", "T2", gate,
+                                  new[] { "1 fight - the outer gate", "Learn: Charged Deflect, Posture,", "Counter" },
+                                  StageVillageSetupTool.StageId, true);
+        else if (stage.Preview == null && gate != null)
+            stage.EditorSetSelect(stage.StageId, stage.DisplayName, stage.NumberLabel, gate, stage.DescriptionLines,
+                                  stage.LockedUntilCleared, true);
+        if (stage.GetBackground(0) == null && gate != null) stage.EditorSetArena(gate, GateTorches);
+        EditorUtility.SetDirty(stage);
+        return result;
+    }
 }

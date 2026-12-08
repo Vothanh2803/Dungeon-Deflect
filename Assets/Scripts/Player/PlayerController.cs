@@ -37,5 +37,7 @@ public class PlayerController : MonoBehaviour
     {
         // 27/10: the Shield of Bulwark & co. Added here so every scene has it without a rebuild.
         if (GetComponent<PlayerShield>() == null) gameObject.AddComponent<PlayerShield>();
+        // 08/12: Adaptive Assist (deflect / charge / counter windows follow the player's skill), same way.
+        if (GetComponent<AdaptiveAssist>() == null) gameObject.AddComponent<AdaptiveAssist>();
     }
 }

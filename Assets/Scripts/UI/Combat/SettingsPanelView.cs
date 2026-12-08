@@ -63,6 +63,7 @@ public class SettingsPanelView : MonoBehaviour
     {
         if (isOpen) return;
         isOpen = true;
+        UnlockCheat.Feed(UnlockCheat.Step.SettingsOpened);
         ReadVolumes();
         ShowFpsState();
         ShowMaxFps();
@@ -73,6 +74,7 @@ public class SettingsPanelView : MonoBehaviour
     {
         if (!isOpen) return;
         isOpen = false;
+        UnlockCheat.Feed(UnlockCheat.Step.SettingsClosed);
         SaveIfDirty();
         SetVisible(false, false);
     }
@@ -96,6 +98,7 @@ public class SettingsPanelView : MonoBehaviour
     private void ToggleFps()
     {
         FpsCounter.SetOn(!FpsCounter.IsOn);
+        UnlockCheat.Feed(FpsCounter.IsOn ? UnlockCheat.Step.FpsOn : UnlockCheat.Step.FpsOff);
         ShowFpsState();
     }
 
@@ -202,7 +205,7 @@ public class SettingsPanelView : MonoBehaviour
     {
         AudioManager audio = AudioManager.Instance;
         float music = audio != null ? audio.MusicVolume : AudioManager.DefaultMusicVolume;
-        float sfx = audio != null ? audio.SfxVolume : 1f;
+        float sfx = audio != null ? audio.SfxVolume : AudioManager.DefaultSfxVolume;
         if (musicSlider != null) musicSlider.SetValueWithoutNotify(music);
         if (sfxSlider != null) sfxSlider.SetValueWithoutNotify(sfx);
         ShowValue(musicValue, music);

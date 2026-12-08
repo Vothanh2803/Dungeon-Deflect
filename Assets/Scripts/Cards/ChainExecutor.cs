@@ -33,6 +33,14 @@ public class ChainExecutor : MonoBehaviour
     [SerializeField, Min(0.05f)] private float fallbackInterval = 0.2f;
     [Tooltip("Safety: an action never waits longer than this for its animation.")]
     [SerializeField, Min(0.5f)] private float actionTimeout = 6f;
+    [Header("Compile attacks (developer 27/10)")]
+    [Tooltip("The camera zooms in during the dash; once there, the card's name slides out of the left edge (CombatCameraFx, "
+             + "CompileCalloutView) and the attack waits this long (scaled seconds). The name goes back after the attack.")]
+    [SerializeField, Min(0f)] private float compileNameTime = 0.35f;
+    [Tooltip("After a compile attack the player runs back home while the camera zooms out (the next attack dashes again).")]
+    [SerializeField] private bool compileReturnHome = true;
+    [Tooltip("Off = no camera / name for compile attacks.")]
+    [SerializeField] private bool compileIntro = true;
 
     private PlayerAnimationController playerAnimation;
     private MomentumSystem momentum;
@@ -50,6 +58,7 @@ public class ChainExecutor : MonoBehaviour
     public bool IsLastStep { get; private set; }   // the action running is the last one (Loop: after its replays)
     public float ChainDamagePercent => chainDamagePercent;
     public int ChainPosturePerHit => chainPosturePerHit;
+    public float CompileNameTime => compileNameTime;
 
     public event Action<IReadOnlyList<ChainAction>> ChainStarted;
     public event Action<int, ChainAction> ActionStarted;
@@ -59,6 +68,10 @@ public class ChainExecutor : MonoBehaviour
     public event Action<ChainAction> EffectApplied;      // Defense / Buff effect applied
     public event Action GuardBroken;                     // a Guard Break card pierced a raised shield
     public event Action ChainFinished;
+    public event Action<ChainAction, float> CompileAttackStarting;   // the dash to it begins (seconds): camera zooms in
+    public event Action<ChainAction> CompileAttackArrived;           // the player is in place: the name slides out
+    public event Action<ChainAction> CompileLastHit;                 // its last hit landed and the enemy lives (camera: closer)
+    public event Action<ChainAction, float> CompileAttackEnded;      // the attack is over (seconds back): name in, camera out
 
     private EnemyController CurrentEnemy => enemyTurnManager != null ? enemyTurnManager.CurrentEnemy : null;
     private bool IsEnemyDead => CurrentEnemy == null || CurrentEnemy.EnemyHealth.IsDead;
@@ -149,8 +162,26 @@ public class ChainExecutor : MonoBehaviour
 
     private IEnumerator AttackRoutine(ChainAction action)
     {
+        // Compile: camera in with the dash -> name out -> attack -> name back, camera out with the run home.
+        bool isCompile = compileIntro && action.IsCompile && !IsEnemyDead;
+        float dashTime = stage != null ? stage.PlayerDashDuration : 0.25f;
+        if (isCompile) CompileAttackStarting?.Invoke(action, stage != null && stage.IsPlayerForward ? 0.2f : dashTime);
         if (stage != null) yield return stage.MovePlayerForward();
+        if (isCompile)
+        {
+            CompileAttackArrived?.Invoke(action);
+            if (compileNameTime > 0f) yield return new WaitForSeconds(compileNameTime);
+        }
+        yield return HitRoutine(action);
+        if (!isCompile) yield break;
 
+        bool goesHome = compileReturnHome && stage != null && !IsEnemyDead && !IsPlayerDead;
+        CompileAttackEnded?.Invoke(action, goesHome ? dashTime : 0.35f);
+        if (goesHome) yield return stage.MovePlayerHome();
+    }
+
+    private IEnumerator HitRoutine(ChainAction action)
+    {
         int[] hits = action.Data.HitDamages;
         if (playerAnimation.PlayAction(action.Data.AnimationState)) yield return WaitForAction();
 
@@ -196,6 +227,7 @@ public class ChainExecutor : MonoBehaviour
         HitLanded?.Invoke(currentAction, damage);
 
         bool isDead = enemy.EnemyHealth.IsDead;
+        if (!isDead && currentAction.IsCompile && hitsLanded >= data.HitDamages.Length) CompileLastHit?.Invoke(currentAction);
         if (data.MomentumPerHit > 0 && momentum != null) momentum.Add(data.MomentumPerHit);
 
         enemy.EnemyAttackController.PlayHitReaction(isDead);

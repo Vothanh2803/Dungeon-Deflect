@@ -33,14 +33,47 @@ public class EnemyController : MonoBehaviour
         }
     }
 
-    // World point on top of the head (EnemyIntentView). False when not measured.
+    // World point on top of the head (EnemyIntentView, the chain's aim point). False when it can't be found.
+    // 08/12: a prefab whose head was never measured (Village / Training enemies) measures it once at run time from the
+    // body sprite's TIGHT mesh (its vertices hug the opaque pixels): the highest vertex, x = the middle of the vertices
+    // in the top 6 px. First asked at the Player turn start (idle frame), then kept.
     public bool TryGetHeadPoint(out Vector3 point)
     {
         point = default;
         SpriteRenderer sprite = BodySprite;
-        if (headOffset == Vector2.zero || sprite == null) return false;
-        point = sprite.transform.TransformPoint(new Vector3(sprite.flipX ? -headOffset.x : headOffset.x, headOffset.y, 0f));
+        if (sprite == null) return false;
+        Vector2 offset = headOffset;
+        if (offset == Vector2.zero)
+        {
+            if (!hasMeasuredHead) hasMeasuredHead = TryMeasureTightHead(sprite, out measuredHead);
+            if (!hasMeasuredHead) return false;
+            offset = measuredHead;
+        }
+        point = sprite.transform.TransformPoint(new Vector3(sprite.flipX ? -offset.x : offset.x, offset.y, 0f));
         return true;
+    }
+
+    private bool hasMeasuredHead;
+    private Vector2 measuredHead;
+
+    private static bool TryMeasureTightHead(SpriteRenderer body, out Vector2 offset)
+    {
+        offset = Vector2.zero;
+        if (body.sprite == null) return false;
+        Vector2[] vertices = body.sprite.vertices;   // local units, from the pivot (flipX is applied by the caller)
+        if (vertices == null || vertices.Length == 0) return false;
+        float top = float.MinValue;
+        foreach (Vector2 vertex in vertices) top = Mathf.Max(top, vertex.y);
+        float band = 6f / body.sprite.pixelsPerUnit;
+        float minX = float.MaxValue, maxX = float.MinValue;
+        foreach (Vector2 vertex in vertices)
+        {
+            if (vertex.y < top - band) continue;
+            minX = Mathf.Min(minX, vertex.x);
+            maxX = Mathf.Max(maxX, vertex.x);
+        }
+        offset = new Vector2((minX + maxX) * 0.5f, top);
+        return offset != Vector2.zero;
     }
     public EnemyPosture EnemyPosture
     {

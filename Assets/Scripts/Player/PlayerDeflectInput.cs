@@ -36,8 +36,24 @@ public class PlayerDeflectInput : MonoBehaviour
     private bool chargeCompletedNotified = false;
 
     public float ChargeTime => chargeTime;
-    public float ChargeTolerance => chargeTolerance;   // HeavyMarkView: when the blood mark shows
-    public float ChargedWindow => chargedWindow;
+    public float ChargeTolerance => chargeTolerance * ChargeToleranceScale;   // HeavyMarkView: when the blood mark shows
+    public float ChargedWindow => AssistChargedWindow > 0f ? AssistChargedWindow : chargedWindow * ChargedWindowScale;
+    public float BaseTapWindow => baseTapWindow;
+    public float SpamResetTime => spamResetTime;
+
+    // Adaptive Assist (08/12, AdaptiveAssist): x on the tap window (the spam floor Min Tap Window stays), the charged
+    // window and the charge tolerance. 1 = as set in the Inspector. A tutorial lesson window (Assist*) still wins.
+    public float TapWindowScale { get; set; } = 1f;
+    public float ChargedWindowScale { get; set; } = 1f;
+    public float ChargeToleranceScale { get; set; } = 1f;
+
+    // Charge Deflect locked in the light-only stages (developer 08/12, StageProgress.IsLightOnly, set in Start): every press is a tap -
+    // it ends at once (DeflectReleased(0)), so no charge bar, no charge pose, no charged release.
+    public bool IsChargeUnlocked { get; set; } = true;
+
+    // Tutorial lessons (05/11): when above 0 these replace the tap window (no spam penalty) / the charged window.
+    public float AssistTapWindow { get; set; }
+    public float AssistChargedWindow { get; set; }
 
     // Defense cards (Calm Mind...) widen both windows during the Enemy turn.
     private float WindowBonus
@@ -53,6 +69,12 @@ public class PlayerDeflectInput : MonoBehaviour
     {
         currentTapWindow = baseTapWindow;
         if (playerController == null) playerController = GetComponent<PlayerController>();
+    }
+
+    private void Start()
+    {
+        StageManager stage = FindAnyObjectByType<StageManager>();
+        IsChargeUnlocked = StageProgress.IsChargeDeflectUnlocked(stage != null ? stage.StageData : null);
     }
 
     void Update()
@@ -100,7 +122,14 @@ public class PlayerDeflectInput : MonoBehaviour
         pressTime = Time.time;
         spamPressTime = pressTime;
         isPressed = true;
-        DeflectTapped?.Invoke(pressTime, currentTapWindow + WindowBonus);
+        float window = AssistTapWindow > 0f ? AssistTapWindow : Mathf.Max(minTapWindow, currentTapWindow * TapWindowScale);
+        DeflectTapped?.Invoke(pressTime, window + WindowBonus);
+
+        if (!IsChargeUnlocked)   // locked: the hold does nothing, the press is over
+        {
+            isPressed = false;
+            DeflectReleased?.Invoke(0f);
+        }
     }
 
     void OnReleased(InputAction.CallbackContext ctx)
@@ -110,9 +139,9 @@ public class PlayerDeflectInput : MonoBehaviour
         float heldTime = Time.time - pressTime;
         isPressed = false;
 
-        if (heldTime >= chargeTime && heldTime <= chargeTime + chargeTolerance)
+        if (heldTime >= chargeTime && heldTime <= chargeTime + ChargeTolerance)
         {
-            ChargeReleased?.Invoke(Time.time, chargedWindow + WindowBonus);
+            ChargeReleased?.Invoke(Time.time, ChargedWindow + WindowBonus);
         }
 
         DeflectReleased?.Invoke(heldTime);
@@ -167,7 +196,7 @@ public class PlayerDeflectInput : MonoBehaviour
                 chargeCompletedNotified = true;
             }
 
-            if (heldTime > chargeTime + chargeTolerance)
+            if (heldTime > chargeTime + ChargeTolerance)
             {
                 CancelHold();
             }

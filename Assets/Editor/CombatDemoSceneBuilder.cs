@@ -31,7 +31,7 @@ public static class CombatDemoSceneBuilder
     private const float ArtPixel = 0.09f;
     private const float FloorY = -1.53f;
     private const float PlayerFeetBelowCenter = 19f * ArtPixel;   // player sprites: pivot center, feet 19 px lower
-    private const int BackgroundFloorRow = 86;                     // bg_dungeon: floor line, counted from the top
+    private const int BackgroundFloorRow = 96;                     // bg_dungeon: floor line, counted from the top (272 x 140 since 09/11)
     private const float PlayerHomeX = -5.4f;
     private const float EnemyHomeX = 5.45f;         // developer 10/10 (CombatStage tuned in the scene)
     private const float PlayerAttackX = 2.25f;      // developer 10/10

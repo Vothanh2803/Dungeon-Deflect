@@ -26,10 +26,10 @@ public static class MenuSetupTool
     private const string BackgroundFolder = "Assets/GameAssets/Background";
     private const string CanvasPrefabPath = "Assets/Prefab/CanvasInAllScene.prefab";
     private const float FloorY = -1.53f;
-    private const int FloorRow = 86;
+    private const int FloorRow = 96;          // 09/11: bg_dungeon is 272 x 140 (+32 / +10 px around the old picture)
     private const float ArtPixel = 0.09f;
     private const float WorldScale = 9f;
-    private static readonly Vector2[] DungeonTorches = { new Vector2(47.5f, 45f), new Vector2(160.5f, 45f) };
+    private static readonly Vector2[] DungeonTorches = { new Vector2(79.5f, 55f), new Vector2(192.5f, 55f) };
 
     [MenuItem("Tools/Project D/Advanced/13. Set Up Main Menu + Tutorial", priority = 113)]
     public static void SetupMenu()
@@ -40,6 +40,8 @@ public static class MenuSetupTool
         report.AppendLine(StageSetupTool.EnsureStage1());
         report.AppendLine(StageSetupTool.UpdateCastlePresentation());
         report.AppendLine(TutorialSetupTool.EnsureTutorial());
+        report.AppendLine(StageVillageSetupTool.EnsureVillage());   // 08/12: Stage 1 THE VILLAGE
+        report.AppendLine(StageVillageSetupTool.RelinkCastle());
         if (File.Exists(CombatDemoSceneBuilder.ScenePath))
         {
             EditorSceneManager.OpenScene(CombatDemoSceneBuilder.ScenePath, OpenSceneMode.Single);
@@ -51,19 +53,22 @@ public static class MenuSetupTool
         EditorUtility.DisplayDialog("Project D - Main Menu + Tutorial", report.ToString(), "OK");
     }
 
-    [MenuItem("Tools/Project D/Advanced/Reset Stage Progress (lock The Castle again)", priority = 140)]
+    [MenuItem("Tools/Project D/Advanced/Reset Stage Progress (lock every stage after Training I again)", priority = 140)]
     public static void ResetProgress()
     {
         StageProgress.Clear(TutorialSetupTool.StageId);
+        StageProgress.Clear(StageVillageSetupTool.StageId);
+        StageProgress.Clear(TutorialSetupTool.Stage2Id);
         StageProgress.Clear(StageSetupTool.StageId);
-        EditorUtility.DisplayDialog("Project D", "Stage progress cleared: the tutorial is NEW and The Castle is locked again.", "OK");
+        StageProgress.ClearUnlockAll();   // and the unlock-all cheat (UnlockCheat)
+        EditorUtility.DisplayDialog("Project D", "Stage progress cleared: Training I is NEW, every later stage is locked again.", "OK");
     }
 
     public static string ImportBackgrounds()
     {
         if (!File.Exists(BackgroundManifest)) return $"No {BackgroundManifest}: backgrounds not imported.";
         return ArtImportTool.Import(BackgroundManifest, out string importReport)
-            ? "Backgrounds imported (forest + 4 castle rooms)."
+            ? "Backgrounds imported (forest, village, outer gate + 4 castle rooms)."
             : "Background import had problems:\n" + importReport;
     }
 
@@ -117,7 +122,9 @@ public static class MenuSetupTool
             director = Undo.AddComponent<TutorialDirector>(host);
             report.AppendLine("TutorialDirector added (runs only in the tutorial stage).");
         }
-        director.EditorSetup(overlay, TutorialSetupTool.LoadCombo("Light"), TutorialSetupTool.LoadCombo("Heavy"), TutorialSetupTool.LoadCombo("Counter"));
+        director.EditorSetup(overlay, TutorialSetupTool.LoadCombo("Light"), TutorialSetupTool.LoadCombo("Light2"),   // 08/12: 2 tutorials
+                             TutorialSetupTool.LoadCombo("Light3"), TutorialSetupTool.LoadCombo("Heavy"),
+                             TutorialSetupTool.LoadCombo("LightLightHeavy"), TutorialSetupTool.LoadCombo("LightHeavy"));
         EditorUtility.SetDirty(director);
 
         // 2b. Camera feel (22/10): Counter QTE zoom + lens distortion, kill blow (next to the SlowMotionController).
@@ -197,7 +204,7 @@ public static class MenuSetupTool
 
     public static StageDataSO[] LoadStages()
     {
-        return new[] { TutorialSetupTool.StagePath, StageSetupTool.StagePath }
+        return new[] { TutorialSetupTool.StagePath, StageVillageSetupTool.StagePath, TutorialSetupTool.Stage2Path, StageSetupTool.StagePath }   // 08/12
             .Select(AssetDatabase.LoadAssetAtPath<StageDataSO>).Where(stage => stage != null).ToArray();
     }
 
@@ -216,6 +223,7 @@ public static class MenuSetupTool
                 for (int i = 0; i < stages.Length; i++) list.GetArrayElementAtIndex(i).objectReferenceValue = stages[i];
                 data.ApplyModifiedProperties();
             }
+            ButtonTextTool.SoftenOpenScene();
             EditorSceneManager.SaveScene(existing);
             EnsureBuildSettings();
             return "MainMenu: kept, stage list refreshed.";

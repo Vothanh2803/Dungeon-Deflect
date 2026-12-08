@@ -18,9 +18,16 @@ public class PlayerCounterSystem : MonoBehaviour
     public float GetCounterDamage(float enemyMaxHP)
         => Mathf.Round((counterDamage + Mathf.Round(enemyMaxHP * enemyMaxHPPercent)) * (1f + RunUpgrades.Percent(UpgradeKind.Counter)));
 
+    // Tutorial lesson (05/11): extra seconds on both sides of the ring's touch (0 = normal).
+    public float AssistWindow { get; set; }
+    // Adaptive Assist (08/12): extra seconds on both sides too, never below 0 (the Counter is never made harder).
+    public float AdaptiveWindow { get; set; }
+    private float SuccessWindow => successWindow + AssistWindow + AdaptiveWindow;
+    private float EarlyTolerance => earlyTolerance + AssistWindow + AdaptiveWindow;
+
     private float startTime;
     private float TouchTime => startTime + approachDuration;
-    private float VanishTime => TouchTime + successWindow;
+    private float VanishTime => TouchTime + SuccessWindow;
     
     private bool isActive;
     public bool IsActive => isActive;
@@ -70,7 +77,7 @@ public class PlayerCounterSystem : MonoBehaviour
         startTime = Time.unscaledTime;
         isActive = true;
         isPaused = false;
-        CounterStarted?.Invoke(approachDuration, successWindow);
+        CounterStarted?.Invoke(approachDuration, SuccessWindow);
     }
 
     public void Pause() => SetPaused(true);
@@ -88,7 +95,7 @@ public class PlayerCounterSystem : MonoBehaviour
         if (!isActive || isPaused) return;
 
         float pressTime = Time.unscaledTime;
-        Resolve(pressTime >= TouchTime - earlyTolerance && pressTime < VanishTime);
+        Resolve(pressTime >= TouchTime - EarlyTolerance && pressTime < VanishTime);
     }
 
     private void Resolve(bool isSuccess)

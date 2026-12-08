@@ -1,0 +1,2398 @@
+fileFormatVersion: 2
+guid: 20a684e93e2373d47a81eb4eec2b29f5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -4566938913628820794
+    second: BRAMBLE_KNIGHT_C2_0
+  - first:
+      213: -8549339255937007479
+    second: BRAMBLE_KNIGHT_C2_1
+  - first:
+      213: -3008893686977452414
+    second: BRAMBLE_KNIGHT_C2_2
+  - first:
+      213: 7420156859369283789
+    second: BRAMBLE_KNIGHT_C2_3
+  - first:
+      213: -4231117459341110508
+    second: BRAMBLE_KNIGHT_C2_4
+  - first:
+      213: -5547761103746335170
+    second: BRAMBLE_KNIGHT_C2_5
+  - first:
+      213: -4431903549276017051
+    second: BRAMBLE_KNIGHT_C2_6
+  - first:
+      213: -1247025188025516777
+    second: BRAMBLE_KNIGHT_C2_7
+  - first:
+      213: 1783307184339953020
+    second: BRAMBLE_KNIGHT_C2_8
+  - first:
+      213: -1939255561939066951
+    second: BRAMBLE_KNIGHT_C2_9
+  - first:
+      213: -4164921633896604433
+    second: BRAMBLE_KNIGHT_C2_10
+  - first:
+      213: 761613049112695719
+    second: BRAMBLE_KNIGHT_C2_11
+  - first:
+      213: -767118760017490117
+    second: BRAMBLE_KNIGHT_C2_12
+  - first:
+      213: -4843559207179249328
+    second: BRAMBLE_KNIGHT_C2_13
+  - first:
+      213: 7425205735162732585
+    second: BRAMBLE_KNIGHT_C2_14
+  - first:
+      213: 8494332278240149126
+    second: BRAMBLE_KNIGHT_C2_15
+  - first:
+      213: -2572031202732647106
+    second: BRAMBLE_KNIGHT_C2_16
+  - first:
+      213: -2105480486488572752
+    second: BRAMBLE_KNIGHT_C2_17
+  - first:
+      213: -6681455198630958281
+    second: BRAMBLE_KNIGHT_C2_18
+  - first:
+      213: 6082956136338637151
+    second: BRAMBLE_KNIGHT_C2_19
+  - first:
+      213: 6906662748738775142
+    second: BRAMBLE_KNIGHT_C2_20
+  - first:
+      213: 6497992867537743930
+    second: BRAMBLE_KNIGHT_C2_21
+  - first:
+      213: -2878352795703894604
+    second: BRAMBLE_KNIGHT_C2_22
+  - first:
+      213: -6367700594893049344
+    second: BRAMBLE_KNIGHT_C2_23
+  - first:
+      213: 2377496941757550424
+    second: BRAMBLE_KNIGHT_C2_24
+  - first:
+      213: -6712268858214378164
+    second: BRAMBLE_KNIGHT_C2_25
+  - first:
+      213: -2244646835019537571
+    second: BRAMBLE_KNIGHT_C2_26
+  - first:
+      213: 6222623826903180178
+    second: BRAMBLE_KNIGHT_C2_27
+  - first:
+      213: 3934633789770190141
+    second: BRAMBLE_KNIGHT_C2_28
+  - first:
+      213: -8804845013515838069
+    second: BRAMBLE_KNIGHT_C2_29
+  - first:
+      213: -2326435748248542697
+    second: BRAMBLE_KNIGHT_C2_30
+  - first:
+      213: -4542458763908757238
+    second: BRAMBLE_KNIGHT_C2_31
+  - first:
+      213: -5541157079264432372
+    second: BRAMBLE_KNIGHT_C2_32
+  - first:
+      213: -4275433855142292992
+    second: BRAMBLE_KNIGHT_C2_33
+  - first:
+      213: -6909118564596210560
+    second: BRAMBLE_KNIGHT_C2_34
+  - first:
+      213: -7778550083101394171
+    second: BRAMBLE_KNIGHT_C2_35
+  - first:
+      213: 8312568244093466943
+    second: BRAMBLE_KNIGHT_C2_36
+  - first:
+      213: -8074229806571267266
+    second: BRAMBLE_KNIGHT_C2_37
+  - first:
+      213: -7848295589004179886
+    second: BRAMBLE_KNIGHT_C2_38
+  - first:
+      213: -8050451000831324955
+    second: BRAMBLE_KNIGHT_C2_39
+  - first:
+      213: 1673098559352788227
+    second: BRAMBLE_KNIGHT_C2_40
+  - first:
+      213: -6166572950004815599
+    second: BRAMBLE_KNIGHT_C2_41
+  - first:
+      213: 6860860748448565606
+    second: BRAMBLE_KNIGHT_C2_42
+  - first:
+      213: -7784925858942075769
+    second: BRAMBLE_KNIGHT_C2_43
+  - first:
+      213: 5264655944933954134
+    second: BRAMBLE_KNIGHT_C2_44
+  - first:
+      213: 2485243844658716054
+    second: BRAMBLE_KNIGHT_C2_45
+  - first:
+      213: -6496938958265833273
+    second: BRAMBLE_KNIGHT_C2_46
+  - first:
+      213: 2684995657632397360
+    second: BRAMBLE_KNIGHT_C2_47
+  - first:
+      213: -3433100288401689107
+    second: BRAMBLE_KNIGHT_C2_48
+  - first:
+      213: -4571216958834078589
+    second: BRAMBLE_KNIGHT_C2_49
+  - first:
+      213: 3942036551440046634
+    second: BRAMBLE_KNIGHT_C2_50
+  - first:
+      213: -5309919275020994089
+    second: BRAMBLE_KNIGHT_C2_51
+  - first:
+      213: -8795315320627898076
+    second: BRAMBLE_KNIGHT_C2_52
+  - first:
+      213: -666281376187382585
+    second: BRAMBLE_KNIGHT_C2_53
+  - first:
+      213: 8046106964846705031
+    second: BRAMBLE_KNIGHT_C2_54
+  - first:
+      213: 1409304961769318195
+    second: BRAMBLE_KNIGHT_C2_55
+  - first:
+      213: 1307179164588933617
+    second: BRAMBLE_KNIGHT_C2_56
+  - first:
+      213: -4582725542594207357
+    second: BRAMBLE_KNIGHT_C2_57
+  - first:
+      213: 4147313767763453223
+    second: BRAMBLE_KNIGHT_C2_58
+  - first:
+      213: 256764155229975764
+    second: BRAMBLE_KNIGHT_C2_59
+  - first:
+      213: 2107934378552363870
+    second: BRAMBLE_KNIGHT_C2_60
+  - first:
+      213: 2025064564398803256
+    second: BRAMBLE_KNIGHT_C2_61
+  - first:
+      213: -7998166479711309514
+    second: BRAMBLE_KNIGHT_C2_62
+  - first:
+      213: -4856703374028690359
+    second: BRAMBLE_KNIGHT_C2_63
+  - first:
+      213: 4094217091589079510
+    second: BRAMBLE_KNIGHT_C2_64
+  - first:
+      213: 7592648114231294167
+    second: BRAMBLE_KNIGHT_C2_65
+  - first:
+      213: -5715309708908739988
+    second: BRAMBLE_KNIGHT_C2_66
+  - first:
+      213: 6550165639531839200
+    second: BRAMBLE_KNIGHT_C2_67
+  - first:
+      213: 1959827050338841580
+    second: BRAMBLE_KNIGHT_C2_68
+  - first:
+      213: 2862794011395968931
+    second: BRAMBLE_KNIGHT_C2_69
+  - first:
+      213: 6585729485643428451
+    second: BRAMBLE_KNIGHT_C2_70
+  - first:
+      213: -4833247662087953527
+    second: BRAMBLE_KNIGHT_C2_71
+  - first:
+      213: 6345912737499536407
+    second: BRAMBLE_KNIGHT_C2_72
+  - first:
+      213: -5676651240237394702
+    second: BRAMBLE_KNIGHT_C2_73
+  - first:
+      213: -6601985718844813413
+    second: BRAMBLE_KNIGHT_C2_74
+  - first:
+      213: 6930400404229239866
+    second: BRAMBLE_KNIGHT_C2_75
+  - first:
+      213: 6910722677292250266
+    second: BRAMBLE_KNIGHT_C2_76
+  - first:
+      213: 8576534870689388532
+    second: BRAMBLE_KNIGHT_C2_77
+  - first:
+      213: 949600845155238831
+    second: BRAMBLE_KNIGHT_C2_78
+  - first:
+      213: -2388858023240627388
+    second: BRAMBLE_KNIGHT_C2_79
+  - first:
+      213: -1012080810421985280
+    second: BRAMBLE_KNIGHT_C2_80
+  - first:
+      213: 5847876935403172859
+    second: BRAMBLE_KNIGHT_C2_81
+  - first:
+      213: -313182676472326307
+    second: BRAMBLE_KNIGHT_C2_82
+  - first:
+      213: -213982239827548610
+    second: BRAMBLE_KNIGHT_C2_83
+  - first:
+      213: 1697662003066134453
+    second: BRAMBLE_KNIGHT_C2_84
+  - first:
+      213: 4975332862045674478
+    second: BRAMBLE_KNIGHT_C2_85
+  - first:
+      213: -7820479025418363204
+    second: BRAMBLE_KNIGHT_C2_86
+  - first:
+      213: -3822704364263080763
+    second: BRAMBLE_KNIGHT_C2_87
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 0
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 0
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1280
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6caee363149fe90c0800000000000000
+      internalID: -4566938913628820794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_1
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 1280
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98082993e35aa5980800000000000000
+      internalID: -8549339255937007479
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_2
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1280
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2862bcc22234e36d0800000000000000
+      internalID: -3008893686977452414
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_3
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1280
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc062649951b9f660800000000000000
+      internalID: 7420156859369283789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_4
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1280
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4131501961d0845c0800000000000000
+      internalID: -4231117459341110508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_5
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1280
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3e78706ba46203b0800000000000000
+      internalID: -5547761103746335170
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_6
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1280
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56e2c920437be72c0800000000000000
+      internalID: -4431903549276017051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_7
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 1280
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71d36c1d23da1bee0800000000000000
+      internalID: -1247025188025516777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1152
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c752cff8f649fb810800000000000000
+      internalID: 1783307184339953020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_9
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 1152
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9bfdbed47516615e0800000000000000
+      internalID: -1939255561939066951
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_10
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1152
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fecd04637d93336c0800000000000000
+      internalID: -4164921633896604433
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_11
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1152
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a31aa0780bc19a00800000000000000
+      internalID: 761613049112695719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_12
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1152
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3f8e985d85aa55f0800000000000000
+      internalID: -767118760017490117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_13
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1152
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0591287309838ccb0800000000000000
+      internalID: -4843559207179249328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_14
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1152
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92061949641ab0760800000000000000
+      internalID: 7425205735162732585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_15
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 1152
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68e73a0c33ee1e570800000000000000
+      internalID: 8494332278240149126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1024
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3d56e19f3f4e4cd0800000000000000
+      internalID: -2572031202732647106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_17
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 1024
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bcf45127a4d7c2e0800000000000000
+      internalID: -2105480486488572752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_18
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 1024
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 73b2aee85e3b643a0800000000000000
+      internalID: -6681455198630958281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_19
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 1024
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f514fba80600b6450800000000000000
+      internalID: 6082956136338637151
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_20
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 1024
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6686ff94d2569df50800000000000000
+      internalID: 6906662748738775142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_21
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 1024
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a30fb9ec5128d2a50800000000000000
+      internalID: 6497992867537743930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_22
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 1024
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bd11d9e1690e08d0800000000000000
+      internalID: -2878352795703894604
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_23
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 1024
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0023b55eb0261a7a0800000000000000
+      internalID: -6367700594893049344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85f490c3fd09ef020800000000000000
+      internalID: 2377496941757550424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_25
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 896
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c45173d590b39d2a0800000000000000
+      internalID: -6712268858214378164
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_26
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 896
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d53a470a89969d0e0800000000000000
+      internalID: -2244646835019537571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_27
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 896
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2932275d6633b5650800000000000000
+      internalID: 6222623826903180178
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_28
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 896
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d3d4080d590aa9630800000000000000
+      internalID: 3934633789770190141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_29
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 896
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8dd40b3c18eec580800000000000000
+      internalID: -8804845013515838069
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_30
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 896
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71220e05307d6bfd0800000000000000
+      internalID: -2326435748248542697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_31
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 896
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a09cb5a32d1f5f0c0800000000000000
+      internalID: -4542458763908757238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 768
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0f6dc5aefad913b0800000000000000
+      internalID: -5541157079264432372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_33
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 768
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 002909b9f8b9aa4c0800000000000000
+      internalID: -4275433855142292992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_34
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 768
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 084af268541ed10a0800000000000000
+      internalID: -6909118564596210560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_35
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 768
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50bf72579e90d0490800000000000000
+      internalID: -7778550083101394171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_36
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 768
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f393260b6cc2c5370800000000000000
+      internalID: 8312568244093466943
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_37
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 768
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3bd27025c292ff80800000000000000
+      internalID: -8074229806571267266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_38
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 768
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 256042d6eb0451390800000000000000
+      internalID: -7848295589004179886
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_39
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 768
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ecc2c5c77d074090800000000000000
+      internalID: -8050451000831324955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 640
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 305d078764a083710800000000000000
+      internalID: 1673098559352788227
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_41
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 640
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1192e69e29eeb6aa0800000000000000
+      internalID: -6166572950004815599
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_42
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 640
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66982b4108ca63f50800000000000000
+      internalID: 6860860748448565606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_43
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 640
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78c31077d2366f390800000000000000
+      internalID: -7784925858942075769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_44
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 640
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 652df6640b0df0940800000000000000
+      internalID: 5264655944933954134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_45
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 640
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69ddb1dfb1c5d7220800000000000000
+      internalID: 2485243844658716054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_46
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 640
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c82b21907c36d5a0800000000000000
+      internalID: -6496938958265833273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_47
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 640
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03835ac2355034520800000000000000
+      internalID: 2684995657632397360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de5b68f1a7d2b50d0800000000000000
+      internalID: -3433100288401689107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_49
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 512
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38c04713566cf80c0800000000000000
+      internalID: -4571216958834078589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_50
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 512
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a90349b5de4b630800000000000000
+      internalID: 3942036551440046634
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_51
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 512
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d9bf527d806f46b0800000000000000
+      internalID: -5309919275020994089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_52
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 512
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4295c62c053c0f580800000000000000
+      internalID: -8795315320627898076
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_53
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 512
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c484e35e94e0c6f0800000000000000
+      internalID: -666281376187382585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_54
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 512
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 789fb7887a389af60800000000000000
+      internalID: 8046106964846705031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_55
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 512
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 337a47a556bde8310800000000000000
+      internalID: 1409304961769318195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f18d134688042210800000000000000
+      internalID: 1307179164588933617
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_57
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 384
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 381209a3663e660c0800000000000000
+      internalID: -4582725542594207357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_58
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 384
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 725a0abf5e73e8930800000000000000
+      internalID: 4147313767763453223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_59
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 384
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d4398783a5309300800000000000000
+      internalID: 256764155229975764
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_60
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 384
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5b82732623e04d10800000000000000
+      internalID: 2107934378552363870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_61
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 384
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 839c838fd797a1c10800000000000000
+      internalID: 2025064564398803256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_62
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 384
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 631fe5a76fdc00190800000000000000
+      internalID: -7998166479711309514
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_63
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 384
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 94c24936306899cb0800000000000000
+      internalID: -4856703374028690359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_64
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 256
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d10081b0c491d830800000000000000
+      internalID: 4094217091589079510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_65
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 256
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d8bb497b318e5960800000000000000
+      internalID: 7592648114231294167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_66
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 256
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c62472bc9142fa0b0800000000000000
+      internalID: -5715309708908739988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_67
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 256
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eeb344e1fcd6ea50800000000000000
+      internalID: 6550165639531839200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_68
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 256
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce3f5a49154b23b10800000000000000
+      internalID: 1959827050338841580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_69
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 256
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3af4f525cffaab720800000000000000
+      internalID: 2862794011395968931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_70
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 256
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 362b7921316356b50800000000000000
+      internalID: 6585729485643428451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_71
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 256
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 983a2c5ebdadcecb0800000000000000
+      internalID: -4833247662087953527
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71c594e3306311850800000000000000
+      internalID: 6345912737499536407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_73
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f49edfe5cb7831b0800000000000000
+      internalID: -5676651240237394702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_74
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 128
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9f8d00b7f80164a0800000000000000
+      internalID: -6601985718844813413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_75
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 128
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a34be45e27abd2060800000000000000
+      internalID: 6930400404229239866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_76
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 128
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a94bd3119a1d7ef50800000000000000
+      internalID: 6910722677292250266
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_77
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 128
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f711334609f50770800000000000000
+      internalID: 8576534870689388532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_78
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 128
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa383edffe8ad2d00800000000000000
+      internalID: 949600845155238831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_79
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 128
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44b86e9d84219ded0800000000000000
+      internalID: -2388858023240627388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_80
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 000eeca7ddd54f1f0800000000000000
+      internalID: -1012080810421985280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_81
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf3f7e0e615d72150800000000000000
+      internalID: 5847876935403172859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_82
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 0
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d579f0bd30a57abf0800000000000000
+      internalID: -313182676472326307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_83
+      rect:
+        serializedVersion: 2
+        x: 576
+        y: 0
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3626de5948c70df0800000000000000
+      internalID: -213982239827548610
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_84
+      rect:
+        serializedVersion: 2
+        x: 768
+        y: 0
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bf5f61e89e4f8710800000000000000
+      internalID: 1697662003066134453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_85
+      rect:
+        serializedVersion: 2
+        x: 960
+        y: 0
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eeb5f89a0eeeb0540800000000000000
+      internalID: 4975332862045674478
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: BRAMBLE_KNIGHT_C2_86
+      rect:
+        serializedVersion: 2
+        x: 1152
+        y: 0
+        width: 192
+        height: 128
+      alignment: 9
+      pivot: {x: 0.5, y: 0.0625}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbe9b84d2c3187390800000000000000
+      internalID: -7820479025418363204
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 0c3dbcbf790817943a605b265d6ccb1a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      BRAMBLE_KNIGHT_C2_0: -4566938913628820794
+      BRAMBLE_KNIGHT_C2_1: -8549339255937007479
+      BRAMBLE_KNIGHT_C2_10: -4164921633896604433
+      BRAMBLE_KNIGHT_C2_11: 761613049112695719
+      BRAMBLE_KNIGHT_C2_12: -767118760017490117
+      BRAMBLE_KNIGHT_C2_13: -4843559207179249328
+      BRAMBLE_KNIGHT_C2_14: 7425205735162732585
+      BRAMBLE_KNIGHT_C2_15: 8494332278240149126
+      BRAMBLE_KNIGHT_C2_16: -2572031202732647106
+      BRAMBLE_KNIGHT_C2_17: -2105480486488572752
+      BRAMBLE_KNIGHT_C2_18: -6681455198630958281
+      BRAMBLE_KNIGHT_C2_19: 6082956136338637151
+      BRAMBLE_KNIGHT_C2_2: -3008893686977452414
+      BRAMBLE_KNIGHT_C2_20: 6906662748738775142
+      BRAMBLE_KNIGHT_C2_21: 6497992867537743930
+      BRAMBLE_KNIGHT_C2_22: -2878352795703894604
+      BRAMBLE_KNIGHT_C2_23: -6367700594893049344
+      BRAMBLE_KNIGHT_C2_24: 2377496941757550424
+      BRAMBLE_KNIGHT_C2_25: -6712268858214378164
+      BRAMBLE_KNIGHT_C2_26: -2244646835019537571
+      BRAMBLE_KNIGHT_C2_27: 6222623826903180178
+      BRAMBLE_KNIGHT_C2_28: 3934633789770190141
+      BRAMBLE_KNIGHT_C2_29: -8804845013515838069
+      BRAMBLE_KNIGHT_C2_3: 7420156859369283789
+      BRAMBLE_KNIGHT_C2_30: -2326435748248542697
+      BRAMBLE_KNIGHT_C2_31: -4542458763908757238
+      BRAMBLE_KNIGHT_C2_32: -5541157079264432372
+      BRAMBLE_KNIGHT_C2_33: -4275433855142292992
+      BRAMBLE_KNIGHT_C2_34: -6909118564596210560
+      BRAMBLE_KNIGHT_C2_35: -7778550083101394171
+      BRAMBLE_KNIGHT_C2_36: 8312568244093466943
+      BRAMBLE_KNIGHT_C2_37: -8074229806571267266
+      BRAMBLE_KNIGHT_C2_38: -7848295589004179886
+      BRAMBLE_KNIGHT_C2_39: -8050451000831324955
+      BRAMBLE_KNIGHT_C2_4: -4231117459341110508
+      BRAMBLE_KNIGHT_C2_40: 1673098559352788227
+      BRAMBLE_KNIGHT_C2_41: -6166572950004815599
+      BRAMBLE_KNIGHT_C2_42: 6860860748448565606
+      BRAMBLE_KNIGHT_C2_43: -7784925858942075769
+      BRAMBLE_KNIGHT_C2_44: 5264655944933954134
+      BRAMBLE_KNIGHT_C2_45: 2485243844658716054
+      BRAMBLE_KNIGHT_C2_46: -6496938958265833273
+      BRAMBLE_KNIGHT_C2_47: 2684995657632397360
+      BRAMBLE_KNIGHT_C2_48: -3433100288401689107
+      BRAMBLE_KNIGHT_C2_49: -4571216958834078589
+      BRAMBLE_KNIGHT_C2_5: -5547761103746335170
+      BRAMBLE_KNIGHT_C2_50: 3942036551440046634
+      BRAMBLE_KNIGHT_C2_51: -5309919275020994089
+      BRAMBLE_KNIGHT_C2_52: -8795315320627898076
+      BRAMBLE_KNIGHT_C2_53: -666281376187382585
+      BRAMBLE_KNIGHT_C2_54: 8046106964846705031
+      BRAMBLE_KNIGHT_C2_55: 1409304961769318195
+      BRAMBLE_KNIGHT_C2_56: 1307179164588933617
+      BRAMBLE_KNIGHT_C2_57: -4582725542594207357
+      BRAMBLE_KNIGHT_C2_58: 4147313767763453223
+      BRAMBLE_KNIGHT_C2_59: 256764155229975764
+      BRAMBLE_KNIGHT_C2_6: -4431903549276017051
+      BRAMBLE_KNIGHT_C2_60: 2107934378552363870
+      BRAMBLE_KNIGHT_C2_61: 2025064564398803256
+      BRAMBLE_KNIGHT_C2_62: -7998166479711309514
+      BRAMBLE_KNIGHT_C2_63: -4856703374028690359
+      BRAMBLE_KNIGHT_C2_64: 4094217091589079510
+      BRAMBLE_KNIGHT_C2_65: 7592648114231294167
+      BRAMBLE_KNIGHT_C2_66: -5715309708908739988
+      BRAMBLE_KNIGHT_C2_67: 6550165639531839200
+      BRAMBLE_KNIGHT_C2_68: 1959827050338841580
+      BRAMBLE_KNIGHT_C2_69: 2862794011395968931
+      BRAMBLE_KNIGHT_C2_7: -1247025188025516777
+      BRAMBLE_KNIGHT_C2_70: 6585729485643428451
+      BRAMBLE_KNIGHT_C2_71: -4833247662087953527
+      BRAMBLE_KNIGHT_C2_72: 6345912737499536407
+      BRAMBLE_KNIGHT_C2_73: -5676651240237394702
+      BRAMBLE_KNIGHT_C2_74: -6601985718844813413
+      BRAMBLE_KNIGHT_C2_75: 6930400404229239866
+      BRAMBLE_KNIGHT_C2_76: 6910722677292250266
+      BRAMBLE_KNIGHT_C2_77: 8576534870689388532
+      BRAMBLE_KNIGHT_C2_78: 949600845155238831
+      BRAMBLE_KNIGHT_C2_79: -2388858023240627388
+      BRAMBLE_KNIGHT_C2_8: 1783307184339953020
+      BRAMBLE_KNIGHT_C2_80: -1012080810421985280
+      BRAMBLE_KNIGHT_C2_81: 5847876935403172859
+      BRAMBLE_KNIGHT_C2_82: -313182676472326307
+      BRAMBLE_KNIGHT_C2_83: -213982239827548610
+      BRAMBLE_KNIGHT_C2_84: 1697662003066134453
+      BRAMBLE_KNIGHT_C2_85: 4975332862045674478
+      BRAMBLE_KNIGHT_C2_86: -7820479025418363204
+      BRAMBLE_KNIGHT_C2_87: -3822704364263080763
+      BRAMBLE_KNIGHT_C2_9: -1939255561939066951
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

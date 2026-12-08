@@ -78,9 +78,10 @@ public static class CardDataTool
     {
         // 27/10 (developer): single cards a little stronger, compiles a little weaker (Quick 6 -> 7, Twin 4x2 -> 5x2,
         // Heavy 12 -> 14; compile premium over the cards played apart: 1+2 +12%, 1+3 +5% + Guard Break, 2+3 +8%, 1+2+3 +23%).
-        Attack("ATK_1", "Quick Slash", new[] { 1 }, "CardAttack1", new[] { 7 }, "Deal 7 damage.", 2),
-        Attack("ATK_2", "Twin Slash", new[] { 2 }, "CardAttack2", new[] { 5, 5 }, "Deal 5 damage twice.", 2),
-        Attack("ATK_3", "Heavy Cleave", new[] { 3 }, "CardAttack3", new[] { 14 }, "Deal 14 damage.", 2),
+        // 08/12 (developer): 3 copies of each single attack card in the starter deck (was 2).
+        Attack("ATK_1", "Quick Slash", new[] { 1 }, "CardAttack1", new[] { 7 }, "Deal 7 damage.", 3),
+        Attack("ATK_2", "Twin Slash", new[] { 2 }, "CardAttack2", new[] { 5, 5 }, "Deal 5 damage twice.", 3),
+        Attack("ATK_3", "Heavy Cleave", new[] { 3 }, "CardAttack3", new[] { 14 }, "Deal 14 damage.", 3),
         // 25/10 (developer): attacks never give Momentum -> 9x2 +1★/hit became 10x2 (Quick + Twin apart = 14).
         Attack("ATK_12", "Blade Whirl", new[] { 1, 2 }, "Compile12", new[] { 10, 9 },
                "Deal 10 + 9 damage."),

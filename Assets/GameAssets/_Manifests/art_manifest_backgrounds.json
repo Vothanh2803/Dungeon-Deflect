@@ -49,6 +49,26 @@
    "pivotX": 0.5,
    "pivotY": 0.5,
    "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Background/bg_village.png",
+   "ppu": 100,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
+  },
+  {
+   "path": "Assets/GameAssets/Background/bg_outer_gate.png",
+   "ppu": 100,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
   }
  ],
  "clips": []

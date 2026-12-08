@@ -42,9 +42,12 @@ public static class ProjectSetupTool
             report.AppendLine(StageSetupTool.EnsureStage1());
             report.AppendLine(StageSetupTool.UpdateCastlePresentation());
             report.AppendLine("TUTORIAL\n" + TutorialSetupTool.EnsureTutorial());
+            report.AppendLine("STAGE 1 (THE VILLAGE)\n" + StageVillageSetupTool.EnsureVillage());   // 08/12
+            report.AppendLine(StageVillageSetupTool.RelinkCastle());
             report.AppendLine("CARDS\n" + CardDataTool.CreateAll());
             report.AppendLine("UPGRADES\n" + UpgradeSetupTool.ImportAndEnsure());
             report.AppendLine("PLAYER SETTINGS\n" + PlayerSettingsTool.Optimize());
+            report.AppendLine("PERFORMANCE\n" + PerformanceSetupTool.EnsureSpriteAtlases());   // 08/12
 
             if (System.IO.File.Exists(CombatDemoSceneBuilder.ScenePath))
             {
@@ -57,14 +60,17 @@ public static class ProjectSetupTool
             report.AppendLine("POSTURE\n" + PostureSetupTool.SetupOpenScene());
             report.AppendLine("SHIELD\n" + ShieldSetupTool.SetupOpenScene());
             report.AppendLine("INTENT\n" + IntentSetupTool.MeasureEnemyHeads() + "\n" + IntentSetupTool.SetupOpenScene());
+            report.AppendLine("COMPILE CALLOUT\n" + CompileCalloutSetupTool.SetupOpenScene());
             report.AppendLine("HEAVY MARK\n" + HeavyMarkSetupTool.SetupOpenScene());
             report.AppendLine("STAGE\n" + StageSetupTool.SetupOpenScene());
             report.AppendLine("MENU / TUTORIAL (combat scene)\n" + MenuSetupTool.SetupCombatScene());
             report.AppendLine(UpgradeSetupTool.SetupOpenScene());
+            report.AppendLine(ButtonTextTool.SoftenOpenScene());
+            report.AppendLine(PerformanceSetupTool.SplitCombatCanvas());   // 08/12: last, after every panel exists
             EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());
             report.AppendLine("CombatDemo saved.");
             report.AppendLine(MenuSetupTool.BuildOrUpdateMainMenu());
-            report.AppendLine("Press Play in MainMenu (PLAY > TUTORIAL / THE CASTLE), or in CombatDemo for The Castle directly.");
+            report.AppendLine("Press Play in MainMenu (PLAY > TUTORIAL / THE VILLAGE / THE CASTLE), or in CombatDemo for The Castle directly.");
         }
         catch (System.Exception exception)
         {

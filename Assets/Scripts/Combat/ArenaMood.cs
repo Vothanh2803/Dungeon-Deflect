@@ -1,8 +1,16 @@
 using DG.Tweening;
 using UnityEngine;
+using UnityEngine.Rendering;
 
 // Light of the arena by state (ART_BIBLE §2): cold stone in the Player turn, dark red in the Enemy turn,
 // warm after a victory, almost black after a defeat. Fades sprite overlays placed over the background.
+// 09/11: the vignette frames the SCREEN, not the arena: it follows the camera (zoom, offset, shake), so a camera zoomed
+// on a fighter never shows its outer edge (the backgrounds are wider than the view for the same reason).
+// 08/12: it is also stretched to the screen's width - on a phone wider than 16:9 (20:9...) the sprite stopped short of
+// the sides and its outer dark band ended in a visible, almost transparent frame.
+// 08/12 (developer: "để vùng đỏ kiểu cũ nhưng đi theo camera"): the Enemy-turn red (bg_enemy_tint, the original picture)
+// follows the camera too, with exactly the vignette's framing and stretch (same 208 x 120 sprite, same parent / scale
+// in the scene); it keeps its own z / sorting (over the background, under the fighters).
 public class ArenaMood : MonoBehaviour
 {
     [Tooltip("Red overlay shown during the Enemy turn (bg_enemy_tint).")]
@@ -16,6 +24,11 @@ public class ArenaMood : MonoBehaviour
 
     private GameStateManager gameStateManager;
     private float vignetteScale = 1f;   // StageDataSO.VignetteScale of the running stage
+
+    private Camera viewCamera;
+    private Vector3 vignetteOffset;     // vignette - camera, at the scene's framing (camera size baseSize)
+    private Vector3 vignetteBaseScale;
+    private float baseSize;
 
     public void Setup(SpriteRenderer tint, SpriteRenderer edges)
     {
@@ -31,12 +44,22 @@ public class ArenaMood : MonoBehaviour
         SetAlpha(enemyTint, 0f, true);
         SetAlpha(vignette, vignetteAlphaPlayer * vignetteScale, true);
 
+        viewCamera = Camera.main;
+        if (vignette != null && viewCamera != null && viewCamera.orthographic && viewCamera.orthographicSize > 0f)
+        {
+            vignetteOffset = vignette.transform.position - viewCamera.transform.position;
+            vignetteBaseScale = vignette.transform.localScale;
+            baseSize = viewCamera.orthographicSize;
+            RenderPipelineManager.beginCameraRendering += FollowCamera;
+        }
+
         gameStateManager = GameStateManager.Instance;
         if (gameStateManager != null) gameStateManager.StateChanged += HandleStateChanged;
     }
 
     private void OnDestroy()
     {
+        RenderPipelineManager.beginCameraRendering -= FollowCamera;
         if (gameStateManager != null) gameStateManager.StateChanged -= HandleStateChanged;
         if (enemyTint != null) enemyTint.DOKill();
         if (vignette != null) vignette.DOKill();
@@ -58,6 +81,38 @@ public class ArenaMood : MonoBehaviour
                 SetAlpha(enemyTint, 0f, false);
                 SetAlpha(vignette, vignetteAlphaPlayer * vignetteScale, false);
                 break;
+        }
+    }
+
+    // Right before the camera renders (after Cinemachine and the impulse shake have moved it this frame).
+    private void FollowCamera(ScriptableRenderContext context, Camera rendering)
+    {
+        if (rendering != viewCamera || vignette == null) return;
+        float zoom = rendering.orthographicSize / baseSize;
+        Transform edges = vignette.transform;
+        Vector3 position = rendering.transform.position + vignetteOffset * zoom;
+        position.z = edges.position.z;
+        edges.position = position;
+        Vector3 scale = vignetteBaseScale * zoom;
+        Sprite sprite = vignette.sprite;
+        if (sprite != null && sprite.bounds.size.x > 0f && sprite.bounds.size.y > 0f)
+        {
+            // cover the whole view (+2 %), wherever the sprite sits relative to the camera
+            float viewHeight = rendering.orthographicSize * 2f;
+            float viewWidth = viewHeight * rendering.aspect;
+            Vector3 centre = position + Vector3.Scale(sprite.bounds.center, scale);
+            Vector3 cam = rendering.transform.position;
+            float needX = (viewWidth * 0.5f + Mathf.Abs(centre.x - cam.x)) * 2f * 1.02f;
+            float needY = (viewHeight * 0.5f + Mathf.Abs(centre.y - cam.y)) * 2f * 1.02f;
+            scale.x = Mathf.Max(Mathf.Abs(scale.x), needX / sprite.bounds.size.x) * Mathf.Sign(scale.x == 0f ? 1f : scale.x);
+            scale.y = Mathf.Max(Mathf.Abs(scale.y), needY / sprite.bounds.size.y) * Mathf.Sign(scale.y == 0f ? 1f : scale.y);
+        }
+        edges.localScale = scale;
+        if (enemyTint != null)
+        {
+            Transform tint = enemyTint.transform;
+            tint.position = new Vector3(position.x, position.y, tint.position.z);
+            tint.localScale = scale;
         }
     }
 

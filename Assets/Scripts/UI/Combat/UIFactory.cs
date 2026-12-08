@@ -80,6 +80,7 @@ public static class UIFactory
         label = null;
         if (text != null)
         {
+            if (skin != null) textColor = skin.SoftenButtonText(textColor);   // 21/11: softer labels on the flat frames
             label = CreateText("Label", image.transform, skin, text, fontSize, textColor);
             Stretch(label.rectTransform);
         }

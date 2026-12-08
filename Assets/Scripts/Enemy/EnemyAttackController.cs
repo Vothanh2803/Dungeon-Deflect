@@ -27,6 +27,7 @@ public class EnemyAttackController : MonoBehaviour
     [SerializeField, Min(0f)] private float staggerDelay = 0.12f;
 
     private Coroutine comboCoroutine;
+    public bool IsComboRunning => comboCoroutine != null;   // pause is refused meanwhile (developer 05/11)
     private ComboDataSO queuedCombo;   // played by the next PlayRandomCombo instead of a random one (tutorial)
     private bool stopRequested = false;
 

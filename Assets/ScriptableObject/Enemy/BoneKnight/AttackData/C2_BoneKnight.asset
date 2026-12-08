@@ -13,29 +13,24 @@ MonoBehaviour:
   m_Name: C2_BoneKnight
   m_EditorClassIdentifier: Assembly-CSharp::AttackDataSO
   animClip: {fileID: 7400000, guid: bae1cdd2d08563b40b4aa98000de8e31, type: 2}
-  attackType: 0
-  damage: 35
-  hitTime: 1
+  attackType: 1
+  damage: 40
+  hitTime: 0.8333
   chainOutTime: 0
   extraHitTimes:
-  - 1.6667
-  - 3
-  - 3.75
+  - 1.75
+  - 3.25
   raisesShield: 0
   comboHits:
-  - time: 1
-    attackType: 0
-    damage: 8
-    canCounter: 0
-  - time: 1.6667
-    attackType: 0
-    damage: 8
-    canCounter: 0
-  - time: 3
+  - time: 0.8333
     attackType: 0
     damage: 10
     canCounter: 0
-  - time: 3.75
+  - time: 1.75
     attackType: 0
-    damage: 9
+    damage: 10
     canCounter: 0
+  - time: 3.25
+    attackType: 1
+    damage: 20
+    canCounter: 1

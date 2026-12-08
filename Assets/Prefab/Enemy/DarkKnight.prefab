@@ -132,11 +132,12 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackController
   comboDataList:
-  - {fileID: 11400000, guid: 75527fe88232dfb4a93ae9e7d9ca0a7c, type: 2}
-  - {fileID: 11400000, guid: eac9d0dbe3d18b04cb2887280a09d957, type: 2}
-  - {fileID: 11400000, guid: 714ea78da5aefc541a24b57d640d3bc6, type: 2}
-  - {fileID: 11400000, guid: 929d1acf34ccc4847868ebf8778a595d, type: 2}
-  - {fileID: 11400000, guid: b206a778b5671c24b9034a6c0255cbf2, type: 2}
+  - {fileID: 11400000, guid: a2b0ef4b657f8b94b8c0f68a7ccb3d13, type: 2}
+  - {fileID: 11400000, guid: 3ab8f4dadb151be4884e61551855d087, type: 2}
+  - {fileID: 11400000, guid: 0e44cb17f1ed3b84a85e2ba1e524b73d, type: 2}
+  - {fileID: 11400000, guid: b57eb52e026c20346ba11b11d2a7901e, type: 2}
+  - {fileID: 11400000, guid: c52477dfc303d834c9e565605bfcd2b4, type: 2}
+  - {fileID: 11400000, guid: 11f8c2de58e7d5644b2fc20baa50d194, type: 2}
   currentComboData: {fileID: 0}
   animator: {fileID: 6397950541302887536}
   enemyName: 

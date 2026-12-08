@@ -216,7 +216,9 @@ public static class ArtImportTool
 
         TextureImporterSettings settings = new TextureImporterSettings();
         importer.ReadTextureSettings(settings);
-        settings.spriteMeshType = SpriteMeshType.FullRect;
+        // 08/12: sliced sheets keep their mesh type (PerformanceSetupTool turns them Tight for the sprite atlases: less
+        // overdraw, and the atlas packs only the drawn pixels). Single sprites (UI, 9-slice, backgrounds) stay Full Rect.
+        if (entry.cellW <= 0) settings.spriteMeshType = SpriteMeshType.FullRect;
         settings.spriteExtrude = 0;
         settings.spriteGenerateFallbackPhysicsShape = false;
         if (entry.cellW <= 0)

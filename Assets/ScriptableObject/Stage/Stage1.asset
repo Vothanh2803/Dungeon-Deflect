@@ -14,15 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::StageDataSO
   stageId: castle
   displayName: THE CASTLE
-  numberLabel: 1
+  numberLabel: 2
   preview: {fileID: 21300000, guid: c06cb694e3746b34494bd9b518a0c33a, type: 3}
   descriptionLines:
   - 4 fights in a row
   - Heal 25% between fights
   - '<color=#ff7a52>Boss: CURSED KNIGHT</color>'
-  lockedUntilCleared: tutorial
+  lockedUntilCleared: tutorial2
   isTutorial: 0
-  floor: 1
+  tutorialPart: 1
+  floor: 2
   encounters:
   - enemyPrefab: {fileID: 7475155416851713785, guid: 309eb4d7feb05f94eb5a51a7b33434fa, type: 3}
     displayName: BONE KNIGHT
@@ -30,33 +31,33 @@ MonoBehaviour:
     maxHPOverride: 0
     background: {fileID: 21300000, guid: 72b34d7193d640b489334e381c059758, type: 3}
     torches:
-    - {x: 74.5, y: 46}
-    - {x: 134.5, y: 46}
+    - {x: 106.5, y: 56}
+    - {x: 166.5, y: 56}
   - enemyPrefab: {fileID: 7003690539289296910, guid: 79edb8c6618879f42bf0a31c9e8e1c47, type: 3}
     displayName: HOLLOW DUELIST
     kind: 0
     maxHPOverride: 0
     background: {fileID: 21300000, guid: 34c11084ba3c57144905480a0ab31b14, type: 3}
     torches:
-    - {x: 104.5, y: 44}
-    - {x: 10.5, y: 44}
-    - {x: 198.5, y: 44}
+    - {x: 136.5, y: 54}
+    - {x: 42.5, y: 54}
+    - {x: 230.5, y: 54}
   - enemyPrefab: {fileID: 1195992687907323129, guid: c4bf25ac55439ab47927f52e949276d9, type: 3}
     displayName: GATE WARDEN
     kind: 2
     maxHPOverride: 0
     background: {fileID: 21300000, guid: b2d6c1fc46006dd42a996a6ba0d2978f, type: 3}
     torches:
-    - {x: 60.5, y: 44}
-    - {x: 149.5, y: 44}
+    - {x: 92.5, y: 54}
+    - {x: 181.5, y: 54}
   - enemyPrefab: {fileID: 7725361752400581383, guid: 39577073498083e468a44e7d8d97607f, type: 3}
     displayName: CURSED KNIGHT
     kind: 3
     maxHPOverride: 300
     background: {fileID: 21300000, guid: c06cb694e3746b34494bd9b518a0c33a, type: 3}
     torches:
-    - {x: 34.5, y: 46}
-    - {x: 174.5, y: 46}
+    - {x: 66.5, y: 56}
+    - {x: 206.5, y: 56}
   healOnClear: 0.25
   background: {fileID: 0}
   backgroundTorches: []

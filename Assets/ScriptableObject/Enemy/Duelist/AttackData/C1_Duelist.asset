@@ -15,27 +15,22 @@ MonoBehaviour:
   animClip: {fileID: 7400000, guid: d6f810176c97b7245852b13ff169894b, type: 2}
   attackType: 0
   damage: 35
-  hitTime: 0.9167
+  hitTime: 0.6667
   chainOutTime: 0
   extraHitTimes:
-  - 1.5
-  - 2.0833
-  - 2.4167
+  - 1.4167
+  - 2.6667
   raisesShield: 0
   comboHits:
-  - time: 0.9167
-    attackType: 0
-    damage: 8
-    canCounter: 0
-  - time: 1.5
-    attackType: 0
-    damage: 8
-    canCounter: 0
-  - time: 2.0833
-    attackType: 0
-    damage: 9
-    canCounter: 0
-  - time: 2.4167
+  - time: 0.6667
     attackType: 0
     damage: 10
+    canCounter: 0
+  - time: 1.4167
+    attackType: 0
+    damage: 10
+    canCounter: 0
+  - time: 2.6667
+    attackType: 0
+    damage: 15
     canCounter: 0

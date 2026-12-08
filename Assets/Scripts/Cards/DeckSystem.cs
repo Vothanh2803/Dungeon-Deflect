@@ -10,6 +10,9 @@ using UnityEngine;
 //  - Cards placed in the Chain leave the hand (TakeFromHand) and come back if taken out (ReturnToHand).
 //  - After the chain runs, its cards go to the discard pile (Discard). Cards still in the hand stay for the next turn.
 //  - The player can also throw a hand card away (DiscardFromHand: dragged onto the discard pile).
+//  - Light-only stages (TRAINING I, THE VILLAGE, developer 08/12): the cards that build enemy Posture (Riposte, Focus) stay
+//    out of the deck - there is no Posture there. Their compiles (Thorn Shield, Ready Stance, Immovable, Fury) need them,
+//    so those never form either.
 public class DeckSystem : MonoBehaviour
 {
     [SerializeField] private CardDatabaseSO database;
@@ -17,6 +20,7 @@ public class DeckSystem : MonoBehaviour
     private readonly List<CardInstance> drawPile = new List<CardInstance>();
     private readonly List<CardInstance> hand = new List<CardInstance>();
     private readonly List<CardInstance> discardPile = new List<CardInstance>();
+    private bool isLightOnly;
 
     public CardDatabaseSO Database => database;
     public IReadOnlyList<CardInstance> Hand => hand;
@@ -39,8 +43,12 @@ public class DeckSystem : MonoBehaviour
             Debug.LogError("DeckSystem has no CardDatabaseSO", this);
             return;
         }
+        isLightOnly = StageProgress.IsLightOnly(StageSession.Played);
         BuildStarterDeck();
     }
+
+    private bool IsInDeck(CardDatabaseSO.DeckEntry entry) =>
+        entry != null && entry.card != null && !(isLightOnly && (entry.card.PostureGainBonus > 0f || entry.card.PosturePerHit > 0));
 
     private void BuildStarterDeck()
     {
@@ -50,7 +58,7 @@ public class DeckSystem : MonoBehaviour
 
         foreach (CardDatabaseSO.DeckEntry entry in database.StarterDeck)
         {
-            if (entry == null || entry.card == null) continue;
+            if (!IsInDeck(entry)) continue;
             for (int i = 0; i < entry.count; i++) drawPile.Add(new CardInstance(entry.card));
         }
         Shuffle(drawPile);
@@ -67,7 +75,7 @@ public class DeckSystem : MonoBehaviour
         {
             foreach (CardDatabaseSO.DeckEntry entry in database.StarterDeck)
             {
-                if (entry == null || entry.card == null) continue;
+                if (!IsInDeck(entry)) continue;
                 for (int i = 0; i < entry.count; i++) drawPile.Add(new CardInstance(entry.card));
             }
             Shuffle(drawPile);

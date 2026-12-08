@@ -3,7 +3,8 @@ using UnityEngine;
 
 // One stage = fights in a row in the same scene (StageManager): kill the enemy -> heal a little -> the next one walks in.
 // The stage progress bar (StageProgressView) shows these encounters. Made by Tools > Project D > Setup Everything:
-//   Stage0 (Assets/ScriptableObject/Stage/Stage0.asset): TUTORIAL, the forest gate, one tutorial Goblin (TutorialDirector);
+//   Stage0 (Assets/ScriptableObject/Stage/Stage0.asset): TRAINING I, the forest gate, the Master-at-Arms (TutorialDirector,
+//          part 1); StageTraining2.asset: TRAINING II at the outer gate (part 2, after The Village) - 08/12;
 //   Stage1 (Stage1.asset): THE CASTLE, Bone Knight -> Hollow Duelist -> Gate Warden -> Dark Knight, locked until the
 //          tutorial is cleared (StageProgress, PlayerPrefs).
 // The main menu's stage select (StageSelectView) shows the "Stage select" part; each fight can have its own background
@@ -32,6 +33,8 @@ public class StageDataSO : ScriptableObject
         public float MaxHPOverride => maxHPOverride;
         public Sprite Background => background;
         public Vector2[] Torches => torches ?? new Vector2[0];
+
+        public void EditorSetName(string name) => displayName = name;   // 08/12: tool renames (Master-at-Arms -> MASTER)
 
         public Encounter(EnemyController prefab, string name, StageProgressView.RoundKind roundKind, float hpOverride = 0f)
         {
@@ -64,6 +67,9 @@ public class StageDataSO : ScriptableObject
     [SerializeField] private string lockedUntilCleared = "";
     [Tooltip("Runs the step-by-step tutorial (TutorialDirector in the combat scene).")]
     [SerializeField] private bool isTutorial;
+    [Tooltip("Which tutorial script TutorialDirector runs (08/12): 1 = the basics (Light, tap deflect), 2 = the heavy blow " +
+             "(charged deflect, Posture, Counter).")]
+    [SerializeField, Min(1)] private int tutorialPart = 1;
 
     [Header("Fights")]
     [SerializeField, Min(0)] private int floor = 1;
@@ -86,6 +92,7 @@ public class StageDataSO : ScriptableObject
     public string[] DescriptionLines => descriptionLines ?? new string[0];
     public string LockedUntilCleared => lockedUntilCleared;
     public bool IsTutorial => isTutorial;
+    public int TutorialPart => tutorialPart;
 
     public int Floor => floor;
     public int Count => encounters != null ? encounters.Length : 0;
@@ -125,6 +132,8 @@ public class StageDataSO : ScriptableObject
         lockedUntilCleared = lockedUntil ?? "";
         isTutorial = tutorial;
     }
+
+    public void EditorSetTutorialPart(int part) => tutorialPart = Mathf.Max(1, part);
 
     public void EditorSetArena(Sprite sprite, Vector2[] torchPositions)
     {

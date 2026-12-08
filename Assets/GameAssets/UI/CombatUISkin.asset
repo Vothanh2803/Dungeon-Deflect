@@ -48,6 +48,8 @@ MonoBehaviour:
   iconEnemyShield: {fileID: 21300000, guid: 2741cdb7fd84deb4fa02f803030a0938, type: 3}
   iconIntentLight: {fileID: 21300000, guid: 8edce12c73be7904ca2a323238c463c2, type: 3}
   iconIntentHeavy: {fileID: 21300000, guid: f6f2953b635ff244ba9584b6d07cdca6, type: 3}
+  tabCompile: {fileID: 21300000, guid: 592b2edbbf17fec45a7ec374ef295a17, type: 3}
+  tabCompileGold: {fileID: 21300000, guid: 7aa28958bb87d714c8fd33af23ca4281, type: 3}
   cardAtk: {fileID: 21300000, guid: 3b3c9e1c7c76f954ea3653865827fb90, type: 3}
   cardDef: {fileID: 21300000, guid: c040b51db2c420a44926bb1f46bf599e, type: 3}
   cardHeal: {fileID: 21300000, guid: e9f5d9b21e2754242915787d634bebbd, type: 3}
@@ -56,6 +58,7 @@ MonoBehaviour:
   cardDraw: {fileID: 21300000, guid: 35d4dc1b82f225c4fb72b534ffb8b831, type: 3}
   cardAtkCompile: {fileID: 21300000, guid: 5c98d9420d59a604d8b620117b460516, type: 3}
   cardDefCompile: {fileID: 21300000, guid: 1f54d8a3bc424784690d8cf23bf0b1cf, type: 3}
+  iconCrown: {fileID: 21300000, guid: 38d983fdad53c974d958c13fd5c72242, type: 3}
   cardBack: {fileID: 21300000, guid: 0072912e2bb42ab4faccfad13c874ff9, type: 3}
   cardSelect: {fileID: 21300000, guid: 7b792c15b9c8a1a41abc3bc7e4c107fe, type: 3}
   slotEmpty: {fileID: 21300000, guid: b30b4ce6d8b75174db0f020fc3df2c54, type: 3}
@@ -120,3 +123,5 @@ MonoBehaviour:
   momentum: {r: 0.47843137, g: 0.24705882, b: 0.7529412, a: 1}
   momentumLight: {r: 0.7176471, g: 0.5137255, b: 1, a: 1}
   heal: {r: 0.5568628, g: 0.8784314, b: 0.37254903, a: 1}
+  buttonTextTorch: {r: 0.8509804, g: 0.65882355, b: 0.30588236, a: 1}
+  buttonText: {r: 0.6666667, g: 0.7019608, b: 0.77254903, a: 1}

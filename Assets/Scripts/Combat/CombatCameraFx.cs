@@ -30,6 +30,16 @@ public class CombatCameraFx : MonoBehaviour
     [SerializeField, Min(0f)] private float qteInTime = 0.18f;
     [SerializeField, Min(0f)] private float qteOutTime = 0.25f;
 
+    [Header("Compile attack (developer 27/10)")]
+    [Tooltip("Camera size while a compile attack plays (0.86 = 14% closer). Softer than the kill blow.")]
+    [SerializeField, Range(0.5f, 1f)] private float compileZoom = 0.86f;
+    [Tooltip("How far the camera moves toward the enemy.")]
+    [SerializeField, Range(0f, 1f)] private float compileFocus = 0.6f;
+    [Tooltip("Its last hit: closer still, then back out when the attack ends.")]
+    [SerializeField, Range(0.5f, 1f)] private float compileHitZoom = 0.76f;
+    [SerializeField, Range(0f, 1f)] private float compileHitFocus = 0.85f;
+    [SerializeField, Min(0f)] private float compileHitInTime = 0.08f;
+
     [Header("Kill blow")]
     [SerializeField, Range(0.5f, 1f)] private float killZoom = 0.78f;
     [Tooltip("During the hold the camera keeps creeping in to killZoom x this (1 = no creep).")]
@@ -77,6 +87,8 @@ public class CombatCameraFx : MonoBehaviour
     private PlayerAnimationController playerAnimation;
     private float lastFinisherTime = -999f;
     private Tween counterTimeout;
+    private ChainExecutor executor;
+    private ChainAction compileAction;   // the compile attack the camera is zoomed in on
 
     private void Start()
     {
@@ -104,6 +116,15 @@ public class CombatCameraFx : MonoBehaviour
         if (enemyTurns != null) enemyTurns.EnemyDied += HandleEnemyDied;
         playerAnimation = player != null ? player.PlayerAnimationController : null;
         if (playerAnimation != null) playerAnimation.CounterHitFrame += HandleCounterHitFrame;
+        executor = FindAnyObjectByType<ChainExecutor>();
+        if (executor != null)
+        {
+            executor.CompileAttackStarting += HandleCompileStarting;
+            executor.CompileLastHit += HandleCompileLastHit;
+            executor.CompileAttackEnded += HandleCompileEnded;
+            executor.ActionFinished += HandleActionFinished;
+            executor.ChainFinished += HandleChainFinished;
+        }
     }
 
     private void OnDestroy()
@@ -116,6 +137,14 @@ public class CombatCameraFx : MonoBehaviour
         }
         if (enemyTurns != null) enemyTurns.EnemyDied -= HandleEnemyDied;
         if (playerAnimation != null) playerAnimation.CounterHitFrame -= HandleCounterHitFrame;
+        if (executor != null)
+        {
+            executor.CompileAttackStarting -= HandleCompileStarting;
+            executor.CompileLastHit -= HandleCompileLastHit;
+            executor.CompileAttackEnded -= HandleCompileEnded;
+            executor.ActionFinished -= HandleActionFinished;
+            executor.ChainFinished -= HandleChainFinished;
+        }
         zoomTween?.Kill();
         offsetTween?.Kill();
         distortionTween?.Kill();
@@ -163,6 +192,50 @@ public class CombatCameraFx : MonoBehaviour
         Vector2 a = player != null ? (Vector2)player.transform.position : (Vector2)basePosition;
         Vector2 b = enemy != null ? (Vector2)enemy.transform.position : a;
         return (a + b) * 0.5f + Vector2.up * killAimHeight * 0.5f;
+    }
+
+    // ---------- Compile attack ----------
+
+    // In toward the enemy during the dash, closer on the last hit, out while the player runs home (same durations as the
+    // moves). The kill blow wins over all of it.
+    private void HandleCompileStarting(ChainAction action, float dashTime)
+    {
+        compileAction = action;
+        if (!isKilling) ZoomTo(compileZoom, EnemyAimOffset(compileFocus), dashTime, Ease.OutQuad);
+    }
+
+    private void HandleCompileEnded(ChainAction action, float backTime)
+    {
+        if (action == compileAction) EndCompileZoom(backTime);
+    }
+
+    private void HandleCompileLastHit(ChainAction action)
+    {
+        if (action == compileAction && !isKilling)
+            ZoomTo(compileHitZoom, EnemyAimOffset(compileHitFocus), compileHitInTime, Ease.OutCubic);
+    }
+
+    private void HandleActionFinished(int index, ChainAction action)   // safety: the end event never came
+    {
+        if (action == compileAction) EndCompileZoom(0.35f);
+    }
+
+    private void HandleChainFinished()
+    {
+        if (compileAction != null) EndCompileZoom(0.35f);
+    }
+
+    private void EndCompileZoom(float duration)
+    {
+        compileAction = null;
+        if (!isKilling) ZoomTo(1f, Vector2.zero, duration, Ease.OutQuad);
+    }
+
+    private Vector2 EnemyAimOffset(float focus)
+    {
+        EnemyController enemy = enemyTurns != null ? enemyTurns.CurrentEnemy : null;
+        Vector2 aim = enemy != null ? (Vector2)enemy.transform.position + Vector2.up * killAimHeight : (Vector2)basePosition;
+        return (aim - (Vector2)basePosition) * focus;
     }
 
     // ---------- Kill blow ----------

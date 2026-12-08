@@ -41,6 +41,7 @@ public class CardFeel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
     private float lift, scale = 1f, tilt;
     private int savedSibling = -1;
     private int artStep = 4;
+    private Canvas canvas;   // cached (was looked up every hovered frame)
 
     public bool IsDragging => isDragging;
 
@@ -123,6 +124,21 @@ public class CardFeel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     public void EndDrag() => isDragging = false;
 
+    // HandView pool (08/12): a card taken from the pool starts like a new one (no hover / press / drag, resting).
+    public void ResetFeel()
+    {
+        isHovered = isPressed = isDragging = false;
+        savedSibling = -1;
+        lift = 0f;
+        scale = 1f;
+        tilt = 0f;
+        phase = Random.value * idlePeriod;
+        if (visual == null) return;
+        visual.anchoredPosition = Vector2.zero;
+        visual.localScale = Vector3.one;
+        visual.localRotation = Quaternion.identity;
+    }
+
     // ---------- Update ----------
 
     private void Update()
@@ -149,9 +165,9 @@ public class CardFeel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
         }
         lastRootPosition = root.anchoredPosition;
 
-        lift = Mathf.Lerp(lift, targetLift, k);
-        scale = Mathf.Lerp(scale, targetScale, k);
-        tilt = Mathf.Lerp(tilt, targetTilt, isDragging ? 1f - Mathf.Exp(-10f * dt) : k);
+        lift = Settle(Mathf.Lerp(lift, targetLift, k), targetLift, 0.05f);
+        scale = Settle(Mathf.Lerp(scale, targetScale, k), targetScale, 0.0005f);
+        tilt = Settle(Mathf.Lerp(tilt, targetTilt, isDragging ? 1f - Mathf.Exp(-10f * dt) : k), targetTilt, 0.02f);
 
         // breathing: 0 or 1 art px, each card on its own beat (only while resting in the hand)
         float bob = 0f;
@@ -161,17 +177,25 @@ public class CardFeel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             bob = wave > 0.2f ? Mathf.Round(idleBob / artStep) * artStep : 0f;
         }
 
-        visual.anchoredPosition = new Vector2(0f, lift + bob);
-        visual.localScale = Vector3.one * scale;
-        visual.localRotation = Quaternion.Euler(0f, 0f, tilt);
+        // 08/12 perf: write only what changed. A resting card used to dirty its canvas every frame (the Lerps never
+        // land exactly, and a RectTransform write re-batches the canvas even with the same value).
+        Vector2 position = new Vector2(0f, lift + bob);
+        if (visual.anchoredPosition != position) visual.anchoredPosition = position;
+        Vector3 size = Vector3.one * scale;
+        if (visual.localScale != size) visual.localScale = size;
+        Quaternion rotation = Quaternion.Euler(0f, 0f, tilt);
+        if (visual.localRotation != rotation) visual.localRotation = rotation;
     }
+
+    // Snap a smoothed value onto its target once it is close enough (it then stops changing).
+    private static float Settle(float value, float target, float epsilon) => Mathf.Abs(value - target) < epsilon ? target : value;
 
     private bool PointerLocalX(out float x)
     {
         x = 0f;
         UnityEngine.InputSystem.Pointer pointer = UnityEngine.InputSystem.Pointer.current;
         if (pointer == null) return false;
-        Canvas canvas = root.GetComponentInParent<Canvas>();
+        if (canvas == null) canvas = root.GetComponentInParent<Canvas>();
         Camera camera = canvas != null && canvas.renderMode != RenderMode.ScreenSpaceOverlay ? canvas.worldCamera : null;
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(root, pointer.position.ReadValue(), camera, out Vector2 local)) return false;
         x = local.x;

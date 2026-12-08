@@ -21,6 +21,14 @@ public class SoundFeedback : MonoBehaviour
     // Same, returns the pooled source (null if nothing played) so code can stop it early (AudioManager.FadeOutSFX).
     public AudioSource PlayAndGetSource() => PlayAndGetSource(1f);
 
+    // An exact pitch: the middle of the random range x pitchMultiplier, no randomness (08/12: the card deal rises card by
+    // card, a random wobble would blur the steps).
+    public AudioSource PlayAtPitch(float pitchMultiplier)
+    {
+        if (audioFile == null || AudioManager.Instance == null) return null;
+        return AudioManager.Instance.PlaySFX(audioFile, volume, (minPitch + maxPitch) * 0.5f * pitchMultiplier);
+    }
+
     // pitchMultiplier on top of the random pitch (deflect streak: 2^(semitones / 12)).
     public AudioSource PlayAndGetSource(float pitchMultiplier)
     {

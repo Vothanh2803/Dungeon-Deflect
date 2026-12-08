@@ -43,6 +43,14 @@ public class EnemyTurnManager : MonoBehaviour
         EnemyComboPlanned?.Invoke(attackController.PlanNextCombo());
     }
 
+    // Tutorial (05/11): the next combo was replaced during the Player turn (QueueCombo): the intent shows the new one.
+    public void AnnouncePlan()
+    {
+        if (gameState == null || gameState.CurrentState != GameState.Player || attackController == null) return;
+        if (health == null || health.IsDead) return;
+        EnemyComboPlanned?.Invoke(attackController.PlannedCombo);
+    }
+
     public void SignIn(EnemyController newEnemy)
     {
         if (newEnemy == currentEnemy) return;

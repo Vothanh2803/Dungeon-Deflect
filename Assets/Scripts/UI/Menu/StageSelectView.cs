@@ -125,7 +125,7 @@ public class StageSelectView : MonoBehaviour
             Image image = startButton.targetGraphic as Image;
             if (image != null && skin != null) UIFactory.SetSprite(image, playable ? skin.btnTorch : skin.btnDisabled);
         }
-        if (startLabel != null && skin != null) startLabel.color = playable ? skin.torchLight : skin.textDim;
+        if (startLabel != null && skin != null) startLabel.color = playable ? skin.buttonTextTorch : skin.textDim;
         if (selectedText != null) selectedText.text = index >= 0 ? $"Selected: {cards[index].stage.DisplayName}" : "";
     }
 
@@ -178,7 +178,11 @@ public class StageSelectView : MonoBehaviour
 
         float bandTop = top - FitMargin;
         float bandBottom = bottom + FitMargin;
-        float scale = Mathf.Clamp((bandTop - bandBottom) / (CardHeight + ChipRise), MinCardScale, MaxCardScale);
+        float scale = (bandTop - bandBottom) / (CardHeight + ChipRise);
+        // 08/12: 4 stages now (Training I, The Village, Training II, The Castle): the row of cards must fit the width too.
+        float rowWidth = cards.Count * CardWidth + Mathf.Max(0, cards.Count - 1) * CardGap;
+        if (rowWidth > 0f) scale = Mathf.Min(scale, (root.rect.width - 2f * FitMargin) / rowWidth);
+        scale = Mathf.Clamp(scale, MinCardScale, MaxCardScale);
         cardsRoot.localScale = new Vector3(scale, scale, 1f);
         // The block (chip + card) is centred in the band; the card itself sits ChipRise/2 lower.
         float centerY = (bandTop + bandBottom) * 0.5f - ChipRise * scale * 0.5f;
@@ -323,7 +327,7 @@ public class StageSelectView : MonoBehaviour
 
         Image banner = UIFactory.CreateImage("Banner", transform, skin.panelBanner);
         UIFactory.Place(banner.rectTransform, UIFactory.Top, UIFactory.Center, new Vector2(0f, -96f), new Vector2(640f, 112f));
-        TMP_Text title = UIFactory.CreateText("Title", banner.transform, skin, "SELECT STAGE", skin.fontLarge, skin.torchLight);
+        TMP_Text title = UIFactory.CreateText("Title", banner.transform, skin, "SELECT STAGE", skin.fontLarge, skin.buttonTextTorch);
         UIFactory.Stretch(title.rectTransform);
 
         cardsRoot = UIFactory.CreateRect("Cards", transform);
@@ -336,7 +340,7 @@ public class StageSelectView : MonoBehaviour
         UIFactory.Place((RectTransform)startButton.transform, UIFactory.BottomRight, UIFactory.Center, new Vector2(-240f, 104f), new Vector2(340f, 96f));
         Image sword = UIFactory.CreateImage("Sword", startButton.transform, skin.iconSwordGold);
         UIFactory.Place(sword.rectTransform, UIFactory.Center, new Vector2(-92f, 2f), UIFactory.ArtSize(skin, skin.iconSwordGold, new Vector2(12, 12)));
-        startLabel = UIFactory.CreateText("Label", startButton.transform, skin, "START", skin.fontLarge, skin.torchLight);
+        startLabel = UIFactory.CreateText("Label", startButton.transform, skin, "START", skin.fontLarge, skin.buttonTextTorch);
         UIFactory.Place(startLabel.rectTransform, UIFactory.Center, new Vector2(28f, 0f), new Vector2(220f, 80f));
 
         selectedText = UIFactory.CreateText("Selected", transform, skin, "", skin.fontSmall, skin.textDim);

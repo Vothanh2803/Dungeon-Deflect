@@ -6,8 +6,10 @@ using UnityEngine.UI;
 
 // Pause (C6): RESUME / SETTINGS / RESTART / MENU (main menu, or quit without one) over an 85% black screen. SETTINGS opens SettingsPanelView
 // (music / SFX volume); Esc closes the settings first, then the pause menu.
-// Only during the Player turn while planning: the game never sets timeScale to 0, so pausing in the
-// Enemy turn would let the enemy keep attacking. Esc toggles it too.
+// 05/11 (developer): any time except while an enemy combo (or the Counter QTE) plays, and not on the result screen.
+// The menu freezes the game (SlowMotionController.SetGameFrozen) and unfreezes it on RESUME - unless the game was
+// already frozen (tutorial hint, upgrade pick). The pause button gets its own sorting so the always-open chain view
+// (its dim covers the arena and the HUD) can't swallow the click. Esc toggles it too.
 [RequireComponent(typeof(CanvasGroup))]
 public class PauseMenuView : MonoBehaviour
 {
@@ -23,6 +25,9 @@ public class PauseMenuView : MonoBehaviour
 
     private CanvasGroup group;
     private bool isOpen;
+    private bool frozeGame;   // this menu froze the game (so RESUME unfreezes it)
+    private EnemyTurnManager enemyTurns;
+    private PlayerController player;
 
     public void SetPauseButton(Button button) => pauseButton = button;
 
@@ -35,10 +40,17 @@ public class PauseMenuView : MonoBehaviour
     private void Start()
     {
         if (turn == null) turn = FindAnyObjectByType<PlayerTurnController>();
-        if (pauseButton != null) pauseButton.onClick.AddListener(Open);
+        enemyTurns = FindAnyObjectByType<EnemyTurnManager>();
+        player = FindAnyObjectByType<PlayerController>();
+        if (pauseButton != null)
+        {
+            pauseButton.onClick.AddListener(Open);
+            LiftOverHud(pauseButton.gameObject, 5);
+        }
+        LiftOverHud(gameObject, 10);   // 05/11: the menu over everything of the combat canvas (buff pick included)
         resumeButton.onClick.AddListener(Close);
-        restartButton.onClick.AddListener(CombatSceneUtility.Restart);
-        quitButton.onClick.AddListener(CombatSceneUtility.BackToMenu);
+        restartButton.onClick.AddListener(() => { Unfreeze(); CombatSceneUtility.Restart(); });
+        quitButton.onClick.AddListener(() => { Unfreeze(); CombatSceneUtility.BackToMenu(); });
         if (settingsPanel != null) settingsButton.onClick.AddListener(settingsPanel.Open);
         else settingsButton.interactable = false;   // no settings panel in this scene (tool 6 adds it)
         if (turn != null) turn.PlanningEnded += Close;
@@ -47,12 +59,44 @@ public class PauseMenuView : MonoBehaviour
     private void OnDestroy()
     {
         if (turn != null) turn.PlanningEnded -= Close;
+        Unfreeze();
+    }
+
+    // Not while an enemy combo or the Counter QTE plays, nor once the fight is won / lost.
+    private bool CanPause
+    {
+        get
+        {
+            GameStateManager state = GameStateManager.Instance;
+            if (state != null && (state.CurrentState == GameState.Win || state.CurrentState == GameState.Lose)) return false;
+            EnemyController enemy = enemyTurns != null ? enemyTurns.CurrentEnemy : null;
+            if (enemy != null && enemy.EnemyAttackController != null && enemy.EnemyAttackController.IsComboRunning) return false;
+            return player == null || player.PlayerCounterSystem == null || !player.PlayerCounterSystem.IsActive;
+        }
+    }
+
+    // Own sorting (over the root canvas, + above): drawn and clicked above the rest of it - the pause button above the
+    // chain view's dim (+5), the menu above everything, the buff pick included (+10).
+    private static void LiftOverHud(GameObject target, int above)
+    {
+        Canvas parent = target.transform.parent != null ? target.transform.parent.GetComponentInParent<Canvas>() : null;
+        Canvas canvas = target.GetComponent<Canvas>();
+        if (canvas == null) canvas = target.AddComponent<Canvas>();
+        canvas.overrideSorting = true;
+        canvas.sortingOrder = (parent != null ? parent.rootCanvas.sortingOrder : 0) + above;
+        if (target.GetComponent<GraphicRaycaster>() == null) target.AddComponent<GraphicRaycaster>();
+    }
+
+    private void Unfreeze()
+    {
+        if (!frozeGame) return;
+        frozeGame = false;
+        SlowMotionController.SetGameFrozen(false);
     }
 
     private void Update()
     {
-        bool canPause = turn != null && turn.IsPlanning;
-        if (pauseButton != null) pauseButton.interactable = canPause || isOpen;
+        if (pauseButton != null) pauseButton.interactable = CanPause || isOpen;
 
         if (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
         {
@@ -65,13 +109,20 @@ public class PauseMenuView : MonoBehaviour
     public void Open()
     {
         if (isOpen) return;
-        if (turn == null || !turn.IsPlanning)
+        if (!CanPause)
         {
-            FloatingTextSpawner.Toast("You can pause during your turn");
+            FloatingTextSpawner.Toast("Can't pause during the enemy's attack");
             return;
         }
 
         isOpen = true;
+        SlowMotionController slowMotion = FindAnyObjectByType<SlowMotionController>();
+        bool wasFrozen = slowMotion != null ? slowMotion.IsFrozen : Mathf.Approximately(Time.timeScale, 0f);
+        if (!wasFrozen)
+        {
+            SlowMotionController.SetGameFrozen(true);
+            frozeGame = true;
+        }
         SetVisible(true, false);
     }
 
@@ -80,6 +131,7 @@ public class PauseMenuView : MonoBehaviour
         if (!isOpen) return;
         isOpen = false;
         if (settingsPanel != null) settingsPanel.Close();
+        Unfreeze();
         SetVisible(false, false);
     }
 

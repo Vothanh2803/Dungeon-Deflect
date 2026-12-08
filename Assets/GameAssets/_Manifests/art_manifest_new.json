@@ -159,6 +159,46 @@
    "pivotX": 0.5,
    "pivotY": 0.5,
    "border": []
+  },
+  {
+   "path": "Assets/GameAssets/UI/tab_compile.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": [
+    0,
+    8,
+    10,
+    8
+   ]
+  },
+  {
+   "path": "Assets/GameAssets/UI/tab_compile_gold.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": [
+    0,
+    8,
+    10,
+    8
+   ]
+  },
+  {
+   "path": "Assets/GameAssets/UI/icon_crown.png",
+   "ppu": 25,
+   "cellW": 0,
+   "cellH": 0,
+   "frames": 1,
+   "pivotX": 0.5,
+   "pivotY": 0.5,
+   "border": []
   }
  ],
  "clips": [

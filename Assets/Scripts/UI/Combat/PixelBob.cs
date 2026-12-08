@@ -25,6 +25,8 @@ public class PixelBob : MonoBehaviour
     {
         if (rect == null) return;
         float step = Mathf.Repeat(Time.unscaledTime, period) < period * 0.5f ? amplitude : 0f;
-        rect.anchoredPosition = basePosition + new Vector2(0f, step);
+        Vector2 position = basePosition + new Vector2(0f, step);
+        // 08/12 perf: only on a step (a RectTransform write re-batches the whole canvas, even with the same value)
+        if (rect.anchoredPosition != position) rect.anchoredPosition = position;
     }
 }

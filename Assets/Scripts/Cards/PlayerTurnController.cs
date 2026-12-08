@@ -42,6 +42,9 @@ public class PlayerTurnController : MonoBehaviour
     public Func<TurnAction, CardInstance, int, bool> ActionFilter { get; private set; }
     public bool Allows(TurnAction action, CardInstance card = null, int slot = -1) => ActionFilter == null || ActionFilter(action, card, slot);
 
+    // Tutorial (05/11): cards drawn at the start of a Player turn (turn index from 0); -1 = the normal rule.
+    public Func<int, int> DrawCountOverride { get; set; }
+
     public event Action ActionFilterChanged;   // the hand dims the cards it may not add
     public event Action PlanningStarted;   // cards drawn, the chain can be built
     public event Action PlanningEnded;     // EXECUTE pressed (or the turn ended)
@@ -111,6 +114,8 @@ public class PlayerTurnController : MonoBehaviour
 
         int turnDraw = deck.Hand.Count == 0 ? deck.Database.EmptyHandDraw : deck.Database.DrawPerTurn;   // empty hand: draw more
         int drawCount = turnCount == 0 ? deck.Database.StartingHandSize : turnDraw + extraDraw;
+        int scripted = DrawCountOverride != null ? DrawCountOverride(turnCount) : -1;
+        if (scripted >= 0) drawCount = scripted;
         turnCount++;
         deck.Draw(drawCount);   // stops at the max hand size
         isPlanning = true;

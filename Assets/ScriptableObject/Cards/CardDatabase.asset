@@ -39,11 +39,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 9940ad15eea80574d94a02ae8e1fe4fe, type: 2}
   starterDeck:
   - card: {fileID: 11400000, guid: 51bce1535e953a146b6e769f95f1b11b, type: 2}
-    count: 2
+    count: 3
   - card: {fileID: 11400000, guid: 1817503c40e4b024c9bc67f9ab0abb77, type: 2}
-    count: 2
+    count: 3
   - card: {fileID: 11400000, guid: dce8e08840f16bf42aa7d2281291965b, type: 2}
-    count: 2
+    count: 3
   - card: {fileID: 11400000, guid: 62fa135b19363194b86f86998472721d, type: 2}
     count: 2
   - card: {fileID: 11400000, guid: 78f70e8062144d04eb338f1857adbe7b, type: 2}

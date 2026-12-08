@@ -52,6 +52,8 @@ public class CombatUISkinSO : ScriptableObject
     public Sprite iconEnemyShield;
     public Sprite iconIntentLight;    // enemy intent (27/10): next combo only Light
     public Sprite iconIntentHeavy;    // next combo has a Heavy
+    public Sprite tabCompile;         // compile attack callout (27/10): iron tab, 9-slice, 2-card compile
+    public Sprite tabCompileGold;     // 3-card compile (gold line + rivets)
 
     [Header("Cards")]
     public Sprite cardAtk;
@@ -62,6 +64,7 @@ public class CombatUISkinSO : ScriptableObject
     public Sprite cardDraw;
     public Sprite cardAtkCompile;
     public Sprite cardDefCompile;
+    public Sprite iconCrown;          // 3-card compile (31/10): on the top border, sticking out above it (CardView)
     public Sprite cardBack;
     public Sprite cardSelect;
 
@@ -137,7 +140,23 @@ public class CombatUISkinSO : ScriptableObject
     public Color momentumLight = Hex(0xb783ff);
     public Color heal = Hex(0x8ee05f);
 
+    [Header("Button text (21/11: softer than torchLight / text, on the flat button frames)")]
+    [Tooltip("Text on torch buttons (PLAY, START, ADD TO CHAIN...) and on the title banners.")]
+    public Color buttonTextTorch = Hex(0xd9a84e);
+    [Tooltip("Text on stone / purple buttons (SETTINGS, BACK...).")]
+    public Color buttonText = Hex(0xaab3c5);
+
     public static Color Hex(int rgb) => new Color(((rgb >> 16) & 255) / 255f, ((rgb >> 8) & 255) / 255f, (rgb & 255) / 255f, 1f);
+
+    // A button label colour asked as torchLight / text gets the softer button colour (alpha kept); other colours stay.
+    public Color SoftenButtonText(Color color)
+    {
+        Color target = Near(color, torchLight) ? buttonTextTorch : Near(color, text) ? buttonText : color;
+        target.a = color.a;
+        return target;
+    }
+
+    private static bool Near(Color a, Color b) => Mathf.Abs(a.r - b.r) + Mathf.Abs(a.g - b.g) + Mathf.Abs(a.b - b.b) < 0.02f;
 
     // Frame for a card face.
     public Sprite GetCardFrame(CardDataSO card)
@@ -159,6 +178,9 @@ public class CombatUISkinSO : ScriptableObject
             default: return cardDraw;
         }
     }
+
+    public static bool IsCompile3(CardDataSO card) =>
+        card != null && card.IsCompile && card.Components != null && card.Components.Length >= 3;
 
     // Small chip in the compact chain bar.
     public Sprite GetChip(CardDataSO card)
@@ -189,14 +211,14 @@ public class CombatUISkinSO : ScriptableObject
     public Color GetTypeColor(CardDataSO card)
     {
         if (card == null) return text;
-        if (card.CardType == CardType.Attack) return torch;
+        if (card.CardType == CardType.Attack) return dangerLight;   // 31/10: attacks red, the attack buffs orange
         if (card.CardType == CardType.Defense) return defenseLight;
         switch (card.BuffKind)
         {
             case BuffKind.Heal:
             case BuffKind.Regen: return heal;
             case BuffKind.Sharpen:
-            case BuffKind.Empower: return dangerLight;
+            case BuffKind.Empower: return torch;
             case BuffKind.Momentum:
             case BuffKind.Loop: return momentumLight;
             default: return text;

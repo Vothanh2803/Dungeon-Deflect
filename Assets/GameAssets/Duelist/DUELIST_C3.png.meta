@@ -207,7 +207,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 2
   spriteExtrude: 0
-  spriteMeshType: 0
+  spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -1206,50 +1206,6 @@ TextureImporter:
       bones: []
       spriteID: 189098625ff501d50800000000000000
       internalID: 6705965351672809857
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DUELIST_C3_42
-      rect:
-        serializedVersion: 2
-        x: 256
-        y: 0
-        width: 128
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 07eee8a1ed34d5470800000000000000
-      internalID: 8384932702441107056
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: DUELIST_C3_43
-      rect:
-        serializedVersion: 2
-        x: 384
-        y: 0
-        width: 128
-        height: 84
-      alignment: 9
-      pivot: {x: 0.5, y: 0.26190478}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 0471e13c3f7eef950800000000000000
-      internalID: 6484875547596691264
       vertices: []
       indices: 
       edges: []

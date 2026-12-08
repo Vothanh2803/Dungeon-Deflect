@@ -19,6 +19,7 @@ public class AudioManager : MonoBehaviour
     private const string SfxVolumeKey = "SFX_Volume_Save";
     private const float VolumeStep = 0.1f;
     public const float DefaultMusicVolume = 0.25f;   // first launch (nothing saved yet), developer 22/10
+    public const float DefaultSfxVolume = 0.5f;      // first launch: BGM 25 %, SFX 50 % (developer 08/12)
 
     [Header("Music")]
     [Tooltip("Optional. Created on this object when empty.")]
@@ -34,7 +35,7 @@ public class AudioManager : MonoBehaviour
     private int nextStealIndex;
     private Transform sfxRoot;
     private float musicVolume = DefaultMusicVolume;
-    private float sfxVolume = 1f;
+    private float sfxVolume = DefaultSfxVolume;
 
     private SceneBGM.BGMTrack[] playlist;
     private int lastTrackIndex = -1;
@@ -66,7 +67,7 @@ public class AudioManager : MonoBehaviour
         for (int i = 0; i < initialSfxSources; i++) CreateSfxSource();
 
         musicVolume = PlayerPrefs.GetFloat(MusicVolumeKey, DefaultMusicVolume);
-        sfxVolume = PlayerPrefs.GetFloat(SfxVolumeKey, 1f);
+        sfxVolume = PlayerPrefs.GetFloat(SfxVolumeKey, DefaultSfxVolume);
     }
 
     private void OnEnable() => SceneManager.sceneLoaded += HandleSceneLoaded;

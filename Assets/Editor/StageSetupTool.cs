@@ -16,12 +16,15 @@ public static class StageSetupTool
     private const string BackgroundFolder = "Assets/GameAssets/Background";
 
     // 21/10: one castle room per fight (claude/castle_bg.py) + its torches (art px from the top-left, flame bottom-centre).
+    // 09/11: the rooms are 272 x 140 now (claude/castle_bg_wide.py: +32 px left/right, +10 top/bottom, same picture in
+    // the middle) so the camera never sees past them when it zooms / shakes: the torches moved by WidePadding.
+    private static readonly Vector2 WidePadding = new Vector2(32f, 10f);
     private static readonly (string enemy, string room, Vector2[] torches)[] Rooms =
     {
-        ("BoneKnight", "bg_castle_hall", new[] { new Vector2(74.5f, 46f), new Vector2(134.5f, 46f) }),
-        ("Duelist", "bg_castle_gallery", new[] { new Vector2(104.5f, 44f), new Vector2(10.5f, 44f), new Vector2(198.5f, 44f) }),
-        ("Warden", "bg_castle_gate", new[] { new Vector2(60.5f, 44f), new Vector2(149.5f, 44f) }),
-        ("DarkKnight", "bg_castle_throne", new[] { new Vector2(34.5f, 46f), new Vector2(174.5f, 46f) }),
+        ("BoneKnight", "bg_castle_hall", new[] { new Vector2(106.5f, 56f), new Vector2(166.5f, 56f) }),
+        ("Duelist", "bg_castle_gallery", new[] { new Vector2(136.5f, 54f), new Vector2(42.5f, 54f), new Vector2(230.5f, 54f) }),
+        ("Warden", "bg_castle_gate", new[] { new Vector2(92.5f, 54f), new Vector2(181.5f, 54f) }),
+        ("DarkKnight", "bg_castle_throne", new[] { new Vector2(66.5f, 56f), new Vector2(206.5f, 56f) }),
     };
 
     // Stage select texts (THE CASTLE, locked until the tutorial) + a room per fight. Only what is still empty is filled:
@@ -42,9 +45,11 @@ public static class StageSetupTool
             report.AppendLine("Stage1: stage select = THE CASTLE (throne room), locked until the tutorial.");
         }
         int rooms = 0;
+        int moved = 0;
         for (int i = 0; i < stage.Count; i++)
         {
             StageDataSO.Encounter encounter = stage.Get(i);
+            if (encounter != null && MoveOldTorches(encounter)) moved++;
             if (encounter == null || encounter.Background != null || encounter.EnemyPrefab == null) continue;
             foreach ((string enemy, string room, Vector2[] torches) in Rooms)
             {
@@ -57,10 +62,29 @@ public static class StageSetupTool
             }
         }
         if (rooms > 0) report.AppendLine($"Stage1: {rooms} fight(s) got their castle room.");
+        if (moved > 0) report.AppendLine($"Stage1: torches of {moved} fight(s) moved to the wide castle rooms (+32, +10 px).");
         EditorUtility.SetDirty(stage);
         AssetDatabase.SaveAssets();
         return report.Length > 0 ? report.ToString() : "Stage1 presentation: kept.";
     }
+    // A fight still showing one of the castle rooms with the torches of the old 208 x 120 picture: same torches, moved
+    // into the wide picture. A room or torches changed by hand are kept.
+    private static bool MoveOldTorches(StageDataSO.Encounter encounter)
+    {
+        if (encounter.Background == null) return false;
+        foreach ((string _, string room, Vector2[] torches) in Rooms)
+        {
+            if (encounter.Background.name != room) continue;
+            Vector2[] current = encounter.Torches;
+            if (current.Length != torches.Length) return false;
+            for (int i = 0; i < torches.Length; i++)
+                if ((current[i] - (torches[i] - WidePadding)).sqrMagnitude > 0.01f) return false;
+            encounter.EditorSetBackground(encounter.Background, torches);
+            return true;
+        }
+        return false;
+    }
+
     private const float DarkKnightHP = 300f;   // demo value (CombatDemoSceneBuilder), the prefab has 500
 
     public static string EnsureStage1()

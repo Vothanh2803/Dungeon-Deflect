@@ -9,6 +9,7 @@ using UnityEngine.UI;
 //   1. pops up above the player (or above the DISCARD pile, see SetNextSource) and rises a little,
 //   2. the "+N" fades out while the stars fly one after another on a curve into the Momentum flask (top-left),
 //   3. every star that lands adds 1 to MomentumOrbView's number, which bounces (it calls Play and counts the stars).
+// PlaySpend (developer 08/12): the other way round - stars leave the flask one after another and dive into a compile link.
 // Real time: it keeps moving in slow motion / hitstop. Never blocks clicks.
 public class MomentumGainFxView : MonoBehaviour
 {
@@ -58,6 +59,7 @@ public class MomentumGainFxView : MonoBehaviour
     private Canvas canvas;
     private RectTransform nextSource;
     private int nextSourceFrame = -1;
+    private MomentumOrbView orb;
 
     public static bool Exists => instance != null;
 
@@ -155,6 +157,65 @@ public class MomentumGainFxView : MonoBehaviour
             });
         }
 
+        sequence.OnComplete(() =>
+        {
+            gain.root.gameObject.SetActive(false);
+            pool.Push(gain);
+        });
+    }
+
+    // Momentum spent on target (a compile link): amount stars (at most maxStars) fly from the flask into it, one after
+    // another, leaving sideways and diving in. Only a show - the Momentum is already spent (the flask drops at once).
+    // landed runs when the last star arrives.
+    public static void PlaySpend(RectTransform target, int amount, Action landed = null)
+    {
+        if (instance != null && instance.isActiveAndEnabled) instance.Spend(target, amount, landed);
+    }
+
+    private void Spend(RectTransform target, int amount, Action landed)
+    {
+        if (orb == null) orb = FindAnyObjectByType<MomentumOrbView>();
+        if (template == null || target == null || orb == null || amount <= 0) return;
+
+        RectTransform root = (RectTransform)transform;
+        RectTransform flask = orb.HighlightRects[0];
+        Vector3 start = root.InverseTransformPoint(flask.TransformPoint(flask.rect.center));
+        Vector3 landing = root.InverseTransformPoint(target.TransformPoint(target.rect.center));
+        start.z = 0f;
+        landing.z = 0f;
+        Vector3 landingInGain = landing - start;
+
+        Gain gain = GetGain();
+        int starCount = Mathf.Clamp(amount, 1, maxStars);
+        PrepareStars(gain, starCount);
+        gain.root.gameObject.SetActive(true);
+        gain.root.SetAsLastSibling();
+        gain.root.localPosition = start;
+        gain.root.localScale = Vector3.one;
+        gain.amount.alpha = 0f;   // no "+N" on a spend
+
+        Sequence sequence = DOTween.Sequence().SetUpdate(true).SetLink(gain.root.gameObject);
+        for (int i = 0; i < starCount; i++)
+        {
+            RectTransform star = gain.stars[i];
+            star.localPosition = Vector3.zero;
+            star.localScale = Vector3.one;
+            star.localRotation = Quaternion.identity;
+            star.gameObject.SetActive(false);
+
+            float flyStart = starInterval * i;
+            bool isLast = i == starCount - 1;
+            sequence.InsertCallback(flyStart, () => star.gameObject.SetActive(true));
+            sequence.Insert(flyStart, star.DOLocalMoveX(landingInGain.x, flyTime).SetEase(Ease.OutQuad));
+            sequence.Insert(flyStart, star.DOLocalMoveY(landingInGain.y, flyTime).SetEase(Ease.InQuad));
+            sequence.Insert(flyStart, star.DOScale(arrivalScale, flyTime).SetEase(Ease.InQuad));
+            sequence.Insert(flyStart, star.DOLocalRotate(new Vector3(0f, 0f, -360f), flyTime, RotateMode.FastBeyond360).SetEase(Ease.InQuad));
+            sequence.InsertCallback(flyStart + flyTime, () =>
+            {
+                star.gameObject.SetActive(false);
+                if (isLast) landed?.Invoke();
+            });
+        }
         sequence.OnComplete(() =>
         {
             gain.root.gameObject.SetActive(false);

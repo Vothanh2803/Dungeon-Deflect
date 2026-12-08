@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 46d26915529e65a47961d1a151557d50, type: 3}
+  m_Name: StageVillage
+  m_EditorClassIdentifier: Assembly-CSharp::StageDataSO
+  stageId: village
+  displayName: THE VILLAGE
+  numberLabel: 1
+  preview: {fileID: 21300000, guid: ecf40c89c31e5b643a48b5c53c2f82c9, type: 3}
+  descriptionLines:
+  - 3 fights in a row
+  - Heal 25% between fights
+  - '<color=#ff7a52>Boss: BRAMBLE KNIGHT</color>'
+  lockedUntilCleared: tutorial
+  isTutorial: 0
+  tutorialPart: 1
+  floor: 1
+  encounters:
+  - enemyPrefab: {fileID: 604502795996739302, guid: 175ce8336dc611c41a4cc55d2d1d3bc6, type: 3}
+    displayName: THE APPRENTICE
+    kind: 0
+    maxHPOverride: 0
+    background: {fileID: 21300000, guid: ecf40c89c31e5b643a48b5c53c2f82c9, type: 3}
+    torches:
+    - {x: 47, y: 58}
+    - {x: 243, y: 60}
+  - enemyPrefab: {fileID: 5020344344671492809, guid: 815f992c4533adb49b97a59e07b61c0b, type: 3}
+    displayName: WOODCUTTER
+    kind: 0
+    maxHPOverride: 0
+    background: {fileID: 21300000, guid: ecf40c89c31e5b643a48b5c53c2f82c9, type: 3}
+    torches:
+    - {x: 47, y: 58}
+    - {x: 243, y: 60}
+  - enemyPrefab: {fileID: 4839469851316470870, guid: a9c0583800074f94790ba8e15b64beba, type: 3}
+    displayName: BRAMBLE KNIGHT
+    kind: 3
+    maxHPOverride: 0
+    background: {fileID: 21300000, guid: 2f135198aac2e0b42a0d09c296421dd1, type: 3}
+    torches:
+    - {x: 108.5, y: 58}
+    - {x: 164.5, y: 58}
+  healOnClear: 0.25
+  background: {fileID: 0}
+  backgroundTorches: []
+  vignetteScale: 0.5

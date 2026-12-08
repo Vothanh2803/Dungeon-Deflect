@@ -49,11 +49,13 @@ public static class RunUpgrades
     }
 
     // Up to `count` different kinds still below level III (in a random order), each offered at its next level.
-    public static List<UpgradeKind> Roll(int count)
+    // excluded: kinds never offered in this stage (light-only stages: POSTURE / COUNTER, developer 08/12).
+    public static List<UpgradeKind> Roll(int count, ICollection<UpgradeKind> excluded = null)
     {
         List<UpgradeKind> open = new List<UpgradeKind>();
         foreach (UpgradeKind kind in Enum.GetValues(typeof(UpgradeKind)))
-            if (GetLevel(kind) < UpgradeCatalogSO.MaxLevel && (catalog == null || catalog.Get(kind) != null)) open.Add(kind);
+            if (GetLevel(kind) < UpgradeCatalogSO.MaxLevel && (catalog == null || catalog.Get(kind) != null)
+                && (excluded == null || !excluded.Contains(kind))) open.Add(kind);
         for (int i = open.Count - 1; i > 0; i--)
         {
             int j = UnityEngine.Random.Range(0, i + 1);

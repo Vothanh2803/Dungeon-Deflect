@@ -12,6 +12,8 @@ using UnityEngine;
 //   - the eruption frame is forced on the hit itself (AttackHit), so slow motion / hitstop never pull them apart;
 //   - a deflect of that hit skips straight to crackFrame (the blade cracks on the parry);
 //   - the effect plays once on scaled time and removes itself; the enemy dying removes it too.
+// 10/11: Gate Warden C4 "Nem giao" (hit 1 = the thrown spear): WARDEN_FX_SPEAR, the spear sticks in the floor BEHIND the
+// player (sortingOrder 8 = behind him) and flies back when the Warden calls it; a deflect changes nothing (crack -1).
 public class EnemyTargetFx : MonoBehaviour
 {
     [Tooltip("The attack that spawns the effect (e.g. H2_Duelist).")]
@@ -151,13 +153,14 @@ public class EnemyTargetFx : MonoBehaviour
     }
 
 #if UNITY_EDITOR
-    public void EditorSetup(AttackDataSO spawnedBy, Sprite[] strip, int erupt, int crack, int hitIndex = -1)
+    public void EditorSetup(AttackDataSO spawnedBy, Sprite[] strip, int erupt, int crack, int hitIndex = -1, int order = 12)
     {
         attack = spawnedBy;
         comboHit = hitIndex;
         frames = strip ?? new Sprite[0];
         eruptFrame = erupt;
         crackFrame = crack;
+        sortingOrder = order;
     }
 #endif
 }

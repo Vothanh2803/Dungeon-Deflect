@@ -17,6 +17,7 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
     // Card face layout in art pixels (from the top-left of the 36x50 frame).
     public static readonly Vector2Int FacePixels = new Vector2Int(36, 50);
     private static readonly RectInt ArtWindow = new RectInt(3, 3, 30, 20);
+    private static readonly RectInt CrownArea = new RectInt(14, -3, 8, 5);   // 3-card compile: on the top border, 3 px above it
     private static readonly RectInt NameArea = new RectInt(2, 24, 32, 5);    // dark blue band of the frame, rows 24-28
     private static readonly RectInt StatArea = new RectInt(2, 29, 32, 18);   // dark band, rows 29-46
 
@@ -45,6 +46,8 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
     [Tooltip("All the stats, captions and the keyword (rich text).")]
     [SerializeField] private TMP_Text valueText;
     [SerializeField] private CanvasGroup group;
+    [Tooltip("3-card compile crown (made at runtime when empty).")]
+    [SerializeField] private Image crown;
     [SerializeField, Min(0.1f)] private float longPressTime = 0.4f;
 
     private CardInstance card;
@@ -93,6 +96,7 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
         art.enabled = art.sprite != null;
 
         LayOutFace();
+        crown.gameObject.SetActive(CombatUISkinSO.IsCompile3(cardData) && crown.sprite != null);
         string displayName = cardData != null ? cardData.DisplayName : "";
         nameText.text = displayName;
         TextFit.FitOneLine(nameText, NameSize, NameArea.width * skin.artScale);   // longest name 122 of 128 px
@@ -169,6 +173,15 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
         SetUpLine(nameText, NameArea, 0f, Color.white);
         SetUpLine(nameShadow, NameArea, -0.5f * s, NameShadowColor);   // 1 font px lower
 
+        if (crown == null)
+        {
+            crown = UIFactory.CreateImage("Crown", transform, skin.iconCrown);
+            crown.transform.SetSiblingIndex(frame.transform.GetSiblingIndex() + 1);   // over the frame
+        }
+        UIFactory.SetSprite(crown, skin.iconCrown);
+        crown.raycastTarget = false;
+        PlaceArea(crown.rectTransform, CrownArea, s);
+
         PlaceArea(valueText.rectTransform, StatArea, s);
         valueText.fontSize = StatSize;
         valueText.color = Color.white;   // every part is coloured by rich text
@@ -211,6 +224,7 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
         Color tint = isDimmed ? new Color(0.55f, 0.55f, 0.6f, 1f) : Color.white;
         frame.color = frame.sprite != null ? tint : frame.color;
         art.color = tint;
+        if (crown != null) crown.color = tint;
     }
 
     public void Shake()
@@ -301,6 +315,9 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
 
         frame = UIFactory.CreateImage("Frame", transform, skin.cardAtk, Color.white, true);
         UIFactory.Stretch(frame.rectTransform);
+
+        crown = UIFactory.CreateImage("Crown", transform, skin.iconCrown);
+        crown.raycastTarget = false;
 
         art = UIFactory.CreateImage("Art", transform, null);
         PlaceArea(art.rectTransform, ArtWindow, s);

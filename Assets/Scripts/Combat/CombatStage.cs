@@ -43,6 +43,7 @@ public class CombatStage : MonoBehaviour
     private readonly Dictionary<SpriteRenderer, int> baseOrders = new Dictionary<SpriteRenderer, int>();
 
     public bool IsPlayerForward => isPlayerForward;
+    public float PlayerDashDuration => playerDashDuration;
 
     private void Start()
     {

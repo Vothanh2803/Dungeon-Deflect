@@ -36,9 +36,19 @@ public class PostureBarView : MonoBehaviour
     private int breakStep = -1;      // -1 = no break fx playing
     private int lastTick;
     private EnemyTurnManager turnManager;   // the stage's next enemy brings its own Posture
+    private bool isHiddenForStage;          // light-only stages (TRAINING I, THE VILLAGE): no bar at all (developer 08/12)
+
+    // The enemy HP bar's Name / Value texts (developer 08/12). PostureSetupTool moved them down by this bar's height + a
+    // 1 art px gap when it added the bar: while the bar shows they stay where the scene has them, with no bar (light-only
+    // stage, enemy without Posture) they go back up right under the HP bar.
+    private const float GapUnits = 4f;      // = PostureSetupTool.GapUnits
+    private RectTransform[] enemyBarTexts = new RectTransform[0];
+    private Vector2[] textsUnderBar = new Vector2[0];
 
     private void Start()
     {
+        isHiddenForStage = StageProgress.IsLightOnly(StageSession.Played);
+        FindEnemyBarTexts();
         turnManager = FindAnyObjectByType<EnemyTurnManager>();
         if (turnManager != null) turnManager.EnemyChanged += HandleEnemyChanged;
         Bind(target != null ? target : FindAnyObjectByType<EnemyPosture>());
@@ -53,6 +63,7 @@ public class PostureBarView : MonoBehaviour
     private void HandleEnemyChanged(EnemyController enemy) => Bind(enemy != null ? enemy.EnemyPosture : null);
 
     // Enemy without Posture: the bar is hidden (frame and fx), it comes back with the next enemy that has one.
+    // A light-only stage binds nothing: the bar stays hidden for every enemy of the stage.
     private void Bind(EnemyPosture posture)
     {
         if (target != null)
@@ -60,12 +71,13 @@ public class PostureBarView : MonoBehaviour
             target.PostureChanged -= HandlePostureChanged;
             target.PostureBroken -= HandlePostureBroken;
         }
-        target = posture;
+        target = isHiddenForStage ? null : posture;
 
         HideChange();
         breakStep = -1;
         if (breakFx != null) breakFx.gameObject.SetActive(false);
         if (content != null) content.SetActive(target != null);
+        PlaceEnemyBarTexts(target != null);
         if (target == null) return;
 
         target.PostureChanged += HandlePostureChanged;
@@ -73,6 +85,31 @@ public class PostureBarView : MonoBehaviour
         shownHalf = ToHalf(target.Ratio);
         lastTick = CurrentTick();
         Refresh();
+    }
+
+    // The enemy HP bar is this bar's sibling (PostureSetupTool builds them side by side).
+    private void FindEnemyBarTexts()
+    {
+        if (transform.parent == null) return;
+        foreach (PixelHealthBarView hpBar in transform.parent.GetComponentsInChildren<PixelHealthBarView>(true))
+        {
+            if (!hpBar.IsEnemyBar) continue;
+            RectTransform nameRect = hpBar.NameRect;
+            RectTransform valueRect = hpBar.ValueRect;
+            if (nameRect != null && valueRect != null) enemyBarTexts = new[] { nameRect, valueRect };
+            else if (nameRect != null) enemyBarTexts = new[] { nameRect };
+            else if (valueRect != null) enemyBarTexts = new[] { valueRect };
+            textsUnderBar = new Vector2[enemyBarTexts.Length];
+            for (int i = 0; i < enemyBarTexts.Length; i++) textsUnderBar[i] = enemyBarTexts[i].anchoredPosition;
+            return;
+        }
+    }
+
+    private void PlaceEnemyBarTexts(bool isBarShown)
+    {
+        float lift = isBarShown ? 0f : ((RectTransform)transform).sizeDelta.y + GapUnits;   // what the tool moved them by
+        for (int i = 0; i < enemyBarTexts.Length; i++)
+            if (enemyBarTexts[i] != null) enemyBarTexts[i].anchoredPosition = textsUnderBar[i] + new Vector2(0f, lift);
     }
 
     private void Update()

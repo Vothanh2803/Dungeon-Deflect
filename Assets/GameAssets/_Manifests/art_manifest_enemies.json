@@ -71,7 +71,7 @@
             "ppu": 100.0,
             "cellW": 160,
             "cellH": 84,
-            "frames": 52,
+            "frames": 33,
             "cols": 8,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
@@ -82,7 +82,7 @@
             "ppu": 100.0,
             "cellW": 160,
             "cellH": 84,
-            "frames": 50,
+            "frames": 48,
             "cols": 8,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
@@ -93,7 +93,7 @@
             "ppu": 100.0,
             "cellW": 160,
             "cellH": 84,
-            "frames": 61,
+            "frames": 35,
             "cols": 8,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
@@ -181,7 +181,7 @@
             "ppu": 100.0,
             "cellW": 128,
             "cellH": 84,
-            "frames": 35,
+            "frames": 37,
             "cols": 8,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
@@ -203,7 +203,7 @@
             "ppu": 100.0,
             "cellW": 128,
             "cellH": 84,
-            "frames": 44,
+            "frames": 42,
             "cols": 8,
             "pivotX": 0.5,
             "pivotY": 0.261904776096344,
@@ -298,100 +298,45 @@
             "border": []
         },
         {
-            "path": "Assets/GameAssets/Warden/WARDEN_L1.png",
+            "path": "Assets/GameAssets/Warden/WARDEN_C1.png",
             "ppu": 100.0,
             "cellW": 144,
             "cellH": 120,
-            "frames": 13,
-            "cols": 0,
+            "frames": 59,
+            "cols": 8,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
         },
         {
-            "path": "Assets/GameAssets/Warden/WARDEN_L2.png",
+            "path": "Assets/GameAssets/Warden/WARDEN_C2.png",
             "ppu": 100.0,
             "cellW": 144,
             "cellH": 120,
-            "frames": 13,
-            "cols": 0,
+            "frames": 48,
+            "cols": 8,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
         },
         {
-            "path": "Assets/GameAssets/Warden/WARDEN_L3.png",
+            "path": "Assets/GameAssets/Warden/WARDEN_C3.png",
             "ppu": 100.0,
             "cellW": 144,
             "cellH": 120,
-            "frames": 15,
-            "cols": 0,
+            "frames": 41,
+            "cols": 8,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
         },
         {
-            "path": "Assets/GameAssets/Warden/WARDEN_L4.png",
+            "path": "Assets/GameAssets/Warden/WARDEN_C4.png",
             "ppu": 100.0,
             "cellW": 144,
             "cellH": 120,
-            "frames": 18,
-            "cols": 0,
-            "pivotX": 0.541700005531311,
-            "pivotY": 0.06669999659061432,
-            "border": []
-        },
-        {
-            "path": "Assets/GameAssets/Warden/WARDEN_L5.png",
-            "ppu": 100.0,
-            "cellW": 144,
-            "cellH": 120,
-            "frames": 18,
-            "cols": 0,
-            "pivotX": 0.541700005531311,
-            "pivotY": 0.06669999659061432,
-            "border": []
-        },
-        {
-            "path": "Assets/GameAssets/Warden/WARDEN_L6.png",
-            "ppu": 100.0,
-            "cellW": 144,
-            "cellH": 120,
-            "frames": 15,
-            "cols": 0,
-            "pivotX": 0.541700005531311,
-            "pivotY": 0.06669999659061432,
-            "border": []
-        },
-        {
-            "path": "Assets/GameAssets/Warden/WARDEN_H1.png",
-            "ppu": 100.0,
-            "cellW": 144,
-            "cellH": 120,
-            "frames": 28,
-            "cols": 0,
-            "pivotX": 0.541700005531311,
-            "pivotY": 0.06669999659061432,
-            "border": []
-        },
-        {
-            "path": "Assets/GameAssets/Warden/WARDEN_H2.png",
-            "ppu": 100.0,
-            "cellW": 144,
-            "cellH": 120,
-            "frames": 29,
-            "cols": 0,
-            "pivotX": 0.541700005531311,
-            "pivotY": 0.06669999659061432,
-            "border": []
-        },
-        {
-            "path": "Assets/GameAssets/Warden/WARDEN_H3.png",
-            "ppu": 100.0,
-            "cellW": 144,
-            "cellH": 120,
-            "frames": 28,
-            "cols": 0,
+            "frames": 43,
+            "cols": 8,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
             "border": []
@@ -416,6 +361,479 @@
             "cols": 0,
             "pivotX": 0.541700005531311,
             "pivotY": 0.06669999659061432,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Warden/WARDEN_FX_SPEAR.png",
+            "ppu": 100.0,
+            "cellW": 144,
+            "cellH": 120,
+            "frames": 25,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.5,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_C1.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 128,
+            "frames": 49,
+            "cols": 8,
+            "pivotX": 0.5,
+            "pivotY": 0.0625,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_C2.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 128,
+            "frames": 47,
+            "cols": 8,
+            "pivotX": 0.5,
+            "pivotY": 0.0625,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_C3.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 128,
+            "frames": 55,
+            "cols": 8,
+            "pivotX": 0.5,
+            "pivotY": 0.0625,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_C4.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 128,
+            "frames": 56,
+            "cols": 8,
+            "pivotX": 0.5,
+            "pivotY": 0.0625,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_C5.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 128,
+            "frames": 58,
+            "cols": 8,
+            "pivotX": 0.5,
+            "pivotY": 0.0625,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/DarkKnight/DARK_KNIGHT_C6.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 128,
+            "frames": 34,
+            "cols": 8,
+            "pivotX": 0.5,
+            "pivotY": 0.0625,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Apprentice/APPRENTICE_IDLE.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 96,
+            "frames": 8,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0833333358168602,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Apprentice/APPRENTICE_HURT.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 96,
+            "frames": 5,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0833333358168602,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Apprentice/APPRENTICE_STAGGER.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 96,
+            "frames": 2,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0833333358168602,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Apprentice/APPRENTICE_STAGGER_LOOP.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 96,
+            "frames": 6,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0833333358168602,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Apprentice/APPRENTICE_RECOVER.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 96,
+            "frames": 8,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0833333358168602,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Apprentice/APPRENTICE_DEATH.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 96,
+            "frames": 12,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0833333358168602,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Apprentice/APPRENTICE_C1.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 96,
+            "frames": 34,
+            "cols": 8,
+            "pivotX": 0.5,
+            "pivotY": 0.0833333358168602,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Apprentice/APPRENTICE_C2.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 96,
+            "frames": 36,
+            "cols": 8,
+            "pivotX": 0.5,
+            "pivotY": 0.0833333358168602,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Apprentice/APPRENTICE_C3.png",
+            "ppu": 100.0,
+            "cellW": 128,
+            "cellH": 96,
+            "frames": 54,
+            "cols": 8,
+            "pivotX": 0.5,
+            "pivotY": 0.0833333358168602,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Woodcutter/WOODCUTTER_IDLE.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 112,
+            "frames": 8,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0714285746216774,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Woodcutter/WOODCUTTER_HURT.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 112,
+            "frames": 5,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0714285746216774,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Woodcutter/WOODCUTTER_STAGGER.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 112,
+            "frames": 2,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0714285746216774,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Woodcutter/WOODCUTTER_STAGGER_LOOP.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 112,
+            "frames": 6,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0714285746216774,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Woodcutter/WOODCUTTER_RECOVER.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 112,
+            "frames": 8,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0714285746216774,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Woodcutter/WOODCUTTER_DEATH.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 112,
+            "frames": 12,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0714285746216774,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Woodcutter/WOODCUTTER_C1.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 112,
+            "frames": 53,
+            "cols": 8,
+            "pivotX": 0.5,
+            "pivotY": 0.0714285746216774,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Woodcutter/WOODCUTTER_C2.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 112,
+            "frames": 57,
+            "cols": 8,
+            "pivotX": 0.5,
+            "pivotY": 0.0714285746216774,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/Woodcutter/WOODCUTTER_C3.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 112,
+            "frames": 63,
+            "cols": 8,
+            "pivotX": 0.5,
+            "pivotY": 0.0714285746216774,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BrambleKnight/BRAMBLE_KNIGHT_IDLE.png",
+            "ppu": 100.0,
+            "cellW": 192,
+            "cellH": 128,
+            "frames": 8,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0625,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BrambleKnight/BRAMBLE_KNIGHT_HURT.png",
+            "ppu": 100.0,
+            "cellW": 192,
+            "cellH": 128,
+            "frames": 5,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0625,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BrambleKnight/BRAMBLE_KNIGHT_STAGGER.png",
+            "ppu": 100.0,
+            "cellW": 192,
+            "cellH": 128,
+            "frames": 2,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0625,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BrambleKnight/BRAMBLE_KNIGHT_STAGGER_LOOP.png",
+            "ppu": 100.0,
+            "cellW": 192,
+            "cellH": 128,
+            "frames": 6,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0625,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BrambleKnight/BRAMBLE_KNIGHT_RECOVER.png",
+            "ppu": 100.0,
+            "cellW": 192,
+            "cellH": 128,
+            "frames": 7,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0625,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BrambleKnight/BRAMBLE_KNIGHT_DEATH.png",
+            "ppu": 100.0,
+            "cellW": 192,
+            "cellH": 128,
+            "frames": 16,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0625,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BrambleKnight/BRAMBLE_KNIGHT_C1.png",
+            "ppu": 100.0,
+            "cellW": 192,
+            "cellH": 128,
+            "frames": 62,
+            "cols": 8,
+            "pivotX": 0.5,
+            "pivotY": 0.0625,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BrambleKnight/BRAMBLE_KNIGHT_C2.png",
+            "ppu": 100.0,
+            "cellW": 192,
+            "cellH": 128,
+            "frames": 87,
+            "cols": 8,
+            "pivotX": 0.5,
+            "pivotY": 0.0625,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BrambleKnight/BRAMBLE_KNIGHT_C3.png",
+            "ppu": 100.0,
+            "cellW": 192,
+            "cellH": 128,
+            "frames": 79,
+            "cols": 8,
+            "pivotX": 0.5,
+            "pivotY": 0.0625,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/BrambleKnight/BRAMBLE_KNIGHT_FX_THORNS.png",
+            "ppu": 100.0,
+            "cellW": 64,
+            "cellH": 96,
+            "frames": 8,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.5,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/MasterAtArms/MASTER_AT_ARMS_IDLE.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 112,
+            "frames": 8,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0714285746216774,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/MasterAtArms/MASTER_AT_ARMS_HURT.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 112,
+            "frames": 5,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0714285746216774,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/MasterAtArms/MASTER_AT_ARMS_STAGGER.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 112,
+            "frames": 2,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0714285746216774,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/MasterAtArms/MASTER_AT_ARMS_STAGGER_LOOP.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 112,
+            "frames": 6,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0714285746216774,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/MasterAtArms/MASTER_AT_ARMS_RECOVER.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 112,
+            "frames": 7,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0714285746216774,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/MasterAtArms/MASTER_AT_ARMS_DEATH.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 112,
+            "frames": 8,
+            "cols": 0,
+            "pivotX": 0.5,
+            "pivotY": 0.0714285746216774,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/MasterAtArms/MASTER_AT_ARMS_C1.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 112,
+            "frames": 16,
+            "cols": 8,
+            "pivotX": 0.5,
+            "pivotY": 0.0714285746216774,
+            "border": []
+        },
+        {
+            "path": "Assets/GameAssets/MasterAtArms/MASTER_AT_ARMS_C2.png",
+            "ppu": 100.0,
+            "cellW": 160,
+            "cellH": 112,
+            "frames": 28,
+            "cols": 8,
+            "pivotX": 0.5,
+            "pivotY": 0.0714285746216774,
             "border": []
         }
     ],
@@ -821,82 +1239,6 @@
                 {
                     "s": 0,
                     "i": 32
-                },
-                {
-                    "s": 0,
-                    "i": 33
-                },
-                {
-                    "s": 0,
-                    "i": 34
-                },
-                {
-                    "s": 0,
-                    "i": 35
-                },
-                {
-                    "s": 0,
-                    "i": 36
-                },
-                {
-                    "s": 0,
-                    "i": 37
-                },
-                {
-                    "s": 0,
-                    "i": 38
-                },
-                {
-                    "s": 0,
-                    "i": 39
-                },
-                {
-                    "s": 0,
-                    "i": 40
-                },
-                {
-                    "s": 0,
-                    "i": 41
-                },
-                {
-                    "s": 0,
-                    "i": 42
-                },
-                {
-                    "s": 0,
-                    "i": 43
-                },
-                {
-                    "s": 0,
-                    "i": 44
-                },
-                {
-                    "s": 0,
-                    "i": 45
-                },
-                {
-                    "s": 0,
-                    "i": 46
-                },
-                {
-                    "s": 0,
-                    "i": 47
-                },
-                {
-                    "s": 0,
-                    "i": 48
-                },
-                {
-                    "s": 0,
-                    "i": 49
-                },
-                {
-                    "s": 0,
-                    "i": 50
-                },
-                {
-                    "s": 0,
-                    "i": 51
                 }
             ],
             "fps": 12.0,
@@ -1106,14 +1448,6 @@
                 {
                     "s": 0,
                     "i": 47
-                },
-                {
-                    "s": 0,
-                    "i": 48
-                },
-                {
-                    "s": 0,
-                    "i": 49
                 }
             ],
             "fps": 12.0,
@@ -1271,110 +1605,6 @@
                 {
                     "s": 0,
                     "i": 34
-                },
-                {
-                    "s": 0,
-                    "i": 35
-                },
-                {
-                    "s": 0,
-                    "i": 36
-                },
-                {
-                    "s": 0,
-                    "i": 37
-                },
-                {
-                    "s": 0,
-                    "i": 38
-                },
-                {
-                    "s": 0,
-                    "i": 39
-                },
-                {
-                    "s": 0,
-                    "i": 40
-                },
-                {
-                    "s": 0,
-                    "i": 41
-                },
-                {
-                    "s": 0,
-                    "i": 42
-                },
-                {
-                    "s": 0,
-                    "i": 43
-                },
-                {
-                    "s": 0,
-                    "i": 44
-                },
-                {
-                    "s": 0,
-                    "i": 45
-                },
-                {
-                    "s": 0,
-                    "i": 46
-                },
-                {
-                    "s": 0,
-                    "i": 47
-                },
-                {
-                    "s": 0,
-                    "i": 48
-                },
-                {
-                    "s": 0,
-                    "i": 49
-                },
-                {
-                    "s": 0,
-                    "i": 50
-                },
-                {
-                    "s": 0,
-                    "i": 51
-                },
-                {
-                    "s": 0,
-                    "i": 52
-                },
-                {
-                    "s": 0,
-                    "i": 53
-                },
-                {
-                    "s": 0,
-                    "i": 54
-                },
-                {
-                    "s": 0,
-                    "i": 55
-                },
-                {
-                    "s": 0,
-                    "i": 56
-                },
-                {
-                    "s": 0,
-                    "i": 57
-                },
-                {
-                    "s": 0,
-                    "i": 58
-                },
-                {
-                    "s": 0,
-                    "i": 59
-                },
-                {
-                    "s": 0,
-                    "i": 60
                 }
             ],
             "fps": 12.0,
@@ -1943,6 +2173,14 @@
                 {
                     "s": 0,
                     "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
                 }
             ],
             "fps": 12.0,
@@ -2353,14 +2591,6 @@
                 {
                     "s": 0,
                     "i": 41
-                },
-                {
-                    "s": 0,
-                    "i": 42
-                },
-                {
-                    "s": 0,
-                    "i": 43
                 }
             ],
             "fps": 12.0,
@@ -2767,610 +2997,11 @@
             "fx": []
         },
         {
-            "clip": "L1_Warden",
+            "clip": "C1_Warden",
             "folder": "Assets/Animations/Enemy/Warden",
             "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
             "sheets": [
-                "Assets/GameAssets/Warden/WARDEN_L1.png"
-            ],
-            "frames": [
-                {
-                    "s": 0,
-                    "i": 0
-                },
-                {
-                    "s": 0,
-                    "i": 1
-                },
-                {
-                    "s": 0,
-                    "i": 2
-                },
-                {
-                    "s": 0,
-                    "i": 3
-                },
-                {
-                    "s": 0,
-                    "i": 4
-                },
-                {
-                    "s": 0,
-                    "i": 5
-                },
-                {
-                    "s": 0,
-                    "i": 6
-                },
-                {
-                    "s": 0,
-                    "i": 7
-                },
-                {
-                    "s": 0,
-                    "i": 8
-                },
-                {
-                    "s": 0,
-                    "i": 9
-                },
-                {
-                    "s": 0,
-                    "i": 10
-                },
-                {
-                    "s": 0,
-                    "i": 11
-                },
-                {
-                    "s": 0,
-                    "i": 12
-                }
-            ],
-            "fps": 12.0,
-            "loop": false,
-            "keepSpeed": false,
-            "speedFrom": "",
-            "hitFrame": -1,
-            "events": [],
-            "fx": []
-        },
-        {
-            "clip": "L2_Warden",
-            "folder": "Assets/Animations/Enemy/Warden",
-            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
-            "sheets": [
-                "Assets/GameAssets/Warden/WARDEN_L2.png"
-            ],
-            "frames": [
-                {
-                    "s": 0,
-                    "i": 0
-                },
-                {
-                    "s": 0,
-                    "i": 1
-                },
-                {
-                    "s": 0,
-                    "i": 2
-                },
-                {
-                    "s": 0,
-                    "i": 3
-                },
-                {
-                    "s": 0,
-                    "i": 4
-                },
-                {
-                    "s": 0,
-                    "i": 5
-                },
-                {
-                    "s": 0,
-                    "i": 6
-                },
-                {
-                    "s": 0,
-                    "i": 7
-                },
-                {
-                    "s": 0,
-                    "i": 8
-                },
-                {
-                    "s": 0,
-                    "i": 9
-                },
-                {
-                    "s": 0,
-                    "i": 10
-                },
-                {
-                    "s": 0,
-                    "i": 11
-                },
-                {
-                    "s": 0,
-                    "i": 12
-                }
-            ],
-            "fps": 12.0,
-            "loop": false,
-            "keepSpeed": false,
-            "speedFrom": "",
-            "hitFrame": -1,
-            "events": [],
-            "fx": []
-        },
-        {
-            "clip": "L3_Warden",
-            "folder": "Assets/Animations/Enemy/Warden",
-            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
-            "sheets": [
-                "Assets/GameAssets/Warden/WARDEN_L3.png"
-            ],
-            "frames": [
-                {
-                    "s": 0,
-                    "i": 0
-                },
-                {
-                    "s": 0,
-                    "i": 1
-                },
-                {
-                    "s": 0,
-                    "i": 2
-                },
-                {
-                    "s": 0,
-                    "i": 3
-                },
-                {
-                    "s": 0,
-                    "i": 4
-                },
-                {
-                    "s": 0,
-                    "i": 5
-                },
-                {
-                    "s": 0,
-                    "i": 6
-                },
-                {
-                    "s": 0,
-                    "i": 7
-                },
-                {
-                    "s": 0,
-                    "i": 8
-                },
-                {
-                    "s": 0,
-                    "i": 9
-                },
-                {
-                    "s": 0,
-                    "i": 10
-                },
-                {
-                    "s": 0,
-                    "i": 11
-                },
-                {
-                    "s": 0,
-                    "i": 12
-                },
-                {
-                    "s": 0,
-                    "i": 13
-                },
-                {
-                    "s": 0,
-                    "i": 14
-                }
-            ],
-            "fps": 12.0,
-            "loop": false,
-            "keepSpeed": false,
-            "speedFrom": "",
-            "hitFrame": -1,
-            "events": [],
-            "fx": []
-        },
-        {
-            "clip": "L4_Warden",
-            "folder": "Assets/Animations/Enemy/Warden",
-            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
-            "sheets": [
-                "Assets/GameAssets/Warden/WARDEN_L4.png"
-            ],
-            "frames": [
-                {
-                    "s": 0,
-                    "i": 0
-                },
-                {
-                    "s": 0,
-                    "i": 1
-                },
-                {
-                    "s": 0,
-                    "i": 2
-                },
-                {
-                    "s": 0,
-                    "i": 3
-                },
-                {
-                    "s": 0,
-                    "i": 4
-                },
-                {
-                    "s": 0,
-                    "i": 5
-                },
-                {
-                    "s": 0,
-                    "i": 6
-                },
-                {
-                    "s": 0,
-                    "i": 7
-                },
-                {
-                    "s": 0,
-                    "i": 8
-                },
-                {
-                    "s": 0,
-                    "i": 9
-                },
-                {
-                    "s": 0,
-                    "i": 10
-                },
-                {
-                    "s": 0,
-                    "i": 11
-                },
-                {
-                    "s": 0,
-                    "i": 12
-                },
-                {
-                    "s": 0,
-                    "i": 13
-                },
-                {
-                    "s": 0,
-                    "i": 14
-                },
-                {
-                    "s": 0,
-                    "i": 15
-                },
-                {
-                    "s": 0,
-                    "i": 16
-                },
-                {
-                    "s": 0,
-                    "i": 17
-                }
-            ],
-            "fps": 12.0,
-            "loop": false,
-            "keepSpeed": false,
-            "speedFrom": "",
-            "hitFrame": -1,
-            "events": [],
-            "fx": []
-        },
-        {
-            "clip": "L5_Warden",
-            "folder": "Assets/Animations/Enemy/Warden",
-            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
-            "sheets": [
-                "Assets/GameAssets/Warden/WARDEN_L5.png"
-            ],
-            "frames": [
-                {
-                    "s": 0,
-                    "i": 0
-                },
-                {
-                    "s": 0,
-                    "i": 1
-                },
-                {
-                    "s": 0,
-                    "i": 2
-                },
-                {
-                    "s": 0,
-                    "i": 3
-                },
-                {
-                    "s": 0,
-                    "i": 4
-                },
-                {
-                    "s": 0,
-                    "i": 5
-                },
-                {
-                    "s": 0,
-                    "i": 6
-                },
-                {
-                    "s": 0,
-                    "i": 7
-                },
-                {
-                    "s": 0,
-                    "i": 8
-                },
-                {
-                    "s": 0,
-                    "i": 9
-                },
-                {
-                    "s": 0,
-                    "i": 10
-                },
-                {
-                    "s": 0,
-                    "i": 11
-                },
-                {
-                    "s": 0,
-                    "i": 12
-                },
-                {
-                    "s": 0,
-                    "i": 13
-                },
-                {
-                    "s": 0,
-                    "i": 14
-                },
-                {
-                    "s": 0,
-                    "i": 15
-                },
-                {
-                    "s": 0,
-                    "i": 16
-                },
-                {
-                    "s": 0,
-                    "i": 17
-                }
-            ],
-            "fps": 12.0,
-            "loop": false,
-            "keepSpeed": false,
-            "speedFrom": "",
-            "hitFrame": -1,
-            "events": [],
-            "fx": []
-        },
-        {
-            "clip": "L6_Warden",
-            "folder": "Assets/Animations/Enemy/Warden",
-            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
-            "sheets": [
-                "Assets/GameAssets/Warden/WARDEN_L6.png"
-            ],
-            "frames": [
-                {
-                    "s": 0,
-                    "i": 0
-                },
-                {
-                    "s": 0,
-                    "i": 1
-                },
-                {
-                    "s": 0,
-                    "i": 2
-                },
-                {
-                    "s": 0,
-                    "i": 3
-                },
-                {
-                    "s": 0,
-                    "i": 4
-                },
-                {
-                    "s": 0,
-                    "i": 5
-                },
-                {
-                    "s": 0,
-                    "i": 6
-                },
-                {
-                    "s": 0,
-                    "i": 7
-                },
-                {
-                    "s": 0,
-                    "i": 8
-                },
-                {
-                    "s": 0,
-                    "i": 9
-                },
-                {
-                    "s": 0,
-                    "i": 10
-                },
-                {
-                    "s": 0,
-                    "i": 11
-                },
-                {
-                    "s": 0,
-                    "i": 12
-                },
-                {
-                    "s": 0,
-                    "i": 13
-                },
-                {
-                    "s": 0,
-                    "i": 14
-                }
-            ],
-            "fps": 12.0,
-            "loop": false,
-            "keepSpeed": false,
-            "speedFrom": "",
-            "hitFrame": -1,
-            "events": [],
-            "fx": []
-        },
-        {
-            "clip": "H1_Warden",
-            "folder": "Assets/Animations/Enemy/Warden",
-            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
-            "sheets": [
-                "Assets/GameAssets/Warden/WARDEN_H1.png"
-            ],
-            "frames": [
-                {
-                    "s": 0,
-                    "i": 0
-                },
-                {
-                    "s": 0,
-                    "i": 1
-                },
-                {
-                    "s": 0,
-                    "i": 2
-                },
-                {
-                    "s": 0,
-                    "i": 3
-                },
-                {
-                    "s": 0,
-                    "i": 4
-                },
-                {
-                    "s": 0,
-                    "i": 5
-                },
-                {
-                    "s": 0,
-                    "i": 6
-                },
-                {
-                    "s": 0,
-                    "i": 7
-                },
-                {
-                    "s": 0,
-                    "i": 8
-                },
-                {
-                    "s": 0,
-                    "i": 9
-                },
-                {
-                    "s": 0,
-                    "i": 10
-                },
-                {
-                    "s": 0,
-                    "i": 11
-                },
-                {
-                    "s": 0,
-                    "i": 12
-                },
-                {
-                    "s": 0,
-                    "i": 13
-                },
-                {
-                    "s": 0,
-                    "i": 14
-                },
-                {
-                    "s": 0,
-                    "i": 15
-                },
-                {
-                    "s": 0,
-                    "i": 16
-                },
-                {
-                    "s": 0,
-                    "i": 17
-                },
-                {
-                    "s": 0,
-                    "i": 18
-                },
-                {
-                    "s": 0,
-                    "i": 19
-                },
-                {
-                    "s": 0,
-                    "i": 20
-                },
-                {
-                    "s": 0,
-                    "i": 21
-                },
-                {
-                    "s": 0,
-                    "i": 22
-                },
-                {
-                    "s": 0,
-                    "i": 23
-                },
-                {
-                    "s": 0,
-                    "i": 24
-                },
-                {
-                    "s": 0,
-                    "i": 25
-                },
-                {
-                    "s": 0,
-                    "i": 26
-                },
-                {
-                    "s": 0,
-                    "i": 27
-                }
-            ],
-            "fps": 12.0,
-            "loop": false,
-            "keepSpeed": false,
-            "speedFrom": "",
-            "hitFrame": -1,
-            "events": [],
-            "fx": []
-        },
-        {
-            "clip": "H2_Warden",
-            "folder": "Assets/Animations/Enemy/Warden",
-            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
-            "sheets": [
-                "Assets/GameAssets/Warden/WARDEN_H2.png"
+                "Assets/GameAssets/Warden/WARDEN_C1.png"
             ],
             "frames": [
                 {
@@ -3488,6 +3119,126 @@
                 {
                     "s": 0,
                     "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
+                },
+                {
+                    "s": 0,
+                    "i": 43
+                },
+                {
+                    "s": 0,
+                    "i": 44
+                },
+                {
+                    "s": 0,
+                    "i": 45
+                },
+                {
+                    "s": 0,
+                    "i": 46
+                },
+                {
+                    "s": 0,
+                    "i": 47
+                },
+                {
+                    "s": 0,
+                    "i": 48
+                },
+                {
+                    "s": 0,
+                    "i": 49
+                },
+                {
+                    "s": 0,
+                    "i": 50
+                },
+                {
+                    "s": 0,
+                    "i": 51
+                },
+                {
+                    "s": 0,
+                    "i": 52
+                },
+                {
+                    "s": 0,
+                    "i": 53
+                },
+                {
+                    "s": 0,
+                    "i": 54
+                },
+                {
+                    "s": 0,
+                    "i": 55
+                },
+                {
+                    "s": 0,
+                    "i": 56
+                },
+                {
+                    "s": 0,
+                    "i": 57
+                },
+                {
+                    "s": 0,
+                    "i": 58
                 }
             ],
             "fps": 12.0,
@@ -3499,11 +3250,11 @@
             "fx": []
         },
         {
-            "clip": "H3_Warden",
+            "clip": "C2_Warden",
             "folder": "Assets/Animations/Enemy/Warden",
             "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
             "sheets": [
-                "Assets/GameAssets/Warden/WARDEN_H3.png"
+                "Assets/GameAssets/Warden/WARDEN_C2.png"
             ],
             "frames": [
                 {
@@ -3617,6 +3368,456 @@
                 {
                     "s": 0,
                     "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
+                },
+                {
+                    "s": 0,
+                    "i": 43
+                },
+                {
+                    "s": 0,
+                    "i": 44
+                },
+                {
+                    "s": 0,
+                    "i": 45
+                },
+                {
+                    "s": 0,
+                    "i": 46
+                },
+                {
+                    "s": 0,
+                    "i": 47
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C3_Warden",
+            "folder": "Assets/Animations/Enemy/Warden",
+            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
+            "sheets": [
+                "Assets/GameAssets/Warden/WARDEN_C3.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C4_Warden",
+            "folder": "Assets/Animations/Enemy/Warden",
+            "controller": "Assets/Animations/Enemy/Warden/Warden.controller",
+            "sheets": [
+                "Assets/GameAssets/Warden/WARDEN_C4.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
                 }
             ],
             "fps": 12.0,
@@ -3707,6 +3908,4823 @@
                 {
                     "s": 0,
                     "i": 8
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C1_DarkKnight",
+            "folder": "Assets/Animations/Enemy/DarkKnight",
+            "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+            "sheets": [
+                "Assets/GameAssets/DarkKnight/DARK_KNIGHT_C1.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
+                },
+                {
+                    "s": 0,
+                    "i": 43
+                },
+                {
+                    "s": 0,
+                    "i": 44
+                },
+                {
+                    "s": 0,
+                    "i": 45
+                },
+                {
+                    "s": 0,
+                    "i": 46
+                },
+                {
+                    "s": 0,
+                    "i": 47
+                },
+                {
+                    "s": 0,
+                    "i": 48
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C2_DarkKnight",
+            "folder": "Assets/Animations/Enemy/DarkKnight",
+            "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+            "sheets": [
+                "Assets/GameAssets/DarkKnight/DARK_KNIGHT_C2.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
+                },
+                {
+                    "s": 0,
+                    "i": 43
+                },
+                {
+                    "s": 0,
+                    "i": 44
+                },
+                {
+                    "s": 0,
+                    "i": 45
+                },
+                {
+                    "s": 0,
+                    "i": 46
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C3_DarkKnight",
+            "folder": "Assets/Animations/Enemy/DarkKnight",
+            "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+            "sheets": [
+                "Assets/GameAssets/DarkKnight/DARK_KNIGHT_C3.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
+                },
+                {
+                    "s": 0,
+                    "i": 43
+                },
+                {
+                    "s": 0,
+                    "i": 44
+                },
+                {
+                    "s": 0,
+                    "i": 45
+                },
+                {
+                    "s": 0,
+                    "i": 46
+                },
+                {
+                    "s": 0,
+                    "i": 47
+                },
+                {
+                    "s": 0,
+                    "i": 48
+                },
+                {
+                    "s": 0,
+                    "i": 49
+                },
+                {
+                    "s": 0,
+                    "i": 50
+                },
+                {
+                    "s": 0,
+                    "i": 51
+                },
+                {
+                    "s": 0,
+                    "i": 52
+                },
+                {
+                    "s": 0,
+                    "i": 53
+                },
+                {
+                    "s": 0,
+                    "i": 54
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C4_DarkKnight",
+            "folder": "Assets/Animations/Enemy/DarkKnight",
+            "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+            "sheets": [
+                "Assets/GameAssets/DarkKnight/DARK_KNIGHT_C4.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
+                },
+                {
+                    "s": 0,
+                    "i": 43
+                },
+                {
+                    "s": 0,
+                    "i": 44
+                },
+                {
+                    "s": 0,
+                    "i": 45
+                },
+                {
+                    "s": 0,
+                    "i": 46
+                },
+                {
+                    "s": 0,
+                    "i": 47
+                },
+                {
+                    "s": 0,
+                    "i": 48
+                },
+                {
+                    "s": 0,
+                    "i": 49
+                },
+                {
+                    "s": 0,
+                    "i": 50
+                },
+                {
+                    "s": 0,
+                    "i": 51
+                },
+                {
+                    "s": 0,
+                    "i": 52
+                },
+                {
+                    "s": 0,
+                    "i": 53
+                },
+                {
+                    "s": 0,
+                    "i": 54
+                },
+                {
+                    "s": 0,
+                    "i": 55
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C5_DarkKnight",
+            "folder": "Assets/Animations/Enemy/DarkKnight",
+            "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+            "sheets": [
+                "Assets/GameAssets/DarkKnight/DARK_KNIGHT_C5.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
+                },
+                {
+                    "s": 0,
+                    "i": 43
+                },
+                {
+                    "s": 0,
+                    "i": 44
+                },
+                {
+                    "s": 0,
+                    "i": 45
+                },
+                {
+                    "s": 0,
+                    "i": 46
+                },
+                {
+                    "s": 0,
+                    "i": 47
+                },
+                {
+                    "s": 0,
+                    "i": 48
+                },
+                {
+                    "s": 0,
+                    "i": 49
+                },
+                {
+                    "s": 0,
+                    "i": 50
+                },
+                {
+                    "s": 0,
+                    "i": 51
+                },
+                {
+                    "s": 0,
+                    "i": 52
+                },
+                {
+                    "s": 0,
+                    "i": 53
+                },
+                {
+                    "s": 0,
+                    "i": 54
+                },
+                {
+                    "s": 0,
+                    "i": 55
+                },
+                {
+                    "s": 0,
+                    "i": 56
+                },
+                {
+                    "s": 0,
+                    "i": 57
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C6_DarkKnight",
+            "folder": "Assets/Animations/Enemy/DarkKnight",
+            "controller": "Assets/Animations/Enemy/DarkKnight/DARKKNIGHT.controller",
+            "sheets": [
+                "Assets/GameAssets/DarkKnight/DARK_KNIGHT_C6.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Idle_Apprentice",
+            "folder": "Assets/Animations/Enemy/Apprentice",
+            "controller": "Assets/Animations/Enemy/Apprentice/Apprentice.controller",
+            "sheets": [
+                "Assets/GameAssets/Apprentice/APPRENTICE_IDLE.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                }
+            ],
+            "fps": 12.0,
+            "loop": true,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Hurt_Apprentice",
+            "folder": "Assets/Animations/Enemy/Apprentice",
+            "controller": "Assets/Animations/Enemy/Apprentice/Apprentice.controller",
+            "sheets": [
+                "Assets/GameAssets/Apprentice/APPRENTICE_HURT.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Stagger_Apprentice",
+            "folder": "Assets/Animations/Enemy/Apprentice",
+            "controller": "Assets/Animations/Enemy/Apprentice/Apprentice.controller",
+            "sheets": [
+                "Assets/GameAssets/Apprentice/APPRENTICE_STAGGER.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "StaggerLoop_Apprentice",
+            "folder": "Assets/Animations/Enemy/Apprentice",
+            "controller": "Assets/Animations/Enemy/Apprentice/Apprentice.controller",
+            "sheets": [
+                "Assets/GameAssets/Apprentice/APPRENTICE_STAGGER_LOOP.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                }
+            ],
+            "fps": 12.0,
+            "loop": true,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Recover_Apprentice",
+            "folder": "Assets/Animations/Enemy/Apprentice",
+            "controller": "Assets/Animations/Enemy/Apprentice/Apprentice.controller",
+            "sheets": [
+                "Assets/GameAssets/Apprentice/APPRENTICE_RECOVER.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Death_Apprentice",
+            "folder": "Assets/Animations/Enemy/Apprentice",
+            "controller": "Assets/Animations/Enemy/Apprentice/Apprentice.controller",
+            "sheets": [
+                "Assets/GameAssets/Apprentice/APPRENTICE_DEATH.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C1_Apprentice",
+            "folder": "Assets/Animations/Enemy/Apprentice",
+            "controller": "Assets/Animations/Enemy/Apprentice/Apprentice.controller",
+            "sheets": [
+                "Assets/GameAssets/Apprentice/APPRENTICE_C1.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C2_Apprentice",
+            "folder": "Assets/Animations/Enemy/Apprentice",
+            "controller": "Assets/Animations/Enemy/Apprentice/Apprentice.controller",
+            "sheets": [
+                "Assets/GameAssets/Apprentice/APPRENTICE_C2.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C3_Apprentice",
+            "folder": "Assets/Animations/Enemy/Apprentice",
+            "controller": "Assets/Animations/Enemy/Apprentice/Apprentice.controller",
+            "sheets": [
+                "Assets/GameAssets/Apprentice/APPRENTICE_C3.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
+                },
+                {
+                    "s": 0,
+                    "i": 43
+                },
+                {
+                    "s": 0,
+                    "i": 44
+                },
+                {
+                    "s": 0,
+                    "i": 45
+                },
+                {
+                    "s": 0,
+                    "i": 46
+                },
+                {
+                    "s": 0,
+                    "i": 47
+                },
+                {
+                    "s": 0,
+                    "i": 48
+                },
+                {
+                    "s": 0,
+                    "i": 49
+                },
+                {
+                    "s": 0,
+                    "i": 50
+                },
+                {
+                    "s": 0,
+                    "i": 51
+                },
+                {
+                    "s": 0,
+                    "i": 52
+                },
+                {
+                    "s": 0,
+                    "i": 53
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Idle_Woodcutter",
+            "folder": "Assets/Animations/Enemy/Woodcutter",
+            "controller": "Assets/Animations/Enemy/Woodcutter/Woodcutter.controller",
+            "sheets": [
+                "Assets/GameAssets/Woodcutter/WOODCUTTER_IDLE.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                }
+            ],
+            "fps": 12.0,
+            "loop": true,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Hurt_Woodcutter",
+            "folder": "Assets/Animations/Enemy/Woodcutter",
+            "controller": "Assets/Animations/Enemy/Woodcutter/Woodcutter.controller",
+            "sheets": [
+                "Assets/GameAssets/Woodcutter/WOODCUTTER_HURT.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Stagger_Woodcutter",
+            "folder": "Assets/Animations/Enemy/Woodcutter",
+            "controller": "Assets/Animations/Enemy/Woodcutter/Woodcutter.controller",
+            "sheets": [
+                "Assets/GameAssets/Woodcutter/WOODCUTTER_STAGGER.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "StaggerLoop_Woodcutter",
+            "folder": "Assets/Animations/Enemy/Woodcutter",
+            "controller": "Assets/Animations/Enemy/Woodcutter/Woodcutter.controller",
+            "sheets": [
+                "Assets/GameAssets/Woodcutter/WOODCUTTER_STAGGER_LOOP.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                }
+            ],
+            "fps": 12.0,
+            "loop": true,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Recover_Woodcutter",
+            "folder": "Assets/Animations/Enemy/Woodcutter",
+            "controller": "Assets/Animations/Enemy/Woodcutter/Woodcutter.controller",
+            "sheets": [
+                "Assets/GameAssets/Woodcutter/WOODCUTTER_RECOVER.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Death_Woodcutter",
+            "folder": "Assets/Animations/Enemy/Woodcutter",
+            "controller": "Assets/Animations/Enemy/Woodcutter/Woodcutter.controller",
+            "sheets": [
+                "Assets/GameAssets/Woodcutter/WOODCUTTER_DEATH.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C1_Woodcutter",
+            "folder": "Assets/Animations/Enemy/Woodcutter",
+            "controller": "Assets/Animations/Enemy/Woodcutter/Woodcutter.controller",
+            "sheets": [
+                "Assets/GameAssets/Woodcutter/WOODCUTTER_C1.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
+                },
+                {
+                    "s": 0,
+                    "i": 43
+                },
+                {
+                    "s": 0,
+                    "i": 44
+                },
+                {
+                    "s": 0,
+                    "i": 45
+                },
+                {
+                    "s": 0,
+                    "i": 46
+                },
+                {
+                    "s": 0,
+                    "i": 47
+                },
+                {
+                    "s": 0,
+                    "i": 48
+                },
+                {
+                    "s": 0,
+                    "i": 49
+                },
+                {
+                    "s": 0,
+                    "i": 50
+                },
+                {
+                    "s": 0,
+                    "i": 51
+                },
+                {
+                    "s": 0,
+                    "i": 52
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C2_Woodcutter",
+            "folder": "Assets/Animations/Enemy/Woodcutter",
+            "controller": "Assets/Animations/Enemy/Woodcutter/Woodcutter.controller",
+            "sheets": [
+                "Assets/GameAssets/Woodcutter/WOODCUTTER_C2.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
+                },
+                {
+                    "s": 0,
+                    "i": 43
+                },
+                {
+                    "s": 0,
+                    "i": 44
+                },
+                {
+                    "s": 0,
+                    "i": 45
+                },
+                {
+                    "s": 0,
+                    "i": 46
+                },
+                {
+                    "s": 0,
+                    "i": 47
+                },
+                {
+                    "s": 0,
+                    "i": 48
+                },
+                {
+                    "s": 0,
+                    "i": 49
+                },
+                {
+                    "s": 0,
+                    "i": 50
+                },
+                {
+                    "s": 0,
+                    "i": 51
+                },
+                {
+                    "s": 0,
+                    "i": 52
+                },
+                {
+                    "s": 0,
+                    "i": 53
+                },
+                {
+                    "s": 0,
+                    "i": 54
+                },
+                {
+                    "s": 0,
+                    "i": 55
+                },
+                {
+                    "s": 0,
+                    "i": 56
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C3_Woodcutter",
+            "folder": "Assets/Animations/Enemy/Woodcutter",
+            "controller": "Assets/Animations/Enemy/Woodcutter/Woodcutter.controller",
+            "sheets": [
+                "Assets/GameAssets/Woodcutter/WOODCUTTER_C3.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
+                },
+                {
+                    "s": 0,
+                    "i": 43
+                },
+                {
+                    "s": 0,
+                    "i": 44
+                },
+                {
+                    "s": 0,
+                    "i": 45
+                },
+                {
+                    "s": 0,
+                    "i": 46
+                },
+                {
+                    "s": 0,
+                    "i": 47
+                },
+                {
+                    "s": 0,
+                    "i": 48
+                },
+                {
+                    "s": 0,
+                    "i": 49
+                },
+                {
+                    "s": 0,
+                    "i": 50
+                },
+                {
+                    "s": 0,
+                    "i": 51
+                },
+                {
+                    "s": 0,
+                    "i": 52
+                },
+                {
+                    "s": 0,
+                    "i": 53
+                },
+                {
+                    "s": 0,
+                    "i": 54
+                },
+                {
+                    "s": 0,
+                    "i": 55
+                },
+                {
+                    "s": 0,
+                    "i": 56
+                },
+                {
+                    "s": 0,
+                    "i": 57
+                },
+                {
+                    "s": 0,
+                    "i": 58
+                },
+                {
+                    "s": 0,
+                    "i": 59
+                },
+                {
+                    "s": 0,
+                    "i": 60
+                },
+                {
+                    "s": 0,
+                    "i": 61
+                },
+                {
+                    "s": 0,
+                    "i": 62
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Idle_BrambleKnight",
+            "folder": "Assets/Animations/Enemy/BrambleKnight",
+            "controller": "Assets/Animations/Enemy/BrambleKnight/BrambleKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BrambleKnight/BRAMBLE_KNIGHT_IDLE.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                }
+            ],
+            "fps": 12.0,
+            "loop": true,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Hurt_BrambleKnight",
+            "folder": "Assets/Animations/Enemy/BrambleKnight",
+            "controller": "Assets/Animations/Enemy/BrambleKnight/BrambleKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BrambleKnight/BRAMBLE_KNIGHT_HURT.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Stagger_BrambleKnight",
+            "folder": "Assets/Animations/Enemy/BrambleKnight",
+            "controller": "Assets/Animations/Enemy/BrambleKnight/BrambleKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BrambleKnight/BRAMBLE_KNIGHT_STAGGER.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "StaggerLoop_BrambleKnight",
+            "folder": "Assets/Animations/Enemy/BrambleKnight",
+            "controller": "Assets/Animations/Enemy/BrambleKnight/BrambleKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BrambleKnight/BRAMBLE_KNIGHT_STAGGER_LOOP.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                }
+            ],
+            "fps": 12.0,
+            "loop": true,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Recover_BrambleKnight",
+            "folder": "Assets/Animations/Enemy/BrambleKnight",
+            "controller": "Assets/Animations/Enemy/BrambleKnight/BrambleKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BrambleKnight/BRAMBLE_KNIGHT_RECOVER.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Death_BrambleKnight",
+            "folder": "Assets/Animations/Enemy/BrambleKnight",
+            "controller": "Assets/Animations/Enemy/BrambleKnight/BrambleKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BrambleKnight/BRAMBLE_KNIGHT_DEATH.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C1_BrambleKnight",
+            "folder": "Assets/Animations/Enemy/BrambleKnight",
+            "controller": "Assets/Animations/Enemy/BrambleKnight/BrambleKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BrambleKnight/BRAMBLE_KNIGHT_C1.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
+                },
+                {
+                    "s": 0,
+                    "i": 43
+                },
+                {
+                    "s": 0,
+                    "i": 44
+                },
+                {
+                    "s": 0,
+                    "i": 45
+                },
+                {
+                    "s": 0,
+                    "i": 46
+                },
+                {
+                    "s": 0,
+                    "i": 47
+                },
+                {
+                    "s": 0,
+                    "i": 48
+                },
+                {
+                    "s": 0,
+                    "i": 49
+                },
+                {
+                    "s": 0,
+                    "i": 50
+                },
+                {
+                    "s": 0,
+                    "i": 51
+                },
+                {
+                    "s": 0,
+                    "i": 52
+                },
+                {
+                    "s": 0,
+                    "i": 53
+                },
+                {
+                    "s": 0,
+                    "i": 54
+                },
+                {
+                    "s": 0,
+                    "i": 55
+                },
+                {
+                    "s": 0,
+                    "i": 56
+                },
+                {
+                    "s": 0,
+                    "i": 57
+                },
+                {
+                    "s": 0,
+                    "i": 58
+                },
+                {
+                    "s": 0,
+                    "i": 59
+                },
+                {
+                    "s": 0,
+                    "i": 60
+                },
+                {
+                    "s": 0,
+                    "i": 61
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C2_BrambleKnight",
+            "folder": "Assets/Animations/Enemy/BrambleKnight",
+            "controller": "Assets/Animations/Enemy/BrambleKnight/BrambleKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BrambleKnight/BRAMBLE_KNIGHT_C2.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
+                },
+                {
+                    "s": 0,
+                    "i": 43
+                },
+                {
+                    "s": 0,
+                    "i": 44
+                },
+                {
+                    "s": 0,
+                    "i": 45
+                },
+                {
+                    "s": 0,
+                    "i": 46
+                },
+                {
+                    "s": 0,
+                    "i": 47
+                },
+                {
+                    "s": 0,
+                    "i": 48
+                },
+                {
+                    "s": 0,
+                    "i": 49
+                },
+                {
+                    "s": 0,
+                    "i": 50
+                },
+                {
+                    "s": 0,
+                    "i": 51
+                },
+                {
+                    "s": 0,
+                    "i": 52
+                },
+                {
+                    "s": 0,
+                    "i": 53
+                },
+                {
+                    "s": 0,
+                    "i": 54
+                },
+                {
+                    "s": 0,
+                    "i": 55
+                },
+                {
+                    "s": 0,
+                    "i": 56
+                },
+                {
+                    "s": 0,
+                    "i": 57
+                },
+                {
+                    "s": 0,
+                    "i": 58
+                },
+                {
+                    "s": 0,
+                    "i": 59
+                },
+                {
+                    "s": 0,
+                    "i": 60
+                },
+                {
+                    "s": 0,
+                    "i": 61
+                },
+                {
+                    "s": 0,
+                    "i": 62
+                },
+                {
+                    "s": 0,
+                    "i": 63
+                },
+                {
+                    "s": 0,
+                    "i": 64
+                },
+                {
+                    "s": 0,
+                    "i": 65
+                },
+                {
+                    "s": 0,
+                    "i": 66
+                },
+                {
+                    "s": 0,
+                    "i": 67
+                },
+                {
+                    "s": 0,
+                    "i": 68
+                },
+                {
+                    "s": 0,
+                    "i": 69
+                },
+                {
+                    "s": 0,
+                    "i": 70
+                },
+                {
+                    "s": 0,
+                    "i": 71
+                },
+                {
+                    "s": 0,
+                    "i": 72
+                },
+                {
+                    "s": 0,
+                    "i": 73
+                },
+                {
+                    "s": 0,
+                    "i": 74
+                },
+                {
+                    "s": 0,
+                    "i": 75
+                },
+                {
+                    "s": 0,
+                    "i": 76
+                },
+                {
+                    "s": 0,
+                    "i": 77
+                },
+                {
+                    "s": 0,
+                    "i": 78
+                },
+                {
+                    "s": 0,
+                    "i": 79
+                },
+                {
+                    "s": 0,
+                    "i": 80
+                },
+                {
+                    "s": 0,
+                    "i": 81
+                },
+                {
+                    "s": 0,
+                    "i": 82
+                },
+                {
+                    "s": 0,
+                    "i": 83
+                },
+                {
+                    "s": 0,
+                    "i": 84
+                },
+                {
+                    "s": 0,
+                    "i": 85
+                },
+                {
+                    "s": 0,
+                    "i": 86
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C3_BrambleKnight",
+            "folder": "Assets/Animations/Enemy/BrambleKnight",
+            "controller": "Assets/Animations/Enemy/BrambleKnight/BrambleKnight.controller",
+            "sheets": [
+                "Assets/GameAssets/BrambleKnight/BRAMBLE_KNIGHT_C3.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
+                },
+                {
+                    "s": 0,
+                    "i": 28
+                },
+                {
+                    "s": 0,
+                    "i": 29
+                },
+                {
+                    "s": 0,
+                    "i": 30
+                },
+                {
+                    "s": 0,
+                    "i": 31
+                },
+                {
+                    "s": 0,
+                    "i": 32
+                },
+                {
+                    "s": 0,
+                    "i": 33
+                },
+                {
+                    "s": 0,
+                    "i": 34
+                },
+                {
+                    "s": 0,
+                    "i": 35
+                },
+                {
+                    "s": 0,
+                    "i": 36
+                },
+                {
+                    "s": 0,
+                    "i": 37
+                },
+                {
+                    "s": 0,
+                    "i": 38
+                },
+                {
+                    "s": 0,
+                    "i": 39
+                },
+                {
+                    "s": 0,
+                    "i": 40
+                },
+                {
+                    "s": 0,
+                    "i": 41
+                },
+                {
+                    "s": 0,
+                    "i": 42
+                },
+                {
+                    "s": 0,
+                    "i": 43
+                },
+                {
+                    "s": 0,
+                    "i": 44
+                },
+                {
+                    "s": 0,
+                    "i": 45
+                },
+                {
+                    "s": 0,
+                    "i": 46
+                },
+                {
+                    "s": 0,
+                    "i": 47
+                },
+                {
+                    "s": 0,
+                    "i": 48
+                },
+                {
+                    "s": 0,
+                    "i": 49
+                },
+                {
+                    "s": 0,
+                    "i": 50
+                },
+                {
+                    "s": 0,
+                    "i": 51
+                },
+                {
+                    "s": 0,
+                    "i": 52
+                },
+                {
+                    "s": 0,
+                    "i": 53
+                },
+                {
+                    "s": 0,
+                    "i": 54
+                },
+                {
+                    "s": 0,
+                    "i": 55
+                },
+                {
+                    "s": 0,
+                    "i": 56
+                },
+                {
+                    "s": 0,
+                    "i": 57
+                },
+                {
+                    "s": 0,
+                    "i": 58
+                },
+                {
+                    "s": 0,
+                    "i": 59
+                },
+                {
+                    "s": 0,
+                    "i": 60
+                },
+                {
+                    "s": 0,
+                    "i": 61
+                },
+                {
+                    "s": 0,
+                    "i": 62
+                },
+                {
+                    "s": 0,
+                    "i": 63
+                },
+                {
+                    "s": 0,
+                    "i": 64
+                },
+                {
+                    "s": 0,
+                    "i": 65
+                },
+                {
+                    "s": 0,
+                    "i": 66
+                },
+                {
+                    "s": 0,
+                    "i": 67
+                },
+                {
+                    "s": 0,
+                    "i": 68
+                },
+                {
+                    "s": 0,
+                    "i": 69
+                },
+                {
+                    "s": 0,
+                    "i": 70
+                },
+                {
+                    "s": 0,
+                    "i": 71
+                },
+                {
+                    "s": 0,
+                    "i": 72
+                },
+                {
+                    "s": 0,
+                    "i": 73
+                },
+                {
+                    "s": 0,
+                    "i": 74
+                },
+                {
+                    "s": 0,
+                    "i": 75
+                },
+                {
+                    "s": 0,
+                    "i": 76
+                },
+                {
+                    "s": 0,
+                    "i": 77
+                },
+                {
+                    "s": 0,
+                    "i": 78
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Idle_MasterAtArms",
+            "folder": "Assets/Animations/Enemy/MasterAtArms",
+            "controller": "Assets/Animations/Enemy/MasterAtArms/MasterAtArms.controller",
+            "sheets": [
+                "Assets/GameAssets/MasterAtArms/MASTER_AT_ARMS_IDLE.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                }
+            ],
+            "fps": 12.0,
+            "loop": true,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Hurt_MasterAtArms",
+            "folder": "Assets/Animations/Enemy/MasterAtArms",
+            "controller": "Assets/Animations/Enemy/MasterAtArms/MasterAtArms.controller",
+            "sheets": [
+                "Assets/GameAssets/MasterAtArms/MASTER_AT_ARMS_HURT.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Stagger_MasterAtArms",
+            "folder": "Assets/Animations/Enemy/MasterAtArms",
+            "controller": "Assets/Animations/Enemy/MasterAtArms/MasterAtArms.controller",
+            "sheets": [
+                "Assets/GameAssets/MasterAtArms/MASTER_AT_ARMS_STAGGER.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "StaggerLoop_MasterAtArms",
+            "folder": "Assets/Animations/Enemy/MasterAtArms",
+            "controller": "Assets/Animations/Enemy/MasterAtArms/MasterAtArms.controller",
+            "sheets": [
+                "Assets/GameAssets/MasterAtArms/MASTER_AT_ARMS_STAGGER_LOOP.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                }
+            ],
+            "fps": 12.0,
+            "loop": true,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Recover_MasterAtArms",
+            "folder": "Assets/Animations/Enemy/MasterAtArms",
+            "controller": "Assets/Animations/Enemy/MasterAtArms/MasterAtArms.controller",
+            "sheets": [
+                "Assets/GameAssets/MasterAtArms/MASTER_AT_ARMS_RECOVER.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "Death_MasterAtArms",
+            "folder": "Assets/Animations/Enemy/MasterAtArms",
+            "controller": "Assets/Animations/Enemy/MasterAtArms/MasterAtArms.controller",
+            "sheets": [
+                "Assets/GameAssets/MasterAtArms/MASTER_AT_ARMS_DEATH.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C1_MasterAtArms",
+            "folder": "Assets/Animations/Enemy/MasterAtArms",
+            "controller": "Assets/Animations/Enemy/MasterAtArms/MasterAtArms.controller",
+            "sheets": [
+                "Assets/GameAssets/MasterAtArms/MASTER_AT_ARMS_C1.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                }
+            ],
+            "fps": 12.0,
+            "loop": false,
+            "keepSpeed": false,
+            "speedFrom": "",
+            "hitFrame": -1,
+            "events": [],
+            "fx": []
+        },
+        {
+            "clip": "C2_MasterAtArms",
+            "folder": "Assets/Animations/Enemy/MasterAtArms",
+            "controller": "Assets/Animations/Enemy/MasterAtArms/MasterAtArms.controller",
+            "sheets": [
+                "Assets/GameAssets/MasterAtArms/MASTER_AT_ARMS_C2.png"
+            ],
+            "frames": [
+                {
+                    "s": 0,
+                    "i": 0
+                },
+                {
+                    "s": 0,
+                    "i": 1
+                },
+                {
+                    "s": 0,
+                    "i": 2
+                },
+                {
+                    "s": 0,
+                    "i": 3
+                },
+                {
+                    "s": 0,
+                    "i": 4
+                },
+                {
+                    "s": 0,
+                    "i": 5
+                },
+                {
+                    "s": 0,
+                    "i": 6
+                },
+                {
+                    "s": 0,
+                    "i": 7
+                },
+                {
+                    "s": 0,
+                    "i": 8
+                },
+                {
+                    "s": 0,
+                    "i": 9
+                },
+                {
+                    "s": 0,
+                    "i": 10
+                },
+                {
+                    "s": 0,
+                    "i": 11
+                },
+                {
+                    "s": 0,
+                    "i": 12
+                },
+                {
+                    "s": 0,
+                    "i": 13
+                },
+                {
+                    "s": 0,
+                    "i": 14
+                },
+                {
+                    "s": 0,
+                    "i": 15
+                },
+                {
+                    "s": 0,
+                    "i": 16
+                },
+                {
+                    "s": 0,
+                    "i": 17
+                },
+                {
+                    "s": 0,
+                    "i": 18
+                },
+                {
+                    "s": 0,
+                    "i": 19
+                },
+                {
+                    "s": 0,
+                    "i": 20
+                },
+                {
+                    "s": 0,
+                    "i": 21
+                },
+                {
+                    "s": 0,
+                    "i": 22
+                },
+                {
+                    "s": 0,
+                    "i": 23
+                },
+                {
+                    "s": 0,
+                    "i": 24
+                },
+                {
+                    "s": 0,
+                    "i": 25
+                },
+                {
+                    "s": 0,
+                    "i": 26
+                },
+                {
+                    "s": 0,
+                    "i": 27
                 }
             ],
             "fps": 12.0,

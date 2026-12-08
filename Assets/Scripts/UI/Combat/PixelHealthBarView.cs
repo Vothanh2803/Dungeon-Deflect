@@ -41,6 +41,11 @@ public class PixelHealthBarView : MonoBehaviour
 
     public Health Target => target;
 
+    // PostureBarView (developer 08/12): the enemy's Name / Value go back up under this bar when no Posture bar shows.
+    public bool IsEnemyBar => targetSource == TargetSource.Enemy;
+    public RectTransform NameRect => nameText != null ? nameText.rectTransform : null;
+    public RectTransform ValueRect => valueText != null ? valueText.rectTransform : null;
+
     private void Start()
     {
         if (targetSource == TargetSource.Enemy)

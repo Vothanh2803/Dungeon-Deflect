@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 1195992687907323129}
   - component: {fileID: 975053595959490970}
   - component: {fileID: 4039062518663543750}
+  - component: {fileID: 6299516397800884007}
   m_Layer: 0
   m_Name: Warden
   m_TagString: Untagged
@@ -146,13 +147,10 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyAttackController
   comboDataList:
-  - {fileID: 11400000, guid: df9f166ff54e11b4e83a721266c90ef2, type: 2}
-  - {fileID: 11400000, guid: 194e82bd8a4ae6846af70c15b82cc2d6, type: 2}
-  - {fileID: 11400000, guid: 358e1ce55f4a1634280215106004a59c, type: 2}
-  - {fileID: 11400000, guid: 154bb83a3a130c040b9c32c4f9ef3066, type: 2}
-  - {fileID: 11400000, guid: cf050e9c03d5c2d4f938968335afcea7, type: 2}
-  - {fileID: 11400000, guid: 146ac6f9ea8f3da40aaf7be2bc2935aa, type: 2}
-  - {fileID: 11400000, guid: 759f43c598c78ce459b755f0efed8e92, type: 2}
+  - {fileID: 11400000, guid: 2d0029c990cae5a4f87f466cb0b1dd8b, type: 2}
+  - {fileID: 11400000, guid: 9dadf946c6a68b24098625ebe664504c, type: 2}
+  - {fileID: 11400000, guid: 47fd070cdd5913847b21352b6b611ffa, type: 2}
+  - {fileID: 11400000, guid: 17511897e92b2f84987c44222608d3e1, type: 2}
   currentComboData: {fileID: 0}
   animator: {fileID: 2766298676753352685}
   enemyName: 
@@ -212,3 +210,47 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EnemyShield
   maxCharges: 1
+--- !u!114 &6299516397800884007
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8900109315935612682}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7192bf7aad2d25498ebc903790cc65c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::EnemyTargetFx
+  attack: {fileID: 11400000, guid: 294e4e28c96c06943a65477c3761141d, type: 2}
+  comboHit: 0
+  frames:
+  - {fileID: 3403306154864686449, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: -6373903722411835684, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: -676254951886683282, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: 2219384583689036860, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: 2515294435943976106, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: 7146054494266029193, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: 2517698861739126532, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: -7216351733360603152, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: -5517281209300303010, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: -818441260837195490, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: 7105401156187566649, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: 5670743581904978663, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: 5258044017761180659, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: -8279745936859620640, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: -7761344473827181735, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: 6539307491933475504, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: -3589263738554343031, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: -3897498221573581954, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: 1514157715534187189, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: -8348358410916572072, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: -161679602559801887, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: -5574132397070797310, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: 2674492327370444919, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: 7260311266645870321, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  - {fileID: 7799767089697845435, guid: 7e2941cf02441234c94201805b1c730f, type: 3}
+  fps: 12
+  eruptFrame: 1
+  crackFrame: -1
+  sortingOrder: 8
