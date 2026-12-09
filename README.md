@@ -25,6 +25,8 @@ Lượt người chơi  →  Lượt quái  →  Lượt người chơi  → ...
 - **Lượt người chơi:** rút bài, kéo thẻ vào Chain, Compile các thẻ cùng loại rồi bấm **EXECUTE** để nhân vật tung toàn bộ chuỗi đòn.
 - **Lượt quái:** quái tiến lên và tung combo gồm các đòn **Light** và **Heavy**. Bạn phản đòn bằng một nút duy nhất: **Deflect**.
 - Biểu tượng **ý định (Intent)** trên đầu quái báo trước đòn sắp tới và lượng sát thương, để bạn tính Chain cho phù hợp.
+  <img width="2547" height="1141" alt="Screenshot 2026-12-09 205205" src="https://github.com/user-attachments/assets/15912380-eca1-4232-8597-c2d68593c5e7" />
+
 
 ---
 
@@ -42,9 +44,7 @@ Mỗi lượt bạn có một bộ bài trên tay (khởi đầu 4 lá) và mộ
 - **Buff đặt trước, Attack đặt sau:** Buff như *Whetstone* (+20% sát thương) chỉ ảnh hưởng các thẻ Attack đứng sau nó trong Chain.
 - **Discard:** kéo thẻ không cần vào ô Discard để đổi lấy +1 Momentum.
 
-<p align="center">
-  <img width="800" src="images/chain_preview.png">
-</p>
+<img width="1792" height="764" alt="cards_spritesheet" src="https://github.com/user-attachments/assets/2216f846-334b-4eef-9f22-6264a39dcd05" />
 
 ---
 
@@ -70,8 +70,6 @@ Toàn bộ lượt quái xoay quanh **một nút duy nhất** (`F` trên bàn ph
 - **PERFECT!:** chặn sạch cả combo được thưởng thêm +3 Momentum.
 - **Adaptive Assist:** cửa sổ Deflect tự nới hoặc siết nhẹ theo phong độ của người chơi.
 
-<img width="1792" height="764" alt="cards_spritesheet" src="https://github.com/user-attachments/assets/2216f846-334b-4eef-9f22-6264a39dcd05" />
-
 
 ---
 
@@ -92,6 +90,8 @@ Vòng lặp **Deflect → Posture → Counter → Momentum → Compile** là xư
 
 - **2 màn Training** có hướng dẫn theo dạng nhiệm vụ (Task), dạy dần Deflect, Compile, Charge Deflect, Posture và Counter.
 - **Các màn chính** (The Village, The Castle...), mỗi màn gồm nhiều trận với kẻ địch và combo riêng.
+  <img width="1554" height="704" alt="Screenshot 2026-12-09 205047" src="https://github.com/user-attachments/assets/9ccd853d-8766-454b-86ba-ee7d38d4f3c0" />
+
 
 ---
 
