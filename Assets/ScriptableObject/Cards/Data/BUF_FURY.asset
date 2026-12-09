@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: BUF_FURY
   displayName: Fury
-  description: 'This chain: your Attacks deal +25% damage and every hit builds +4 enemy Posture.'
+  description: Attacks after it in the chain deal +25% damage and every hit builds +4 enemy Posture.
   cardType: 2
   components: 0300000004000000i
   art: {fileID: 21300000, guid: f9cadda808d529a4aaa6b068596b9a37, type: 3}

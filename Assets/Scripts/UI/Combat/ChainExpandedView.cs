@@ -10,6 +10,9 @@ public class ChainExpandedView : MonoBehaviour
 {
     private const int SlotCount = 5;
     private const float CostY = -26f;
+    private const float LinkLift = 64f;        // link button over the path, when no card is under it
+    private const float LinkMargin = 4f;       // link button / "LINKED" clear of the cards' top edges by this much
+    private const float LandingTimeout = 3f;   // real s: a compile whose stars never land still shows as linked
     private static readonly float[] SlotT = { 0.14f, 0.32f, 0.5f, 0.68f, 0.86f };
 
     [SerializeField] private CombatUISkinSO skin;
@@ -38,6 +41,12 @@ public class ChainExpandedView : MonoBehaviour
     [Tooltip("Float height each way, canvas units (4 = 1 art px).")]
     [SerializeField, Min(0f)] private float linkFloatHeight = 4f;
 
+    [Header("Compile link placement (per link: 1-2, 2-3, 3-4, 4-5)")]
+    [Tooltip("Extra offset of each link button (and its LINKED), canvas units, in its own tilted frame: x right, y up.")]
+    [SerializeField] private Vector2[] linkOffsets = { new Vector2(-10f, -8f), new Vector2(-10f, -8f), Vector2.zero, Vector2.zero };
+    [Tooltip("Extra tilt of each link button, degrees, added to the mean angle of its two cards (+ = counter-clockwise).")]
+    [SerializeField] private float[] linkExtraTilt = { 6f, 6f, 0f, 0f };
+
     [Header("Parts (Build Default Layout fills these)")]
     [SerializeField] private Button dimButton;
     [SerializeField] private RectTransform pathRoot;
@@ -65,6 +74,10 @@ public class ChainExpandedView : MonoBehaviour
     private bool isOpen;
     private Vector2 pathStart, pathControl, pathEnd;
     private readonly Vector2[] linkHome = new Vector2[SlotCount - 1];
+    private readonly Vector2[] linkUp = new Vector2[SlotCount - 1];        // the link's own "up" (tilted like its cards)
+    private readonly float[] linkLabelY = new float[SlotCount - 1];        // bottom of "LINKED" from the button's centre
+    private readonly float[] slotAngles = new float[SlotCount];
+    private readonly Dictionary<int, float> linkLanding = new Dictionary<int, float>();   // compiled, stars still flying
     private readonly ChainSystem.LinkState[] linkStates = new ChainSystem.LinkState[SlotCount - 1];
 
     private CardView dragGhost;        // the copy under the finger (on the root canvas, over the hand panel)
@@ -169,6 +182,7 @@ public class ChainExpandedView : MonoBehaviour
         EndChainDrag(false);
         if (!isOpen) return;
         isOpen = false;
+        linkLanding.Clear();
         if (enemyHealthBar != null) enemyHealthBar.ShowPreviewLoss(0f);
         SetVisible(false, false);
         OpenChanged?.Invoke(false);
@@ -300,7 +314,18 @@ public class ChainExpandedView : MonoBehaviour
         if (wasLinked) MomentumGainFxView.SetNextSource(link);   // unlink: the refunded stars fly back from the link
         if (turn.TryToggleLink(index))
         {
-            if (!wasLinked && link != null) MomentumGainFxView.PlaySpend(link, chain.LinkCost, () => UITween.Bounce(link, 1.25f));
+            if (!wasLinked && link != null)
+            {
+                // The icon turns "linked" on the bounce, once all the stars are in (Refresh shows it open until then).
+                linkLanding[index] = Time.unscaledTime;
+                Refresh();
+                MomentumGainFxView.PlaySpend(link, chain.LinkCost, () =>
+                {
+                    linkLanding.Remove(index);
+                    Refresh();
+                    UITween.Bounce(link, 1.25f);
+                });
+            }
             return;
         }
         if (chain.GetLinkState(index) != ChainSystem.LinkState.Unaffordable) return;
@@ -343,11 +368,30 @@ public class ChainExpandedView : MonoBehaviour
             Vector2 tangent = BezierTangent(t);
             float angle = Mathf.Atan2(tangent.y, tangent.x) * Mathf.Rad2Deg * cardTilt;
             slots[i].localRotation = Quaternion.Euler(0f, 0f, angle);
+            slotAngles[i] = angle;
         }
+        // Each link: centred between its two cards, tilted like them (their mean angle), as low as it can be without
+        // covering them; "LINKED" just over it, also clear of the cards (it is wider than the button).
         for (int i = 0; i < linkButtons.Length; i++)
         {
-            linkHome[i] = Bezier((SlotT[i] + SlotT[i + 1]) * 0.5f) + new Vector2(0f, 64f);
-            ((RectTransform)linkButtons[i].transform).anchoredPosition = linkHome[i];
+            RectTransform link = (RectTransform)linkButtons[i].transform;
+            Quaternion rotation = Quaternion.Euler(0f, 0f, (slotAngles[i] + slotAngles[i + 1]) * 0.5f);
+            Vector2 middle = (slots[i].anchoredPosition + slots[i + 1].anchoredPosition) * 0.5f;
+            Vector2 size = link.rect.size;
+            float iconTop = CardTopUnder(middle, rotation, i, size.x * 0.5f);
+            float lift = float.IsNegativeInfinity(iconTop) ? LinkLift : Mathf.Max(LinkLift, iconTop + size.y * 0.5f + LinkMargin);
+            Quaternion tilted = rotation * Quaternion.Euler(0f, 0f, linkExtraTilt != null && i < linkExtraTilt.Length ? linkExtraTilt[i] : 0f);
+            Vector2 offset = linkOffsets != null && i < linkOffsets.Length ? linkOffsets[i] : Vector2.zero;
+            linkUp[i] = tilted * Vector2.up;
+            linkHome[i] = middle + (Vector2)(rotation * Vector2.up) * lift + (Vector2)(tilted * offset);
+            link.localRotation = tilted;
+            link.anchoredPosition = linkHome[i];
+
+            float labelHalf = linkCosts[i].GetPreferredValues("LINKED").x * 0.5f + LinkMargin;
+            float labelTop = CardTopUnder(middle, rotation, i, labelHalf);
+            float bottom = size.y * 0.5f + LinkMargin;
+            if (!float.IsNegativeInfinity(labelTop)) bottom = Mathf.Max(bottom, labelTop + LinkMargin - lift);
+            linkLabelY[i] = bottom;
         }
 
         reticle.rectTransform.anchoredPosition = pathEnd;
@@ -384,6 +428,25 @@ public class ChainExpandedView : MonoBehaviour
     {
         float u = 1f - t;
         return u * u * pathStart + 2f * u * t * pathControl + t * t * pathEnd;
+    }
+
+    // Highest point of the top edges of cards index and index + 1 within [-halfWidth, halfWidth] of the frame placed at
+    // origin with this rotation (the frame's own up); -infinity when neither card reaches into that width.
+    private float CardTopUnder(Vector2 origin, Quaternion rotation, int index, float halfWidth)
+    {
+        Quaternion inverse = Quaternion.Inverse(rotation);
+        float top = float.NegativeInfinity;
+        for (int c = index; c <= index + 1; c++)
+        {
+            Vector2 half = slots[c].rect.size * 0.5f;
+            for (int k = 0; k <= 12; k++)
+            {
+                Vector2 edge = new Vector2(Mathf.Lerp(-half.x, half.x, k / 12f), half.y);
+                Vector2 point = inverse * ((Vector2)(slots[c].localRotation * edge) + slots[c].anchoredPosition - origin);
+                if (Mathf.Abs(point.x) <= halfWidth && point.y > top) top = point.y;
+            }
+        }
+        return top;
     }
 
     private Vector2 BezierTangent(float t) => 2f * (1f - t) * (pathControl - pathStart) + 2f * t * (pathEnd - pathControl);
@@ -437,9 +500,19 @@ public class ChainExpandedView : MonoBehaviour
             if (!isVisible) continue;
 
             Image image = (Image)linkButtons[i].targetGraphic;
-            image.color = state == ChainSystem.LinkState.Linked ? skin.momentumLight : (state == ChainSystem.LinkState.Available ? skin.momentum : skin.stone);
-            linkCosts[i].text = state == ChainSystem.LinkState.Linked ? "LINKED" : $"{chain.LinkCost}";
+            if (state != ChainSystem.LinkState.Linked) linkLanding.Remove(i);
+            bool isLanding = linkLanding.ContainsKey(i);   // compiled, but its stars are still flying in: still open
+            bool isLinked = state == ChainSystem.LinkState.Linked && !isLanding;
+            image.sprite = isLinked || skin.iconLinkOpen == null ? skin.iconLink : skin.iconLinkOpen;
+            image.color = isLinked ? skin.momentumLight : (state == ChainSystem.LinkState.Unaffordable ? skin.stone : skin.momentum);
+            linkCosts[i].text = isLinked ? "LINKED" : $"{chain.LinkCost}";
             linkCosts[i].color = state == ChainSystem.LinkState.Unaffordable ? skin.danger : skin.momentumLight;
+            // The cost sits under the button; "LINKED" just over it, clear of the cards (the button is tilted with them).
+            RectTransform costRect = linkCosts[i].rectTransform;
+            float x = costRect.anchoredPosition.x;
+            if (isLinked) UIFactory.Place(costRect, UIFactory.Center, new Vector2(0.5f, 0f), new Vector2(x, linkLabelY[i]), costRect.sizeDelta);
+            else UIFactory.Place(costRect, UIFactory.Bottom, new Vector2(x, CostY), costRect.sizeDelta);
+            costRect.localRotation = Quaternion.identity;
         }
 
         // Dots: lit up to the last card. Each stretch takes the colour of the card at its end:
@@ -487,6 +560,14 @@ public class ChainExpandedView : MonoBehaviour
         float wave = Mathf.Sin(Time.unscaledTime * linkFloatSpeed * Mathf.PI * 2f);
         float blink = 0.5f + 0.5f * wave;     // brightest at the top of the float
         float bob = wave * linkFloatHeight;   // smooth (not snapped to art px)
+        if (linkLanding.Count > 0)
+            foreach (KeyValuePair<int, float> landing in linkLanding)
+                if (Time.unscaledTime - landing.Value > LandingTimeout)
+                {
+                    linkLanding.Remove(landing.Key);   // no stars came (no gain FX): show it linked now
+                    Refresh();
+                    break;
+                }
         for (int i = 0; i < linkButtons.Length; i++)
         {
             if (linkButtons[i] == null || !linkButtons[i].gameObject.activeSelf) continue;
@@ -497,7 +578,7 @@ public class ChainExpandedView : MonoBehaviour
                 continue;
             }
             ((Image)linkButtons[i].targetGraphic).color = Color.Lerp(skin.momentum, linkPeakColor, blink);
-            rect.anchoredPosition = linkHome[i] + new Vector2(0f, bob);
+            rect.anchoredPosition = linkHome[i] + linkUp[i] * bob;
         }
     }
 

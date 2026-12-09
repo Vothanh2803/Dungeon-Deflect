@@ -101,6 +101,7 @@ MonoBehaviour:
   iconSkullCrown: {fileID: 21300000, guid: 4474bccc848f21941aebd68ce544b08a, type: 3}
   iconLock: {fileID: 21300000, guid: fb07823043a0a734b8b696b3e6bdb2d5, type: 3}
   iconLink: {fileID: 21300000, guid: a86ee57bed4651b4d9cd16081741e883, type: 3}
+  iconLinkOpen: {fileID: 21300000, guid: 8a8a954013a349c199bbf9749e9ddc2f, type: 3}
   iconPlus: {fileID: 21300000, guid: ffc9ae3fd8269f9438b099bc4d36f2f0, type: 3}
   iconPause: {fileID: 21300000, guid: fdb0212f64ad58c49ba9ee2a8a609848, type: 3}
   iconHelmetLit: {fileID: 21300000, guid: e01a0914ecef583438a5ffb51f9d3ee5, type: 3}

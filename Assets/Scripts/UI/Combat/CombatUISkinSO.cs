@@ -118,6 +118,7 @@ public class CombatUISkinSO : ScriptableObject
     public Sprite iconSkullCrown;
     public Sprite iconLock;
     public Sprite iconLink;
+    public Sprite iconLinkOpen;   // compile link not pressed yet: the two links apart (iconLink = linked)
     public Sprite iconPlus;
     public Sprite iconPause;
     public Sprite iconHelmetLit;

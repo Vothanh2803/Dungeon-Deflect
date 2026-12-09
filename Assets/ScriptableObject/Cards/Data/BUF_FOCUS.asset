@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: BUF_FOCUS
   displayName: Focus
-  description: 'This chain: every Attack hit builds +3 enemy Posture.'
+  description: Every hit of the Attacks after it in the chain builds +3 enemy Posture.
   cardType: 2
   components: 04000000i
   art: {fileID: 21300000, guid: 9aa284f6e34d27445a56bc8955913d61, type: 3}

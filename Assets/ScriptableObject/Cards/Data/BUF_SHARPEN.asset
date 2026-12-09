@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: BUF_SHARPEN
   displayName: Whetstone
-  description: 'This chain: your Attacks deal +20% damage.'
+  description: Attacks after it in the chain deal +20% damage.
   cardType: 2
   components: 03000000i
   art: {fileID: 21300000, guid: d8bd00c22e9352e4992707e31f20300a, type: 3}

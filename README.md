@@ -6,7 +6,7 @@
 
 ![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Web-orange?style=for-the-badge)
 ![Engine](https://img.shields.io/badge/Engine-Unity%206-blue?style=for-the-badge&logo=unity)
-[![Play on Itch.io]([https://img.shields.io/badge/Chơi_trên-Itch.io-fa5c5c?style=for-the-badge&logo=itch.io](https://vpthanh.itch.io/dungedon-deflect))](#)
+[![Play on Itch.io](https://img.shields.io/badge/Ch%C6%A1i_tr%C3%AAn-Itch.io-fa5c5c?style=for-the-badge&logo=itchdotio&logoColor=white)](https://vpthanh.itch.io/dungedon-deflect)
 [![Download for Android](https://img.shields.io/badge/Tải_về-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](#)
 
 <p align="center">
