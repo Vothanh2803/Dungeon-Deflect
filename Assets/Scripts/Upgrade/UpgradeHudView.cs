@@ -4,9 +4,6 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 // The upgrades the player has, as chips in a row just above the DISCARD box (claude/UPGRADE_DESIGN.md §5, developer
-// 21/10). One chip per kind in the order taken (14 x 21 art px x4: the level's metal + its numeral); a new level swaps
-// the chip in place. Tap a chip (or point at it) -> tooltip above the row: "COUNTER II" + what it does.
-// Built at runtime by UpgradeDirector as a child of the hand panel (HandView), so it follows that panel.
 public class UpgradeHudView : MonoBehaviour
 {
     private const float ChipW = 56f, ChipH = 84f, ChipGap = 16f;

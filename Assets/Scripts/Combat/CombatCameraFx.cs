@@ -5,25 +5,9 @@ using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 using UnityEngine.UI;
 
-// Camera feel of the fight (developer 22/10). Everything runs on unscaled time (it plays during hitstops, slow motion
-// and the frozen screens).
-//   Counter QTE:  BREAK -> the camera eases in a little on the two fighters + a PINCUSHION lens distortion (URP Lens
-//                 Distortion, negative intensity = the picture pinched in) and STAYS in through the whole Counter
-//                 (developer 22/10): QTE missed -> back out; QTE hit -> held until the Counter hit, which plays the
-//                 finisher (no zoom out / in in between).
-//   Kill blow:    the enemy dies -> SlowMotionController "Kill" (long hitstop, then slow motion, big shake), the camera
-//                 punches in on the enemy, a white flash, the music ducks for a moment.
-//   Counter hit:  the thrust after a SUCCESSFUL Counter QTE plays the same finisher, even when the enemy survives
-//                 (developer 22/10); a Counter that also kills plays it once.
-// Drives the CinemachineCamera's lens / position (the brain would override the Camera itself); without Cinemachine it
-// drives Camera.main. The lens distortion lives on its own global Volume made at runtime (any scene Volume stays as it
-// is). Added next to the SlowMotionController by Setup Everything (it also adds itself there when missing).
-// 09/12 (developer: "dời camera ra xa hơn"): the fight's camera size is View Size (the scene's lens stays 5), the same
-// on every phone - the camera keeps its HEIGHT, so a wider screen only shows more of the background on the sides. A
-// screen so wide that the view would leave the background (21:9) gets a slightly closer view instead.
 public class CombatCameraFx : MonoBehaviour
 {
-    [Header("View (09/12)")]
+    [Header("View")]
     [Tooltip("Camera size of the fight (half the view's height, world units): the scene was framed at 5, more = further " +
              "away. 0 = the CinemachineCamera's lens. Capped so the view stays inside the stage background.")]
     [SerializeField, Min(0f)] private float viewSize = 5.4f;
@@ -40,7 +24,7 @@ public class CombatCameraFx : MonoBehaviour
     [SerializeField, Min(0f)] private float qteInTime = 0.18f;
     [SerializeField, Min(0f)] private float qteOutTime = 0.25f;
 
-    [Header("Compile attack (developer 27/10)")]
+    [Header("Compile attack")]
     [Tooltip("Camera size while a compile attack plays (0.86 = 14% closer). Softer than the kill blow.")]
     [SerializeField, Range(0.5f, 1f)] private float compileZoom = 0.86f;
     [Tooltip("How far the camera moves toward the enemy.")]
@@ -64,7 +48,7 @@ public class CombatCameraFx : MonoBehaviour
     [SerializeField, Min(0f)] private float killOutTime = 0.7f;
     [SerializeField, Range(0f, 1f)] private float flashAlpha = 0.7f;
     [SerializeField, Min(0f)] private float flashTime = 0.25f;
-    [Tooltip("Counter hit (developer 27/10: a bit softer than a kill, it was too bright): white at this alpha, held, then fading.")]
+    [Tooltip("Counter hit (a bit softer than a kill, it was too bright): white at this alpha, held, then fading.")]
     [SerializeField, Range(0f, 1f)] private float counterFlashPeak = 0.45f;
     [SerializeField, Min(0f)] private float counterFlashHoldTime = 0f;
     [SerializeField, Min(0f)] private float counterFlashFadeTime = 0.3f;

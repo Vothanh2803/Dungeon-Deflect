@@ -10,7 +10,6 @@ public class ComboStep
 
     public ComboStep() { }
 
-    // Combo clips (27/10): EnemyAttackController builds one step per hit at runtime.
     public ComboStep(AttackDataSO attackData, float recoveryAfterAttack, bool canCounter)
     {
         this.attackData = attackData;

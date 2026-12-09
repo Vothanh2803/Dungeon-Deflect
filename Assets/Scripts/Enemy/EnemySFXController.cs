@@ -2,18 +2,6 @@ using System;
 using System.Collections;
 using UnityEngine;
 
-// Enemy attack sounds (temporary SFX from the jam game, 10/10).
-// The swing sound starts BEFORE the hit, so its loudest part lands on the hit frame (AttackDataSO.HitTime):
-//   EnemyTurnManager.EnemyAttackStarted -> wait (HitTime - lead) -> the attack's own sound (attackSounds),
-//   or lightAttackSound / heavyAttackSound when the attack has no entry.
-// Attack sounds may reuse player clips at a lower pitch (a heavier blade): pitch lives on each SoundFeedback.
-// The lead also works as an audio cue for the deflect timing. Waits in scaled time, like the enemy animation.
-// The pending sound is dropped if the enemy dies or the enemy turn ends first.
-// Deflected (tap or charged): the swing is cut with a short fade, so only the deflect sound is heard from the hit on.
-// The part before the hit (the lead) has already played: that is the audio cue.
-// Tools > Project D > 5. Add Temp SFX To Open Scene builds and wires it (child "EnemySFX" of EnemyTurnManager).
-// 09/12 (developer): + a short air "vụt" (CombatUISkinSO.enemySwingWhoosh, tool 2) once per hit, as the weapon comes
-// forward: it starts Whoosh Lead before the hit (09/12: a little before the swing itself), then the hit sounds.
 public class EnemySFXController : MonoBehaviour
 {
     // One enemy attack -> its swing sound and how early it starts.
@@ -45,12 +33,12 @@ public class EnemySFXController : MonoBehaviour
     [Tooltip("Heavy swing: loud from ~0.09 s into the clip.")]
     [SerializeField, Min(0f)] private float heavyLead = 0.1f;
 
-    [Header("Swing whoosh (09/12)")]
+    [Header("Swing whoosh")]
     [Tooltip("Scaled seconds before each hit when the whoosh starts. The whoosh lasts 0.13 s (loudest ~0.045 s in); the "
              + "forward swing is about the last frame before the hit (~0.08 s at 12 fps). 0.12 = during the swing; "
-             + "0.25 (09/12 developer) = a little BEFORE the swing, over ~0.04 s before the blade moves.")]
+             + "0.25 = a little BEFORE the swing, over ~0.04 s before the blade moves.")]
     [SerializeField, Min(0f)] private float whooshLead = 0.25f;
-    [Tooltip("09/12 (developer): Heavy attacks have no whoosh (they have the blood mark beats). Tick to give them one.")]
+    [Tooltip("Heavy attacks have no whoosh (they have the blood mark beats). Tick to give them one.")]
     [SerializeField] private bool whooshOnHeavy;
 
     [Header("Deflect")]

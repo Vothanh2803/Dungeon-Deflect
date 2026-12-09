@@ -2,13 +2,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// "Living" hand cards (developer 22/10, claude/GAME_FEEL.md). Added by HandView to every hand card at runtime.
-//   - the card's look moves on an inner "Visual" child (HandView keeps moving the card itself: layout, fly in / out);
-//     a transparent hit area stays on the card, so a lifted card never flickers in and out of the pointer;
-//   - pointed at (mouse) or pressed (touch): lifts, grows a little, tilts toward the pointer, drawn above its neighbours;
-//   - idle in the hand: bobs 1 art px, each card on its own beat (breathing);
-//   - dragged: follows the finger a little late (smoothed) and leans with the drag speed, like a sheet of paper.
-// Everything runs on unscaled time.
 public class CardFeel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler, IPointerDownHandler, IPointerUpHandler
 {
     [Header("Hover / press")]
@@ -124,7 +117,6 @@ public class CardFeel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
 
     public void EndDrag() => isDragging = false;
 
-    // HandView pool (08/12): a card taken from the pool starts like a new one (no hover / press / drag, resting).
     public void ResetFeel()
     {
         isHovered = isPressed = isDragging = false;
@@ -177,8 +169,6 @@ public class CardFeel : MonoBehaviour, IPointerEnterHandler, IPointerExitHandler
             bob = wave > 0.2f ? Mathf.Round(idleBob / artStep) * artStep : 0f;
         }
 
-        // 08/12 perf: write only what changed. A resting card used to dirty its canvas every frame (the Lerps never
-        // land exactly, and a RectTransform write re-batches the canvas even with the same value).
         Vector2 position = new Vector2(0f, lift + bob);
         if (visual.anchoredPosition != position) visual.anchoredPosition = position;
         Vector3 size = Vector3.one * scale;

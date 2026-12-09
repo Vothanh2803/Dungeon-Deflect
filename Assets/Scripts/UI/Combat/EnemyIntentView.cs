@@ -4,16 +4,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Enemy intent (developer 27/10): during the Player turn, above the enemy's head, what its next combo will be -
-//   icon_intent_light (2 crossed daggers) = only Light hits, icon_intent_heavy (bloody cleaver) = at least one Heavy;
-//   the number right of it = the combo's total damage (Damage Scale included, before Shield / Defense cards), 24 pt,
-//   grey for Light, dark red for Heavy, with a dark shadow 1 font px down.
-// The combo is picked at the start of the Player turn and locked (EnemyAttackController.PlanNextCombo, through
-// EnemyTurnManager.EnemyComboPlanned). Hidden in the Enemy turn and between fights (05/11: shown in the tutorial too).
-// 09/12 (developer): it stays while the chain runs and goes only when the Enemy turn starts (= the enemy steps to its
-// attack spot), so the tutorial can point at it after EXECUTE. A big enemy (Bramble Knight, Cursed Knight) no longer
-// pushes it up behind the enemy HP bar: it stays under the bar's block (bar, Posture bar, name / value line).
-// Built under the HUD canvas by Tools > Project D > Advanced > 18 (or Setup Everything). Sketch: claude/intent_icons.py.
 public class EnemyIntentView : MonoBehaviour
 {
     [Header("Parts (Build Default Layout fills these)")]
@@ -43,7 +33,6 @@ public class EnemyIntentView : MonoBehaviour
     private readonly List<RectTransform> hudBlock = new List<RectTransform>();   // enemy HP bar + its name / value
     private readonly Vector3[] corners = new Vector3[4];
 
-    // Tutorial (09/12): what the intent shows right now, and where.
     public RectTransform ContentRect => content;
     public bool IsShown => content != null && content.gameObject.activeSelf;
     public int Damage { get; private set; }
@@ -95,7 +84,6 @@ public class EnemyIntentView : MonoBehaviour
         content.DOScale(1f, 0.18f).SetEase(Ease.OutBack).SetUpdate(true).SetLink(content.gameObject);
     }
 
-    // The Enemy turn starts = CombatStage steps the enemy to its attack spot: the intent goes (09/12: not at EXECUTE).
     private void HandleStateChanged(GameState state)
     {
         if (state != GameState.Player) Hide();
@@ -137,9 +125,6 @@ public class EnemyIntentView : MonoBehaviour
             headOffset = head - enemy.transform.position;
             return;
         }
-        // 08/12: enemies whose prefab has no measured head yet (Village / Training: Apprentice, Woodcutter, Bramble Knight,
-        // Master-at-Arms): the top of the body sprite's TIGHT mesh = its top opaque pixels, not the top of its cell (the
-        // cells leave room for the attacks, so the intent went up behind the HUD and was never seen).
         if (TryGetTightTop(enemy.BodySprite, out Vector3 top))
         {
             headOffset = top - enemy.transform.position;
@@ -189,7 +174,6 @@ public class EnemyIntentView : MonoBehaviour
         if (!RectTransformUtility.ScreenPointToLocalPointInRectangle(parent, screen, uiCamera, out Vector2 local)) return;
         Vector2 half = content.sizeDelta * 0.5f;
         Vector2 position = local + Vector2.up * (gapAboveHead + half.y);
-        // 09/12: never behind the enemy HP bar's block (a big enemy's head is close to it) nor above the screen.
         float top = Mathf.Min(HudFloor(position.x - half.x, position.x + half.x) - gapUnderHud, parent.rect.yMax - gapUnderHud);
         if (position.y + half.y > top) position.y = top - half.y;
         content.anchoredPosition = position;

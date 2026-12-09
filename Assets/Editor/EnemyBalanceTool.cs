@@ -3,11 +3,6 @@ using System.Text;
 using UnityEditor;
 using UnityEngine;
 
-// Tools > Project D > Advanced > 17. Rebalance Enemy Damage (also run by Setup Everything) (developer 27/10).
-// Without a single deflect the player (100 HP) falls in: normal enemies 3 Enemy turns (every combo 34-49), mini boss
-// 2-3 (34-66), boss 2 (50-99). One Enemy turn = one combo.
-//   Bone Knight 35-42 · Duelist 35-45 · Gate Warden 34-66 · Cursed Knight 58-92 (its 18-hit Combo05 x0.35).
-// A value is written only while the asset still has the old number (a value tuned by hand is kept and reported).
 public static class EnemyBalanceTool
 {
     private const string Root = "Assets/ScriptableObject/Enemy";

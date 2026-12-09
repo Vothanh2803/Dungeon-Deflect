@@ -1,11 +1,6 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-// Same effect from several cards (developer 10/10): they stack, each one at HALF the strength of the one before.
-// Sorted strongest first, so the order in the chain doesn't matter:
-//   total = v1 + v2 x 0.5 + v3 x 0.25 + ...     e.g. Guard Stance x2: 20% + 10% = 30%; Immovable + Thorn Shield: 40% + 15%.
-// Used for every Defense value, Whetstone, Battle Rhythm and Plan Ahead. (Regen, Focus and Fury are not capped this
-// way: each card is its own heal-over-time / its own boosted hits.)
 public sealed class BuffStack
 {
     public const float Falloff = 0.5f;

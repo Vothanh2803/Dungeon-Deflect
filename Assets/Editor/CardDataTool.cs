@@ -23,18 +23,15 @@ public static class CardDataTool
     public const string UIFolder = "Assets/GameAssets/UI";
     public const string FontFolder = "Assets/GameAssets/UI/Font";
     public const string SkinPath = "Assets/GameAssets/UI/CombatUISkin.asset";
-    // 09/12 (developer): every Buff AND Defense card plays this as it is cast (02_Heal_02 with the silence cut).
-    // Only Buff / Defense cards are set; the sound of Attack cards is left as it is in the Inspector.
     public const string BuffSoundPath = "Assets/GameAssets/Audio/SFX/Player/sfx_player_buff.wav";
-    // 09/12 (developer): TAKE on the upgrade pick after a fight (take_buff_sfx with the silence cut). UI skin.
     public const string UpgradeTakeSoundPath = "Assets/GameAssets/Audio/SFX/UI/sfx_ui_upgrade_take.wav";
-    public const string MomentumGainSoundPath = "Assets/GameAssets/Audio/SFX/UI/sfx_ui_momentum_gain.wav";   // 09/12
-    public const string UIButtonSoundPath = "Assets/GameAssets/Audio/SFX/UI/sfx_ui_button.wav";                 // 09/12
-    public const string CompileStarSoundPath = "Assets/GameAssets/Audio/SFX/UI/sfx_ui_compile_star.wav";        // 09/12
-    public const string DiscardSoundPath = "Assets/GameAssets/Audio/SFX/UI/sfx_ui_discard.wav";                 // 09/12
-    public const string CompileLinkSoundPath = "Assets/GameAssets/Audio/SFX/UI/sfx_ui_compile_link.wav";        // 09/12
-    public const string HeavyBeatSoundPath = "Assets/GameAssets/Audio/SFX/Enemy/sfx_enemy_heavy_beat.wav";      // 09/12
-    public const string SwingWhooshPath = "Assets/GameAssets/Audio/SFX/Enemy/sfx_enemy_swing_whoosh.wav";      // 09/12
+    public const string MomentumGainSoundPath = "Assets/GameAssets/Audio/SFX/UI/sfx_ui_momentum_gain.wav";
+    public const string UIButtonSoundPath = "Assets/GameAssets/Audio/SFX/UI/sfx_ui_button.wav";
+    public const string CompileStarSoundPath = "Assets/GameAssets/Audio/SFX/UI/sfx_ui_compile_star.wav";
+    public const string DiscardSoundPath = "Assets/GameAssets/Audio/SFX/UI/sfx_ui_discard.wav";
+    public const string CompileLinkSoundPath = "Assets/GameAssets/Audio/SFX/UI/sfx_ui_compile_link.wav";
+    public const string HeavyBeatSoundPath = "Assets/GameAssets/Audio/SFX/Enemy/sfx_enemy_heavy_beat.wav";
+    public const string SwingWhooshPath = "Assets/GameAssets/Audio/SFX/Enemy/sfx_enemy_swing_whoosh.wav";
     private const float BuffSoundVolume = 0.8f;
 
     private struct CardSpec
@@ -45,9 +42,9 @@ public static class CardDataTool
         public int[] hits;
         public int momentumPerHit;
         public bool guardBreak;
-        public float reduction, window;   // reduction: no card since 27/10 (Shield instead)
-        public int shield;                 // 27/10: Shield (PlayerShield)
-        public float posture;   // 18/10: Posture gain bonus (was Counter damage +)
+        public float reduction, window;
+        public int shield;
+        public float posture;
         public bool tapHeavy;
         public BuffKind buff;
         public int buffValue;
@@ -89,15 +86,9 @@ public static class CardDataTool
     // In-game text is English. Vietnamese design names: claude/CARD_DESIGN.md.
     private static readonly CardSpec[] Specs =
     {
-        // 27/10 (developer): single cards a little stronger, compiles a little weaker (Quick 6 -> 7, Twin 4x2 -> 5x2,
-        // Heavy 12 -> 14; compile premium over the cards played apart: 1+2 +12%, 1+3 +5% + Guard Break, 2+3 +8%, 1+2+3 +23%).
-        // 08/12 (developer): 3 copies of each single attack card in the starter deck (was 2).
         Attack("ATK_1", "Quick Slash", new[] { 1 }, "CardAttack1", new[] { 7 }, "Deal 7 damage.", 3),
         Attack("ATK_2", "Twin Slash", new[] { 2 }, "CardAttack2", new[] { 5, 5 }, "Deal 5 damage twice.", 3),
         Attack("ATK_3", "Heavy Cleave", new[] { 3 }, "CardAttack3", new[] { 14 }, "Deal 14 damage.", 3),
-        // 25/10 (developer): attacks never give Momentum -> 9x2 +1★/hit became 10x2 (Quick + Twin apart = 14).
-        // 09/12 (developer): singles unchanged, compiles stronger. Premium over the same cards played apart: 2 cards
-        // +35%, 3 cards +60% (was +12% / +5% / +8% / +23%): 1+2 17 -> 23, 1+3 21 -> 28, 2+3 24 -> 32, 1+2+3 31 -> 50.
         Attack("ATK_12", "Blade Whirl", new[] { 1, 2 }, "Compile12", new[] { 12, 11 },
                "Deal 12 + 11 damage."),
         Attack("ATK_13", "Cross Slash", new[] { 1, 3 }, "Compile13", new[] { 10, 9, 9 },
@@ -106,12 +97,6 @@ public static class CardDataTool
         Attack("ATK_123", "Heavenfall", new[] { 1, 2, 3 }, "Compile123", new[] { 36, 14 },
                "Deal 36 + 14 damage.\nGuard Break: pierces the enemy's shield.", guardBreak: true),
 
-        // 18/10 (claude/POSTURE_DESIGN.md): the Counter damage bonus became a Posture gain bonus.
-        // 27/10 (developer): Guard Stance (-20% damage next enemy turn) -> Bulwark: Shield takes the damage before your HP
-        // and stays until it is used up (max = your max HP). Every compile with card I gives Shield instead of "% less".
-        // Bulwark 6 ~ one Light hit + a bit and is never wasted (Second Wind heals 10 but not over max HP). Compiles beat the
-        // cards played apart: 1+2 = 10 + 35% (apart 6 + 25%), 1+3 = 10 + 0.05s, 1+2+3 = 16 + 50% + 0.06s.
-        // 27/10 (developer): Shield nerfed with the enemies hitting ~1.8x harder: Bulwark 6 -> 4, 1+2 / 1+3 10 -> 7, 1+2+3 16 -> 11.
         Defense("DEF_1", "Bulwark", new[] { 1 }, 4, 0f, 0f, "Gain 4 Shield.\nShield takes damage before your HP and stays until it breaks.", 2),
         Defense("DEF_2", "Riposte", new[] { 2 }, 0, 0.25f, 0f, "Next enemy turn: your deflects build 25% more enemy Posture.", 2),
         Defense("DEF_3", "Calm Mind", new[] { 3 }, 0, 0f, 0.04f, "Next enemy turn: deflect time +0.04s.\nDeflecting gets easier.", 2),
@@ -119,39 +104,26 @@ public static class CardDataTool
         Defense("DEF_13", "Steady Shield", new[] { 1, 3 }, 7, 0f, 0.05f, "Gain 7 Shield.\nNext enemy turn: deflect time +0.05s."),
         Defense("DEF_23", "Ready Stance", new[] { 2, 3 }, 0, 0.35f, 0.05f, "Next enemy turn: deflects build 35% more Posture, deflect time +0.05s."),
         Defense("DEF_123", "Immovable", new[] { 1, 2, 3 }, 11, 0.5f, 0.06f,
-                "Gain 11 Shield.\nNext enemy turn: deflects build 50% more Posture, deflect time +0.06s."),   // 27/10: no tap-Heavy
+                "Gain 11 Shield.\nNext enemy turn: deflects build 50% more Posture, deflect time +0.06s."),
 
-        // Buff compiles (10/10): Second Wind 1 + Mending 2 = Renewal, Whetstone 3 + Focus 4 = Fury.
-        // Second Wind 12 -> 10 (developer 10/10). Regen ticks at the start of the next Player turns.
         Buff("BUF_HEAL", "Second Wind", BuffKind.Heal, 10, "BuffCard_Heal", "Heal 10 HP.", new[] { 1 }),
         Buff("BUF_REGEN", "Mending", BuffKind.Regen, 5, "BuffCard_Regen",
              "Heal 5 HP now and 5 HP at the start of each of your next 2 turns.", new[] { 2 }, regenPerTurn: 5, regenTurns: 2),
-        // Renewal 14 + 6x2 = 26 (25/10): a compile still takes both slots, so it must beat the two cards played
-        // apart (10 + 15 = 25) to be worth its 4★ (it was 12 + 6x2 = 24).
         Buff("BUF_RENEWAL", "Renewal", BuffKind.Regen, 14, "BuffCard_Renewal",
              "Heal 14 HP now and 6 HP at the start of each of your next 2 turns.", new[] { 1, 2 }, regenPerTurn: 6, regenTurns: 2),
-        // 27/10 (developer): the attack buffs remade, they work on the WHOLE chain (wherever they sit; same cards stack at half
-        // strength): Whetstone = chain damage %, Focus = Posture per Attack hit, Fury (3+4) = more of both. % adds to the
-        // ATTACK upgrade % (never multiplied). Old: Whetstone +3/hit after it, Focus 1 hit +60%+4 (too strong), Fury weaker
-        // than the two apart.
-        Buff("BUF_SHARPEN", "Whetstone", BuffKind.Sharpen, 20, "BuffCard_Sharpen", "This chain: your Attacks deal +20% damage.",
+        Buff("BUF_SHARPEN", "Whetstone", BuffKind.Sharpen, 20, "BuffCard_Sharpen", "Attacks after it in the chain deal +20% damage.",
              new[] { 3 }),
         // +3 per hit: a 4-hit chain = +12 Posture (Riposte on a 3 Light + 1 Heavy combo: ~+12); added after the per-hit cap.
-        Buff("BUF_FOCUS", "Focus", BuffKind.Sharpen, 0, "BuffCard_Focus", "This chain: every Attack hit builds +3 enemy Posture.",
+        Buff("BUF_FOCUS", "Focus", BuffKind.Sharpen, 0, "BuffCard_Focus", "Every hit of the Attacks after it in the chain builds +3 enemy Posture.",
              new[] { 4 }, posturePerHit: 3),
         // Fury must beat Whetstone + Focus played apart (+20%, +3): +25%, +4.
         Buff("BUF_FURY", "Fury", BuffKind.Sharpen, 25, "BuffCard_Fury",
-             "This chain: your Attacks deal +25% damage and every hit builds +4 enemy Posture.", new[] { 3, 4 }, posturePerHit: 4),
+             "Attacks after it in the chain deal +25% damage and every hit builds +4 enemy Posture.", new[] { 3, 4 }, posturePerHit: 4),
         Buff("BUF_MOMENTUM", "Battle Rhythm", BuffKind.Momentum, 1, "BuffCard_Momentum", "Next enemy turn: +1 Momentum for every successful deflect."),
         // Next turn draws DrawPerTurn + 2 cards (2 + 2; the hand holds at most CardDatabaseSO.MaxHandSize = 8).
-        // 27/10 (developer): 1 -> 2 extra cards.
         Buff("BUF_DRAW", "Plan Ahead", BuffKind.Draw, 2, "BuffCard_Draw", "Next turn: draw 2 extra cards."),
-        // 27/10 (developer): the discard pile back into the deck now (the cards fly back) + 1 extra card next turn.
-        // Weaker draw than Plan Ahead (1 vs 2) for the reshuffle; one copy, never compiles. Plays Plan Ahead's animation.
         Buff("BUF_REGROUP", "Regroup", BuffKind.Recycle, 1, "BuffCard_Draw",
              "Shuffle your discard pile back into your deck.\nNext turn: draw 1 extra card."),
-        // 27/10 (developer): replays every card before it in the chain once (in slot 1: nothing). Strong, so a curse,
-        // rolled each time it is drawn and printed on the card (LoopCurses). One copy, never compiles.
         Buff("BUF_LOOP", "Loop", BuffKind.Loop, 0, "BuffCard_Momentum",
              "Every card before it in the chain plays again, but you get <color=#C64524>one of these 3 curses:</color>\n"
              + "<indent=2em><color=#C64524>Lose 20% HP.\nTake 50% more damage next enemy turn.\n"

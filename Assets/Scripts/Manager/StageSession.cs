@@ -34,7 +34,7 @@ public static class StageSession
 public static class StageProgress
 {
     private const string KeyPrefix = "ProjectD.Cleared.";
-    private const string UnlockAllKey = "ProjectD.UnlockAll";   // cheat code (UnlockCheat, developer 08/12)
+    private const string UnlockAllKey = "ProjectD.UnlockAll";
 
     public static bool AllUnlocked => PlayerPrefs.GetInt(UnlockAllKey, 0) == 1;
 
@@ -57,10 +57,6 @@ public static class StageProgress
         PlayerPrefs.Save();
     }
 
-    // Light-only stages (developer 08/12): TRAINING I and THE VILLAGE. Every enemy hit there is Light, so for good -
-    // cleared or not, before or after TRAINING II - they have no Charge Deflect (PlayerDeflectInput), no enemy Posture bar
-    // (PostureBarView), no Posture cards in the deck (DeckSystem) and no POSTURE / COUNTER upgrade (UpgradeDirector).
-    // TRAINING II teaches the Heavy blow; every other stage, and a fight without stage data, has all of it.
     public const string LightOnlyStageId = "village";
 
     public static bool IsLightOnly(StageDataSO stage) =>

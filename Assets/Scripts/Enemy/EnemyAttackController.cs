@@ -27,7 +27,7 @@ public class EnemyAttackController : MonoBehaviour
     [SerializeField, Min(0f)] private float staggerDelay = 0.12f;
 
     private Coroutine comboCoroutine;
-    public bool IsComboRunning => comboCoroutine != null;   // pause is refused meanwhile (developer 05/11)
+    public bool IsComboRunning => comboCoroutine != null;
     private ComboDataSO queuedCombo;   // played by the next PlayRandomCombo instead of a random one (tutorial)
     private bool stopRequested = false;
 
@@ -37,7 +37,6 @@ public class EnemyAttackController : MonoBehaviour
 
     // Raise Shield steps (AttackDataSO.RaisesShield). Null for enemies without a shield.
     private EnemyShield shield;
-    // Combo clips (AttackDataSO.IsComboClip, 27/10): one runtime step per hit, built once per clip.
     private readonly System.Collections.Generic.Dictionary<AttackDataSO, ComboStep[]> comboClipHits =
         new System.Collections.Generic.Dictionary<AttackDataSO, ComboStep[]>();
     // ComboDataSO.PostureFullWeight: picks change while the Posture bar is full.
@@ -55,13 +54,15 @@ public class EnemyAttackController : MonoBehaviour
     public Func<ComboDataSO> NextComboInTurn { get; set; }
     // Extra rest (seconds, x animationSpeed) before a combo replayed by NextComboInTurn (tutorial).
     public float RepeatRest { get; set; }
+    // Tutorial: the combo planned at the Player turn start (the intent shows it at once) instead of a random one.
+    public Func<ComboDataSO> PlanOverride { get; set; }
 
     public event Action<ComboStep> AttackStarted;   // the attack animation starts (SFX: the swing sound leads the hit)
     public event Action<ComboStep> AttackHit;   // the step carries AttackData + CanCounter
     public event Action EnemyComboFinished;
     public float CurrentDamageScale => currentComboData != null ? currentComboData.DamageScale : 1f;   // ComboDataSO
     public ComboDataSO PlannedCombo => queuedCombo;   // the next combo, once planned (intent) or queued (tutorial)
-    public event Action<int> ComboStarted;   // a combo starts: how many hits it will send (27/10: the PERFECT reward)
+    public event Action<int> ComboStarted;
 
     private void Awake()
     {
@@ -188,10 +189,9 @@ public class EnemyAttackController : MonoBehaviour
         StartReaction(BlockRoutine(endsEnemyTurn));
     }
 
-    // Enemy intent (27/10): the next combo is picked at the start of the Player turn (EnemyTurnManager) and locked: the
-    // Enemy turn plays exactly it (PlayRandomCombo takes the queued combo). A combo already queued (tutorial) is kept.
     public ComboDataSO PlanNextCombo()
     {
+        if (queuedCombo == null && PlanOverride != null) queuedCombo = PlanOverride();
         if (queuedCombo == null && comboDataList != null && comboDataList.Length > 0) queuedCombo = ChooseRandomCombo();
         return queuedCombo;
     }
@@ -332,11 +332,6 @@ public class EnemyAttackController : MonoBehaviour
         return hits;
     }
 
-    // COMBO CLIP (27/10, Bone Knight C1-C4): the whole combo is ONE clip. It plays once; every hit is sent as its own
-    // step (runtime AttackData with that hit's type / damage, Can Counter of the hit): AttackStarted right after the
-    // previous hit (or at the clip start) with HitTime = the time left to the hit, then AttackHit on the hit - so the
-    // SFX, the heavy blood mark, the deflect, Posture and Momentum treat each hit like a normal attack. A countered
-    // hit ends the clip (missed counter: Recover is back to Idle).
     private IEnumerator ComboClipRoutine(AttackDataSO clipData)
     {
         AnimationClip animClip = clipData.AnimClip;

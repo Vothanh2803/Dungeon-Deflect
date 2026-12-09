@@ -1,10 +1,5 @@
 using UnityEngine;
 
-// Cheat code (developer 08/12): unlocks every stage. In the SETTINGS screen (main menu, also the pause menu):
-//   SETTINGS -> BACK -> SETTINGS -> BACK -> SETTINGS -> SHOW FPS: ON -> SHOW FPS: OFF -> BACK
-// (BACK = the BACK button or Esc). SettingsPanelView feeds the steps; the last 8 steps must be exactly this code, so
-// any other step in between breaks it (start with SHOW FPS off). Saved with the stage progress (StageProgress.UnlockAll);
-// Tools > Project D > Advanced > Reset Stage Progress locks the stages again.
 public static class UnlockCheat
 {
     public enum Step { SettingsOpened, SettingsClosed, FpsOn, FpsOff }

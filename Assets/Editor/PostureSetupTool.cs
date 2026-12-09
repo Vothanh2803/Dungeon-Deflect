@@ -3,16 +3,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Tools > Project D > Advanced > 10. Add Posture To Open Scene (also run by Setup Everything) (18/10, claude/POSTURE_DESIGN.md), without rebuilding the scene
-// (tool 3 builds the same). Everything the developer placed by hand stays where it is:
-//   1. imports the posture sprites (art_manifest_posture.json: PPU 25, Point, no compression; the break fx is sliced
-//      120 x 36) and fills their fields in the CombatUISkin (same as tool 2 does for the other UI sprites);
-//   2. adds EnemyPosture to the enemy if it has none (max Posture from the enemy's name, see MaxPostureFor);
-//   3. builds the Posture bar right under the enemy HP bar (same right edge, 1 art px gap). The first time only, the
-//      enemy name + HP value under the HP bar move down by the bar's height + gap; running it again only rebuilds the bar;
-//   4. Counter QTE easier (Counter is rarer now): approach 0.8 s, success window 0.45 s, early tolerance 0.08 s
-//      (only values below these are raised).
-// Save the scene afterwards. Card numbers (Posture % instead of Counter +) come from tool 2.
 public static class PostureSetupTool
 {
     public const string ManifestPath = "Assets/GameAssets/_Manifests/art_manifest_posture.json";
@@ -82,8 +72,8 @@ public static class PostureSetupTool
         string name = enemyName.ToLowerInvariant().Replace(" ", "");
         if (name.Contains("darkknight")) return 180;
         if (name.Contains("warden")) return 140;
-        if (name.Contains("duelist")) return 100;    // 27/10: 60 -> 100 (4-hit combo clips filled it in ~1 turn)
-        if (name.Contains("boneknight")) return 120; // 27/10: 80 -> 120
+        if (name.Contains("duelist")) return 100;
+        if (name.Contains("boneknight")) return 120;
         if (name.Contains("goblin")) return 60;
         return 80;   // Bone Knight and anything else
     }

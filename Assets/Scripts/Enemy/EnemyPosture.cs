@@ -1,14 +1,6 @@
 using System;
 using UnityEngine;
 
-// Enemy Posture (claude/POSTURE_DESIGN.md, developer 18/10).
-//   Deflect Light (tap or charged) +lightDeflectGain · charged deflect Heavy +heavyChargedGain
-//   (x (1 + Defense card Posture bonus), rounded up) · player hit -hitTakenLoss.
-//   Attack card hits (developer 25/10): + damage x attackHitRatio, at most attackHitCap per hit (below a Light deflect).
-//   No loss at turn changes (developer 18/10): the bar keeps its value between turns.
-//   Full = locked: deflects add nothing (a hit still takes some).
-// The Counter only opens when the bar is full (PlayerDefense asks IsFull AFTER raising Deflected, so the deflect that
-// fills the bar counts). When it opens, the bar breaks (PostureBroken) and goes back to 0, whatever the QTE result.
 [DisallowMultipleComponent]
 public class EnemyPosture : MonoBehaviour
 {
@@ -79,8 +71,6 @@ public class EnemyPosture : MonoBehaviour
         PostureBroken?.Invoke(before);
     }
 
-    // ChainExecutor, on every Attack hit that dealt damage (a blocked hit gives nothing). Full = locked, as for deflects.
-    // bonus: Focus / Fury Posture per hit (27/10), added after the per-hit cap.
     public void AddFromAttack(int damage, int bonus = 0)
     {
         if (IsFull || damage <= 0) return;

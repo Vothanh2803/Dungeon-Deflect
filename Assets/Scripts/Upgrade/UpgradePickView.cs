@@ -46,6 +46,11 @@ public class UpgradePickView : MonoBehaviour
 
     public static Color GetLevelColor(int level) => LevelColors[Mathf.Clamp(level, 1, 3) - 1];
 
+    private bool HasBlue => skin != null && skin.btnBlue != null;
+    private Sprite TakeSprite => HasBlue ? skin.btnBlue : skin.btnTorch;
+    private Sprite TakePressedSprite => HasBlue ? skin.btnBluePressed : skin.btnTorchPressed;
+    private Color TakeTextColor => HasBlue ? skin.buttonTextBlue : skin.buttonTextTorch;
+
     // ---------- Show ----------
 
     public void Show(IList<UpgradeKind> kinds, string subtitleText, Action<UpgradeKind> picked)
@@ -127,7 +132,6 @@ public class UpgradePickView : MonoBehaviour
         Action<UpgradeKind> callback = onPicked;
         onPicked = null;
         Hide();
-        // 09/12 (developer): the upgrade is taken - its sound (UI skin, set by tool 2)
         if (skin != null && skin.upgradeTakeSound != null && AudioManager.Instance != null)
             AudioManager.Instance.PlaySFX(skin.upgradeTakeSound, skin.upgradeTakeVolume, 1f);
         callback?.Invoke(kind);
@@ -146,8 +150,9 @@ public class UpgradePickView : MonoBehaviour
         }
         bool canTake = selected >= 0;
         takeButton.interactable = canTake;
-        UIFactory.SetSprite(takeImage, canTake ? skin.btnTorch : skin.btnDisabled);
-        takeLabel.color = canTake ? skin.buttonTextTorch : skin.textDim;
+        if (canTake) UIFactory.SetButtonSprites(takeButton, TakeSprite, TakePressedSprite);
+        else UIFactory.SetSprite(takeImage, skin.btnDisabled);
+        takeLabel.color = canTake ? TakeTextColor : skin.textDim;
     }
 
     // ---------- Layout ----------
@@ -162,24 +167,25 @@ public class UpgradePickView : MonoBehaviour
         Image dim = UIFactory.CreateImage("Dim", root, null, new Color(0.075f, 0.075f, 0.075f, 0.72f), true);
         UIFactory.Stretch(dim.rectTransform);
 
-        Image banner = UIFactory.CreateImage("Banner", root, skin.panelBanner, skin.panelBanner != null ? Color.white : skin.stoneDark);
+        Sprite bannerSprite = skin.panelBannerBlue != null ? skin.panelBannerBlue : skin.panelBanner;
+        Image banner = UIFactory.CreateImage("Banner", root, bannerSprite, bannerSprite != null ? Color.white : skin.stoneDark);
         UIFactory.Place(banner.rectTransform, UIFactory.Top, new Vector2(0f, -60f), new Vector2(880f, 160f));
-        TextMeshProUGUI title = UIFactory.CreateText("Title", banner.transform, skin, "CHOOSE AN UPGRADE", skin.fontLarge, skin.buttonTextTorch);
+        TextMeshProUGUI title = UIFactory.CreateText("Title", banner.transform, skin, "CHOOSE AN UPGRADE", skin.fontLarge,
+                                                     skin.panelBannerBlue != null ? skin.buttonTextBlue : skin.buttonTextTorch);
         UIFactory.Place(title.rectTransform, UIFactory.Top, new Vector2(0f, -36f), new Vector2(840f, 60f));
         subtitle = UIFactory.CreateText("Subtitle", banner.transform, skin, "", skin.fontSmall, skin.textDim);
         UIFactory.Place(subtitle.rectTransform, UIFactory.Top, new Vector2(0f, -96f), new Vector2(840f, 32f));
 
         for (int i = 0; i < 3; i++) slots.Add(BuildSlot(i));
 
-        takeButton = UIFactory.CreateButton("Take", root, skin, skin.btnTorch, skin.btnTorchPressed, "TAKE", skin.fontLarge,
-                                            skin.torchLight, out takeLabel);
+        takeButton = UIFactory.CreateButton("Take", root, skin, TakeSprite, TakePressedSprite, "TAKE", skin.fontLarge,
+                                            HasBlue ? skin.buttonTextBlue : skin.torchLight, out takeLabel);
         takeImage = (Image)takeButton.targetGraphic;
         UIFactory.Place((RectTransform)takeButton.transform, UIFactory.Top, new Vector2(0f, CardTop - CardH - 52f), new Vector2(360f, 96f));
         takeButton.onClick.AddListener(Take);
         TextMeshProUGUI hint = UIFactory.CreateText("Hint", root, skin, "Pick a card, then TAKE.", skin.fontSmall, skin.textDim);
         UIFactory.Place(hint.rectTransform, UIFactory.Top, new Vector2(0f, CardTop - CardH - 52f - 96f - 18f), new Vector2(900f, 32f));
 
-        // 09/12 (developer): tapping a card plays the menu button sound (TAKE keeps its own sound)
         if (skin.uiButtonSound != null)
             gameObject.AddComponent<MenuClickSounds>().Setup(skin.uiButtonSound, new Transform[] { root }, new Transform[] { takeButton.transform });
         Hide();

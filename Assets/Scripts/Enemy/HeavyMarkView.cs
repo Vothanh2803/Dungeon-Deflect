@@ -2,24 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Heavy warning BLOOD MARK, drawn by code (26/10, developer). The H clips keep their baked red outline pulse and eye
-// glint (= "this is a Heavy" from the first frame); the blood mark is no longer in the sprites: this view shows it
-// when the player should START HOLDING for a charged deflect, with a human reaction time already counted in:
-//     lead = chargeTime + chargeTolerance / 2 + chargedWindow / 2 + reactionTime   (PlayerDeflectInput, read live)
-//     the mark shows at  hitDelay - lead  after the Heavy starts (hitDelay = AttackData hit time / enemy speed)
-//     and hides on the hit. Default numbers: 0.35 + 0.25 + 0.09 + 0.25 = 0.94 s before the strike.
-// Reacting to the mark (+ reactionTime) and holding the middle of the charge band lets go in the middle of the
-// charged window. The mark only lives inside the Heavy's own clip, so no other hit ever falls between it and the strike;
-// when a clip is too short for the lead (hit sooner than lead) it shows on the first frame (warning in the Console).
-// Position: the mark follows the enemy's head frame by frame. heavy_mark_anchors.json (art pipeline,
-// claude/heavy_mark_build.py) gives, per H strip, the anchor pixel of every frame (-1 = no mark on that frame: the
-// strike and after, or a frame where the body is hidden). The frame on screen is read from the body sprite's name
-// (<SHEET>_<index>, ArtImportTool slicing), so it stays right at any speed, in slow motion and when the clip changes.
-// Sprites: BLOOD_MARK strip (cell 24 x 28, pivot on the anchor pixel's top-left corner): appear frames, then a hold loop.
-// Set up by Tools > Project D > Advanced > 15 (HeavyMarkSetupTool), also run by Setup Everything.
-// 09/12 (developer): a low thump (CombatUISkinSO.heavyBeatSound, tool 2) plays when the mark appears and each time a
-// blink turns it on again, all at the same pitch. It follows the blink clock, not the sprite (a frame without an anchor
-// doesn't drop a beat); with the CombatDemo numbers that is 7 beats: -1.10, -0.92, -0.75 ... -0.08 s before the strike.
 public class HeavyMarkView : MonoBehaviour
 {
     [Serializable]
@@ -53,7 +35,7 @@ public class HeavyMarkView : MonoBehaviour
     [SerializeField, Min(0)] private int appearFrames = 2;
     [SerializeField, Min(1f)] private float appearFps = 12f;
     [SerializeField, Min(0.1f)] private float holdFps = 6f;
-    [Tooltip("After the appear frames the mark BLINKS like the old baked one (developer 28/10): on / off every 1 / Blink "
+    [Tooltip("After the appear frames the mark BLINKS like the old baked one: on / off every 1 / Blink "
              + "Rate s, phased on the strike so it is ON on the last moment before the hit. 0 = no blink.")]
     [SerializeField, Min(0f)] private float blinkRate = 12f;
     [Tooltip("Sorting order above the highest sprite of the enemy (body + its FX layers).")]

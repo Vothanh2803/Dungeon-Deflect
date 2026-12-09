@@ -33,7 +33,7 @@ public class MomentumOrbView : MonoBehaviour
     [SerializeField, Min(1f)] private float flaskBounceScale = 1.25f;
     [SerializeField, Min(1f)] private float valueBounceScale = 1.5f;
 
-    [Header("Star sound (09/12: UI skin Momentum Gain Sound, set by tool 2)")]
+    [Header("Star sound (UI skin Momentum Gain Sound, set by tool 2)")]
     [Tooltip("Each next star within Streak Time plays this many semitones higher.")]
     [SerializeField, Range(0f, 4f)] private float starSemitoneStep = 1.5f;
     [Tooltip("Highest step (later stars play like it).")]
@@ -87,7 +87,6 @@ public class MomentumOrbView : MonoBehaviour
         lackTween?.Kill();
     }
 
-    // Not enough ★ for what the player tried (22/10): the number blinks red 3 times and the flask shakes.
     public static void FlashLackingInScene()
     {
         MomentumOrbView view = FindAnyObjectByType<MomentumOrbView>();
@@ -136,7 +135,6 @@ public class MomentumOrbView : MonoBehaviour
         PlayStarSound();
     }
 
-    // 09/12 (developer): one soft "tink" per star that lands, a step higher for each next one of a run of gains.
     private void PlayStarSound()
     {
         if (skin == null)

@@ -29,14 +29,10 @@ public static class TempSfxSetupTool
         { this.name = name; this.clip = clip; this.volume = volume; this.minPitch = minPitch; this.maxPitch = maxPitch; }
     }
 
-    // Volume / pitch: developer 10/10 (tuned in CombatDemo): deflect heavy 0.8 / 0.95-1.05, hurt 1 / 0.95-1.05.
-    // Deflect light: the GMTK jam parry sound, developer's tuning 1 / 1.15-1.25 (kept after trying generated sounds, 10/10).
     private static readonly SfxSpec DeflectLight = new SfxSpec("DeflectLight", "sfx_player_parry_light.mp3", 1f, 1.15f, 1.25f);
     private static readonly SfxSpec DeflectHeavy = new SfxSpec("DeflectHeavy", "sfx_player_parry_heavy.wav", 0.8f, 0.95f, 1.05f);
     private static readonly SfxSpec Hurt = new SfxSpec("Hurt", "sfx_player_hurt.wav", 1f, 0.95f, 1.05f);
 
-    // Attack swings (10/10). Jam game values: 1 / 0.95-1.05, enemy light 1 / 0.75-0.85. Played on the hit frame
-    // (the files start right on the sound: leading silence cut 10/10).
     private static readonly SfxSpec LightAttack = new SfxSpec("LightAttack", "sfx_player_light_attack.wav", 1f, 0.95f, 1.05f);
     private static readonly SfxSpec LightAttackAlt = new SfxSpec("LightAttackAlt", "sfx_player_light_attack_alt.wav", 1f, 0.95f, 1.05f);
     private static readonly SfxSpec HeavyAttack = new SfxSpec("HeavyAttack", "sfx_player_heavy_attack.wav", 1f, 0.95f, 1.05f);
@@ -44,14 +40,11 @@ public static class TempSfxSetupTool
     private static readonly SfxSpec EnemyLightAttack = new SfxSpec("LightAttack", "sfx_enemy_light_attack.wav", 1f, 0.75f, 0.85f);
     private static readonly SfxSpec EnemyHeavyAttack = new SfxSpec("HeavyAttack", "sfx_enemy_heavy_attack.wav", 1f, 0.95f, 1.05f);
 
-    // UI click (generated 10/10, claude/sfx_ui_click.py): the same clack, EXECUTE a bit lower = weightier.
     private static readonly SfxSpec CardChained = new SfxSpec("CardChained", "sfx_ui_click.wav", 0.8f, 0.95f, 1.08f);
     private static readonly SfxSpec CardUnchained = new SfxSpec("CardUnchained", "sfx_ui_click.wav", 0.8f, 0.88f, 0.94f);   // a bit lower: "back"
     private static readonly SfxSpec Compile = new SfxSpec("Compile", "sfx_ui_click.wav", 0.9f, 1.12f, 1.18f);   // higher: "snap"
     private static readonly SfxSpec Execute = new SfxSpec("Execute", "sfx_ui_click.wav", 1f, 0.82f, 0.86f);
 
-    // Dark Knight attack -> sound (lower pitch = heavier greatsword). Lead = time the clip takes to get loud / pitch,
-    // so the loud part lands on the hit (clips measured 10/10 after the silence cut).
     private struct EnemyAttackSpec
     {
         public string attack, folder; public SfxSpec sound; public float lead;
@@ -67,7 +60,6 @@ public static class TempSfxSetupTool
         new EnemyAttackSpec("L2_DarkKnight", PlayerAudioFolder, new SfxSpec("DK_L2_Flick", "sfx_player_light_attack_alt.wav", 1f, 0.82f, 0.88f), 0.06f),
         // L3 thrust: the enemy light swing (jam game values)
         new EnemyAttackSpec("L3_DarkKnight", EnemyAudioFolder, new SfxSpec("DK_L3_Thrust", "sfx_enemy_light_attack.wav", 1f, 0.75f, 0.85f), 0.26f),
-        // L4 shoulder ram: bright airy rush (the light alt swish at its own pitch); was rage 0.7, too dull (developer 10/10)
         new EnemyAttackSpec("L4_DarkKnight", PlayerAudioFolder, new SfxSpec("DK_L4_Rush", "sfx_player_light_attack_alt.wav", 1f, 0.95f, 1.05f), 0.05f),
         // L5 overhead chop to the floor (strongest light): the heavy slice, a bit lower
         new EnemyAttackSpec("L5_DarkKnight", PlayerAudioFolder, new SfxSpec("DK_L5_Chop", "sfx_player_heavy_attack.wav", 1f, 0.83f, 0.88f), 0.07f),
@@ -263,8 +255,6 @@ public static class TempSfxSetupTool
         return "UI SFX: card into / out of chain / COMPILE / EXECUTE click wired.";
     }
 
-    // 10/10: the first L4 default (DK_L4_Ram, rage clip) is replaced by DK_L4_Rush. Skipped if the developer already
-    // changed that child's clip (then it is theirs).
     private static bool ReplaceOldL4Sound(Transform root, SerializedProperty entries, ref int missing)
     {
         Transform old = root.Find("DK_L4_Ram");

@@ -4,14 +4,6 @@ using UnityEditor;
 using UnityEditor.Build;
 using UnityEngine;
 
-// Tools > Project D > Advanced > 25 (09/12, developer): the Android launcher icons, so a phone shows the game's icon and not
-// Unity's. The Default Icon alone is not enough: Android 8+ launchers use the ADAPTIVE icon (background + foreground
-// layers), and an empty Adaptive slot is built with Unity's own logo.
-// Files (claude/ANDROID_ICONS_0912.md, light-yellow knight close-up "C8", 22 x 22 art px):
-//   Assets/GameAssets/Icon/Android/adaptive_bg_<size>.png / adaptive_fg_<size>.png  (432 324 216 162 108 81)
-//   Assets/GameAssets/Icon/Android/round_<size>.png / legacy_<size>.png             (192 144 96 72 48 36)
-// Fills Player Settings > Android > Icon > Adaptive / Round / Legacy for every density (a size without its file keeps
-// what it has). Also run by Setup Everything.
 public static class AndroidIconTool
 {
     private const string Folder = "Assets/GameAssets/Icon/Android";

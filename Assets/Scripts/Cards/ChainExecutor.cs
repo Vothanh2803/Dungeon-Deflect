@@ -3,17 +3,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Runs the chain built during the Player turn, one action after another:
-//   Attack : dash in front of the enemy, play the card animation; each AnimEvent_Hit lands the next hit.
-//            Hits without an event land when the clip ends (a missing event never loses damage).
-//   Defense: back home, play the animation; the effect is applied on AnimEvent_Effect (or at the end)
-//            -> PlayerCombatModifiers (lasts the next Enemy turn).
-//   Buff   : same timing. Heal = now. CHAIN buffs (27/10) work on the WHOLE chain, read when it starts (ReadChainBuffs):
-//            Whetstone = +% damage of every Attack hit, Focus = + enemy Posture per Attack hit, Fury = both,
-//            Mending / Renewal = heal now + Regen for the next Player turns, Battle Rhythm / Plan Ahead -> PlayerCombatModifiers.
-// Enemy shield up (EnemyShield, Gate Warden): the next Attack action is blocked whole (every hit: 0 damage, no Momentum
-// per hit, Block instead of Hurt, boosts still used up), the shield breaks on its last hit. Guard Break cards pierce it.
-// Stops early when the enemy or the player dies, walks home and calls onFinished.
 public class ChainExecutor : MonoBehaviour
 {
     [SerializeField] private PlayerController player;
@@ -33,7 +22,7 @@ public class ChainExecutor : MonoBehaviour
     [SerializeField, Min(0.05f)] private float fallbackInterval = 0.2f;
     [Tooltip("Safety: an action never waits longer than this for its animation.")]
     [SerializeField, Min(0.5f)] private float actionTimeout = 6f;
-    [Header("Compile attacks (developer 27/10)")]
+    [Header("Compile attacks")]
     [Tooltip("The camera zooms in during the dash; once there, the card's name slides out of the left edge (CombatCameraFx, "
              + "CompileCalloutView) and the attack waits this long (scaled seconds). The name goes back after the attack.")]
     [SerializeField, Min(0f)] private float compileNameTime = 0.35f;
@@ -66,7 +55,7 @@ public class ChainExecutor : MonoBehaviour
     public event Action<ChainAction, int> HitLanded;     // damage of one hit
     public event Action<ChainAction> HitBlocked;         // one hit stopped by the enemy's shield (no damage)
     public event Action<ChainAction> EffectApplied;      // Defense / Buff effect applied
-    public event Action<ChainAction> EffectCastStarted;  // 09/12: a Defense / Buff card's cast animation starts (its sound)
+    public event Action<ChainAction> EffectCastStarted;
     public event Action GuardBroken;                     // a Guard Break card pierced a raised shield
     public event Action ChainFinished;
     public event Action<ChainAction, float> CompileAttackStarting;   // the dash to it begins (seconds): camera zooms in
@@ -121,7 +110,8 @@ public class ChainExecutor : MonoBehaviour
     private IEnumerator RunRoutine(List<ChainAction> actions, Action onFinished)
     {
         isRunning = true;
-        ReadChainBuffs(actions, out chainDamagePercent, out chainPosturePerHit);
+        chainDamagePercent = 0f;
+        chainPosturePerHit = 0;
         ChainStarted?.Invoke(actions);
         if (delayBeforeChain > 0f) yield return new WaitForSeconds(delayBeforeChain);
 
@@ -134,6 +124,7 @@ public class ChainExecutor : MonoBehaviour
             IsLastStep = step == order.Count - 1;
             currentAction = actions[i];
             CurrentActionIndex = i;
+            ReadBuffsBefore(actions, i, out chainDamagePercent, out chainPosturePerHit);   // only the buffs before it
             hitsLanded = 0;
             effectApplied = false;
             ActionStarted?.Invoke(i, currentAction);
@@ -209,21 +200,19 @@ public class ChainExecutor : MonoBehaviour
 
         CardDataSO data = currentAction.Data;
         EnemyShield shield = enemy.EnemyShield;
-        // 25/10 (developer): the shield stops ONE hit (the first that meets it) and breaks; Guard Break pierces it.
         if (shield != null && shield.IsUp && !data.BreaksGuard)
         {
             BlockHit(enemy);
             return;
         }
 
-        // 26/10 (developer): Guard Break only pierces the shield now (the "next combo loses its first attack" effect is gone).
         if (data.BreaksGuard && hitsLanded == 0 && shield != null && shield.IsUp)
         {
             shield.Break();
             GuardBroken?.Invoke();
         }
         enemy.EnemyHealth.TakeDamage(damage);
-        if (enemy.EnemyPosture != null) enemy.EnemyPosture.AddFromAttack(damage, chainPosturePerHit);   // 25/10: attacks build Posture (+ Focus / Fury)
+        if (enemy.EnemyPosture != null) enemy.EnemyPosture.AddFromAttack(damage, chainPosturePerHit);
         hitsLanded++;
         HitLanded?.Invoke(currentAction, damage);
 
@@ -259,7 +248,7 @@ public class ChainExecutor : MonoBehaviour
     {
         if (stage != null) yield return stage.MovePlayerHome();
 
-        EffectCastStarted?.Invoke(action);   // 09/12 (developer): the card's sound plays as it is cast, not at its effect frame
+        EffectCastStarted?.Invoke(action);
         if (playerAnimation.PlayAction(action.Data.AnimationState)) yield return WaitForAction();
         else yield return new WaitForSeconds(fallbackInterval);
 
@@ -281,7 +270,7 @@ public class ChainExecutor : MonoBehaviour
         if (isBuff && data.BuffKind == BuffKind.Heal) player.PlayerHealth.Heal(data.BuffValue);
         else if (isBuff && (data.BuffKind == BuffKind.Sharpen || data.BuffKind == BuffKind.Empower))
         {
-            // chain buff: already counted when the chain started (ReadChainBuffs); Empower = old cards, no effect
+            // chain buff: read by every later Attack (ReadBuffsBefore); Empower = old cards, no effect
         }
         else if (isBuff && data.BuffKind == BuffKind.Regen)
         {
@@ -290,7 +279,6 @@ public class ChainExecutor : MonoBehaviour
         }
         else
         {
-            // Defense: Shield now (it stays until used up, 27/10), the other effects for the next Enemy turn.
             if (data.CardType == CardType.Defense && data.ShieldAmount > 0 && player.PlayerShield != null)
                 player.PlayerShield.Add(data.ShieldAmount);
             if (isBuff && data.BuffKind == BuffKind.Recycle && deck != null) deck.RecycleDiscard();   // Regroup, now
@@ -301,8 +289,6 @@ public class ChainExecutor : MonoBehaviour
         EffectApplied?.Invoke(action);
     }
 
-    // Loop (developer 27/10): the FIRST Loop that is not in slot 1 replays every action before it once, right after
-    // itself, then the chain goes on. The replays are the same actions (same index: the views light the same cards).
     public static List<int> BuildOrder(IReadOnlyList<ChainAction> actions)
     {
         List<int> order = new List<int>(actions.Count * 2);
@@ -339,13 +325,14 @@ public class ChainExecutor : MonoBehaviour
         }
     }
 
-    // Chain buffs (27/10) anywhere in the chain: Whetstone / Fury % damage, Focus / Fury Posture per hit. Several cards
-    // stack at half strength (BuffStack). ChainSystem.PreviewDamage uses the same rule.
-    public static void ReadChainBuffs(IEnumerable<ChainAction> actions, out float damagePercent, out int posturePerHit)
+    // Whetstone / Focus / Fury boost only the Attacks placed AFTER them in the chain: the buffs in slots before index.
+    // (A Loop replay keeps its card's slot, so it gets the same buffs as the first time.)
+    public static void ReadBuffsBefore(IReadOnlyList<ChainAction> actions, int index, out float damagePercent, out int posturePerHit)
     {
         BuffStack damage = new BuffStack(), posture = new BuffStack();
-        foreach (ChainAction action in actions)
+        for (int i = 0; i < index && i < actions.Count; i++)
         {
+            ChainAction action = actions[i];
             CardDataSO data = action != null ? action.Data : null;
             if (data == null || data.CardType != CardType.Buff || data.BuffKind != BuffKind.Sharpen) continue;
             damage.Add(data.BuffValue);

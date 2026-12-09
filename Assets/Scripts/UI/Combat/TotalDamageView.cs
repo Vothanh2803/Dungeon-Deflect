@@ -3,13 +3,6 @@ using DG.Tweening;
 using TMPro;
 using UnityEngine;
 
-// "TOTAL DAMAGE" (top-right, under the pause button, behind the enemy).
-//   Appears with the first hit and adds the damage of every hit. Every hit: the label and the number bounce
-//   (grow, then snap back - UITween.Bounce), the number more than the label.
-//   Starts again from 0 when a chain starts and when an Enemy turn starts (a counter makes its own total).
-//   Fades out a moment after the last hit, once the chain is over. Real time: it keeps moving in slow motion.
-// Punchier (22/10): the number ROLLS up to the new total, flashes white and buzzes 1 art px on every hit, and bounces
-// a little higher with every hit of the chain. Display only. (The end-of-chain slam was tried and dropped.)
 [RequireComponent(typeof(CanvasGroup))]
 public class TotalDamageView : MonoBehaviour
 {
@@ -26,7 +19,7 @@ public class TotalDamageView : MonoBehaviour
     [SerializeField, Min(0f)] private float holdTime = 2f;
     [SerializeField, Min(0f)] private float fadeDuration = 0.4f;
 
-    [Header("Punch (real seconds, 22/10)")]
+    [Header("Punch (real seconds)")]
     [Tooltip("The number counts up to the new total in this time.")]
     [SerializeField, Min(0f)] private float rollDuration = 0.25f;
     [Tooltip("White flash of the number on a hit.")]
@@ -220,7 +213,6 @@ public class TotalDamageView : MonoBehaviour
         root.sizeDelta = new Vector2(320f, 110f);
         GetComponent<CanvasGroup>().alpha = 0f;
 
-        // Sizes and colours: developer 10/10 (label 32 bold, number 56 orange).
         labelText = UIFactory.CreateText("Label", transform, skin, "TOTAL DAMAGE", 32f, new Color(0.48393556f, 0.55350363f, 0.7075472f, 1f), TextAlignmentOptions.TopRight);
         labelText.fontStyle = FontStyles.Bold;
         UIFactory.Place(labelText.rectTransform, UIFactory.TopRight, Vector2.zero, new Vector2(320f, 34f));

@@ -4,21 +4,6 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
-// EXECUTE (22/10, claude/EXECUTE_CARDS.md): the chain cards come down into the hand panel and act with the player.
-//   ChainExecuted : the hand panel stays up (ContextPanel held); HandView hides the leftover hand, DRAW, deck, pips.
-//   ChainStarted  : every chained card unfolds from its CHAIN chip into the panel (compile groups fanned, link above).
-//   ActionStarted : the card lifts (no glow frame, 22/10). A compile group slams together, flashes, the compile card pops
-//                   (0.19 s, inside the dash; a hit that comes first finishes it at once).
-//   HitLanded     : a light kick toward the enemy (small lean) with a buzz on top (fast left-right jitter on whole
-//                   art pixels, fading) + 1 white frame;
-//                   the last hit of the action buzzes harder.
-//   HitBlocked    : a dull shake.
-//   EffectApplied : the card shakes, its icon pops out and flies to where the effect lives (status chip, HP bar, the
-//                   Attack cards after a Sharpen / Empower), which bounces when it lands. The old texts stay.
-//   ActionFinished: down, dimmed, check mark. After the last action (or on ChainFinished): all cards sweep into
-//                   DISCARD, then the panel is released (it slides away as before).
-// Pure listener: ChainExecutor never waits for it, the turn is not longer. Built at runtime by HandView.
-// Unfold / sweep run on real time; the reactions run on game time (they freeze in hitstop, slow down in slow motion).
 public class ChainPlaybackView : MonoBehaviour
 {
     private class Card
@@ -89,7 +74,7 @@ public class ChainPlaybackView : MonoBehaviour
     private CardView template;
     private RectTransform discard;
     private ContextPanel panel;
-    private ChainBarView chainBar;   // 09/12: removed from the scene (developer); kept as an optional source
+    private ChainBarView chainBar;
     private ChainExpandedView expandedView;
     private StatusEffectsView statusView;
     private PlayerController player;
@@ -198,7 +183,6 @@ public class ChainPlaybackView : MonoBehaviour
             for (int j = 0; j < count; j++)
             {
                 Card card = CreateCard(action.Cards[j], null);
-                // Unfolds from the card's chain slot: the compact bar's chip, else (09/12, bar removed) the chain path slot.
                 RectTransform chip = chainBar != null ? chainBar.GetChip(action.SlotStart + j) : null;
                 if (chip == null && expandedView != null) chip = expandedView.GetSlotRect(action.SlotStart + j);
                 if (chip != null) card.view.Rect.position = chip.position;

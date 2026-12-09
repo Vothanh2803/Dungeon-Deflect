@@ -38,7 +38,7 @@ public class CardDatabaseSO : ScriptableObject
     [Tooltip("'DRAW 1' button: added for every extra use in the same turn.")]
     [SerializeField, Min(0)] private int drawCostStep = 1;
     [Tooltip("Momentum gained for every hand card dropped on DISCARD.")]
-    [SerializeField, Min(0)] private int discardGain = 1;   // developer 25/10: 2 -> 1 (renamed: the new default applies)
+    [SerializeField, Min(0)] private int discardGain = 1;
 
     public IReadOnlyList<CardDataSO> Cards => cards;
     public IReadOnlyList<DeckEntry> StarterDeck => starterDeck;

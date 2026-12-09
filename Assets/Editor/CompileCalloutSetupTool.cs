@@ -2,10 +2,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Tools > Project D > Advanced > 19. Add Compile Callout To Open Scene (also run by Setup Everything) (developer 27/10).
-// Adds "CompileCallout" (CompileCalloutView, full screen, no raycasts) under the canvas of the player HP bar, right after
-// the HUD part that holds that bar, and builds its tab. Its sprites (tab_compile / tab_compile_gold) come from
-// art_manifest_new.json and the UI skin (tool 2). Running it again only rebuilds that object; nothing placed by hand moves.
 public static class CompileCalloutSetupTool
 {
     [MenuItem("Tools/Project D/Advanced/19. Add Compile Callout To Open Scene", priority = 119)]

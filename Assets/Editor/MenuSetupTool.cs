@@ -12,13 +12,6 @@ using UnityEngine.Rendering.Universal;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Main menu + stage select + tutorial in the scenes (21/10). Run by Tools > Project D > Setup Everything, or alone
-// (Advanced > 13). Things placed by hand are kept:
-//   1. ImportBackgrounds: bg_forest (tutorial) + bg_castle_hall / gallery / gate / throne (art_manifest_backgrounds.json);
-//   2. SetupCombatScene (CombatDemo open): StageBackgroundView on the Arena (the background follows the stage's fights),
-//      TutorialOverlayView + TutorialDirector (only active in a tutorial stage), pause / result QUIT -> MENU;
-//   3. BuildOrUpdateMainMenu: Assets/Scenes/MainMenu.unity built once (dungeon background, PLAY / SETTINGS / QUIT,
-//      stage select); when it exists only its stage list is refreshed. Build Settings: MainMenu first, then CombatDemo.
 public static class MenuSetupTool
 {
     public const string MenuScenePath = "Assets/Scenes/MainMenu.unity";
@@ -26,7 +19,7 @@ public static class MenuSetupTool
     private const string BackgroundFolder = "Assets/GameAssets/Background";
     private const string CanvasPrefabPath = "Assets/Prefab/CanvasInAllScene.prefab";
     private const float FloorY = -1.53f;
-    private const int FloorRow = 96;          // 09/11: bg_dungeon is 272 x 140 (+32 / +10 px around the old picture)
+    private const int FloorRow = 96;
     private const float ArtPixel = 0.09f;
     private const float WorldScale = 9f;
     private static readonly Vector2[] DungeonTorches = { new Vector2(79.5f, 55f), new Vector2(192.5f, 55f) };
@@ -40,7 +33,7 @@ public static class MenuSetupTool
         report.AppendLine(StageSetupTool.EnsureStage1());
         report.AppendLine(StageSetupTool.UpdateCastlePresentation());
         report.AppendLine(TutorialSetupTool.EnsureTutorial());
-        report.AppendLine(StageVillageSetupTool.EnsureVillage());   // 08/12: Stage 1 THE VILLAGE
+        report.AppendLine(StageVillageSetupTool.EnsureVillage());
         report.AppendLine(StageVillageSetupTool.RelinkCastle());
         if (File.Exists(CombatDemoSceneBuilder.ScenePath))
         {
@@ -74,7 +67,7 @@ public static class MenuSetupTool
 
     // ---------- Combat scene (open) ----------
 
-    public const float MinTapWindow = 0.03f;    // deflect spam penalty (22/10)
+    public const float MinTapWindow = 0.03f;
 
     public static string SetupCombatScene()
     {
@@ -122,12 +115,11 @@ public static class MenuSetupTool
             director = Undo.AddComponent<TutorialDirector>(host);
             report.AppendLine("TutorialDirector added (runs only in the tutorial stage).");
         }
-        director.EditorSetup(overlay, TutorialSetupTool.LoadCombo("Light"), TutorialSetupTool.LoadCombo("Light2"),   // 08/12: 2 tutorials
+        director.EditorSetup(overlay, TutorialSetupTool.LoadCombo("Light"), TutorialSetupTool.LoadCombo("Light2"),
                              TutorialSetupTool.LoadCombo("Light3"), TutorialSetupTool.LoadCombo("Heavy"),
                              TutorialSetupTool.LoadCombo("LightLightHeavy"), TutorialSetupTool.LoadCombo("LightHeavy"));
         EditorUtility.SetDirty(director);
 
-        // 2b. Camera feel (22/10): Counter QTE zoom + lens distortion, kill blow (next to the SlowMotionController).
         SlowMotionController slowMotion = Object.FindAnyObjectByType<SlowMotionController>(FindObjectsInactive.Include);
         if (slowMotion != null && Object.FindAnyObjectByType<CombatCameraFx>(FindObjectsInactive.Include) == null)
         {
@@ -135,7 +127,6 @@ public static class MenuSetupTool
             report.AppendLine("CombatCameraFx added (Counter QTE zoom, kill blow).");
         }
 
-        // 2b'. Longer finisher (22/10): only a scene still holding the first numbers is changed.
         if (slowMotion != null)
         {
             Undo.RecordObject(slowMotion, "Finisher");
@@ -165,8 +156,6 @@ public static class MenuSetupTool
             }
         }
 
-        // 2c. Spam penalty of the tap deflect (22/10): floor 30 ms (only made harsher, never softer). The step is
-        //     PlayerDeflectInput.spamTapsToMin (25/10: 2 spammed taps reach the floor).
         PlayerDeflectInput deflectInput = Object.FindAnyObjectByType<PlayerDeflectInput>(FindObjectsInactive.Include);
         if (deflectInput != null)
         {
@@ -204,7 +193,7 @@ public static class MenuSetupTool
 
     public static StageDataSO[] LoadStages()
     {
-        return new[] { TutorialSetupTool.StagePath, StageVillageSetupTool.StagePath, TutorialSetupTool.Stage2Path, StageSetupTool.StagePath }   // 08/12
+        return new[] { TutorialSetupTool.StagePath, StageVillageSetupTool.StagePath, TutorialSetupTool.Stage2Path, StageSetupTool.StagePath }
             .Select(AssetDatabase.LoadAssetAtPath<StageDataSO>).Where(stage => stage != null).ToArray();
     }
 

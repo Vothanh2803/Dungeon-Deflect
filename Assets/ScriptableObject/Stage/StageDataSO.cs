@@ -1,14 +1,6 @@
 using System;
 using UnityEngine;
 
-// One stage = fights in a row in the same scene (StageManager): kill the enemy -> heal a little -> the next one walks in.
-// The stage progress bar (StageProgressView) shows these encounters. Made by Tools > Project D > Setup Everything:
-//   Stage0 (Assets/ScriptableObject/Stage/Stage0.asset): TRAINING I, the forest gate, the Master-at-Arms (TutorialDirector,
-//          part 1); StageTraining2.asset: TRAINING II at the outer gate (part 2, after The Village) - 08/12;
-//   Stage1 (Stage1.asset): THE CASTLE, Bone Knight -> Hollow Duelist -> Gate Warden -> Dark Knight, locked until the
-//          tutorial is cleared (StageProgress, PlayerPrefs).
-// The main menu's stage select (StageSelectView) shows the "Stage select" part; each fight can have its own background
-// (Arena: StageBackgroundView), else the stage's background, else the scene keeps its own.
 [CreateAssetMenu(fileName = "StageData", menuName = "Stage/Stage Data", order = 0)]
 public class StageDataSO : ScriptableObject
 {
@@ -34,7 +26,7 @@ public class StageDataSO : ScriptableObject
         public Sprite Background => background;
         public Vector2[] Torches => torches ?? new Vector2[0];
 
-        public void EditorSetName(string name) => displayName = name;   // 08/12: tool renames (Master-at-Arms -> MASTER)
+        public void EditorSetName(string name) => displayName = name;
 
         public Encounter(EnemyController prefab, string name, StageProgressView.RoundKind roundKind, float hpOverride = 0f)
         {
@@ -67,7 +59,7 @@ public class StageDataSO : ScriptableObject
     [SerializeField] private string lockedUntilCleared = "";
     [Tooltip("Runs the step-by-step tutorial (TutorialDirector in the combat scene).")]
     [SerializeField] private bool isTutorial;
-    [Tooltip("Which tutorial script TutorialDirector runs (08/12): 1 = the basics (Light, tap deflect), 2 = the heavy blow " +
+    [Tooltip("Which tutorial script TutorialDirector runs: 1 = the basics (Light, tap deflect), 2 = the heavy blow " +
              "(charged deflect, Posture, Counter).")]
     [SerializeField, Min(1)] private int tutorialPart = 1;
 
@@ -82,7 +74,7 @@ public class StageDataSO : ScriptableObject
     [SerializeField] private Sprite background;
     [SerializeField] private Vector2[] backgroundTorches = new Vector2[0];
     [Tooltip("Strength of the dark edges (bg_vignette) in this stage: 1 = as ArenaMood sets them, 0.5 = half as dark " +
-             "(developer 21/10: the forest and the castle read too dark at the edges).")]
+             "(the forest and the castle read too dark at the edges).")]
     [SerializeField, Range(0f, 1f)] private float vignetteScale = 0.5f;
 
     public string StageId => stageId;

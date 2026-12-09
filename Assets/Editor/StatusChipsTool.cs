@@ -3,8 +3,6 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 
 // Tools > Project D > 8. Add New Status Chips To Open Scene: adds the chips StatusEffectsView doesn't have yet
-// (10/10: the Regen heart of Mending / Renewal) without rebuilding the scene (tool 3 builds them too).
-// Existing chips and every other value of the scene are left as they are. Save the scene afterwards.
 public static class StatusChipsTool
 {
     [MenuItem("Tools/Project D/Advanced/8. Add New Status Chips To Open Scene", priority = 108)]

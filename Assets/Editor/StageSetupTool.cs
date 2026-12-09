@@ -3,21 +3,12 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Stage 1 (18/10): Bone Knight -> Hollow Duelist -> Gate Warden -> Dark Knight in one scene (StageManager), +25% HP
-// after each won fight. Run by Tools > Project D > Setup Everything (after the enemy prefabs exist) and by tool 3.
-//   EnsureStage1: Assets/ScriptableObject/Stage/Stage1.asset (created once; edit the order / names / HP freely, it is
-//                 only filled again when an encounter has lost its prefab);
-//   SetupOpenScene: StageManager on the GameStateManager object, wired to Stage1, GameStateManager, CombatStage;
-//                   the stage progress bar gets the UI skin (it is rebuilt at runtime from the stage).
 public static class StageSetupTool
 {
     public const string StagePath = "Assets/ScriptableObject/Stage/Stage1.asset";
     public const string StageId = "castle";
     private const string BackgroundFolder = "Assets/GameAssets/Background";
 
-    // 21/10: one castle room per fight (claude/castle_bg.py) + its torches (art px from the top-left, flame bottom-centre).
-    // 09/11: the rooms are 272 x 140 now (claude/castle_bg_wide.py: +32 px left/right, +10 top/bottom, same picture in
-    // the middle) so the camera never sees past them when it zooms / shakes: the torches moved by WidePadding.
     private static readonly Vector2 WidePadding = new Vector2(32f, 10f);
     private static readonly (string enemy, string room, Vector2[] torches)[] Rooms =
     {

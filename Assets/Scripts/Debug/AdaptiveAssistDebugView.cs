@@ -2,15 +2,6 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// DEBUG ONLY (08/12) - Adaptive Assist on screen (IMGUI). Spawned by itself in the Editor / development builds.
-//   F9  show / hide: recent rate, assist and window of Tap / Charge / Counter, the last sample
-//   F10 turn Adaptive Assist on / off        Shift+F10 forget everything measured (PlayerPrefs) + the counts below
-// 08/12 (playtest data for claude/ADAPTIVE_DEFLECT_0812.md, section "Đánh giá"): since the overlay was opened,
-//   - how many Tap samples of each kind (Clean / Edge / Early / Late / Missed / Spam) and how many misses were LATE
-//     (a wider window can't save a late press: only a late grace can);
-//   - the press offset of the last Light hits: tap time - hit time (negative = before the hit), median and spread
-//     (half the 16-84 % range). Deflected and early misses use the last tap before the hit (<= 0.8 s), late misses
-//     the first tap <= 0.25 s after it. No press = not counted.
 public class AdaptiveAssistDebugView : MonoBehaviour
 {
     private const float EarlyLimit = 0.8f;   // same limits as AdaptiveAssist

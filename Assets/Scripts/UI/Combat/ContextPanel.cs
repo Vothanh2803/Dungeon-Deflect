@@ -20,7 +20,7 @@ public class ContextPanel : MonoBehaviour
     private Vector2 shownPosition;
     private bool isShown = true;
     private bool isSuppressed;   // hidden on top of the state rule (chain bar while the expanded chain is open)
-    private bool isHeld;         // shown on top of the state rule (hand panel while the chain cards play, 22/10)
+    private bool isHeld;
     private GameStateManager gameStateManager;
     private PlayerTurnController turn;
 

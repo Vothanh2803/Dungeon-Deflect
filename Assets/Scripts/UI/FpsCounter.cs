@@ -2,11 +2,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// FPS counter (developer 27/10): Settings > FPS: ON shows the frame rate, small, in the bottom-right corner, in every
-// scene (it lives across scene loads). Saved in PlayerPrefs. Counted in real time (also while paused / in slow motion),
-// refreshed twice a second: "60 FPS 120Hz" = frames drawn per second, then the display's refresh rate (a 60 FPS game
-// on a 90 Hz screen can't show every frame for the same time, which reads as judder even at a steady 60).
-// Green >= 55 FPS, yellow >= 40, red below.
 public class FpsCounter : MonoBehaviour
 {
     public const string PrefKey = "ShowFps";

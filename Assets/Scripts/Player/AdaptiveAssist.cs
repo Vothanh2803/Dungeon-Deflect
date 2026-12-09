@@ -1,19 +1,6 @@
 using System;
 using UnityEngine;
 
-// Adaptive Assist (08/12, claude/ADAPTIVE_DEFLECT_0812.md): measures the player's Tap Deflect, Charged Deflect and
-// Counter on every enemy hit (the tutorials too) and, between Enemy turns, slowly widens or narrows their windows so
-// the success rate stays near Target Rate. Added by PlayerController.Awake. Saved in PlayerPrefs (ProjectD.Adaptive.*),
-// so the measure goes on across fights, stages and play sessions.
-//   Tap      window 0.20 - 0.49 s (Inspector default 0.35); the spam penalty still works (Min Tap Window floor).
-//   Charge   charged window x0.75 - x1.5, charge tolerance x0.875 - x1.25.
-//   Counter  QTE +0 - +0.06 s on both sides (never harder than the Inspector values).
-// Each hit is one sample, scored by the press timing against the window the adaptive setting gives (not the tutorial
-// lesson window), so a tutorial deflect counts as much as one in a stage:
-//   Clean 1 (well inside) · Edge 0.7 (last quarter, almost too early) · Assisted 0.4 (only inside a lesson / card window)
-//   Early / Late / Missed 0 · Spam (2 taps in a row before the hit) = not counted.
-// Rules: the windows only change when an Enemy turn finishes (never inside a combo), at most Max Step Per Turn, and not
-// at all while the recent rate is inside the dead zone. A tutorial lesson window (TutorialDirector) wins while it runs.
 public class AdaptiveAssist : MonoBehaviour
 {
     public enum Skill { Tap, Charge, Counter }
@@ -37,7 +24,7 @@ public class AdaptiveAssist : MonoBehaviour
     [SerializeField, Min(0f)] private float maxStepPerTurn = 0.05f;
 
     [Header("Tap")]
-    [SerializeField, Min(0.01f)] private float hardestTapWindow = 0.20f;   // developer 08/12: down to 0.2 s for good players
+    [SerializeField, Min(0.01f)] private float hardestTapWindow = 0.20f;
     [SerializeField, Min(0.01f)] private float easiestTapWindow = 0.49f;
 
     [Header("Charge")]

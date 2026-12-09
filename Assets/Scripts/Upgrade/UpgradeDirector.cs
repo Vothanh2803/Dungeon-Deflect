@@ -2,12 +2,6 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Upgrades between fights (claude/UPGRADE_DESIGN.md). On the GameManager of the combat scene (Tools > Project D >
-// Setup Everything adds it). A stage run starts with no upgrade (RunUpgrades.Begin); developer 27/10: one pick BEFORE the
-// first fight (GameStateManager.BeforeFirstTurn, not in the tutorial stage). After every fight but the last
-// one StageManager waits on PickRoutine: CHOOSE AN UPGRADE (3 kinds still below level III, each at its next level) ->
-// the pick is applied -> the next enemy walks in. Builds its two views at runtime (no scene objects to keep in sync):
-// UpgradePickView on the combat canvas (under the card details / pause / result) and UpgradeHudView above DISCARD.
 public class UpgradeDirector : MonoBehaviour
 {
     [SerializeField] private UpgradeCatalogSO catalog;
@@ -25,7 +19,6 @@ public class UpgradeDirector : MonoBehaviour
     private UpgradePickView pickView;
     private float baseMaxHP;
     private bool isPicked;
-    // Light-only stages (TRAINING I, THE VILLAGE, developer 08/12): no Posture / Counter there, so never offered.
     private static readonly UpgradeKind[] LightOnlyExcluded = { UpgradeKind.Posture, UpgradeKind.Counter };
     private UpgradeKind[] excludedKinds = new UpgradeKind[0];
 
@@ -97,7 +90,7 @@ public class UpgradeDirector : MonoBehaviour
         if (kinds.Count == 0) yield break;
 
         isPicked = false;
-        SlowMotionController.SetGameFrozen(true);   // developer 22/10: the game stands still while picking
+        SlowMotionController.SetGameFrozen(true);
         pickView.Show(kinds, subtitle, HandlePicked);
         while (!isPicked) yield return null;
         SlowMotionController.SetGameFrozen(false);

@@ -5,20 +5,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// Bottom panel (zone A): discard pile (left) · hand (middle, slight fan) · DRAW 1 + deck (right).
-//   Tap a card  -> into the Chain (shakes if it can't: chain full / not enough ★ for slot 4-5).
-//   Drag a card -> the sword path opens: drop it on a slot to put it there, anywhere above the hand = at the end,
-//                  on DISCARD = thrown away (DiscardDropTarget).
-//   Hold a card -> CardDetailView.
-//   Cards are "alive" (CardFeel, 22/10): lift + tilt when pointed at, breathe in the hand, lag and lean when dragged;
-//   the other cards close the gap while one is dragged; a card that can't go in shakes, the Momentum flask flashes.
-//   DRAW 1 shows "FULL" while the hand holds the max number of cards (CardDatabaseSO.MaxHandSize).
-// The hand is kept from turn to turn. New cards fly in from the deck; cards played fly to the chain bar.
-// Reshuffle (27/10): when the discard pile goes back into the deck (empty deck on a draw, or Regroup), card backs fly
-// one after another from DISCARD over the hand into the deck, the counts tick with them; cards drawn in the same moment
-// wait in the deck until the last one has landed.
-// EXECUTE (22/10): the leftover hand, DRAW 1, the deck and the hand-size tab sink away; the panel stays up while
-// ChainPlaybackView (built here at runtime) plays the chain cards, then slides away as before.
 public class HandView : MonoBehaviour
 {
     [SerializeField] private CombatUISkinSO skin;
@@ -38,7 +24,7 @@ public class HandView : MonoBehaviour
     [SerializeField] private TMP_Text drawCostText;
     [SerializeField] private Image drawStar;
     [Tooltip("Where cards fly when they join the Chain when the chain path (ChainExpandedView) is not open. Optional: " +
-             "09/12 the compact chain bar was removed; while the path is open the card flies to its own slot.")]
+             "the compact chain bar was removed; while the path is open the card flies to its own slot.")]
     [SerializeField] private RectTransform chainTarget;
 
     [Header("Layout")]
@@ -74,8 +60,6 @@ public class HandView : MonoBehaviour
     [SerializeField] private float hideDrop = 90f;
 
     private readonly Dictionary<CardInstance, CardView> views = new Dictionary<CardInstance, CardView>();
-    // 08/12 perf: played / discarded card views wait here (inactive) for the next draw instead of Destroy + Instantiate
-    // (a card is ~20 UI graphics: instantiating 5 at the turn start hitched the deal on phones).
     private readonly Stack<CardView> pooledViews = new Stack<CardView>();
     private const int MaxPooledViews = 12;
     private readonly List<CardInstance> removed = new List<CardInstance>();
@@ -97,17 +81,13 @@ public class HandView : MonoBehaviour
     private bool IsReshuffling => Time.unscaledTime < reshuffleEndTime;
 
     public event System.Action CardDenied;   // a tap / DRAW 1 that can't be done (CombatUISFXController: a dull "bup")
-    // 08/12: a card leaves the deck into the hand - the turn-start deal (index 0, 1, 2... within that deal) or DRAW 1 (0).
-    // CombatUISFXController plays the card tap sound, one step higher per card.
     public event System.Action<int> CardDealt;
-    // 09/12 (developer): a card back leaves the discard pile in a reshuffle (index 0, 1, 2... within that reshuffle) -
-    // CombatUISFXController plays it like a dealt card (the tap sound, one step higher per card).
     public event System.Action<int> CardReshuffled;
     private int dealIndex;
 
     public void SetChainTarget(RectTransform target) => chainTarget = target;
     public RectTransform DiscardRect => discardAnchor;
-    public CombatUISkinSO Skin => skin;   // 09/12: MomentumOrbView takes its star sound from it
+    public CombatUISkinSO Skin => skin;
     public RectTransform DrawButtonRect => drawButton != null ? (RectTransform)drawButton.transform : null;
 
     // The view of a hand card (tutorial arrows). Null when it is not in the hand.
@@ -208,8 +188,6 @@ public class HandView : MonoBehaviour
         RefreshDimming();
     }
 
-    // 09/12: the chain path's slot while it is open (the card flies into its own slot; a card taken back comes from the
-    // end of the chain), else Chain Target (null when the old compact bar was deleted: the card just drops and fades).
     private RectTransform GetChainSlot(int slot)
     {
         RectTransform slotRect = expandedView != null && expandedView.IsOpen
@@ -377,8 +355,6 @@ public class HandView : MonoBehaviour
         return delay;
     }
 
-    // DISCARD as big as DECK (developer 27/10; scenes built before had it at 3/4). Only the size: it grows around its
-    // centre, so a pile placed by hand stays where it is.
     private void MatchDiscardToDeck()
     {
         if (discardAnchor == null || deckAnchor == null) return;
@@ -716,7 +692,7 @@ public class HandView : MonoBehaviour
         // Discard pile (left)
         Image discard = UIFactory.CreateImage("Discard", transform, skin.slotEmpty, skin.slotEmpty != null ? Color.white : skin.stoneDark, true);
         discard.gameObject.AddComponent<DiscardDropTarget>().Setup(turnController);   // drop a hand card here = throw it away
-        Vector2 discardSize = new Vector2(FacePixels(s).x, FacePixels(s).y);   // as big as the deck (27/10)
+        Vector2 discardSize = new Vector2(FacePixels(s).x, FacePixels(s).y);
         // Pivot in the middle: it grows from its centre while a card is dragged over it.
         UIFactory.Place(discard.rectTransform, UIFactory.BottomLeft, new Vector2(0.5f, 0.5f), new Vector2(56f, 46f) + discardSize * 0.5f, discardSize);
         discardAnchor = discard.rectTransform;
@@ -759,7 +735,6 @@ public class HandView : MonoBehaviour
         UIFactory.Place(drawStar.rectTransform, UIFactory.Bottom, new Vector2(46f, 14f), UIFactory.ArtSize(skin, skin.iconStar, new Vector2(8, 8)) * 0.75f);
     }
 
-    // 10/10: 258 + 4 art px of headroom for the hand-size tab (HandPipsView) on the panel's top edge.
     public const float PanelHeight = 274f;
     public const float PanelTopInset = 10f;   // the Panel image stops this far below the root's top
 

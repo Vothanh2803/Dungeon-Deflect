@@ -1,8 +1,6 @@
 using System;
 using UnityEngine;
 
-// One hit of a COMBO CLIP (27/10): a whole combo drawn as one animation clip (Bone Knight C1-C4). Each hit has its own
-// type, damage and Can Counter; the clip's own Attack Type / Damage are only the overview.
 [Serializable]
 public class ComboHit
 {
@@ -35,7 +33,7 @@ public class AttackDataSO : ScriptableObject {
     [Tooltip("Not an attack: a \"Raise Shield\" combo step (Gate Warden). No hit, no warning, no deflect; the enemy's " +
              "EnemyShield goes up at Hit Time (the moment the shield is raised in the clip). Damage / type are ignored.")]
     [SerializeField] private bool raisesShield;
-    [Tooltip("COMBO CLIP (27/10): the clip is a whole combo, one entry per hit in order. Not empty = Hit Time / Extra Hit "
+    [Tooltip("COMBO CLIP: the clip is a whole combo, one entry per hit in order. Not empty = Hit Time / Extra Hit "
              + "Times / Attack Type / Damage above are ignored at runtime (EnemyAttackController plays the hits from here). "
              + "Empty = a normal attack.")]
     [SerializeField] private ComboHit[] comboHits = new ComboHit[0];
@@ -51,8 +49,6 @@ public class AttackDataSO : ScriptableObject {
     public int ComboHitCount => comboHits != null ? comboHits.Length : 0;
     public ComboHit GetComboHit(int index) => comboHits[index];
 
-    // Runtime hit data only (CreateComboHit, 27/10): the combo-clip AttackData it was made from and its hit index (-1 = a
-    // normal attack). Lets a per-hit listener (EnemyTargetFx: Duelist C3's Dia Kiem) recognise "hit N of combo clip X".
     [System.NonSerialized] private AttackDataSO comboSource;
     [System.NonSerialized] private int comboHitIndex = -1;
     public AttackDataSO ComboSource => comboSource;

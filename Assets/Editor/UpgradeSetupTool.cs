@@ -4,12 +4,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Upgrades between fights (21/10, claude/UPGRADE_DESIGN.md). Run by Tools > Project D > Setup Everything, or alone
-// (Advanced > 14):
-//   1. imports Assets/GameAssets/UI/Upgrade/*.png (art_manifest_upgrade.json: UI sprites, PPU 25);
-//   2. Assets/ScriptableObject/Upgrade/UpgradeCatalog.asset: created with the design numbers / texts when missing
-//      (tune it freely afterwards), the sprites are re-linked every run;
-//   3. the open combat scene gets UpgradeDirector on the GameManager (it builds its views at runtime).
 public static class UpgradeSetupTool
 {
     public const string ManifestPath = "Assets/GameAssets/_Manifests/art_manifest_upgrade.json";

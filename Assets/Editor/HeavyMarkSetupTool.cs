@@ -2,14 +2,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Tools > Project D > Advanced > 15. Add Heavy Blood Mark To Open Scene (also run by Setup Everything) (26/10).
-// The Heavy blood mark is no longer baked into the H strips: HeavyMarkView draws it (see that file for the timing).
-//   1. imports BLOOD_MARK.png (art_manifest_heavy_mark.json: PPU 100 like the enemies, Point, no compression,
-//      sliced 24 x 28, pivot on the anchor pixel's top-left corner (11, 11));
-//   2. adds HeavyMarkView next to the EnemyTurnManager of the open scene and fills its strip + anchor table
-//      (heavy_mark_anchors.json, written by the art pipeline next to the strip). Nothing else in the scene moves;
-//      running it again only refreshes those fields.
-// The H strips without the mark come in with the normal enemy art import (tool 1 / 11).
 public static class HeavyMarkSetupTool
 {
     public const string ManifestPath = "Assets/GameAssets/_Manifests/art_manifest_heavy_mark.json";

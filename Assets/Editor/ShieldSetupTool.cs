@@ -3,14 +3,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Tools > Project D > Advanced > 12. Add Enemy Shield To Open Scene (also run by Setup Everything) (18/10, Gate Warden
-// shield, claude/WARDEN_CONCEPT.md §7). Nothing placed by hand in the scene moves:
-//   1. imports the shield sprites (art_manifest_shield.json: PPU 25, Point, no compression; the break fx is sliced 20 x 24)
-//      and fills their fields in the CombatUISkin (hpbarFrameGuard, hpbarFrameGuardFlash, hpbarGuardRing, iconEnemyShield);
-//   2. adds EnemyShieldView to the enemy HP bar and builds its parts (ring, icon, break fx, 27/10 shield count) and
-//      PlayerShieldView on the player bar (27/10: Shield rows on the HP bar) (ring behind the bar, icon over the left cap,
-//      break fx). Running it again only rebuilds those parts.
-// The shield itself (EnemyShield on the Warden prefab, the Raise Shield step in its combos) comes from tool 11.
 public static class ShieldSetupTool
 {
     public const string ManifestPath = "Assets/GameAssets/_Manifests/art_manifest_shield.json";
@@ -54,7 +46,6 @@ public static class ShieldSetupTool
         return "Shield view built on the enemy HP bar." + player;
     }
 
-    // 27/10: the player's Shield (Bulwark...) as a 2nd bar on the player HP bar (PlayerShieldView). Adds parts only.
     public static PlayerShieldView AddPlayerView(PixelHealthBarView playerBar, CombatUISkinSO skin)
     {
         Undo.RegisterFullObjectHierarchyUndo(playerBar.gameObject, "Player Shield View");

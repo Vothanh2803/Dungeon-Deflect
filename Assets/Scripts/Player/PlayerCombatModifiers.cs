@@ -2,11 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Effects of Defense / Buff cards played in the chain. They help during the NEXT Enemy turn
-// and are cleared when the following Player turn starts (PlayerTurnController.BeginPlayerTurn).
-// Same effect from several cards: they stack, each one at half the strength of the one before (BuffStack, 10/10).
-// Exception: Regen (Mending / Renewal) lasts several Player turns and every card adds its own heal-over-time;
-// it is NOT cleared by ConsumeAndClear, TickRegen heals and counts it down at the start of each Player turn.
 public class PlayerCombatModifiers : MonoBehaviour
 {
     [Tooltip("Stacked damage reduction never goes over this.")]
@@ -80,7 +75,6 @@ public class PlayerCombatModifiers : MonoBehaviour
         ModifiersChanged?.Invoke();
     }
 
-    // Loop curses (27/10): until the next Player turn starts.
     public void AddDamageTaken(float bonus)
     {
         if (bonus <= 0f) return;

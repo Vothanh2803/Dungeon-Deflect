@@ -1,10 +1,5 @@
 using UnityEngine;
 
-// MAX FPS (developer 27/10): 30 / 60 / 120, chosen in SETTINGS (SettingsPanelView), saved in PlayerPrefs.
-// First launch: the highest stop that is not above the screen's refresh rate (45-59 Hz -> 30, 60-119 Hz -> 60,
-// 120 Hz and more -> 120). After that only the player changes it.
-// Android / iOS builds run at 30 FPS unless the game asks for more (Unity's mobile default), so this is set before the
-// first scene loads, in every scene.
 public static class FrameRateSettings
 {
     public const string PrefKey = "MaxFps";
@@ -39,9 +34,6 @@ public static class FrameRateSettings
         }
         Application.targetFrameRate = MaxFps;
 #if !UNITY_EDITOR
-        // 27/10: release builds write no log. Every Debug.Log also builds a stack trace (Player Settings: Script Only),
-        // and some run on every enemy hit / turn change (EnemyTurnManager, GameStateManager) = a small hitch right on
-        // the hit. Development builds keep their logs.
         Debug.unityLogger.logEnabled = Debug.isDebugBuild;
 #endif
     }

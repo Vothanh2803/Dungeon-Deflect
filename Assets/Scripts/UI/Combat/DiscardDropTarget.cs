@@ -3,13 +3,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 
 // Drop a hand card on the discard pile to throw it away (planning only; gives CardDatabaseSO.DiscardMomentum ★).
-// 09/12 (developer): a chain card dragged out of its slot can be thrown away here too (its slot / links are refunded).
-// The pile grows a little while a card is dragged over it. Needs a raycast target on this object.
-// 09/12 (developer): while the hand is FULL in the planning phase (and DISCARD is allowed), the pile shakes a little,
-// swells and settles every couple of real seconds - throw a card away for room. 09/12 (developer): the shake TILTS left /
-// right around the pile's pivot (rotation), it doesn't slide sideways any more. It stops the moment the hand is no
-// longer full (a card went into the chain or was thrown away), when the planning ends, or while a card hovers it.
-// 09/12 (developer): a card actually thrown away plays CombatUISkinSO.discardSound (skin read from HandView, tool 2).
 public class DiscardDropTarget : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] private PlayerTurnController turn;
@@ -117,7 +110,6 @@ public class DiscardDropTarget : MonoBehaviour, IDropHandler, IPointerEnterHandl
         AudioManager.Instance.PlaySFX(soundSkin.discardSound, soundSkin.discardVolume, 1f);
     }
 
-    // Hand cards and (09/12) chain cards are draggable (CardView.IsDraggable).
     private static CardView GetDraggedCard(PointerEventData eventData)
     {
         CardView view = eventData.pointerDrag != null ? eventData.pointerDrag.GetComponent<CardView>() : null;

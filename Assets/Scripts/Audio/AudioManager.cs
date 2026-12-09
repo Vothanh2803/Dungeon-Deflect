@@ -3,36 +3,21 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
-// Music + sound effects for every scene (ported from GMTK-Game-Jam-2026, 10/10). Lives on CanvasInAllScene
-// (DontDestroyOnLoad): the copy in the next scene destroys itself, this one keeps playing.
-//   Music: on every scene load it looks for a SceneBGM in the new scene and plays its tracks in random order
-//          (never the same track twice in a row), each track once, real time. No SceneBGM = silence.
-//          09/12: PlayMusic(tracks) plays a list chosen by code (main menu: title / stage select), same rules; a
-//          scene without SceneBGM keeps the music its own code started.
-//          09/12 (developer): every music change is smooth - the playing track fades out, a short silence, the next
-//          one fades in (also each new track of a list, and the loop of a one-track list).
-//   SFX  : PlaySFX(clip, volume, pitch) plays on a pooled 2D AudioSource (no Instantiate / Destroy per sound).
-//          Usually called through a SoundFeedback component.
-// Volumes (0-1) are saved in PlayerPrefs. AudioSource pitch is NOT tied to Time.timeScale: slow motion doesn't slow
-// the sounds down (SFX_DESIGN.md).
 public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
 
-    // 09/12: new key - the default became 100 % (the combat BGM files were made 4x quieter, see MENU_MUSIC / BGM_LEVELS):
-    // a volume saved under the old key (25 % default) is not read any more, everyone starts at 100 % once.
-    // 09/12 (later): v3 - the default became 50 %; a volume saved under v2 (100 % default) is not read any more.
     private const string MusicVolumeKey = "BGM_Volume_Save_v3";
     private const string SfxVolumeKey = "SFX_Volume_Save";
     private const float VolumeStep = 0.1f;
-    public const float DefaultMusicVolume = 0.5f;    // first launch (nothing saved yet); 09/12 developer: 50 % (was 100 %, 25 % before)
-    public const float DefaultSfxVolume = 0.5f;      // first launch: BGM 25 %, SFX 50 % (developer 08/12)
+    public const float DefaultMusicVolume = 0.5f;
+    public const float DefaultSfxVolume = 0.5f;
 
     [Header("Music")]
     [Tooltip("Optional. Created on this object when empty.")]
     [SerializeField] private AudioSource musicSource;
 
-    [Header("Music change (09/12, real seconds)")]
+    [Header("Music change (real seconds)")]
     [SerializeField, Min(0f)] private float musicFadeOut = 1.2f;
     [SerializeField, Min(0f)] private float musicSilence = 0.6f;
     [SerializeField, Min(0f)] private float musicFadeIn = 1.5f;
@@ -105,7 +90,6 @@ public class AudioManager : MonoBehaviour
         SceneBGM sceneBgm = FindAnyObjectByType<SceneBGM>();
         if (sceneBgm == null || sceneBgm.Tracks == null || sceneBgm.Tracks.Length == 0)
         {
-            // 09/12: the main menu starts its music by code (MainMenuView) - maybe before this runs on the first launch
             if (codeMusicScene != SceneManager.GetActiveScene()) FadeOutMusic();
             return;
         }
@@ -181,7 +165,6 @@ public class AudioManager : MonoBehaviour
         return index >= lastTrackIndex ? index + 1 : index;
     }
 
-    // 09/12: a list chosen by code. The same list again while it plays: nothing changes (no restart).
     public void PlayMusic(SceneBGM.BGMTrack[] tracks)
     {
         codeMusicScene = SceneManager.GetActiveScene();

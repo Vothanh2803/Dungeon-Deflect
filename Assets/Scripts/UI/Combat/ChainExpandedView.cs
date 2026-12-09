@@ -5,26 +5,11 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// Expanded chain (C2, "sword path"): a dotted curve from the player's sword to the enemy, the 5 slots along it.
-//   - tap a card on the path      -> back to the hand (refunds slot / link Momentum; not when the hand is full)
-//   - drag a card off the path    -> (09/12) onto DISCARD = thrown away; onto another filled slot = the two swap;
-//                                    dropped anywhere else it flies back to its slot. A copy follows the finger over
-//                                    every panel, the slot looks empty meanwhile.
-//   - drop a hand card on a FILLED slot -> (09/12) it replaces that card, which goes back to the hand
-//   - purple link between 2 cards -> compile (costs ★, tap again to undo); hold it (or right click) = compile details
-//   - drop a hand card on a slot  -> the card goes there (ChainDropTarget); anywhere else on the arena = at the end
-//   - preview: striped part on the enemy HP bar, summary (actions · -HP · ★ before > after)
-// The arena is only dimmed a little (the fighters stay visible). The hand stays usable to add cards.
-// 05/11 (developer): it IS the planning view - opens by itself when the Player turn's planning starts, can't be closed
-// (no collapse button, the dim doesn't close it), closes on EXECUTE. A link that can be compiled now blinks softly and
-// bobs; once linked it stays fully lit and still; one that can't (no Momentum) stays dark and still.
-// Draw order inside the path: dots (bottom) < slots / cards < link buttons.
-// Lit dots: each stretch has the border colour of the card it leads to (slightly darker, dotBrightness).
 [RequireComponent(typeof(CanvasGroup))]
 public class ChainExpandedView : MonoBehaviour
 {
     private const int SlotCount = 5;
-    private const float CostY = -26f;   // link cost under the link button (05/11: was -34)
+    private const float CostY = -26f;
     private static readonly float[] SlotT = { 0.14f, 0.32f, 0.5f, 0.68f, 0.86f };
 
     [SerializeField] private CombatUISkinSO skin;
@@ -35,7 +20,7 @@ public class ChainExpandedView : MonoBehaviour
     [Header("Path (world offsets from the fighters)")]
     [SerializeField] private Vector3 playerSwordOffset = new Vector3(1.2f, 0.2f, 0f);
     [SerializeField] private Vector3 enemyTargetOffset = new Vector3(-0.4f, 2.6f, 0f);
-    [Tooltip("05/11: the path ends on the enemy's body, not its face - this high between its feet (0) and the top of its "
+    [Tooltip("The path ends on the enemy's body, not its face - this high between its feet (0) and the top of its "
              + "head (1, EnemyController head point). Enemies without a measured head use Enemy Target Offset x this.")]
     [SerializeField, Range(0f, 1f)] private float enemyBodyHeight = 0.5f;
     [Tooltip("How high the curve bends (canvas units).")]
@@ -45,10 +30,10 @@ public class ChainExpandedView : MonoBehaviour
     [Tooltip("Lit dots take the border colour of the card they lead to, a little darker (1 = same brightness).")]
     [SerializeField, Range(0.5f, 1.2f)] private float dotBrightness = 0.85f;
 
-    [Header("Compile link that can be linked now (developer 05/11)")]
-    [Tooltip("Colour at the top of the float = the brightest moment (05/11: between the lit and a near-white purple).")]
+    [Header("Compile link that can be linked now")]
+    [Tooltip("Colour at the top of the float = the brightest moment (between the lit and a near-white purple).")]
     [SerializeField] private Color linkPeakColor = new Color32(0xD0, 0xAA, 0xFF, 0xFF);
-    [Tooltip("Float + glow cycles per second, together: brightest at the top (05/11).")]
+    [Tooltip("Float + glow cycles per second, together: brightest at the top.")]
     [SerializeField, Min(0.05f)] private float linkFloatSpeed = 0.45f;
     [Tooltip("Float height each way, canvas units (4 = 1 art px).")]
     [SerializeField, Min(0f)] private float linkFloatHeight = 4f;
@@ -82,7 +67,6 @@ public class ChainExpandedView : MonoBehaviour
     private readonly Vector2[] linkHome = new Vector2[SlotCount - 1];
     private readonly ChainSystem.LinkState[] linkStates = new ChainSystem.LinkState[SlotCount - 1];
 
-    // 09/12: a chain card being dragged out of its slot.
     private CardView dragGhost;        // the copy under the finger (on the root canvas, over the hand panel)
     private CardView dragSource;       // its slot card, hidden meanwhile
     private CardInstance draggedCard;
@@ -115,12 +99,13 @@ public class ChainExpandedView : MonoBehaviour
         chain = turn.Chain;
         chain.ChainChanged += Refresh;
         turn.PlanningEnded += Close;
-        turn.PlanningStarted += Open;   // 05/11: the planning view, always open
+        turn.PlanningStarted += Open;
+        turn.ActionFilterChanged += RefreshExecute;
         if (chain.Momentum != null) chain.Momentum.MomentumChanged += HandleMomentumChanged;
 
         if (collapseButton != null) collapseButton.gameObject.SetActive(false);   // can't be closed by hand
         executeButton.onClick.AddListener(HandleExecuteClicked);
-        foreach (TMP_Text cost in linkCosts)   // 05/11: the cost sits 2 art px higher (scenes built before)
+        foreach (TMP_Text cost in linkCosts)
         {
             if (cost == null) continue;
             Vector2 position = cost.rectTransform.anchoredPosition;
@@ -155,6 +140,7 @@ public class ChainExpandedView : MonoBehaviour
         {
             turn.PlanningEnded -= Close;
             turn.PlanningStarted -= Open;
+            turn.ActionFilterChanged -= RefreshExecute;
         }
         foreach (CardView slotCard in slotCards)
         {
@@ -176,7 +162,6 @@ public class ChainExpandedView : MonoBehaviour
         OpenChanged?.Invoke(true);
     }
 
-    // 05/11: the chain can't be closed by hand any more (kept for callers; does nothing).
     public void RequestClose() { }
 
     public void Close()
@@ -211,8 +196,6 @@ public class ChainExpandedView : MonoBehaviour
         CardDetailView details = FindAnyObjectByType<CardDetailView>();
         if (details != null && view.Card != null) details.Open(view.Card, false);
     }
-
-    // ---------- Drag a card out of the chain (09/12) ----------
 
     private void HandleSlotCardDragStarted(CardView view, PointerEventData eventData)
     {
@@ -317,7 +300,6 @@ public class ChainExpandedView : MonoBehaviour
         if (wasLinked) MomentumGainFxView.SetNextSource(link);   // unlink: the refunded stars fly back from the link
         if (turn.TryToggleLink(index))
         {
-            // compiled (08/12): the stars it cost fly from the Momentum flask into the link, which bounces when they land
             if (!wasLinked && link != null) MomentumGainFxView.PlaySpend(link, chain.LinkCost, () => UITween.Bounce(link, 1.25f));
             return;
         }
@@ -418,7 +400,7 @@ public class ChainExpandedView : MonoBehaviour
     private void Refresh()
     {
         if (!isOpen || chain == null) return;
-        if (dragGhost != null && !chain.Contains(draggedCard)) EndChainDrag(true);   // 09/12: thrown on DISCARD
+        if (dragGhost != null && !chain.Contains(draggedCard)) EndChainDrag(true);
 
         int count = chain.Count;
         for (int i = 0; i < SlotCount; i++)
@@ -430,7 +412,7 @@ public class ChainExpandedView : MonoBehaviour
             if (isFilled)
             {
                 slotCards[i].Show(chain.Cards[i]);
-                slotCards[i].IsDraggable = turn.IsPlanning;   // 09/12: can be dragged out (DISCARD / swap)
+                slotCards[i].IsDraggable = turn.IsPlanning;
                 chain.GetGroup(i, out int start, out int length);
                 slotCards[i].SetHighlighted(length > 1);
                 continue;
@@ -482,7 +464,20 @@ public class ChainExpandedView : MonoBehaviour
         summaryCardsText.text = actionCount == 1 ? "1 ACTION" : $"{actionCount} ACTIONS";
         summaryDamageText.text = damage > 0 ? $"-{damage} HP" : "0 HP";
         summaryMomentumText.text = $"{momentumBefore} > {momentumNow}";
-        executeButton.interactable = turn.IsPlanning;
+        RefreshExecute();
+    }
+
+    private CanvasGroup executeGroup;
+
+    private void RefreshExecute()
+    {
+        if (executeButton == null || turn == null) return;
+        bool isAllowed = turn.Allows(TurnAction.Execute);
+        executeButton.interactable = turn.IsPlanning && isAllowed;
+        if (executeGroup == null) executeGroup = executeButton.GetComponent<CanvasGroup>();
+        if (executeGroup == null && isAllowed) return;   // nothing blocked yet: leave the button as it is
+        if (executeGroup == null) executeGroup = executeButton.gameObject.AddComponent<CanvasGroup>();
+        executeGroup.alpha = isAllowed ? 1f : 0.35f;
     }
 
     // Links that can be compiled now: soft blink (normal <-> lit colour) and a small bob, real time.
@@ -498,7 +493,7 @@ public class ChainExpandedView : MonoBehaviour
             RectTransform rect = (RectTransform)linkButtons[i].transform;
             if (linkStates[i] != ChainSystem.LinkState.Available)
             {
-                if (rect.anchoredPosition != linkHome[i]) rect.anchoredPosition = linkHome[i];   // 08/12 perf: no write when still
+                if (rect.anchoredPosition != linkHome[i]) rect.anchoredPosition = linkHome[i];
                 continue;
             }
             ((Image)linkButtons[i].targetGraphic).color = Color.Lerp(skin.momentum, linkPeakColor, blink);

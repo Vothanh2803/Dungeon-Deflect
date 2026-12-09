@@ -2,12 +2,6 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Player Shield (PlayerShield, developer 27/10) as a 2nd bar ON the player HP bar: a hollow 1 art px outline over the
-// inner bar (top row white, bottom row and ends bone) from the left, Shield / max HP in whole art px. The HP shows
-// inside it and past it. The number sits after the HP number ("86/100 +8", PixelHealthBarView).
-// Shield lost: the lost part is outlined stone grey for 2 frames (12 fps, unscaled), like the Posture bar.
-// The ring + tower shield icon + count stay for one-hit shields (Gate Warden, EnemyShieldView).
-// Built on the player PixelHealthBarView by Tools > Project D > Advanced > 12 (or Setup Everything).
 public class PlayerShieldView : MonoBehaviour
 {
     private const float FrameTime = 1f / 12f;
@@ -74,8 +68,6 @@ public class PlayerShieldView : MonoBehaviour
 
     // ---------- Default layout ----------
 
-    // Adds the Shield rows inside the HP bar's inner "Bar" (86 x 5 art px, built by PixelHealthBarView), above the HP
-    // fill and under the iron frame. Parts of an earlier run (also the 27/10 ring / icon version) are replaced.
     public void BuildDefaultLayout(CombatUISkinSO skin)
     {
         Transform inner = transform.Find("Bar");

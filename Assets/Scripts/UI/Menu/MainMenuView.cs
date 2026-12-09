@@ -8,7 +8,6 @@ using UnityEngine.UI;
 //   QUIT     -> quits (stops Play mode in the Editor).
 // After the tutorial's CONTINUE (StageSession.OpenStageSelectOn) the menu opens straight on the stage select.
 // Esc closes the settings, then the stage select.
-// 09/12 (developer): every button pressed here (menu, stage select, settings) plays the card click (MenuClickSounds).
 public class MainMenuView : MonoBehaviour
 {
     [Header("Parts (Build Default Layout fills these)")]
@@ -19,12 +18,12 @@ public class MainMenuView : MonoBehaviour
     [SerializeField] private StageSelectView stageSelect;
     [SerializeField] private SettingsPanelView settingsPanel;
 
-    [Header("Music (09/12; Tools > Project D > Advanced > 24 fills it)")]
+    [Header("Music (Tools > Project D > Advanced > 24 fills it)")]
     [Tooltip("Main menu buttons: one of these, picked at random (then the other, and so on).")]
     [SerializeField] private SceneBGM.BGMTrack[] titleMusic = new SceneBGM.BGMTrack[0];
     [Tooltip("Stage select: played over and over while it is open.")]
     [SerializeField] private SceneBGM.BGMTrack[] stageSelectMusic = new SceneBGM.BGMTrack[0];
-    [Tooltip("09/12: the button press sound (sfx_ui_button, tool 24). Empty = the card click of the settings panel.")]
+    [Tooltip("The button press sound (sfx_ui_button, tool 24). Empty = the card click of the settings panel.")]
     [SerializeField] private AudioClip buttonSound;
 
     private void Start()
@@ -38,8 +37,30 @@ public class MainMenuView : MonoBehaviour
             gameObject.AddComponent<MenuClickSounds>().Setup(buttonSound != null ? buttonSound
                                                              : settingsPanel != null ? settingsPanel.ClickClip : null);
 
+        ApplyBluePlayButton();
+        FitTitleWidth();
+
         if (!string.IsNullOrEmpty(StageSession.OpenStageSelectOn)) OpenStageSelect();
         else ShowButtons();
+    }
+
+    private void FitTitleWidth()
+    {
+        Transform title = buttonsGroup != null ? buttonsGroup.transform.Find("Title") : null;
+        Image image = title != null ? title.GetComponent<Image>() : null;
+        if (image == null || image.sprite == null || image.sprite.rect.height <= 0f) return;
+        RectTransform rect = image.rectTransform;
+        float scale = rect.sizeDelta.y / image.sprite.rect.height;
+        rect.sizeDelta = new Vector2(image.sprite.rect.width * scale, rect.sizeDelta.y);
+    }
+
+    private void ApplyBluePlayButton()
+    {
+        CombatUISkinSO skin = stageSelect != null ? stageSelect.Skin : null;
+        if (skin == null || skin.btnBlue == null || playButton == null) return;
+        UIFactory.SetButtonSprites(playButton, skin.btnBlue, skin.btnBluePressed);
+        TMPro.TMP_Text label = playButton.GetComponentInChildren<TMPro.TMP_Text>(true);
+        if (label != null) label.color = skin.buttonTextBlue;
     }
 
     private void OnDestroy()
@@ -83,7 +104,6 @@ public class MainMenuView : MonoBehaviour
 
     // ---------- Default layout (editor) ----------
 
-    // Root = full-screen rect under the menu canvas. Buttons only (no title text, developer 21/10).
     public void BuildDefaultLayout(CombatUISkinSO skin, StageDataSO[] stages, string combatScene, AudioClip clickClip)
     {
         UIFactory.DestroyChildren(transform);
@@ -95,8 +115,10 @@ public class MainMenuView : MonoBehaviour
         RectTransform buttons = UIFactory.CreateRect("Buttons", transform);
         UIFactory.Stretch(buttons);
         buttonsGroup = buttons.gameObject.AddComponent<CanvasGroup>();
-        // 09/12: lower and smaller - the "Dungeon Deflect" title sits above them (MenuMusicTool, Advanced > 24)
-        playButton = UIFactory.CreateButton("PlayButton", buttons, skin, skin.btnTorch, skin.btnTorchPressed, "PLAY", 48f, skin.torchLight, out _);   // 8 px font x 6
+        bool hasBlue = skin.btnBlue != null;
+        playButton = UIFactory.CreateButton("PlayButton", buttons, skin, hasBlue ? skin.btnBlue : skin.btnTorch,
+                                            hasBlue ? skin.btnBluePressed : skin.btnTorchPressed, "PLAY", 48f,
+                                            hasBlue ? skin.buttonTextBlue : skin.torchLight, out _);   // 8 px font x 6
         UIFactory.Place((RectTransform)playButton.transform, UIFactory.Center, new Vector2(0f, -30f), new Vector2(376f, 96f));
         settingsButton = UIFactory.CreateButton("SettingsButton", buttons, skin, skin.btnStone, skin.btnStonePressed, "SETTINGS", skin.fontMedium, skin.text, out _);
         UIFactory.Place((RectTransform)settingsButton.transform, UIFactory.Center, new Vector2(0f, -150f), new Vector2(376f, 76f));

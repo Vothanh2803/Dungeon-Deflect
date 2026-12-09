@@ -2,9 +2,6 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 
 // Drop a hand card here to put it into the chain: at Slot Index (0-4), or after the last card (-1).
-// 09/12 (developer): on a FILLED slot the hand card replaces the card there (it goes back to the hand); a chain card
-// dragged out of its slot (ChainExpandedView) and dropped on another filled slot swaps with it.
-// Needs a raycast target on this object or a child: OnDrop goes up from the graphic under the pointer.
 public class ChainDropTarget : MonoBehaviour, IDropHandler
 {
     [SerializeField] private PlayerTurnController turn;
@@ -35,8 +32,6 @@ public class ChainDropTarget : MonoBehaviour, IDropHandler
             return;
         }
 
-        // A hand card on a filled slot = replace. The tutorial may forbid taking the old card out: then it is inserted
-        // there, like before 09/12. Empty slot / arena = after the last card.
         bool isFilled = slotIndex >= 0 && slotIndex < turn.Chain.Count;
         if (isFilled && turn.TryReplaceInChain(view.Card, slotIndex)) return;
         int index = slotIndex < 0 ? turn.Chain.Count : slotIndex;

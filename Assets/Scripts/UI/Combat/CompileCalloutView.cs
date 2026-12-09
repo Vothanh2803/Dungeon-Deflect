@@ -4,15 +4,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Compile attack callout (developer 27/10). A compile attack plays (ChainExecutor):
-//   1. the player dashes in while the camera zooms toward the enemy (CombatCameraFx),
-//   2. there: a small iron tab slides out of the LEFT screen edge, under the player's HP bar - the card's name (40 pt)
-//      and its recipe (gold sword + "1+3") - and the attack waits ChainExecutor's Compile Name Time,
-//   3. the attack plays with the tab out,
-//   4. the tab slides back into the edge while the camera zooms out and the player runs home.
-// 2-card compile: tab_compile (orange inner line, grey name). 3-card compile (Heavenfall): tab_compile_gold (gold line
-// and rivets, gold name). The frame is 9-slice (left side open: border l0 b8 r10 t8), sized to the name.
-// Built under the HUD canvas by Tools > Project D > Advanced > 19 (or Setup Everything). Sketch: claude/compile_tab_medieval.py.
 public class CompileCalloutView : MonoBehaviour
 {
     private const float HiddenLeft = 24f;   // canvas units of the tab kept past the left edge (the slide's overshoot never shows a gap)

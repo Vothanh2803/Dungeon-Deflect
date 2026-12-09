@@ -2,17 +2,6 @@ using System.Text;
 using UnityEditor;
 using UnityEngine;
 
-// Stage 1 THE VILLAGE (08/12, claude/STAGE1_FOREST_CONCEPT.md): The Apprentice -> Woodcutter -> Bramble Knight (boss),
-// tap deflect only (every hit is Light, no Counter yet), +25% HP after each won fight. On the stage select it sits
-// between the tutorial and The Castle:  TUTORIAL (0) -> THE VILLAGE (1) -> THE CASTLE (2, locked until the village).
-// Run by Tools > Project D > Setup Everything (after the enemy prefabs exist) or alone (Advanced > 21).
-// Everything is created once / only filled while empty: tune the asset freely afterwards.
-//   EnsureVillage: Assets/ScriptableObject/Stage/StageVillage.asset; fights 1-2 in the village under the castle
-//                  (bg_village), the boss in front of the outer gate (bg_outer_gate), both drawn by claude/s1_bg.py;
-//   RelinkCastle:  The Castle, while still locked by the tutorial / numbered 1 / floor 1 -> locked by the village,
-//                  numbered 2, floor 2 (a value changed by hand is kept).
-// Damage per combo (EnemySetupTool, 100 HP player, 1 combo per Enemy turn, no deflect): Apprentice 18-20 (5-6 turns),
-// Woodcutter 22-26 (4-5), Bramble Knight 32-35 (3-4).
 public static class StageVillageSetupTool
 {
     public const string StagePath = "Assets/ScriptableObject/Stage/StageVillage.asset";
@@ -117,7 +106,6 @@ public static class StageVillageSetupTool
         StringBuilder report = new StringBuilder();
         string lockedUntil = castle.LockedUntilCleared;
         string number = castle.NumberLabel;
-        // 08/12: Training II sits between The Village and The Castle (it is locked by the village itself).
         bool hasTraining2 = AssetDatabase.LoadAssetAtPath<StageDataSO>(TutorialSetupTool.Stage2Path) != null;
         string wanted = hasTraining2 ? TutorialSetupTool.Stage2Id : StageId;
         if (lockedUntil == TutorialSetupTool.StageId || (hasTraining2 && lockedUntil == StageId)) lockedUntil = wanted;

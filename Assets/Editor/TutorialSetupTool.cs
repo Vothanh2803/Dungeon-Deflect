@@ -2,15 +2,6 @@ using System.Text;
 using UnityEditor;
 using UnityEngine;
 
-// The two tutorials (08/12, claude/TUTORIAL_2STAGES_0812.md; replaces the Goblin tutorial of 21/10 - 05/11).
-// Run by Tools > Project D > Setup Everything after the enemy setup (the Master-at-Arms prefab + its AttackData
-// C1 = LIGHT, C2 = HEAVY come from EnemySetupTool). Created only when missing / filled only while empty:
-//   - ComboData Assets/ScriptableObject/Enemy/MasterAtArms/Tutorial/Tutorial_<name>: Light, Light2, Light3, Heavy,
-//     LightLightHeavy, LightHeavy (TutorialDirector plans them; tune the recoveries freely);
-//   - Stage0.asset (TRAINING I: THE BASICS, id "tutorial", forest gate, part 1): the old tutorial Goblin is replaced by
-//     the Master-at-Arms once (only while the stage still has the Goblin and the old texts);
-//   - StageTraining2.asset (TRAINING II: THE HEAVY BLOW, id "tutorial2", outer gate, part 2), locked until The Village.
-// The Castle's lock (-> tutorial2) is set by StageVillageSetupTool.RelinkCastle.
 public static class TutorialSetupTool
 {
     public const string StagePath = "Assets/ScriptableObject/Stage/Stage0.asset";
@@ -22,13 +13,13 @@ public static class TutorialSetupTool
     private static readonly Vector2[] GateTorches = { new Vector2(108.5f, 58f), new Vector2(164.5f, 58f) };
 
     private const string Knight = "MasterAtArms";
-    private const string KnightName = "THE MASTER";   // 09/12 (developer: "The Master"): was MASTER-AT-ARMS, then MASTER
+    private const string KnightName = "THE MASTER";
     private static readonly string[] OldKnightNames = { "MASTER-AT-ARMS", "MASTER" };   // renamed in existing stages
     private const string AttackFolder = "Assets/ScriptableObject/Enemy/MasterAtArms/AttackData";
     private const string ComboFolder = "Assets/ScriptableObject/Enemy/MasterAtArms/Tutorial";
     private const string OldGoblinPrefab = "Assets/Prefab/Enemy/Tutorial/Goblin.prefab";
     private const float PartOneHP = 60f;
-    private const float PartTwoHP = 90f;
+    private const float PartTwoHP = 200f;
 
     public static string ComboPath(string name) => $"{ComboFolder}/Tutorial_{name}.asset";
     public static ComboDataSO LoadCombo(string name) => AssetDatabase.LoadAssetAtPath<ComboDataSO>(ComboPath(name));
@@ -79,7 +70,6 @@ public static class TutorialSetupTool
         report.AppendLine($"Tutorial: combo {name} created.");
     }
 
-    // TRAINING I at the forest gate. A Stage0 made for the Goblin (the 05/11 tutorial) is switched over once.
     private static string EnsurePartOne(EnemyController knight)
     {
         Sprite forest = AssetDatabase.LoadAssetAtPath<Sprite>(ForestPath);
@@ -118,8 +108,6 @@ public static class TutorialSetupTool
         return result;
     }
 
-    // 08/12 (developer: "đổi tên kỵ sĩ thành Master") + 09/12 ("The Master"): the HP bar name (also the result / upgrade
-    // screens: StageManager.CurrentDisplayName) and the stage select line of an existing stage. True when it changed.
     private static bool Rename(StageDataSO stage)
     {
         if (stage == null) return false;
@@ -144,7 +132,6 @@ public static class TutorialSetupTool
         return changed || linesChanged;
     }
 
-    // 09/12: only the two training stages' names (Advanced > 23: no scene is opened or saved).
     public static string RenameTrainingStages()
     {
         StringBuilder report = new StringBuilder();
@@ -180,6 +167,18 @@ public static class TutorialSetupTool
             stage.EditorSetTutorialPart(2);
             result = isNew ? "StageTraining2 created: TRAINING II, the Master-at-Arms at the outer gate."
                            : "StageTraining2: fight filled again.";
+        }
+        else if (!Mathf.Approximately(fight.MaxHPOverride, PartTwoHP))
+        {
+            SerializedObject data = new SerializedObject(stage);
+            SerializedProperty hp = data.FindProperty("encounters.Array.data[0].maxHPOverride");
+            if (hp != null)
+            {
+                float before = hp.floatValue;
+                hp.floatValue = PartTwoHP;
+                data.ApplyModifiedPropertiesWithoutUndo();
+                result = $"StageTraining2: THE MASTER HP {before:0} -> {PartTwoHP:0}.";
+            }
         }
         Rename(stage);
         if (isNew || stage.StageId == "stage" || string.IsNullOrEmpty(stage.StageId))

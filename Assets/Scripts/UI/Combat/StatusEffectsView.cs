@@ -2,11 +2,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Small chips under the player HP bar: the Defense / Buff effects active for the next Enemy turn.
-// shield -20% · posture +25% (chip "CounterBonus", 18/10) · eye +0.04s · star +1 per deflect · card +1 next turn · heart +5 x2 (Regen: HP per turn x turns left)
-// Scenes built before the Regen chip existed: Tools > Project D > 8 adds it (AddMissingChips) without rebuilding the scene.
-// 08/12 (developer): icon + value centred in the chip, and the chip as wide as its value needs (FitChip, at run time:
-// the chips in the scene keep their place in the row, only their width and the icon / value positions change).
 public class StatusEffectsView : MonoBehaviour
 {
     [SerializeField] private GameObject[] chips = new GameObject[6];

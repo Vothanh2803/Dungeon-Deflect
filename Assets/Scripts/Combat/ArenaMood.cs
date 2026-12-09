@@ -4,13 +4,6 @@ using UnityEngine.Rendering;
 
 // Light of the arena by state (ART_BIBLE §2): cold stone in the Player turn, dark red in the Enemy turn,
 // warm after a victory, almost black after a defeat. Fades sprite overlays placed over the background.
-// 09/11: the vignette frames the SCREEN, not the arena: it follows the camera (zoom, offset, shake), so a camera zoomed
-// on a fighter never shows its outer edge (the backgrounds are wider than the view for the same reason).
-// 08/12: it is also stretched to the screen's width - on a phone wider than 16:9 (20:9...) the sprite stopped short of
-// the sides and its outer dark band ended in a visible, almost transparent frame.
-// 08/12 (developer: "để vùng đỏ kiểu cũ nhưng đi theo camera"): the Enemy-turn red (bg_enemy_tint, the original picture)
-// follows the camera too, with exactly the vignette's framing and stretch (same 208 x 120 sprite, same parent / scale
-// in the scene); it keeps its own z / sorting (over the background, under the fighters).
 public class ArenaMood : MonoBehaviour
 {
     [Tooltip("Red overlay shown during the Enemy turn (bg_enemy_tint).")]
@@ -70,18 +63,29 @@ public class ArenaMood : MonoBehaviour
         switch (state)
         {
             case GameState.Enemy:
-                SetAlpha(enemyTint, enemyTintAlpha, false);
-                SetAlpha(vignette, vignetteAlphaEnemy * vignetteScale, false);
+                SetAlpha(enemyTint, enemyTintAlpha, false, TurnTransition.HudHideDelay, TurnTransition.HudSlideTime);
+                SetAlpha(vignette, vignetteAlphaEnemy * vignetteScale, false, TurnTransition.HudHideDelay, TurnTransition.HudSlideTime);
                 break;
             case GameState.Lose:
                 SetAlpha(enemyTint, enemyTintAlpha * 0.5f, false);
                 SetAlpha(vignette, vignetteScale, false);
                 break;
             default:
-                SetAlpha(enemyTint, 0f, false);
-                SetAlpha(vignette, vignetteAlphaPlayer * vignetteScale, false);
+                float back = wasEnemyTurn ? ReturnDelay() : 0f;
+                float time = wasEnemyTurn ? TurnTransition.HudSlideTime : -1f;   // with the HUD coming back down
+                SetAlpha(enemyTint, 0f, false, back, time);
+                SetAlpha(vignette, vignetteAlphaPlayer * vignetteScale, false, back, time);
                 break;
         }
+        wasEnemyTurn = state == GameState.Enemy;
+    }
+
+    private bool wasEnemyTurn;
+
+    private static float ReturnDelay()
+    {
+        CombatStage stage = FindAnyObjectByType<CombatStage>();
+        return stage != null ? stage.EnemyStepDuration : 0f;
     }
 
     // Right before the camera renders (after Cinemachine and the impulse shake have moved it this frame).
@@ -116,7 +120,8 @@ public class ArenaMood : MonoBehaviour
         }
     }
 
-    private void SetAlpha(SpriteRenderer target, float alpha, bool instant)
+    // duration < 0: Fade Duration. The Enemy-turn red in / out uses TurnTransition.HudSlideTime (same speed as the HUD).
+    private void SetAlpha(SpriteRenderer target, float alpha, bool instant, float delay = 0f, float duration = -1f)
     {
         if (target == null) return;
         target.DOKill();
@@ -126,6 +131,6 @@ public class ArenaMood : MonoBehaviour
             color.a = alpha;
             target.color = color;
         }
-        else target.DOFade(alpha, fadeDuration).SetUpdate(true).SetLink(target.gameObject);
+        else target.DOFade(alpha, duration >= 0f ? duration : fadeDuration).SetDelay(delay).SetLink(target.gameObject);   // scaled, like TurnTransition
     }
 }

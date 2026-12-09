@@ -21,7 +21,6 @@ public class StageProgressView : MonoBehaviour
 
     private StageManager stage;
 
-    // 22/10 (developer): the route stays on screen in the Enemy turn too (it used to slide away).
     private void Awake()
     {
         ContextPanel panel = GetComponent<ContextPanel>();

@@ -4,7 +4,6 @@ using UnityEngine;
 public class PlayerCounterSystem : MonoBehaviour
 {
     [SerializeField] private PlayerController playerController;
-    // 18/10: the Counter only opens on a full Posture bar, so the QTE is easier than before (0.6 / 0.3 / 0.05).
     [SerializeField, Min(0.01f)] private float approachDuration = 0.8f;
     [SerializeField, Min(0.01f)] private float successWindow = 0.45f;
     [SerializeField, Min(0f)] private float earlyTolerance = 0.08f;
@@ -18,9 +17,7 @@ public class PlayerCounterSystem : MonoBehaviour
     public float GetCounterDamage(float enemyMaxHP)
         => Mathf.Round((counterDamage + Mathf.Round(enemyMaxHP * enemyMaxHPPercent)) * (1f + RunUpgrades.Percent(UpgradeKind.Counter)));
 
-    // Tutorial lesson (05/11): extra seconds on both sides of the ring's touch (0 = normal).
     public float AssistWindow { get; set; }
-    // Adaptive Assist (08/12): extra seconds on both sides too, never below 0 (the Counter is never made harder).
     public float AdaptiveWindow { get; set; }
     private float SuccessWindow => successWindow + AssistWindow + AdaptiveWindow;
     private float EarlyTolerance => earlyTolerance + AssistWindow + AdaptiveWindow;
@@ -32,7 +29,6 @@ public class PlayerCounterSystem : MonoBehaviour
     private bool isActive;
     public bool IsActive => isActive;
 
-    // Tutorial (25/10): the QTE can be held still while a hint is read. Its clock does not run and presses are ignored.
     private bool isPaused;
     public bool IsPaused => isPaused;
     public event Action<bool> PausedChanged;

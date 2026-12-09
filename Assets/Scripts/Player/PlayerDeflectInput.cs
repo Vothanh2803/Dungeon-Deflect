@@ -9,10 +9,10 @@ public class PlayerDeflectInput : MonoBehaviour
 
     [Header("Deflect Setting")]
     [SerializeField, Min(0f)] private float baseTapWindow = 0.35f;
-    [Tooltip("The tap window never shrinks below this (developer 22/10: 30 ms).")]
+    [Tooltip("The tap window never shrinks below this (30 ms).")]
     [SerializeField, Min(0f)] private float minTapWindow = 0.03f;
     [Tooltip("Taps within Spam Reset Time of the previous one that bring the window from Base down to Min, in even steps "
-             + "(developer 25/10: 2 -> 0.28, 0.155, 0.03).")]
+             + "(2 -> 0.28, 0.155, 0.03).")]
     [SerializeField, Min(1)] private int spamTapsToMin = 2;
     [SerializeField, Min(0f)] private float spamResetTime = 0.35f;
 
@@ -41,17 +41,12 @@ public class PlayerDeflectInput : MonoBehaviour
     public float BaseTapWindow => baseTapWindow;
     public float SpamResetTime => spamResetTime;
 
-    // Adaptive Assist (08/12, AdaptiveAssist): x on the tap window (the spam floor Min Tap Window stays), the charged
-    // window and the charge tolerance. 1 = as set in the Inspector. A tutorial lesson window (Assist*) still wins.
     public float TapWindowScale { get; set; } = 1f;
     public float ChargedWindowScale { get; set; } = 1f;
     public float ChargeToleranceScale { get; set; } = 1f;
 
-    // Charge Deflect locked in the light-only stages (developer 08/12, StageProgress.IsLightOnly, set in Start): every press is a tap -
-    // it ends at once (DeflectReleased(0)), so no charge bar, no charge pose, no charged release.
     public bool IsChargeUnlocked { get; set; } = true;
 
-    // Tutorial lessons (05/11): when above 0 these replace the tap window (no spam penalty) / the charged window.
     public float AssistTapWindow { get; set; }
     public float AssistChargedWindow { get; set; }
 
@@ -161,9 +156,6 @@ public class PlayerDeflectInput : MonoBehaviour
         ChargeCanceled?.Invoke();
     }
 
-    // A deflect landed (PlayerDefense, developer 22/10): that tap was on the beat, not spam. The next tap starts
-    // fresh, so multi-hit attacks (Duelist L2, Warden L5: hits 0.25 s apart) keep the full window when tapped right.
-    // The hold / charge in progress is not touched.
     public void ForgiveSpam()
     {
         spamPressTime = -999f;

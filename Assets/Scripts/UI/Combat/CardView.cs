@@ -157,8 +157,6 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
         return width <= (NameArea.width - 2) * skin.artScale;
     }
 
-    // Places the name, its shadow and the stats (once). Scenes built before 27/10 have no shadow and the old areas:
-    // they get the new layout here, no scene rebuild needed.
     private void LayOutFace()
     {
         if (isFaceLaidOut) return;

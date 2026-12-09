@@ -112,7 +112,6 @@ public class ChainBarView : MonoBehaviour
             chips[i].rectTransform.DOPunchScale(Vector3.one * 0.3f, 0.25f, 6, 0.5f).SetUpdate(true).SetLink(chips[i].gameObject);
     }
 
-    // The card lands in its slot (22/10): the chip sinks and springs back when the flying card arrives.
     private void HandleCardChained(CardInstance card)
     {
         int index = chain.IndexOf(card);

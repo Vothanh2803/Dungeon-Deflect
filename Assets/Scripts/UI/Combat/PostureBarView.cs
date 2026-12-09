@@ -36,11 +36,8 @@ public class PostureBarView : MonoBehaviour
     private int breakStep = -1;      // -1 = no break fx playing
     private int lastTick;
     private EnemyTurnManager turnManager;   // the stage's next enemy brings its own Posture
-    private bool isHiddenForStage;          // light-only stages (TRAINING I, THE VILLAGE): no bar at all (developer 08/12)
+    private bool isHiddenForStage;
 
-    // The enemy HP bar's Name / Value texts (developer 08/12). PostureSetupTool moved them down by this bar's height + a
-    // 1 art px gap when it added the bar: while the bar shows they stay where the scene has them, with no bar (light-only
-    // stage, enemy without Posture) they go back up right under the HP bar.
     private const float GapUnits = 4f;      // = PostureSetupTool.GapUnits
     private RectTransform[] enemyBarTexts = new RectTransform[0];
     private Vector2[] textsUnderBar = new Vector2[0];

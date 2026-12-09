@@ -6,10 +6,6 @@ using UnityEngine.UI;
 
 // Pause (C6): RESUME / SETTINGS / RESTART / MENU (main menu, or quit without one) over an 85% black screen. SETTINGS opens SettingsPanelView
 // (music / SFX volume); Esc closes the settings first, then the pause menu.
-// 05/11 (developer): any time except while an enemy combo (or the Counter QTE) plays, and not on the result screen.
-// The menu freezes the game (SlowMotionController.SetGameFrozen) and unfreezes it on RESUME - unless the game was
-// already frozen (tutorial hint, upgrade pick). The pause button gets its own sorting so the always-open chain view
-// (its dim covers the arena and the HUD) can't swallow the click. Esc toggles it too.
 [RequireComponent(typeof(CanvasGroup))]
 public class PauseMenuView : MonoBehaviour
 {
@@ -47,7 +43,7 @@ public class PauseMenuView : MonoBehaviour
             pauseButton.onClick.AddListener(Open);
             LiftOverHud(pauseButton.gameObject, 5);
         }
-        LiftOverHud(gameObject, 10);   // 05/11: the menu over everything of the combat canvas (buff pick included)
+        LiftOverHud(gameObject, 10);
         resumeButton.onClick.AddListener(Close);
         restartButton.onClick.AddListener(() => { Unfreeze(); CombatSceneUtility.Restart(); });
         quitButton.onClick.AddListener(() => { Unfreeze(); CombatSceneUtility.BackToMenu(); });
@@ -55,14 +51,22 @@ public class PauseMenuView : MonoBehaviour
         else settingsButton.interactable = false;   // no settings panel in this scene (tool 6 adds it)
         if (turn != null) turn.PlanningEnded += Close;
 
-        // 09/12 (developer): the main menu's button press sound on the pause button, this menu and its settings panel.
         HandView hand = FindAnyObjectByType<HandView>();
+        ApplyBlueResume(hand != null ? hand.Skin : null);
         AudioClip click = hand != null && hand.Skin != null ? hand.Skin.uiButtonSound : null;
         if (click != null && GetComponent<MenuClickSounds>() == null)
             gameObject.AddComponent<MenuClickSounds>().Setup(click, new[]
             {
                 transform, pauseButton != null ? pauseButton.transform : null, settingsPanel != null ? settingsPanel.transform : null,
             });
+    }
+
+    private void ApplyBlueResume(CombatUISkinSO skin)
+    {
+        if (skin == null || skin.btnBlue == null || resumeButton == null) return;
+        UIFactory.SetButtonSprites(resumeButton, skin.btnBlue, skin.btnBluePressed);
+        TMP_Text label = resumeButton.GetComponentInChildren<TMP_Text>(true);
+        if (label != null) label.color = skin.buttonTextBlue;
     }
 
     private void OnDestroy()
@@ -172,7 +176,9 @@ public class PauseMenuView : MonoBehaviour
         TextMeshProUGUI title = UIFactory.CreateText("Title", transform, skin, "PAUSED", skin.fontHuge, skin.text);
         UIFactory.Place(title.rectTransform, UIFactory.Center, new Vector2(0f, 180f), new Vector2(800f, 120f));
 
-        resumeButton = CreateMenuButton(skin, "RESUME", 40f, skin.btnTorch, skin.btnTorchPressed, skin.torchLight);
+        bool hasBlue = skin.btnBlue != null;
+        resumeButton = CreateMenuButton(skin, "RESUME", 40f, hasBlue ? skin.btnBlue : skin.btnTorch,
+                                        hasBlue ? skin.btnBluePressed : skin.btnTorchPressed, hasBlue ? skin.buttonTextBlue : skin.torchLight);
         settingsButton = CreateMenuButton(skin, "SETTINGS", -70f, skin.btnStone, skin.btnStonePressed, skin.text);
         restartButton = CreateMenuButton(skin, "RESTART", -180f, skin.btnStone, skin.btnStonePressed, skin.text);
         quitButton = CreateMenuButton(skin, "MENU", -290f, skin.btnStone, skin.btnStonePressed, skin.dangerLight);

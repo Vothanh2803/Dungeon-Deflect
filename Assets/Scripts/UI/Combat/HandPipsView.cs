@@ -3,12 +3,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Hand size as a row of pips + "4/8" on a small tab centred on the top edge of the hand panel (developer 10/10).
-//   lit pip = a card in the hand, hollow pip = a free place (max = CardDatabaseSO.MaxHandSize);
-//   colours: normal (bone) -> one place left (orange) -> full (red);
-//   a pip that just got lit flashes white and bounces; when a draw is stopped by the full hand, the tab shakes.
-// Pips are built at runtime from the max hand size, so changing the max needs no rebuild.
-// Built by HandView.BuildDefaultLayout (tool 3) or Tools > Project D > 9. Add Hand Pips To Open Scene.
 public class HandPipsView : MonoBehaviour
 {
     [SerializeField] private PlayerTurnController turn;

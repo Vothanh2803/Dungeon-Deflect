@@ -2,7 +2,6 @@
 // Plain C# object: created by DeckSystem at the start of the fight, never serialized.
 public sealed class CardInstance
 {
-    // Loop (27/10): its curse, rolled every time the card is drawn and printed on its face (None for other cards).
     public LoopCurse Curse { get; private set; }
 
     public void RollCurse()
@@ -25,7 +24,6 @@ public sealed class CardInstance
     public override string ToString() => $"{Data.DisplayName}#{Id}";
 }
 
-// The price of a Loop (developer 27/10): one of three, random.
 public enum LoopCurse { None, LoseHealth, Vulnerable, NoMomentum }
 
 public static class LoopCurses

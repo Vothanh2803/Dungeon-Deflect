@@ -3,22 +3,13 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
-// Combat UI sounds (temporary, 10/10): a light "clack" when a card goes into the chain (tap, drag or the detail ADD)
-// or is taken back out of it,
-// when a COMPILE link is toggled on or off, and when EXECUTE starts the chain.
-// 08/12 (developer): the card click plays the moment a card (hand, chain) is PRESSED (finger / left
-// button down), not when it goes into / out of the chain (a tap only counts on release - that sounded late). Going in
-// and out of the chain is silent now. The cards dealt into the hand play the same click, a step higher per card;
-// 09/12: so do the card backs flying from the discard pile back into the deck (reshuffle).
-// Listens to PlayerTurnController, so every way of doing it plays the sound once.
-// Tools > Project D > 5. Add Temp SFX + BGM To Open Scene builds and wires it (child "UISFX" of PlayerTurnController).
 public class CombatUISFXController : MonoBehaviour
 {
     [Tooltip("Optional. Found in the scene when empty.")]
     [SerializeField] private PlayerTurnController turnController;
 
     [Header("SFX")]
-    [Tooltip("The card click: a hand / chain card pressed (08/12), and the cards dealt into the hand.")]
+    [Tooltip("The card click: a hand / chain card pressed, and the cards dealt into the hand.")]
     [SerializeField] private SoundFeedback cardChainedSound;
     [SerializeField] private SoundFeedback cardUnchainedSound;
     [SerializeField] private SoundFeedback compileSound;
@@ -26,7 +17,7 @@ public class CombatUISFXController : MonoBehaviour
     [Tooltip("A card that can't go in / DRAW 1 that can't be done. Empty = Card Unchained Sound, played low and dull.")]
     [SerializeField] private SoundFeedback deniedSound;
     [SerializeField, Range(0.3f, 1.5f)] private float deniedPitch = 0.6f;
-    [Tooltip("08/12: the cards dealt into the hand play the Card Chained sound (the tap sound), this many semitones higher " +
+    [Tooltip("The cards dealt into the hand play the Card Chained sound (the tap sound), this many semitones higher " +
              "for each next card of the same deal.")]
     [SerializeField, Range(0f, 4f)] private float dealSemitoneStep = 2f;
     [Tooltip("Highest step (the 6th card on plays like the 5th).")]
@@ -52,7 +43,7 @@ public class CombatUISFXController : MonoBehaviour
         {
             hand.CardDenied += HandleCardDenied;
             hand.CardDealt += HandleCardDealt;
-            hand.CardReshuffled += HandleCardDealt;   // 09/12: discard -> deck, like a deal
+            hand.CardReshuffled += HandleCardDealt;
         }
     }
 
@@ -71,7 +62,6 @@ public class CombatUISFXController : MonoBehaviour
         turnController.CardUnchained -= HandleCardUnchained;
     }
 
-    // 08/12: silent (the press click covers it).
     private void HandleCardChained(CardInstance card) { }
     private void HandleCardUnchained(CardInstance card) { }
 

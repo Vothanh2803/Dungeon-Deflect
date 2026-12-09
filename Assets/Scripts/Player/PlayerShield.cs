@@ -1,11 +1,6 @@
 using System;
 using UnityEngine;
 
-// Player Shield (developer 27/10): Bulwark and every Defense compile with card I (Thorn Shield, Steady Shield, Immovable)
-// add Shield when the chain plays them. Shield takes the enemy's damage before the HP and STAYS (turns, next enemies)
-// until it is used up. Cards stack it up to the player's max HP.
-// Added by PlayerController.Awake (every scene has it, no rebuild). Views: PlayerShieldView (player HP bar),
-// FloatingTextSpawner (grey "-6" when it absorbs a hit, "+6 SHIELD" when a card adds it).
 [RequireComponent(typeof(Health))]
 public class PlayerShield : MonoBehaviour
 {

@@ -10,26 +10,8 @@ using UnityEngine.Serialization;
 //   Phase 3  RECOVER : ease back to timeScale 1 with a power curve
 //   + Cinemachine Impulse shake (each profile has its own force / duration / shape)
 //
-// One profile per situation (tweak in the Inspector):
-//   Tap Deflect            - Light deflected by a tap
-//   Charged Deflect Light  - Light deflected by a charged release
-//   Charged Deflect Heavy  - Heavy deflected by a charged release WITHOUT counter
-//   Counter                - Heavy deflected by a charged release -> counter chance
-//   Hit Light / Hit Heavy  - enemy attack hits the player
-//   Counter Hit            - the player's counter thrust lands (CounterAttack hit frame)
-//   Kill                   - the blow that kills an enemy (CombatCameraFx: + zoom, white flash, music duck; 22/10)
-//
 // Counter QTE: the "Counter" slow motion ends as soon as the QTE is resolved (success or fail),
 // so the thrust / recovery plays at normal speed and the Counter Hit hitstop stands out.
-//
-// Rules:
-// - Several PlayerDefense events fire in the same frame (Deflected + ChargedDeflected + CounterTriggered).
-//   They are collected and resolved ONCE in LateUpdate, so only the most specific effect plays.
-// - A running time effect is only replaced by a profile with priority >= its own.
-//   A lower-priority impact still shakes the camera, but doesn't touch time.
-// - Impacts never set timeScale to 0. The only 0 is SetGameFrozen (developer 22/10: the tutorial result and the
-//   upgrade pick freeze the whole game - Animator, scaled DOTween, WaitForSeconds; UI runs on unscaled time).
-//   All durations are unscaled.
 //
 // Scene setup: Main Camera has a CinemachineBrain, a CinemachineCamera with the
 // "Cinemachine Impulse Listener" extension. No Impulse Source component is needed.
@@ -129,7 +111,7 @@ public class SlowMotionController : MonoBehaviour
         shakeForce = 0.35f, shakeDuration = 0.2f, shakeShape = CinemachineImpulseDefinition.ImpulseShapes.Explosion,
     };
 
-    [Tooltip("The killing blow / the Counter hit (developer 22/10: longer, the slow motion after the hitstop is the star): " +
+    [Tooltip("The killing blow / the Counter hit (longer, the slow motion after the hitstop is the star): " +
              "a short freeze, then a long slow motion that eases back - plays even when the match is over.")]
     [SerializeField] private ImpactProfile kill = new ImpactProfile
     {
@@ -141,7 +123,6 @@ public class SlowMotionController : MonoBehaviour
     };
 
 #if UNITY_EDITOR
-    // Setup Everything (22/10): a scene still holding the first Kill numbers gets the longer finisher.
     public bool EditorUpgradeKillProfile()
     {
         if (!Mathf.Approximately(kill.hitstopDuration, 0.25f) || !Mathf.Approximately(kill.slowDuration, 0.5f)) return false;
@@ -208,7 +189,6 @@ public class SlowMotionController : MonoBehaviour
         // Shake must keep running during hitstop / slow motion.
         CinemachineImpulseManager.Instance.IgnoreTimeScale = true;
 
-        // Counter QTE zoom / kill blow (22/10): Setup Everything adds it; added here when a scene was not set up yet.
         if (FindAnyObjectByType<CombatCameraFx>() == null) gameObject.AddComponent<CombatCameraFx>();
     }
 

@@ -28,6 +28,10 @@ MonoBehaviour:
   btnPurple: {fileID: 21300000, guid: 200bbab9777d78a42b7ec620c5ed66c5, type: 3}
   btnPurplePressed: {fileID: 21300000, guid: cee3f89dd3fdb4e4f82fc33e7f29327d, type: 3}
   btnDisabled: {fileID: 21300000, guid: 63bc6b8b35fc6d04587f00010baf96e3, type: 3}
+  btnBlue: {fileID: 21300000, guid: be1442e3af024eb883699bd648497fe5, type: 3}
+  btnBluePressed: {fileID: 21300000, guid: 4a24b9ee69ca40b4a2c420ce2481bc00, type: 3}
+  panelBannerBlue: {fileID: 21300000, guid: 8faade03eed74daba38c3abcc8e34cfc, type: 3}
+  iconSwordBlue: {fileID: 21300000, guid: 2d2e82d3a755486aacb2b8e3d7f326b8, type: 3}
   hpbarFrame: {fileID: 21300000, guid: 8c72d0f2daebb304cb2fec058fd813e0, type: 3}
   hpFill: {fileID: 21300000, guid: b73d9144e2a7bab4989becb4df419ced, type: 3}
   hpTrail: {fileID: 21300000, guid: d196a28ee2ffe034aa31e0b0843b8837, type: 3}
@@ -140,3 +144,4 @@ MonoBehaviour:
   heal: {r: 0.5568628, g: 0.8784314, b: 0.37254903, a: 1}
   buttonTextTorch: {r: 0.8509804, g: 0.65882355, b: 0.30588236, a: 1}
   buttonText: {r: 0.6666667, g: 0.7019608, b: 0.77254903, a: 1}
+  buttonTextBlue: {r: 0.7882353, g: 0.95686275, b: 1, a: 1}

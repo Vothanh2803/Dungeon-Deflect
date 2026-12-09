@@ -13,8 +13,6 @@ public class GameStateManager : MonoBehaviour
     private GameState currentState;
     public GameState CurrentState => currentState;
 
-    // Raised AFTER the new state is entered (Player turn: cards get drawn, Enemy turn: combo starts...).
-    // Run before the very first Player turn (UpgradeDirector: CHOOSE AN UPGRADE before the first fight, developer 27/10).
     public Func<IEnumerator> BeforeFirstTurn { get; set; }
 
     public event Action<GameState> StateChanged;

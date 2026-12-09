@@ -1,13 +1,6 @@
 using System;
 using UnityEngine;
 
-// Momentum (★): earned by deflecting / countering in the Enemy turn, spent in the Player turn
-// (chain slots 4-5, compile links, the DRAW 1 button). Lives on the Player.
-//   Tap deflect +1 · Charged deflect Light +2 · Charged deflect Heavy +3 · Counter success +5 · Hit taken +1 (21/10)
-//   + PlayerCombatModifiers.MomentumPerDeflectBonus for every deflect (Battle Rhythm card).
-//   PERFECT (27/10, developer): every hit of an enemy combo deflected (none taken) -> +perfectComboGain the moment the
-//   last hit is deflected (PerfectCombo: FloatingTextSpawner shows PERFECT!). Combos shorter than perfectMinHits don't count.
-// It can't go above maxMomentum: what is gained past the cap is lost (MomentumCapped).
 public class MomentumSystem : MonoBehaviour
 {
     [SerializeField] private PlayerController playerController;
@@ -17,9 +10,9 @@ public class MomentumSystem : MonoBehaviour
     [SerializeField, Min(0)] private int chargedLightGain = 2;
     [SerializeField, Min(0)] private int chargedHeavyGain = 3;
     [SerializeField, Min(0)] private int counterGain = 5;
-    [Tooltip("Hit by an enemy attack (Light or Heavy, every hit of a multi-hit attack): developer 21/10.")]
+    [Tooltip("Hit by an enemy attack (Light or Heavy, every hit of a multi-hit attack).")]
     [SerializeField, Min(0)] private int hitTakenGain = 1;
-    [Tooltip("Every hit of an enemy combo deflected (none taken): developer 27/10.")]
+    [Tooltip("Every hit of an enemy combo deflected (none taken).")]
     [SerializeField, Min(0)] private int perfectComboGain = 3;
     [Tooltip("A combo needs at least this many hits to give PERFECT (a lone Heavy does not).")]
     [SerializeField, Min(1)] private int perfectMinHits = 2;
@@ -113,7 +106,7 @@ public class MomentumSystem : MonoBehaviour
     public void Add(int amount)
     {
         if (amount <= 0) return;
-        if (modifiers != null && modifiers.IsMomentumBlocked)   // Loop curse (27/10), until the next Player turn
+        if (modifiers != null && modifiers.IsMomentumBlocked)
         {
             MomentumBlocked?.Invoke(amount);
             return;
@@ -138,8 +131,6 @@ public class MomentumSystem : MonoBehaviour
 
         if (modifiers != null) gain += modifiers.MomentumPerDeflectBonus;
 
-        // The deflect that completes a clean combo: PERFECT! first (MomentumGainFxView starts its "+N" lower, under the
-        // banner), then ONE gain = this deflect + the bonus (developer 27/10: one "+5", not "+2" and "+3" on top of each other).
         bool isPerfect = false;
         if (isComboClean && comboHitsLeft > 0)
         {

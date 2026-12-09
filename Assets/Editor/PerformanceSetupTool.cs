@@ -8,18 +8,6 @@ using UnityEngine;
 using UnityEngine.U2D;
 using UnityEngine.UI;
 
-// Performance setup (08/12, claude/PERF_0812.md). Run by Tools > Project D > Setup Everything, or alone (Advanced > 22).
-// Safe to run again; nothing is moved in the scene.
-//   1. SPRITE ATLASES: one Sprite Atlas (v2) per character folder (enemies + player): the sliced sheets are switched to
-//      Tight sprite meshes and packed tight (the transparent part of every cell is dropped: the sheets are ~3/4 empty),
-//      Point filter, no compression (pixel art), no mipmaps, no rotation, padding 2. Clips, prefabs and pivots don't
-//      change (they reference the sprites, not the textures). Builds use the atlases; in the Editor they are used in
-//      Play mode when Project Settings > Editor > Sprite Packer Mode is "Sprite Atlas V2 - Enabled".
-//      Tight meshes also cut the overdraw of the big transparent cells.
-//   2. COMBAT CANVAS (open scene): every top-level panel under the combat canvas gets its own nested Canvas (+ a
-//      GraphicRaycaster, so its buttons / cards still get clicks). uGUI re-batches a whole canvas when one graphic
-//      moves: the bobbing cards / chain links / charge bar used to re-batch all ~180 graphics every frame, now only
-//      their own panel. Draw order and click order stay the same (hierarchy order, no override sorting).
 public static class PerformanceSetupTool
 {
     public const string AtlasFolder = "Assets/GameAssets/_Atlases";

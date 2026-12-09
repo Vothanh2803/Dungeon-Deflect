@@ -33,7 +33,7 @@ public class PixelHealthBarView : MonoBehaviour
     [SerializeField, Min(1f)] private float valueBounceScale = 1.4f;
 
     private float shownRatio = 1f;
-    private PlayerShield playerShield;      // player bar: "+8" after the HP number (27/10)
+    private PlayerShield playerShield;
     private EnemyTurnManager turnManager;   // enemy bar: follows the stage's next enemy
     private Tween trailTween;
     private Tween barBounce;
@@ -41,7 +41,6 @@ public class PixelHealthBarView : MonoBehaviour
 
     public Health Target => target;
 
-    // PostureBarView (developer 08/12): the enemy's Name / Value go back up under this bar when no Posture bar shows.
     public bool IsEnemyBar => targetSource == TargetSource.Enemy;
     public RectTransform NameRect => nameText != null ? nameText.rectTransform : null;
     public RectTransform ValueRect => valueText != null ? valueText.rectTransform : null;

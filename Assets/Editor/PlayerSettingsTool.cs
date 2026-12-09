@@ -4,22 +4,6 @@ using UnityEngine;
 using UnityEngine.Rendering;
 using UnityEngine.Rendering.Universal;
 
-// Tools > Project D > Advanced > 16. Optimize Player Settings (also run by Setup Everything) (developer 27/10).
-// Project settings for a 2D pixel-art mobile game. Only these, every one safe to run again:
-//   1. Release logs: Log / Warning without stack traces (Error / Exception keep theirs). FrameRateSettings already
-//      turns logging off in release builds; this saves the stack trace work when it is on (development builds).
-//   2. Android: no drawing under the notch / camera hole (renderOutsideSafeArea off). The game has no safe-area
-//      layout, so the Momentum flask (top-left) and the deck (bottom-right) could sit under a cutout.
-//   3. Android: Optimized Frame Pacing on (even frames at 60 / 120), blit type Auto (skips the extra copy when it can),
-//      Vulkan pre-transform on (no rotation pass for landscape on Vulkan phones).
-//   4. URP: HDR off on every pipeline asset. Nothing needs it (no Bloom; Lens Distortion works without it); an 8-bit
-//      colour buffer halves the bandwidth on phones.
-// Not touched: company / product name (changing the company moves PlayerPrefs on PC), scripting backend (IL2CPP),
-// ARM64, stripping level, texture compression, graphics APIs.
-//   5. (08/12) Android IL2CPP: code generation Optimize Size, compiler configuration Release (the build ran out of memory).
-//      09/12 (developer): REMOVED - the release build keeps Master + LTO Thin + Optimize for runtime speed, chosen by
-//      hand in Player Settings. The tool no longer touches IL2CPP; if a build dies with "LLVM ERROR: out of memory",
-//      go back by hand to Release + Optimize for code size and build time + LTO None.
 public static class PlayerSettingsTool
 {
     [MenuItem("Tools/Project D/Advanced/16. Optimize Player Settings", priority = 116)]
@@ -47,8 +31,6 @@ public static class PlayerSettingsTool
         PlayerSettings.vulkanEnablePreTransform = true;
         report.AppendLine("Android: no drawing under the notch, Optimized Frame Pacing on, blit Auto, Vulkan pre-transform on.");
 
-        // 09/12 (developer): IL2CPP code generation / compiler configuration / LTO are left as set by hand (Master + Thin
-        // for the release build). 08/12 this step forced Optimize Size + Release after the out-of-memory build of 21/11.
         report.AppendLine("Android IL2CPP: not touched (kept as set in Player Settings).");
 
         int hdrOff = 0;

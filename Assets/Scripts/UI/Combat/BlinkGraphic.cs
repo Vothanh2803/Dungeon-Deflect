@@ -31,7 +31,7 @@ public class BlinkGraphic : MonoBehaviour
     private void SetAlpha(float alpha)
     {
         Color color = graphic.color;
-        if (Mathf.Approximately(color.a, alpha)) return;   // 08/12 perf: a colour write dirties the canvas
+        if (Mathf.Approximately(color.a, alpha)) return;
         color.a = alpha;
         graphic.color = color;
     }

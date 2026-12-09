@@ -7,17 +7,6 @@ using UnityEditor.Animations;
 using UnityEditor.U2D.Sprites;
 using UnityEngine;
 
-// Tools > Project D > 1. Import Art
-// Reads Assets/GameAssets/_Manifests/art_manifest.json (written by the art pipeline) and:
-//   1. sets the import settings of every listed PNG (Point, no compression, PPU, pivot, 9-slice border)
-//      and slices strips by cell size, KEEPING the sprite IDs of frames that already existed (clips stay linked);
-//   2. builds the animation clips (new clips are created, enemy clips are rebuilt IN PLACE so the
-//      Animator states / AttackData keep their references, at the same speed the developer gave them);
-//   3. adds the missing Animator states (state name = clip name);
-//   4. updates AttackDataSO.hitTime of the enemy attacks from the hit frame.
-// Safe to run again: everything is matched by path / name.
-// Tools > Project D > 1b. Import New Art Only: same steps for art_manifest_new.json (only the art added last, 10/10:
-// the 4 new Buff cards), so the clips / sprites already in the project are not touched.
 public static class ArtImportTool
 {
     public const string ManifestPath = "Assets/GameAssets/_Manifests/art_manifest.json";
@@ -40,7 +29,7 @@ public static class ArtImportTool
         public int cellW;        // 0 = single sprite
         public int cellH;
         public int frames = 1;
-        public int cols;         // 27/10: frames per row (grid sheet, row by row from the top); 0 = one row
+        public int cols;
         public float pivotX = 0.5f;
         public float pivotY = 0.5f;
         public int[] border = new int[0];   // l, b, r, t (single sprites only)
@@ -216,8 +205,6 @@ public static class ArtImportTool
 
         TextureImporterSettings settings = new TextureImporterSettings();
         importer.ReadTextureSettings(settings);
-        // 08/12: sliced sheets keep their mesh type (PerformanceSetupTool turns them Tight for the sprite atlases: less
-        // overdraw, and the atlas packs only the drawn pixels). Single sprites (UI, 9-slice, backgrounds) stay Full Rect.
         if (entry.cellW <= 0) settings.spriteMeshType = SpriteMeshType.FullRect;
         settings.spriteExtrude = 0;
         settings.spriteGenerateFallbackPhysicsShape = false;
@@ -236,9 +223,6 @@ public static class ArtImportTool
         return true;
     }
 
-    // Grid by cell size: one row, or (cols > 0, 27/10) rows of `cols` frames from the top left, row by row - long combo
-    // clips: a 60-frame strip is 9600 px wide, over the 8192 max texture size (Unity scales it down = blurry art).
-    // Existing sprites keep their spriteID (and so their fileID in the clips).
     private static bool SliceStrip(TextureEntry entry, List<string> log)
     {
         TextureImporter importer = AssetImporter.GetAtPath(entry.path) as TextureImporter;

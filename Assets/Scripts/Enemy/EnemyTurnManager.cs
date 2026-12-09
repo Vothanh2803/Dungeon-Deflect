@@ -36,14 +36,12 @@ public class EnemyTurnManager : MonoBehaviour
         if (gameState != null) gameState.StateChanged -= HandleStateChanged;
     }
 
-    // Enemy intent (27/10): every Player turn the enemy picks (and locks) its next combo, EnemyIntentView shows it.
     private void HandleStateChanged(GameState state)
     {
         if (state != GameState.Player || attackController == null || health == null || health.IsDead) return;
         EnemyComboPlanned?.Invoke(attackController.PlanNextCombo());
     }
 
-    // Tutorial (05/11): the next combo was replaced during the Player turn (QueueCombo): the intent shows the new one.
     public void AnnouncePlan()
     {
         if (gameState == null || gameState.CurrentState != GameState.Player || attackController == null) return;
@@ -162,12 +160,27 @@ public class EnemyTurnManager : MonoBehaviour
             Debug.LogError("EnemyTurnManager can't find attackController", this);
             return;
         }
-        
-        attackController.PlayRandomCombo();
+
+        if (startTurnRoutine != null) StopCoroutine(startTurnRoutine);
+        startTurnRoutine = StartCoroutine(StartComboLater());
+    }
+
+    private Coroutine startTurnRoutine;
+
+    private System.Collections.IEnumerator StartComboLater()
+    {
+        yield return new WaitForSeconds(TurnTransition.EnemyAdvanceDelay);
+        startTurnRoutine = null;
+        if (attackController != null) attackController.PlayRandomCombo();
     }
 
     public void StopEnemyTurn()
     {
+        if (startTurnRoutine != null)   // stopped before the combo even started (win / lose / next fight)
+        {
+            StopCoroutine(startTurnRoutine);
+            startTurnRoutine = null;
+        }
         if (attackController != null) attackController.StopCombo();
     }
 

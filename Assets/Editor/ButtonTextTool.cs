@@ -5,10 +5,6 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Tools > Project D > Advanced > 20. Soften Button Text In Open Scene (also run by Setup Everything, on CombatDemo and
-// MainMenu) (21/11). The flat button frames come with softer labels: on every button using one of the skin's button
-// frames, and in every title banner (panelBanner), a text coloured torchLight becomes buttonTextTorch and a text coloured
-// text becomes buttonText (CombatUISkinSO.SoftenButtonText). Only colours change: no object moves, other colours stay.
 public static class ButtonTextTool
 {
     [MenuItem("Tools/Project D/Advanced/20. Soften Button Text In Open Scene", priority = 120)]

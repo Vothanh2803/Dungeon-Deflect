@@ -5,13 +5,6 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Stage select of the main menu (layout: Claude outputs/menu_layout_2010, claude/menu_layout.py):
-//   SELECT STAGE banner · one card per StageDataSO (number chip, name, preview picture, route of its fights, and under
-//   the route the stage's state in big letters: NEW / CLEARED / LOCKED - developer 22/10, no description lines) ·
-//   BACK · "Selected: X" · START.
-// Cards are built at runtime from the stage list, so editing a StageDataSO (fights, texts, picture) needs no rebuild.
-// A stage locked behind another one (StageDataSO.LockedUntilCleared, StageProgress) shows its picture darkened + a
-// lock and cannot start. Tap a card = select it; only START plays it (22/10: tapping the selected card again does not).
 [RequireComponent(typeof(CanvasGroup))]
 public class StageSelectView : MonoBehaviour
 {
@@ -19,8 +12,6 @@ public class StageSelectView : MonoBehaviour
     private const float CardHeight = 700f;
     private const float CardGap = 80f;
     private const float RouteGap = 104f;
-    // 22/10 (developer, phone): the cards shrink to fit between the SELECT STAGE banner and the "Selected" line, with
-    // FitMargin of room above and below; never bigger than MaxCardScale. The number chip sticks out ChipRise above.
     private const float MaxCardScale = 0.85f;
     private const float MinCardScale = 0.4f;
     private const float FitMargin = 28f;
@@ -57,6 +48,10 @@ public class StageSelectView : MonoBehaviour
     private bool isOpen;
 
     public bool IsOpen => isOpen;
+    public CombatUISkinSO Skin => skin;   // MainMenuView: the blue PLAY button
+    private Sprite StartSprite => skin.btnBlue != null ? skin.btnBlue : skin.btnTorch;
+    private Sprite StartPressedSprite => skin.btnBluePressed != null ? skin.btnBluePressed : skin.btnTorchPressed;
+    private Color StartTextColor => skin.btnBlue != null ? skin.buttonTextBlue : skin.buttonTextTorch;
     public event Action Closed;   // BACK: the main menu shows its buttons again
 
     private void Awake()
@@ -67,9 +62,30 @@ public class StageSelectView : MonoBehaviour
 
     private void Start()
     {
+        ApplyBlueBanner();
+        ApplyBlueSword();
         if (backButton != null) backButton.onClick.AddListener(Close);
         if (startButton != null) startButton.onClick.AddListener(StartSelected);
         if (cards.Count == 0) BuildCards();   // Open() may have built them already (menu opened on the stage select)
+    }
+
+    private void ApplyBlueBanner()
+    {
+        if (skin == null || skin.panelBannerBlue == null) return;
+        Transform banner = transform.Find("Banner");
+        if (banner == null) return;
+        Image image = banner.GetComponent<Image>();
+        if (image != null) UIFactory.SetSprite(image, skin.panelBannerBlue);
+        TMP_Text title = banner.GetComponentInChildren<TMP_Text>(true);
+        if (title != null) title.color = skin.buttonTextBlue;
+    }
+
+    private void ApplyBlueSword()
+    {
+        if (skin == null || skin.iconSwordBlue == null || startButton == null) return;
+        Transform sword = startButton.transform.Find("Sword");
+        Image image = sword != null ? sword.GetComponent<Image>() : null;
+        if (image != null) image.sprite = skin.iconSwordBlue;
     }
 
     public void Open()
@@ -123,9 +139,10 @@ public class StageSelectView : MonoBehaviour
         {
             startButton.interactable = playable;
             Image image = startButton.targetGraphic as Image;
-            if (image != null && skin != null) UIFactory.SetSprite(image, playable ? skin.btnTorch : skin.btnDisabled);
+            if (skin != null && playable) UIFactory.SetButtonSprites(startButton, StartSprite, StartPressedSprite);
+            else if (image != null && skin != null) UIFactory.SetSprite(image, skin.btnDisabled);
         }
-        if (startLabel != null && skin != null) startLabel.color = playable ? skin.buttonTextTorch : skin.textDim;
+        if (startLabel != null && skin != null) startLabel.color = playable ? StartTextColor : skin.textDim;
         if (selectedText != null) selectedText.text = index >= 0 ? $"Selected: {cards[index].stage.DisplayName}" : "";
     }
 
@@ -179,7 +196,6 @@ public class StageSelectView : MonoBehaviour
         float bandTop = top - FitMargin;
         float bandBottom = bottom + FitMargin;
         float scale = (bandTop - bandBottom) / (CardHeight + ChipRise);
-        // 08/12: 4 stages now (Training I, The Village, Training II, The Castle): the row of cards must fit the width too.
         float rowWidth = cards.Count * CardWidth + Mathf.Max(0, cards.Count - 1) * CardGap;
         if (rowWidth > 0f) scale = Mathf.Min(scale, (root.rect.width - 2f * FitMargin) / rowWidth);
         scale = Mathf.Clamp(scale, MinCardScale, MaxCardScale);
@@ -252,7 +268,6 @@ public class StageSelectView : MonoBehaviour
         }
         card.ring = ring.gameObject;
 
-        // Header (22/10): the stage number on a chip sitting on the card's top edge, the name centred under it.
         Image chip = UIFactory.CreateImage("Chip", card.root, skin.panelDark);
         UIFactory.Place(chip.rectTransform, UIFactory.Top, UIFactory.Center, Vector2.zero, new Vector2(80f, 80f));
         card.number = UIFactory.CreateText("Number", chip.transform, skin, stage.NumberLabel, skin.fontLarge, skin.torchLight);
@@ -325,9 +340,10 @@ public class StageSelectView : MonoBehaviour
         Image dim = UIFactory.CreateImage("Dim", transform, null, new Color(0.07f, 0.07f, 0.07f, 0.45f), true);
         UIFactory.Stretch(dim.rectTransform);
 
-        Image banner = UIFactory.CreateImage("Banner", transform, skin.panelBanner);
+        Image banner = UIFactory.CreateImage("Banner", transform, skin.panelBannerBlue != null ? skin.panelBannerBlue : skin.panelBanner);
         UIFactory.Place(banner.rectTransform, UIFactory.Top, UIFactory.Center, new Vector2(0f, -96f), new Vector2(640f, 112f));
-        TMP_Text title = UIFactory.CreateText("Title", banner.transform, skin, "SELECT STAGE", skin.fontLarge, skin.buttonTextTorch);
+        TMP_Text title = UIFactory.CreateText("Title", banner.transform, skin, "SELECT STAGE", skin.fontLarge,
+                                              skin.panelBannerBlue != null ? skin.buttonTextBlue : skin.buttonTextTorch);
         UIFactory.Stretch(title.rectTransform);
 
         cardsRoot = UIFactory.CreateRect("Cards", transform);
@@ -336,11 +352,11 @@ public class StageSelectView : MonoBehaviour
         backButton = UIFactory.CreateButton("BackButton", transform, skin, skin.btnStone, skin.btnStonePressed, "BACK", skin.fontMedium, skin.text, out _);
         UIFactory.Place((RectTransform)backButton.transform, UIFactory.BottomLeft, UIFactory.Center, new Vector2(220f, 104f), new Vector2(300f, 88f));
 
-        startButton = UIFactory.CreateButton("StartButton", transform, skin, skin.btnTorch, skin.btnTorchPressed, null, 0f, skin.text, out _);
+        startButton = UIFactory.CreateButton("StartButton", transform, skin, StartSprite, StartPressedSprite, null, 0f, skin.text, out _);
         UIFactory.Place((RectTransform)startButton.transform, UIFactory.BottomRight, UIFactory.Center, new Vector2(-240f, 104f), new Vector2(340f, 96f));
-        Image sword = UIFactory.CreateImage("Sword", startButton.transform, skin.iconSwordGold);
+        Image sword = UIFactory.CreateImage("Sword", startButton.transform, skin.iconSwordBlue != null ? skin.iconSwordBlue : skin.iconSwordGold);
         UIFactory.Place(sword.rectTransform, UIFactory.Center, new Vector2(-92f, 2f), UIFactory.ArtSize(skin, skin.iconSwordGold, new Vector2(12, 12)));
-        startLabel = UIFactory.CreateText("Label", startButton.transform, skin, "START", skin.fontLarge, skin.buttonTextTorch);
+        startLabel = UIFactory.CreateText("Label", startButton.transform, skin, "START", skin.fontLarge, StartTextColor);
         UIFactory.Place(startLabel.rectTransform, UIFactory.Center, new Vector2(28f, 0f), new Vector2(220f, 80f));
 
         selectedText = UIFactory.CreateText("Selected", transform, skin, "", skin.fontSmall, skin.textDim);

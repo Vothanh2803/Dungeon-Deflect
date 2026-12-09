@@ -2,17 +2,6 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Draw pile / hand / discard pile.
-//  - Built from CardDatabaseSO.StarterDeck at the start of the fight, then shuffled.
-//  - Draw: when the draw pile is empty the discard pile is shuffled into a new draw pile (HandView: the cards fly back).
-//  - Regroup (27/10, RecycleDiscard): the discard pile goes back into the draw pile at once, shuffled with what is left.
-//  - The hand holds at most CardDatabaseSO.MaxHandSize cards (8): draws stop there, the rest stays in the draw pile.
-//  - Cards placed in the Chain leave the hand (TakeFromHand) and come back if taken out (ReturnToHand).
-//  - After the chain runs, its cards go to the discard pile (Discard). Cards still in the hand stay for the next turn.
-//  - The player can also throw a hand card away (DiscardFromHand: dragged onto the discard pile).
-//  - Light-only stages (TRAINING I, THE VILLAGE, developer 08/12): the cards that build enemy Posture (Riposte, Focus) stay
-//    out of the deck - there is no Posture there. Their compiles (Thorn Shield, Ready Stance, Immovable, Fury) need them,
-//    so those never form either.
 public class DeckSystem : MonoBehaviour
 {
     [SerializeField] private CardDatabaseSO database;

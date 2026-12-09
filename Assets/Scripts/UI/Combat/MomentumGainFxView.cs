@@ -5,12 +5,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// "+N" with N stars when Momentum is gained (deflect, counter, Blade Whirl hit, DISCARD...):
-//   1. pops up above the player (or above the DISCARD pile, see SetNextSource) and rises a little,
-//   2. the "+N" fades out while the stars fly one after another on a curve into the Momentum flask (top-left),
-//   3. every star that lands adds 1 to MomentumOrbView's number, which bounces (it calls Play and counts the stars).
-// PlaySpend (developer 08/12): the other way round - stars leave the flask one after another and dive into a compile link.
-// Real time: it keeps moving in slow motion / hitstop. Never blocks clicks.
 public class MomentumGainFxView : MonoBehaviour
 {
     private static MomentumGainFxView instance;
@@ -21,6 +15,7 @@ public class MomentumGainFxView : MonoBehaviour
         public TMP_Text amount;
         public readonly List<RectTransform> stars = new List<RectTransform>();
         public Vector2 starHome;
+        public RectTransform highlight;   // tutorial: fitted on the "+N" and its stars while the gain is held
     }
 
     [SerializeField] private RectTransform template;   // children: "Amount" (TMP_Text) + "Star" (Image)
@@ -28,7 +23,7 @@ public class MomentumGainFxView : MonoBehaviour
     [Header("Start point")]
     [Tooltip("From the player's position (world units).")]
     [SerializeField] private Vector3 playerOffset = new Vector3(0.6f, 2.9f, 0f);
-    [Tooltip("PERFECT! (whole combo deflected, 27/10): the gain of that deflect starts this much lower (world units) so the "
+    [Tooltip("PERFECT! (whole combo deflected): the gain of that deflect starts this much lower (world units) so the "
              + "stars don't cover the banner above the player's head.")]
     [SerializeField, Min(0f)] private float perfectDrop = 0.8f;
     [Tooltip("Random horizontal spread so quick deflects don't stack on one spot (canvas units).")]
@@ -49,7 +44,7 @@ public class MomentumGainFxView : MonoBehaviour
     [SerializeField, Min(0.1f)] private float starSpacing = 0.8f;
     [Tooltip("The stars leave one after another, this many real seconds apart.")]
     [SerializeField, Min(0f)] private float starInterval = 0.08f;
-    [Tooltip("09/12 (developer): a spend into a COMPILE link sends its stars this many real seconds apart, so each star's "
+    [Tooltip("A spend into a COMPILE link sends its stars this many real seconds apart, so each star's "
              + "landing sound is heard on its own (at 0.08 s 4 stars sounded like 2).")]
     [SerializeField, Min(0f)] private float spendStarInterval = 0.15f;
     [Tooltip("More than this: the last star carries the rest (the text still shows the full amount).")]
@@ -63,8 +58,28 @@ public class MomentumGainFxView : MonoBehaviour
     private RectTransform nextSource;
     private int nextSourceFrame = -1;
     private MomentumOrbView orb;
+    private Func<int, bool> holdWhen;
+    private Action<RectTransform> onHeld;
+    private Sequence heldSequence;
 
     public static bool Exists => instance != null;
+
+    // Tutorial: the next gain for which when(the frame it started in) is true stops once its "+N" and stars have popped
+    // up and risen; onHeld gets a rect framing them. It waits there until ReleaseHeld. Once only; null cancels.
+    public static void HoldNextGain(Func<int, bool> when, Action<RectTransform> held)
+    {
+        if (instance == null) return;
+        instance.holdWhen = when;
+        instance.onHeld = held;
+    }
+
+    public static void ReleaseHeld()
+    {
+        if (instance == null || instance.heldSequence == null) return;
+        Sequence sequence = instance.heldSequence;
+        instance.heldSequence = null;
+        if (sequence.IsActive()) sequence.Play();
+    }
 
     private void Awake()
     {
@@ -133,10 +148,12 @@ public class MomentumGainFxView : MonoBehaviour
         // Landing point: the centre of the flask, in the gain's space once it has risen (all on the same canvas).
         Vector3 landing = root.InverseTransformPoint(target.TransformPoint(target.rect.center));
         Vector3 landingInGain = landing - (start + Vector3.up * rise);
+        int startFrame = Time.frameCount;
 
         Sequence sequence = DOTween.Sequence().SetUpdate(true).SetLink(gain.root.gameObject);
         sequence.Append(gain.root.DOScale(1f, popTime).SetEase(Ease.OutBack));
         sequence.Join(gain.root.DOLocalMoveY(start.y + rise, riseTime).SetEase(Ease.OutCubic));
+        sequence.InsertCallback(riseTime, () => TryHold(sequence, gain, starCount, startFrame));
         sequence.Insert(riseTime, gain.amount.DOFade(0f, amountFadeTime));
 
         // Flights, one star after another: X speeds up, Y slows down -> a curve that leaves upwards and dives in.
@@ -167,9 +184,47 @@ public class MomentumGainFxView : MonoBehaviour
         });
     }
 
-    // Momentum spent on target (a compile link): amount stars (at most maxStars) fly from the flask into it, one after
-    // another, leaving sideways and diving in. Only a show - the Momentum is already spent (the flask drops at once).
-    // landed runs one Spend Star Interval after the last star arrives (09/12: the 5th beat).
+    private void TryHold(Sequence sequence, Gain gain, int starCount, int startFrame)
+    {
+        if (holdWhen == null || heldSequence != null || !holdWhen(startFrame)) return;
+        Action<RectTransform> held = onHeld;
+        holdWhen = null;
+        onHeld = null;
+        sequence.Pause();
+        heldSequence = sequence;
+        gain.amount.alpha = 1f;
+        held?.Invoke(FitHighlight(gain, starCount));
+    }
+
+    // A rect around the "+N" text and the shown stars (the gain's own rect is wider than what is drawn).
+    private static RectTransform FitHighlight(Gain gain, int starCount)
+    {
+        if (gain.highlight == null)
+        {
+            gain.highlight = new GameObject("Highlight", typeof(RectTransform)).GetComponent<RectTransform>();
+            gain.highlight.SetParent(gain.root, false);
+            gain.highlight.anchorMin = gain.highlight.anchorMax = gain.highlight.pivot = new Vector2(0.5f, 0.5f);
+        }
+        gain.amount.ForceMeshUpdate();
+        Bounds text = gain.amount.textBounds;
+        Vector2 min = gain.root.InverseTransformPoint(gain.amount.transform.TransformPoint(text.min));
+        Vector2 max = gain.root.InverseTransformPoint(gain.amount.transform.TransformPoint(text.max));
+        Vector3[] corners = new Vector3[4];
+        for (int i = 0; i < starCount && i < gain.stars.Count; i++)
+        {
+            gain.stars[i].GetWorldCorners(corners);
+            foreach (Vector3 corner in corners)
+            {
+                Vector2 local = gain.root.InverseTransformPoint(corner);
+                min = Vector2.Min(min, local);
+                max = Vector2.Max(max, local);
+            }
+        }
+        gain.highlight.localPosition = (min + max) * 0.5f;
+        gain.highlight.sizeDelta = max - min;
+        return gain.highlight;
+    }
+
     public static void PlaySpend(RectTransform target, int amount, Action landed = null)
     {
         if (instance != null && instance.isActiveAndEnabled) instance.Spend(target, amount, landed);
@@ -220,8 +275,6 @@ public class MomentumGainFxView : MonoBehaviour
                 PlaySpendSound(starIndex);
             });
         }
-        // 09/12 (developer): the stars' sounds 1..N one after another, then the 5th beat (one more Spend Star Interval
-        // after the last star) closes it: the "level up" run + the link's bounce (landed), not on top of the last star.
         sequence.AppendInterval(spendStarInterval);
         sequence.AppendCallback(() =>
         {
@@ -235,9 +288,6 @@ public class MomentumGainFxView : MonoBehaviour
         });
     }
 
-    // 09/12 (developer): each star that lands on the COMPILE link plays the SAME sound as a star landing in the Momentum
-    // flask (UI skin Momentum Gain Sound, MomentumOrbView), 1.5 semitones higher for each next star (max 8 steps).
-    // (The crystal Compile Star Sound is no longer used.)
     private const float SpendSemitoneStep = 1.5f;
     private const int SpendMaxSteps = 8;
     private CombatUISkinSO soundSkin;
@@ -254,9 +304,6 @@ public class MomentumGainFxView : MonoBehaviour
                                       Mathf.Pow(2f, Mathf.Min(starIndex, SpendMaxSteps) * SpendSemitoneStep / 12f));
     }
 
-    // 09/12 (developer): all the stars are in (+ one beat) - the COMPILE link bounces (ChainExpandedView's landed callback) and the
-    // short "level up" run plays with it (UI skin Compile Link Sound, set by tool 2; its last note lands ~70 ms in, on
-    // the top of the bounce).
     private void PlayLandedSound()
     {
         if (soundSkin == null)

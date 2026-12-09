@@ -5,37 +5,6 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
-// Two tutorials with THE MASTER-AT-ARMS (08/12, claude/TUTORIAL_2STAGES_0812.md; replaces the Goblin tutorial of 05/11).
-// Runs only when the stage is a tutorial (StageDataSO.IsTutorial), otherwise it switches itself off.
-// StageDataSO.TutorialPart picks the script:
-//   PART 1 - TRAINING I: THE BASICS (Stage0, forest gate, before The Village)
-//     P1  one Attack card in hand. No text: the player taps it, then EXECUTE (a gold frame blinks when idle too long).
-//     E1  his LIGHT until one is tap-deflected ("TAP F as it strikes!").
-//     P2  two Attack cards that compile (enough Momentum given). EXECUTE is blocked until they are compiled (08/12):
-//         once both sit side by side in the chain, a gold frame shows on their compile link and stars fly from the
-//         Momentum flask into it (again every few seconds, and at once when EXECUTE is pressed too early). DISCARD is
-//         blocked in that turn (a discarded card could never be compiled). Same nudges for the cards and EXECUTE.
-//     E2  LIGHT x2 (one beat) until BOTH are deflected in the same try ("Same beat. Again!").
-//     then free play: LIGHT / LIGHT x2 / LIGHT x3. Its first turn (turn 3, 09/12) deals Whetstone, Twin Slash, Heavy
-//         Cleave (left to right); after its chain, before he steps in, the game stops on the intent: gold frame + "Next
-//         enemy attack: LIGHT, 12 damage." until a tap.
-//   PART 2 - TRAINING II: THE HEAVY BLOW (StageTraining2, outer gate, after The Village)
-//     P1  normal hand; after its chain the game stops on the intent (09/12): "This icon means a HEAVY attack is coming:
-//         40 damage." until a tap.
-//         E1  his HEAVY until one is charge-deflected (HOLD F... RELEASE on the strike!). His Posture is
-//         kept empty, so no Counter yet. Tapping a Heavy -> "A heavy blow breaks a tap - HOLD F!".
-//     P2  the Posture bar blinks (gold frame).  E2  LIGHT, LIGHT, HEAVY: deflecting both Lights FILLS his Posture
-//         (08/12, developer); the moment it is full the game freezes once: gold frame on the Posture bar + "POSTURE FULL!
-//         Deflect the HEAVY (HOLD F) to BREAK him!", a tap anywhere goes on. The charged deflect of the Heavy then opens
-//         the Counter; the game freezes on a one-line QTE hint. Until done.
-//     then free play: LIGHT-HEAVY / LIGHT-LIGHT-HEAVY / HEAVY.
-// He never dies (developer 08/12): his HP can't drop below 1. In free play, reaching 1 HP = the tutorial is won (Win:
-// the stage is saved as cleared), and he simply stays in IDLE.
-// 09/12 (developer): won only when he is at 1 HP AND no lesson step is left to show (the intent lesson of Training I
-// turn 3 - a Whetstone + compile chain can take him to 1 HP before it). Down to 1 HP with a step left: he stays at 1 HP,
-// the step shows at the end of that chain, the attack it announced plays once, then the tutorial is won.
-// Lessons are easier: wider tap / charged windows, a wider QTE, no damage from lesson hits. The player can't drop below
-// 1 HP. Adaptive Assist (AdaptiveAssist) keeps measuring through all of it; the lesson windows win while a lesson runs.
 public class TutorialDirector : MonoBehaviour
 {
     private enum Lesson { None, Tap, Rhythm, Charge, Break }
@@ -49,12 +18,15 @@ public class TutorialDirector : MonoBehaviour
     private const string HeavyTapHint = "A heavy blow breaks a tap - " + Hold + " F!";
     private const string QteHint = "TAP when the ring meets the circle!";
     private const string PostureFullHint = "POSTURE FULL!\nDeflect the HEAVY (" + Hold + " F) to BREAK him!";
+    private const string PostureGainHint = "Deflects fill his POSTURE.\nFull POSTURE + charged deflect = COUNTER!";
 
     [Header("Training I: scripted draws (CardDataSO ids, drawn in this order; then the shuffled starter deck)")]
-    [Tooltip("P1 draws 1 card, P2 draws 2 (Quick Slash + Twin Slash: they compile).")]
+    [Tooltip("Not used (see Task Draws).")]
     [SerializeField] private string[] scriptedDraws = { "ATK_1", "ATK_1", "ATK_2" };
+    [Tooltip("P1 draws 1 Attack, P2 draws 2 DIFFERENT Defense cards (they compile: Thorn Shield).")]
+    [SerializeField] private string[] taskDraws = { "ATK_1", "DEF_1", "DEF_2" };
     [SerializeField] private int[] scriptedHandSizes = { 1, 2 };
-    [Tooltip("Turn 3 (free play starts, 09/12): exactly these cards are dealt, left to right; then the shuffled deck.")]
+    [Tooltip("Turn 3 (free play starts): exactly these cards are dealt, left to right; then the shuffled deck.")]
     [SerializeField] private string[] turnThreeHand = { "BUF_SHARPEN", "ATK_2", "ATK_3" };
 
     [Header("Master-at-Arms combos (Tools > Project D > Setup Everything makes them)")]
@@ -121,7 +93,8 @@ public class TutorialDirector : MonoBehaviour
     private bool heavyChargedThisTurn;
     private int lightDeflectsThisCombo;  // Training II, Break lesson: the 2nd deflected Light fills the Posture
     private bool isPostureExplained;     // the "POSTURE FULL" pause is shown once
-    private bool isIntentLessonDue;      // 09/12: the next chain's end stops on the intent (Training I turn 3, II P1)
+    private bool isPostureIntroShown;    // Training II, E1: the first charged Heavy deflect explains the Posture bar (once)
+    private bool isIntentLessonDue;
     private bool isHeavyStep;        // the running step of the enemy combo is a Heavy
     private bool chargeReady;
     private float lastTapTime = -999f;
@@ -131,6 +104,9 @@ public class TutorialDirector : MonoBehaviour
     private bool isFinished;
     private ComboDataSO[] freeCombos = new ComboDataSO[0];
     private Coroutine script;
+    private MomentumOrbView orb;
+    private int lastDeflectFrame = -1;
+    private ComboDataSO upcomingCombo;   // the next Player turn's lesson combo, planned at its start (no wrong intent)
 
     private void Start()
     {
@@ -159,6 +135,7 @@ public class TutorialDirector : MonoBehaviour
     {
         if (isFinished) Time.timeScale = 1f;   // left the result screen
         Unsubscribe();
+        MomentumGainFxView.HoldNextGain(null, null);
         if (turn != null)
         {
             turn.SetActionFilter(null);
@@ -182,6 +159,7 @@ public class TutorialDirector : MonoBehaviour
         result = FindAnyObjectByType<ResultView>();
         intent = FindAnyObjectByType<EnemyIntentView>();
         executor = FindAnyObjectByType<ChainExecutor>();
+        orb = FindAnyObjectByType<MomentumOrbView>();
 
         DeflectButtonFeedback deflect = FindAnyObjectByType<DeflectButtonFeedback>();
         deflectButton = deflect != null ? (RectTransform)deflect.transform : null;
@@ -200,19 +178,29 @@ public class TutorialDirector : MonoBehaviour
         if (part == 1)
         {
             List<CardDataSO> order = new List<CardDataSO>();
-            AddCards(order, scriptedDraws);
+            AddCards(order, taskDraws);
             int scriptedTurns = scriptedHandSizes.Length;
             int thirdHand = AddCards(order, turnThreeHand);   // drawn right after the P1 / P2 cards
             deck.SetDrawOrder(order, true);
             turn.DrawCountOverride = turnIndex => turnIndex < scriptedTurns ? scriptedHandSizes[turnIndex]
                                                 : turnIndex == scriptedTurns && thirdHand > 0 ? thirdHand : -1;
             if (startingMomentum > 0) player.MomentumSystem.Add(startingMomentum);
+            // The first Momentum won by a deflect stops on its "+1" (MomentumGainFxView holds it): ExplainMomentum.
+            if (orb != null)
+                MomentumGainFxView.HoldNextGain(frame => frame == lastDeflectFrame && !isFinished,
+                                                held => StartCoroutine(ExplainMomentum(held)));
+            if (hand.DrawButtonRect != null) hand.DrawButtonRect.gameObject.SetActive(false);
+            if (hand.DiscardRect != null) hand.DiscardRect.gameObject.SetActive(false);
         }
+        Transform layer = overlay.transform.parent != null ? overlay.transform.parent : hand.transform.parent;
+        tasks = TutorialTaskView.Create(layer, hand.Skin);
+        if (overlay.transform.parent == layer) tasks.transform.SetSiblingIndex(overlay.transform.GetSiblingIndex());
 
         player.PlayerHealth.MinHP = 1f;   // the tutorial can't be lost
         enemy.EnemyHealth.MinHP = 1f;     // ... and he never dies: 1 HP in free play = the tutorial is won
         enemy.EnemyAttackController.NextComboInTurn = DecideRepeat;
         enemy.EnemyAttackController.RepeatRest = restBetweenAttempts;
+        enemy.EnemyAttackController.PlanOverride = () => upcomingCombo;
         if (result != null) result.IsSuppressed = true;
         overlay.HideWhen = () => details != null && details.IsOpen;
     }
@@ -259,6 +247,8 @@ public class TutorialDirector : MonoBehaviour
         player.PlayerCounterSystem.CounterStarted += HandleCounterStarted;
         player.PlayerCounterSystem.CounterExecuted += HandleCounterResolved;
         player.PlayerCounterSystem.CounterMissed += HandleCounterResolved;
+        player.PlayerCounterSystem.CounterExecuted += HandleCounterHit;
+        player.PlayerCounterSystem.CounterMissed += HandleCounterMiss;
         enemyTurns.EnemyAttackStarted += HandleEnemyAttackStarted;
         enemy.EnemyHealth.HealthChanged += HandleEnemyHealthChanged;
         if (enemy.EnemyPosture != null) enemy.EnemyPosture.PostureChanged += HandlePostureChanged;
@@ -287,6 +277,8 @@ public class TutorialDirector : MonoBehaviour
             player.PlayerCounterSystem.CounterStarted -= HandleCounterStarted;
             player.PlayerCounterSystem.CounterExecuted -= HandleCounterResolved;
             player.PlayerCounterSystem.CounterMissed -= HandleCounterResolved;
+            player.PlayerCounterSystem.CounterExecuted -= HandleCounterHit;
+            player.PlayerCounterSystem.CounterMissed -= HandleCounterMiss;
         }
         if (enemyTurns != null) enemyTurns.EnemyAttackStarted -= HandleEnemyAttackStarted;
         if (gameState != null) gameState.StateChanged -= HandleStateChanged;
@@ -298,6 +290,7 @@ public class TutorialDirector : MonoBehaviour
             if (enemy.EnemyPosture != null) enemy.EnemyPosture.PostureChanged -= HandlePostureChanged;
             enemy.EnemyAttackController.NextComboInTurn = null;
             enemy.EnemyAttackController.RepeatRest = 0f;
+            enemy.EnemyAttackController.PlanOverride = null;
         }
     }
 
@@ -326,10 +319,17 @@ public class TutorialDirector : MonoBehaviour
 
     private void HandleDeflected(AttackDataSO attack)
     {
+        lastDeflectFrame = Time.frameCount;
         deflectsThisTurn++;
         deflectsThisCombo++;
         bool isHeavy = attack != null && attack.AttackType == AttackType.Heavy;
         if (isHeavy && player.PlayerDefense.LastDeflectWasCharged) heavyChargedThisTurn = true;
+        if (part == 2 && lesson == Lesson.Charge && heavyChargedThisTurn && !isPostureIntroShown && !isFinished
+            && postureRect != null)
+        {
+            isPostureIntroShown = true;
+            StartCoroutine(ExplainPostureGain());
+        }
         if (lesson == Lesson.Tap) overlay.Hide();   // done: the hint goes
         if (lesson == Lesson.Break && !isHeavy && ++lightDeflectsThisCombo >= 2) FillPosture();   // full before the Heavy
     }
@@ -369,6 +369,14 @@ public class TutorialDirector : MonoBehaviour
             SetAssist(lesson);
             if (lesson == Lesson.Tap || lesson == Lesson.Rhythm) overlay.Show(TapHint, deflectButton);
             else if (lesson == Lesson.Charge) overlay.Show(HoldHint, deflectButton);
+            counterHit = false;
+            counterResolved = false;
+            if (tasks != null)
+            {
+                if (lesson == Lesson.Tap || lesson == Lesson.Rhythm) StartCoroutine(EnemyTask(lesson == Lesson.Rhythm));
+                else if (lesson == Lesson.Charge) StartCoroutine(EnemyTaskCharge());
+                else if (lesson == Lesson.Break) StartCoroutine(EnemyTaskBreak());
+            }
         }
         else if (state == GameState.Win && !isFinished)
         {
@@ -383,23 +391,259 @@ public class TutorialDirector : MonoBehaviour
 
     private IEnumerator PartOne()
     {
-        yield return PlayerTurn(lightCombo, Lesson.Tap, true, false);          // P1: 1 card -> EXECUTE
-        yield return WaitForEnemyTurnEnd();                                    // E1: tap deflect
-        yield return PlayerTurn(lightTwiceCombo, Lesson.Rhythm, true, false, true);   // P2: 2 cards, compile them
-        yield return WaitForEnemyTurnEnd();                                    // E2: both hits of one beat
-        isIntentLessonDue = intent != null;                                    // turn 3: Whetstone, Twin Slash, Heavy Cleave
-        yield return FreePlay(lightCombo, lightTwiceCombo, lightThriceCombo);
+        // P1: 1 Attack -> EXECUTE.  E1: tap deflect.
+        upcomingCombo = lightCombo;
+        yield return TaskTurn(lightCombo, Lesson.Tap, false, true,
+            AddTask($"Drag {CardName(TaskDrawId(0))} into the CHAIN", 1, IsCard(TaskDrawId(0))),
+            ExecuteTask());
+        upcomingCombo = lightTwiceCombo;
+        yield return WaitForEnemyTurnEnd();
+        // P2: 2 different Defense cards -> COMPILE them (gold frame on the link) -> EXECUTE.  E2: both hits of one beat.
+        yield return TaskTurn(lightTwiceCombo, Lesson.Rhythm, false, true,
+            AddTask($"Drag 2 {Coloured("DEFENSE", Skin.defenseLight)} cards into the CHAIN", 2, IsType(CardType.Defense)),
+            CompileTask($"Press {Coloured("COMPILE", Skin.momentumLight)} to link the 2 cards", IsType(CardType.Defense)),
+            ExecuteTask());
+        ComboDataSO[] free = { lightCombo, lightTwiceCombo, lightThriceCombo };
+        ComboDataSO third = free[UnityEngine.Random.Range(0, free.Length)];
+        upcomingCombo = third;
+        yield return WaitForEnemyTurnEnd();
+        // Turn 3: the Attack buff first (the Attacks wait, dimmed), then the 2 Attacks, COMPILE them, EXECUTE; its chain
+        // ends on the intent lesson. Then free play.
+        isIntentLessonDue = intent != null;
+        string buffId = turnThreeHand != null && turnThreeHand.Length > 0 ? turnThreeHand[0] : "BUF_SHARPEN";
+        yield return TaskTurn(third, Lesson.None, true, true,
+            AddTask($"Drag {CardName(buffId)} into the CHAIN", 1, IsCard(buffId)),
+            AddTask($"Drag 2 {Coloured("ATTACK", Skin.dangerLight)} cards into the CHAIN", 2, IsType(CardType.Attack)),
+            CompileTask($"{Coloured("COMPILE", Skin.momentumLight)} the 2 {Coloured("attack", Skin.dangerLight)} cards", IsType(CardType.Attack)),
+            ExecuteTask());
+        PrepareFree(free);
+        yield return FreePlay();
+    }
+
+    private enum TaskKind { AddCards, Compile, Execute }
+
+    private class TutorialTask
+    {
+        public string Text;
+        public int Total;
+        public TaskKind Kind;
+        public Func<CardDataSO, bool> Cards;   // AddCards / Compile: the cards it is about
+    }
+
+    private TutorialTaskView tasks;
+    private TutorialTask currentTask;   // null between two tasks: nothing can be added, EXECUTE stays dim
+
+    private static TutorialTask AddTask(string text, int count, Func<CardDataSO, bool> cards) =>
+        new TutorialTask { Text = text, Total = count, Kind = TaskKind.AddCards, Cards = cards };
+    private static TutorialTask CompileTask(string text, Func<CardDataSO, bool> cards) =>
+        new TutorialTask { Text = text, Total = 1, Kind = TaskKind.Compile, Cards = cards };
+    private TutorialTask ExecuteTask() =>
+        new TutorialTask { Text = $"Press {Coloured("EXECUTE", Skin.torchLight)}", Total = 1, Kind = TaskKind.Execute };
+
+    private CombatUISkinSO Skin => hand.Skin;
+    private static string Coloured(string word, Color colour) => $"<color=#{ColorUtility.ToHtmlStringRGB(colour)}>{word}</color>";
+
+    private static Func<CardDataSO, bool> IsCard(string id) => data => data != null && data.CardId == id;
+    private static Func<CardDataSO, bool> IsType(CardType type) => data => data != null && data.CardType == type;
+    private string TaskDrawId(int index) => taskDraws != null && index < taskDraws.Length ? taskDraws[index] : "";
+
+    private string CardName(string id)
+    {
+        CardDataSO card = FindCard(id);
+        if (card == null || string.IsNullOrEmpty(card.DisplayName)) return id;
+        string name = card.DisplayName.ToUpperInvariant();
+        return Skin != null ? Coloured(name, Skin.GetTypeColor(card)) : name;
+    }
+
+    // One scripted Player turn: the next Enemy turn is planned, then the tasks one by one. Done = grey + tick, the next one
+    // 0.5 s later. The turn's last task is EXECUTE. releaseFilter: nothing is blocked any more after it (free play next).
+    // restrict = false (Training II): the tasks only guide - nothing is blocked or dimmed, the player builds the chain
+    // freely; an early EXECUTE completes what is left.
+    private IEnumerator TaskTurn(ComboDataSO nextCombo, Lesson nextLesson, bool releaseFilter, bool restrict,
+                                 params TutorialTask[] list)
+    {
+        yield return WaitForPlanning();
+        PlanLesson(nextCombo, nextLesson);
+        tasks.SetLow(false);
+        foreach (TutorialTask task in list)
+        {
+            currentTask = task;
+            if (restrict) turn.SetActionFilter(TaskFilter);   // re-dims the hand and EXECUTE for this task
+            tasks.Show(task.Text, TaskProgress(task), task.Total);
+            int framed = -1;
+            while (!isFinished && TaskProgress(task) < task.Total && !(hasExecuted && !restrict))
+            {
+                tasks.SetProgress(TaskProgress(task));
+                if (task.Kind == TaskKind.Compile) framed = FrameCompileLink(task, framed);
+                yield return null;
+            }
+            if (framed >= 0) overlay.Hide();
+            currentTask = null;
+            if (restrict) turn.SetActionFilter(TaskFilter);
+            tasks.Complete();
+            yield return new WaitForSecondsRealtime(hasExecuted && !restrict && task.Kind != TaskKind.Execute ? 0.15f : 0.5f);
+        }
+        tasks.Hide();
+        if (releaseFilter && restrict) turn.SetActionFilter(null);
+    }
+
+    // Only what the current task asks for. Cards always go to the END of the chain (a dragged card dropped before the buff
+    // would split the two Attacks and they could not be compiled). No taking back, no DISCARD, no DRAW 1.
+    private bool TaskFilter(TurnAction action, CardInstance card, int slot)
+    {
+        TutorialTask task = currentTask;
+        switch (action)
+        {
+            case TurnAction.AddCard:
+                return task != null && task.Kind == TaskKind.AddCards && card != null && task.Cards(card.Data)
+                       && (slot < 0 || slot >= chain.Count);
+            case TurnAction.ToggleLink:
+                return task != null && task.Kind == TaskKind.Compile && slot == CompileLinkIndex(task);
+            case TurnAction.Execute:
+                return task != null && task.Kind == TaskKind.Execute;
+            case TurnAction.RemoveCard:
+            case TurnAction.DiscardCard:
+            case TurnAction.DrawOne:
+                return false;
+            default:
+                return true;   // open / close the chain details
+        }
+    }
+
+    private int TaskProgress(TutorialTask task)
+    {
+        switch (task.Kind)
+        {
+            case TaskKind.AddCards:
+                int count = 0;
+                for (int i = 0; i < chain.Count; i++) if (task.Cards(chain.Cards[i].Data)) count++;
+                return count;
+            case TaskKind.Compile:
+                int link = CompileLinkIndex(task);
+                return link >= 0 && chain.IsLinked(link) ? 1 : 0;
+            default:
+                return hasExecuted ? 1 : 0;
+        }
+    }
+
+    // The link between the first two neighbouring chain cards the task is about (-1 = none).
+    private int CompileLinkIndex(TutorialTask task)
+    {
+        for (int i = 0; i < chain.Count - 1; i++)
+            if (task.Cards(chain.Cards[i].Data) && task.Cards(chain.Cards[i + 1].Data)) return i;
+        return -1;
+    }
+
+    // Gold frame on the link to compile (Momentum topped up when it is the only thing missing). Returns the framed link.
+    private int FrameCompileLink(TutorialTask task, int framed)
+    {
+        int link = CompileLinkIndex(task);
+        if (link < 0) return framed;
+        if (chain.GetLinkState(link) == ChainSystem.LinkState.Unaffordable)
+        {
+            MomentumSystem momentum = player.MomentumSystem;
+            momentum.Add(chain.LinkCost - momentum.Current);
+        }
+        if (link == framed || chain.GetLinkState(link) != ChainSystem.LinkState.Available) return framed;
+        overlay.Highlight(expanded.GetLinkRect(link));
+        return link;
+    }
+
+    // Enemy turn of a deflect lesson (Training I, E1 / E2): the same kind of task, lower on the screen.
+    private IEnumerator EnemyTask(bool isRhythm)
+    {
+        tasks.SetLow(true);
+        int total = isRhythm ? 2 : 1;
+        string deflect = Coloured("Deflect", Skin.defenseLight);   // the deflect button's blue
+        tasks.Show(isRhythm ? $"{deflect} BOTH hits of the combo" : $"{deflect} the enemy's attack", 0, total);
+        bool isDone = false;
+        while (!isFinished && gameState.CurrentState == GameState.Enemy)
+        {
+            int progress = isRhythm ? (hitsThisCombo == 0 ? deflectsThisCombo : 0) : deflectsThisTurn;
+            if (progress >= total)
+            {
+                isDone = true;
+                tasks.Complete();
+                break;
+            }
+            tasks.SetProgress(progress);
+            yield return null;
+        }
+        if (isDone) while (!isFinished && gameState.CurrentState == GameState.Enemy) yield return null;
+        tasks.Hide();
     }
 
     private IEnumerator PartTwo()
     {
         isIntentLessonDue = intent != null;                                    // P1's chain ends on the HEAVY intent
+        upcomingCombo = heavyCombo;
         yield return PlayerTurn(heavyCombo, Lesson.Charge, false, false);      // P1 -> E1: charged deflect
+        upcomingCombo = breakCombo;
         yield return WaitForEnemyTurnEnd();
-        yield return PlayerTurn(breakCombo, Lesson.Break, false, true);        // P2 (Posture bar blinks) -> E2: break + QTE
+        yield return PlayerTurn(breakCombo, Lesson.Break, false, false);       // P2 -> E2: break + QTE
+        PrepareFree(lightHeavyCombo, breakCombo, heavyCombo);
         yield return WaitForEnemyTurnEnd();
-        yield return FreePlay(lightHeavyCombo, breakCombo, heavyCombo);
+        yield return FreePlay();
     }
+
+    private string Heavy => Coloured("HEAVY", Skin.dangerLight);
+    private string Deflect => Coloured("Deflect", Skin.defenseLight);
+    private static string Counter => "<color=#FFB31A>COUNTER</color>";   // the QTE ring's gold
+
+    // Training II, E1: charge-deflect his Heavy (he tries again until it is done).
+    private IEnumerator EnemyTaskCharge()
+    {
+        tasks.SetLow(true);
+        tasks.Show($"{Hold} F, then {Deflect} the {Heavy} attack", 0, 1);
+        while (!isFinished && gameState.CurrentState == GameState.Enemy && !heavyChargedThisTurn) yield return null;
+        if (heavyChargedThisTurn) tasks.Complete();
+        while (!isFinished && gameState.CurrentState == GameState.Enemy) yield return null;
+        tasks.Hide();
+    }
+
+    private IEnumerator EnemyTaskBreak()
+    {
+        tasks.SetLow(true);
+        while (IsEnemyTurnRunning && !counterHit)
+        {
+            tasks.Show($"{Deflect} the 2 LIGHT attacks", lightDeflectsThisCombo, 2);
+            while (IsEnemyTurnRunning && !heavyChargedThisTurn && !isHeavyStep)
+            {
+                tasks.SetProgress(lightDeflectsThisCombo);
+                if (lightDeflectsThisCombo >= 2) break;
+                yield return null;
+            }
+            if (lightDeflectsThisCombo >= 2)
+            {
+                tasks.Complete();
+                yield return new WaitForSecondsRealtime(0.5f);
+            }
+            while (IsEnemyTurnRunning && !heavyChargedThisTurn && !isHeavyStep) yield return null;   // the Heavy is next
+            if (!IsEnemyTurnRunning) break;
+
+            tasks.Show($"{Hold} F and {Deflect} the {Heavy} to BREAK him", 0, 1);
+            while (IsEnemyTurnRunning && !heavyChargedThisTurn && isHeavyStep) yield return null;
+            if (!heavyChargedThisTurn) continue;   // hit: his next try starts with a Light
+            tasks.Complete();
+            yield return new WaitForSecondsRealtime(0.5f);
+
+            tasks.Show($"Land the {Counter}: TAP when the ring meets the circle", 0, 1);
+            while (IsEnemyTurnRunning && !counterResolved && heavyChargedThisTurn) yield return null;
+            if (counterHit)
+            {
+                tasks.Complete();
+                break;
+            }
+            while (IsEnemyTurnRunning && heavyChargedThisTurn) yield return null;   // missed: wait for his next try
+        }
+        while (IsEnemyTurnRunning) yield return null;
+        tasks.Hide();
+    }
+
+    private bool IsEnemyTurnRunning => !isFinished && gameState.CurrentState == GameState.Enemy;
+
+    private bool counterHit;        // the COUNTER QTE was landed this Enemy turn
+    private bool counterResolved;   // ... or missed
 
     // A scripted Player turn: the next Enemy turn's lesson is planned (the intent shows it), then the nudges run.
     private IEnumerator PlayerTurn(ComboDataSO nextCombo, Lesson nextLesson, bool nudge, bool showPosture, bool compileFirst = false)
@@ -432,13 +676,10 @@ public class TutorialDirector : MonoBehaviour
     }
 
     // After the lessons: every Player turn he plans one of these (the prefab's own list has his Heavy too).
-    private IEnumerator FreePlay(params ComboDataSO[] combos)
+    private IEnumerator FreePlay()
     {
         lesson = Lesson.None;
         overlay.Hide();
-        List<ComboDataSO> list = new List<ComboDataSO>();
-        foreach (ComboDataSO combo in combos) if (combo != null) list.Add(combo);
-        freeCombos = list.ToArray();
         isFreePlay = true;
         if (IsEnemyBeaten() && !HasStepsLeft)   // already down to 1 HP during the lessons
         {
@@ -458,10 +699,22 @@ public class TutorialDirector : MonoBehaviour
         }
     }
 
+    // Free play's combos, and the first one picked now: the Player turn that starts next shows it from its first frame.
+    private void PrepareFree(params ComboDataSO[] combos)
+    {
+        List<ComboDataSO> list = new List<ComboDataSO>();
+        foreach (ComboDataSO combo in combos) if (combo != null) list.Add(combo);
+        freeCombos = list.ToArray();
+        upcomingCombo = PickFree();
+    }
+
+    private ComboDataSO PickFree() => freeCombos.Length > 0 ? freeCombos[UnityEngine.Random.Range(0, freeCombos.Length)] : null;
+
     private void PlanFree()
     {
         if (freeCombos.Length == 0) return;
-        PlanLesson(freeCombos[UnityEngine.Random.Range(0, freeCombos.Length)], Lesson.None);
+        PlanLesson(upcomingCombo != null ? upcomingCombo : PickFree(), Lesson.None);
+        upcomingCombo = PickFree();   // already picked for the next Player turn
     }
 
     // No text and nothing blocked: after a while without a change in the chain, a gold frame blinks on what to do next -
@@ -474,8 +727,6 @@ public class TutorialDirector : MonoBehaviour
         RectTransform shownLink = null;
         while (!hasExecuted)
         {
-            // Training I, P2: a link that can be compiled now -> gold frame on it at once. No hint stars (developer 08/12):
-            // the stars only fly when the compile is pressed (ChainExpandedView, like in every fight).
             RectTransform link = mustCompile ? CompilableLink() : null;
             if (link != null)
             {
@@ -582,8 +833,9 @@ public class TutorialDirector : MonoBehaviour
         enemy.EnemyAttackController.RepeatRest = nextLesson == Lesson.Tap || nextLesson == Lesson.Rhythm
             ? tapRestBetweenAttempts : restBetweenAttempts;
         if (combo == null) return;
+        bool isShown = enemy.EnemyAttackController.PlannedCombo == combo;   // planned at the turn start (PlanOverride)
         enemy.EnemyAttackController.QueueCombo(combo);
-        enemyTurns.AnnouncePlan();   // the intent shows the planned combo, not the random one picked at the turn start
+        if (!isShown) enemyTurns.AnnouncePlan();   // the intent shows the planned combo, not the random one picked at the turn start
     }
 
     private void FillPosture()
@@ -626,7 +878,10 @@ public class TutorialDirector : MonoBehaviour
             case Lesson.Charge when !heavyChargedThisTurn:
                 EmptyPosture();
                 return heavyCombo;
-            case Lesson.Break when !heavyChargedThisTurn:
+            case Lesson.Break when !counterHit:
+                heavyChargedThisTurn = false;   // a new try: the hold hints and the tasks start over
+                counterResolved = false;
+                chargeReady = false;
                 EmptyPosture();
                 return breakCombo;
         }
@@ -653,7 +908,17 @@ public class TutorialDirector : MonoBehaviour
 
     private void HandleCounterStarted(float approach, float window)
     {
-        if (lesson == Lesson.Break) StartCoroutine(ExplainQte());
+        if (lesson != Lesson.Break) return;
+        if (!isQteExplained) StartCoroutine(ExplainQte());   // the frozen explanation once; later tries just the hint
+        else StartCoroutine(ShowQteHint());
+    }
+
+    private bool isQteExplained;
+
+    private IEnumerator ShowQteHint()
+    {
+        yield return new WaitForSecondsRealtime(0.15f);   // the ring fades in
+        if (player.PlayerCounterSystem.IsActive) overlay.Show(QteHint, qteRect);
     }
 
     // The QTE waits (game frozen, ring still) until its one-line hint is read; a tap starts it.
@@ -662,6 +927,7 @@ public class TutorialDirector : MonoBehaviour
         PlayerCounterSystem counter = player.PlayerCounterSystem;
         yield return new WaitForSecondsRealtime(0.15f);   // the ring fades in
         if (!counter.IsActive) yield break;
+        isQteExplained = true;
         counter.Pause();
         SlowMotionController.SetGameFrozen(true);
         yield return overlay.Tap(QteHint, qteRect);
@@ -673,8 +939,8 @@ public class TutorialDirector : MonoBehaviour
     }
 
     private void HandleCounterResolved() => overlay.Hide();   // hit or miss: the game goes on
-
-    // ---------- Intent (09/12) ----------
+    private void HandleCounterHit() => counterHit = counterResolved = true;
+    private void HandleCounterMiss() => counterResolved = true;
 
     // The chain is over and the player is home; PlayerTurnController ends the turn 0.2 (game) s later - frozen first.
     private void HandleChainFinished()
@@ -746,6 +1012,33 @@ public class TutorialDirector : MonoBehaviour
         StartCoroutine(ExplainPostureFull());
     }
 
+    // Training I, first deflect: game frozen, the "+1" and its star stopped above the player; gold frames on them and on
+    // the Momentum orb, a short hint; a tap anywhere (or Enter / Space) goes on and the star flies into the orb.
+    private IEnumerator ExplainMomentum(RectTransform gainRect)
+    {
+        SlowMotionController.SetGameFrozen(true);
+        RectTransform orbRect = orb.HighlightRects[0];
+        string momentum = Coloured("MOMENTUM", Skin.momentumLight);
+        yield return overlay.TapEach($"Deflects earn {momentum}.\nIt fills the orb top-left: spend it to "
+                                     + $"{Coloured("COMPILE", Skin.momentumLight)} cards.", gainRect, orbRect, gainRect);
+        Pointer pointer = Pointer.current;
+        while (pointer != null && pointer.press.isPressed) yield return null;   // the dismissing tap is not a deflect
+        SlowMotionController.SetGameFrozen(false);
+        MomentumGainFxView.ReleaseHeld();
+    }
+
+    private IEnumerator ExplainPostureGain()
+    {
+        yield return null;   // the deflect finishes first (Posture gain, deflect FX)
+        if (isFinished) yield break;
+        SlowMotionController.SetGameFrozen(true);
+        yield return overlay.Tap(PostureGainHint, postureRect);
+        Pointer pointer = Pointer.current;
+        while (pointer != null && pointer.press.isPressed) yield return null;   // the dismissing tap is not a deflect
+        SlowMotionController.SetGameFrozen(false);
+        overlay.Hide();
+    }
+
     // Game frozen, gold frame on the Posture bar, a short hint; a tap anywhere (or Enter / Space) goes on.
     private IEnumerator ExplainPostureFull()
     {
@@ -770,6 +1063,7 @@ public class TutorialDirector : MonoBehaviour
     {
         turn.SetActionFilter(null);
         overlay.Hide();
+        if (tasks != null) tasks.Hide();
         yield return new WaitForSecondsRealtime(1.8f);
         string unlocks = part == 2 ? partTwoUnlocks : partOneUnlocks;
         if (part == 2)

@@ -33,11 +33,11 @@ public class CardDataSO : ScriptableObject
     [SerializeField] private bool breaksGuard;
 
     [Header("Defense (next Enemy turn)")]
-    [Tooltip("Shield added when the chain plays the card (PlayerShield, 27/10): takes damage before the HP, stays until used up.")]
+    [Tooltip("Shield added when the chain plays the card (PlayerShield): takes damage before the HP, stays until used up.")]
     [SerializeField, Min(0)] private int shieldAmount;
-    [Tooltip("No card since 27/10 (Shield instead).")]
+    [Tooltip("Not used (Shield instead).")]
     [SerializeField, Range(0f, 0.9f)] private float damageReduction;
-    [Tooltip("Deflects build this much more enemy Posture (0.25 = +25%). Replaced the Counter damage bonus (18/10).")]
+    [Tooltip("Deflects build this much more enemy Posture (0.25 = +25%). Replaced the Counter damage bonus.")]
     [SerializeField, Range(0f, 1f)] private float postureGainBonus;
     [SerializeField, Min(0f)] private float deflectWindowBonus;
     [Tooltip("Immovable: a tap also deflects Heavy attacks (no counter).")]
@@ -57,13 +57,13 @@ public class CardDataSO : ScriptableObject
              "Boosted hit = damage + damage x % + Buff Value.")]
     [SerializeField, Min(0)] private int boostPercent;
     [Tooltip("Empower: ALSO + this damage per hit to every Attack after it in the chain, like Whetstone (stacks with it at "
-             + "half strength). Fury 3 (developer 25/10).")]
+             + "half strength). Fury 3.")]
     [SerializeField, Min(0)] private int lastingSharpen;
-    [Tooltip("Sharpen (chain buff, 27/10): + enemy Posture for every Attack hit of the chain (Focus 3, Fury 4).")]
+    [Tooltip("Sharpen (chain buff): + enemy Posture for every Attack hit of the chain (Focus 3, Fury 4).")]
     [SerializeField, Min(0)] private int posturePerHit;
 
     [Header("Sound")]
-    [Tooltip("09/12: played by PlayerSFXController when this card's Defense / Buff effect lands (ChainExecutor.EffectApplied). "
+    [Tooltip("Played by PlayerSFXController when this card's Defense / Buff effect lands (ChainExecutor.EffectApplied). "
              + "Tools > Project D > Advanced > 2 gives every Buff card sfx_player_buff.wav. Empty = no sound.")]
     [SerializeField] private AudioClip effectSound;
     [SerializeField, Range(0f, 1f)] private float effectSoundVolume = 1f;
@@ -109,7 +109,6 @@ public class CardDataSO : ScriptableObject
         }
     }
 
-    // One number of the card face and what it raises: "+25%" POSTURE (developer 27/10). Caption may be empty.
     public readonly struct CardStat
     {
         public readonly string Value;

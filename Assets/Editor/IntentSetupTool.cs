@@ -5,18 +5,8 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Tools > Project D > Advanced > 18. Add Enemy Intent To Open Scene (also run by Setup Everything) (developer 27/10).
-// Adds "EnemyIntent" (EnemyIntentView, full screen, no raycasts) under the canvas of the enemy HP bar, behind the other
-// HUD parts, and builds its icon + number. Its sprites (icon_intent_light / heavy) come from art_manifest_new.json and
-// the UI skin (tool 2). Running it again only rebuilds that object; nothing placed by hand moves.
-// It also measures every enemy prefab's head (EnemyController.headOffset): the top opaque row of its idle sprite and
-// the centre of its top 6 rows, from the sprite's pivot - the intent sits right above it.
-// 09/12: only heads still at (0, 0) are filled - a head set by hand (Inspector) or measured before is kept; enemies whose
-// top pixel is not the head (a raised axe, a plume, a bow) use KnownHeads.
 public static class IntentSetupTool
 {
-    // Head of the idle frame in art px of its cell: x = centre of the head (pixel edges, from the cell's left), y = top
-    // row of the head (from the cell's top). Checked on the idle sheets 09/12.
     private static readonly Dictionary<string, Vector2> KnownHeads = new Dictionary<string, Vector2>
     {
         { "Woodcutter", new Vector2(69.5f, 57f) },      // the skull, not the raised axe (row 52)
@@ -33,8 +23,6 @@ public static class IntentSetupTool
         EditorUtility.DisplayDialog("Project D - Enemy Intent", report, "OK");
     }
 
-    // 09/12: data only - no scene is opened, changed or saved: the training stages' enemy name (THE MASTER) and the heads
-    // of the enemy prefabs still at (0, 0) (the intent sits on them).
     [MenuItem("Tools/Project D/Advanced/23. Rename The Master + Enemy Heads (data only)", priority = 123)]
     public static void DataMenu()
     {

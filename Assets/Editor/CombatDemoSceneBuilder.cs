@@ -31,12 +31,11 @@ public static class CombatDemoSceneBuilder
     private const float ArtPixel = 0.09f;
     private const float FloorY = -1.53f;
     private const float PlayerFeetBelowCenter = 19f * ArtPixel;   // player sprites: pivot center, feet 19 px lower
-    private const int BackgroundFloorRow = 96;                     // bg_dungeon: floor line, counted from the top (272 x 140 since 09/11)
+    private const int BackgroundFloorRow = 96;
     private const float PlayerHomeX = -5.4f;
-    private const float EnemyHomeX = 5.45f;         // developer 10/10 (CombatStage tuned in the scene)
-    private const float PlayerAttackX = 2.25f;      // developer 10/10
+    private const float EnemyHomeX = 5.45f;
+    private const float PlayerAttackX = 2.25f;
 
-    // Demo tuning (developer 09/10). Set on the scene objects, the prefabs keep their own values.
     private const float DarkKnightMaxHP = 300f;   // DarkKnight.prefab: 500
     private const float ChargeTolerance = 0.5f;   // hold time allowed after the charge bar is full (same as SampleScene)
 
@@ -291,13 +290,12 @@ public static class CombatDemoSceneBuilder
         SetRef(deflectInput, "playerController", player);
         // "Trung bình" preset (PROJECT_CONTEXT §2), charge tolerance from SampleScene.
         SetFloat(deflectInput, "baseTapWindow", 0.28f);
-        SetFloat(deflectInput, "minTapWindow", MenuSetupTool.MinTapWindow);       // 22/10: harsher spam penalty
+        SetFloat(deflectInput, "minTapWindow", MenuSetupTool.MinTapWindow);
         SetFloat(deflectInput, "spamResetTime", 0.45f);
         SetFloat(deflectInput, "chargeTime", 0.35f);
         SetFloat(deflectInput, "chargeTolerance", ChargeTolerance);
         SetFloat(deflectInput, "chargedWindow", 0.2f);
 
-        // 18/10: easier QTE (the Counter only opens on a full Posture bar), same values as tool 10.
         PlayerCounterSystem counterSystem = playerObject.GetComponent<PlayerCounterSystem>();
         SetFloat(counterSystem, "approachDuration", PostureSetupTool.CounterApproach);
         SetFloat(counterSystem, "successWindow", PostureSetupTool.CounterSuccessWindow);
@@ -358,7 +356,6 @@ public static class CombatDemoSceneBuilder
 
         // Sibling order = draw order (later = on top).
         RectTransform hud = Stretched("HUD", root);
-        // 09/12 (developer): no compact ChainBar any more - the chain path (ChainExpandedView) is the only chain view.
         CounterQTEView qte = CreateView<CounterQTEView>("CounterQTE", root);
         ChainExpandedView chainExpanded = CreateView<ChainExpandedView>("ChainExpanded", root);
         HandView hand = CreateView<HandView>("HandPanel", root);
@@ -371,15 +368,13 @@ public static class CombatDemoSceneBuilder
 
         // HUD: player (top-left)
         MomentumOrbView orb = CreateView<MomentumOrbView>("MomentumOrb", hud);
-        // Layout from the developer's edit (09/10): smaller flask (3 units per art px = 54) with the number under it,
-        // HP bar right next to it; the Momentum number and the HP value share one line.
         orb.BuildDefaultLayout(skin, 3);
         UIFactory.Place((RectTransform)orb.transform, UIFactory.TopLeft, new Vector2(30f, -12f), ((RectTransform)orb.transform).sizeDelta);
 
         PixelHealthBarView playerBar = CreateView<PixelHealthBarView>("PlayerHealth", hud);
         playerBar.BuildDefaultLayout(skin, PixelHealthBarView.TargetSource.Player, "", false);
         UIFactory.Place((RectTransform)playerBar.transform, UIFactory.TopLeft, new Vector2(102f, -24f), ((RectTransform)playerBar.transform).sizeDelta);
-        if (skin.iconEnemyShield != null) ShieldSetupTool.AddPlayerView(playerBar, skin);   // 27/10 player Shield
+        if (skin.iconEnemyShield != null) ShieldSetupTool.AddPlayerView(playerBar, skin);
 
         StatusEffectsView status = CreateView<StatusEffectsView>("StatusEffects", hud);
         status.BuildDefaultLayout(skin);
@@ -389,7 +384,7 @@ public static class CombatDemoSceneBuilder
         StageProgressView progress = CreateView<StageProgressView>("FloorProgress", hud);
         progress.BuildDefaultLayout(skin);
         UIFactory.Place((RectTransform)progress.transform, UIFactory.Top, new Vector2(0f, -18f), ((RectTransform)progress.transform).sizeDelta);
-        progress.gameObject.AddComponent<ContextPanel>().Configure(true, false, true, true, new Vector2(0f, 160f));   // shown in the Enemy turn too (22/10)
+        progress.gameObject.AddComponent<ContextPanel>().Configure(true, false, true, true, new Vector2(0f, 160f));
 
         TurnIndicatorView turnIndicator = CreateView<TurnIndicatorView>("TurnIndicator", hud);
         turnIndicator.BuildDefaultLayout(skin);
@@ -399,10 +394,8 @@ public static class CombatDemoSceneBuilder
         PixelHealthBarView enemyBar = CreateView<PixelHealthBarView>("EnemyHealth", hud);
         enemyBar.BuildDefaultLayout(skin, PixelHealthBarView.TargetSource.Enemy, "CURSED KNIGHT", true);
         UIFactory.Place((RectTransform)enemyBar.transform, UIFactory.TopRight, new Vector2(-128f, -27f), ((RectTransform)enemyBar.transform).sizeDelta);
-        // Posture bar right under it (18/10); its sprites come from tool 10 (art_manifest_posture.json).
         if (skin.postureFrame != null) PostureSetupTool.AddBar(enemyBar, skin);
         else Debug.LogWarning("[Combat Demo] No posture sprites in the UI skin: run Tools > Project D > 10 to add the Posture bar.");
-        // Enemy shield look (Gate Warden, 18/10); sprites from tool 12 (art_manifest_shield.json).
         if (skin.iconEnemyShield != null) ShieldSetupTool.AddView(enemyBar, skin);
 
         Button pauseButton = UIFactory.CreateButton("PauseButton", hud, skin, skin.btnStone, skin.btnStonePressed, null, 0f, skin.text, out _);
@@ -410,7 +403,6 @@ public static class CombatDemoSceneBuilder
         Image pauseIcon = UIFactory.CreateImage("Icon", pauseButton.transform, skin.iconPause);
         UIFactory.Place(pauseIcon.rectTransform, UIFactory.Center, Vector2.zero, UIFactory.ArtSize(skin, skin.iconPause, new Vector2(12, 12)));
 
-        // TOTAL DAMAGE: under the pause button, behind the enemy (position, sizes, bounce: developer 10/10).
         TotalDamageView totalDamage = CreateView<TotalDamageView>("TotalDamage", hud);
         totalDamage.BuildDefaultLayout(skin);
         UIFactory.Place((RectTransform)totalDamage.transform, UIFactory.TopRight, new Vector2(-71f, -177f), ((RectTransform)totalDamage.transform).sizeDelta);

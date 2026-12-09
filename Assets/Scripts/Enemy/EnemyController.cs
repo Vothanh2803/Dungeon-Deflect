@@ -5,7 +5,7 @@ public class EnemyController : MonoBehaviour
 {
     [SerializeField] private EnemyAttackController enemyAttackController;
     [SerializeField] private Health enemyHealth;
-    [Tooltip("Optional (Posture, 18/10). Without it the old rule applies: every charged deflect of a Heavy ticked " +
+    [Tooltip("Optional (Posture). Without it the old rule applies: every charged deflect of a Heavy ticked " +
              "\"Can Counter\" opens the Counter.")]
     [SerializeField] private EnemyPosture enemyPosture;
     [Tooltip("Optional (Gate Warden). Needed by combo steps whose AttackData has Raises Shield.")]
@@ -14,7 +14,7 @@ public class EnemyController : MonoBehaviour
              "Enemies differ in body size and reach: the values put every body front at the same distance from the " +
              "player (Dark Knight 0, the spot tuned in the scene).")]
     [SerializeField] private float attackOffsetX;
-    [Tooltip("Enemy intent (27/10): top-centre of the head in the idle frame, from the body sprite's pivot, in its local "
+    [Tooltip("Enemy intent: top-centre of the head in the idle frame, from the body sprite's pivot, in its local "
              + "units. Measured from the idle sprite by Tools > Project D > Advanced > 18 (0, 0 = not measured).")]
     [SerializeField] private Vector2 headOffset;
 
@@ -34,9 +34,6 @@ public class EnemyController : MonoBehaviour
     }
 
     // World point on top of the head (EnemyIntentView, the chain's aim point). False when it can't be found.
-    // 08/12: a prefab whose head was never measured (Village / Training enemies) measures it once at run time from the
-    // body sprite's TIGHT mesh (its vertices hug the opaque pixels): the highest vertex, x = the middle of the vertices
-    // in the top 6 px. First asked at the Player turn start (idle frame), then kept.
     public bool TryGetHeadPoint(out Vector3 point)
     {
         point = default;

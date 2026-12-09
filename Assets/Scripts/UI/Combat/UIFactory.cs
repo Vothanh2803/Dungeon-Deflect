@@ -39,6 +39,15 @@ public static class UIFactory
         image.preserveAspect = false;
     }
 
+    public static void SetButtonSprites(Button button, Sprite normal, Sprite pressed)
+    {
+        if (button == null || normal == null) return;
+        if (button.targetGraphic is Image image) SetSprite(image, normal);
+        if (pressed == null) return;
+        button.transition = Selectable.Transition.SpriteSwap;
+        button.spriteState = new SpriteState { pressedSprite = pressed, highlightedSprite = normal, selectedSprite = normal };
+    }
+
     public static TextMeshProUGUI CreateText(string name, Transform parent, CombatUISkinSO skin, string text, float size,
                                              Color color, TextAlignmentOptions alignment = TextAlignmentOptions.Center)
     {
@@ -80,7 +89,7 @@ public static class UIFactory
         label = null;
         if (text != null)
         {
-            if (skin != null) textColor = skin.SoftenButtonText(textColor);   // 21/11: softer labels on the flat frames
+            if (skin != null) textColor = skin.SoftenButtonText(textColor);
             label = CreateText("Label", image.transform, skin, text, fontSize, textColor);
             Stretch(label.rectTransform);
         }

@@ -4,16 +4,6 @@ using DG.Tweening;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Runs a StageDataSO in one scene, fight after fight:
-//   Awake: the enemy placed in the scene is only a stand-in; it is removed and encounter 0 is spawned at its spot.
-//   Enemy killed (GameStateManager asks TryStartNextEncounter): state Intermission -> wait for the death animation and
-//   the end of the chain -> heal the player healOnClear of max HP -> the dead enemy fades out -> BetweenEncounters
-//   (CHOOSE AN UPGRADE, UpgradeDirector) -> the screen fades to black (developer 27/10) -> the next enemy is spawned and
-//   the dead one removed while it is dark -> the screen lights up while the next one walks in
-//   -> a new Player turn (hand, deck, Momentum and HP are kept). After the last encounter GameStateManager sets Win.
-// Views that show the enemy follow EnemyTurnManager.EnemyChanged; the progress bar and the background follow EncounterStarted.
-// The stage played is the one picked in the main menu (StageSession.Selected), else Stage Data below (Play in this scene).
-// Win -> the stage is saved as cleared (StageProgress: opens the stages locked behind it).
 public class StageManager : MonoBehaviour
 {
     [SerializeField] private StageDataSO stageData;
@@ -58,7 +48,7 @@ public class StageManager : MonoBehaviour
 
     private void Awake()
     {
-        if (GetComponent<StageSkipCheat>() == null) gameObject.AddComponent<StageSkipCheat>();   // 09/12: F8 / F9, tap / hold the progress box
+        if (GetComponent<StageSkipCheat>() == null) gameObject.AddComponent<StageSkipCheat>();
         if (StageSession.Selected != null) stageData = StageSession.Selected;
         if (stageData == null || stageData.Count == 0 || stageData.Get(0).EnemyPrefab == null)
         {

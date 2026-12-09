@@ -295,7 +295,7 @@ public class CardDetailView : MonoBehaviour
         UIFactory.DestroyChildren(transform);
         UIFactory.Stretch((RectTransform)transform);
 
-        Image background = UIFactory.CreateImage("Background", transform, null, new Color(0f, 0f, 0f, 0.9372549f), true);   // developer 10/10
+        Image background = UIFactory.CreateImage("Background", transform, null, new Color(0f, 0f, 0f, 0.9372549f), true);
         UIFactory.Stretch(background.rectTransform);
         backgroundButton = background.gameObject.AddComponent<Button>();
         backgroundButton.transition = Selectable.Transition.None;

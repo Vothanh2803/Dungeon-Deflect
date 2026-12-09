@@ -4,15 +4,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Short-lived combat texts (unscaled time, so they move during hitstop / slow motion):
-//   enemy damage, player damage, heal, +Momentum (only without MomentumGainFxView), MOMENTUM MAX, GUARD BREAK, BLOCKED
-//   (enemy shield), Defense / Buff effects, PERFECT! (27/10: a whole enemy combo deflected; the +3★ itself flies with
-//   MomentumGainFxView like any Momentum gain),
-//   and a one-line Toast at the bottom of the arena ("The chain is full").
-// Chain hits climb (22/10, DISPLAY ONLY - the damage dealt is not changed): every hit of a running chain draws its
-// number a little bigger and warmer (white -> yellow -> orange, 2 steps, quiet on purpose) and pops a little harder.
-// Damage dealt to the enemy uses the same font size as damage taken by the player (fontLarge), +15 % at most.
-// Counter / other damage: as before.
 public class FloatingTextSpawner : MonoBehaviour
 {
     private static FloatingTextSpawner instance;
@@ -209,7 +200,7 @@ public class FloatingTextSpawner : MonoBehaviour
 
         switch (data.BuffKind)
         {
-            case BuffKind.Sharpen:   // chain buff (27/10)
+            case BuffKind.Sharpen:
                 string damage = data.BuffValue > 0 ? $"CHAIN DAMAGE +{data.BuffValue}%" : null;
                 string posture = data.PosturePerHit > 0 ? $"+{data.PosturePerHit} POSTURE PER HIT" : null;
                 return damage != null && posture != null ? damage + "\n" + posture : damage != null ? damage : posture;

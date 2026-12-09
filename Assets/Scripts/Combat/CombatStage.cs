@@ -44,6 +44,7 @@ public class CombatStage : MonoBehaviour
 
     public bool IsPlayerForward => isPlayerForward;
     public float PlayerDashDuration => playerDashDuration;
+    public float EnemyStepDuration => enemyStepDuration;
 
     private void Start()
     {
@@ -78,7 +79,7 @@ public class CombatStage : MonoBehaviour
     {
         if (state == GameState.Enemy || state == GameState.Player) SetFrontFighter(state == GameState.Enemy);
         if (enemy == null) return;
-        if (state == GameState.Enemy) MoveEnemy(enemyAttackX + GetAttackOffset());
+        if (state == GameState.Enemy) MoveEnemy(enemyAttackX + GetAttackOffset(), TurnTransition.EnemyAdvanceDelay);
         else if (state == GameState.Player) MoveEnemy(enemyHomeX);
         // Win / Lose: everyone stays where they are.
     }
@@ -150,10 +151,10 @@ public class CombatStage : MonoBehaviour
         return controller != null ? controller.AttackOffsetX : 0f;
     }
 
-    private void MoveEnemy(float targetX)
+    private void MoveEnemy(float targetX, float delay = 0f)
     {
         enemyTween?.Kill();
-        enemyTween = enemy.DOMoveX(targetX, enemyStepDuration).SetEase(Ease.InOutQuad).SetLink(enemy.gameObject);
+        enemyTween = enemy.DOMoveX(targetX, enemyStepDuration).SetEase(Ease.InOutQuad).SetDelay(delay).SetLink(enemy.gameObject);
     }
 
     private static void SetX(Transform target, float x)

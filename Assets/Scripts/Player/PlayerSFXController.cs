@@ -1,18 +1,6 @@
 using System;
 using UnityEngine;
 
-// Player sound effects (temporary SFX from the jam game, 10/10):
-//   PlayerDefense.Deflected      -> deflectLightSound / deflectHeavySound (by the enemy attack's type), one semitone
-//                                   higher for each deflect in a row (streak, 22/10: reset by a hit / a new Enemy turn)
-//   PlayerDefense.HitTaken       -> hurtSound
-//   ChainExecutor.HitLanded      -> one sound per card hit, from cardAttackSounds (by animation state + hit number)
-//   ChainExecutor.HitBlocked     -> blockedHitSound (card hit on the enemy's shield)
-//   CounterAttack hit frame      -> counterHitSound
-//   ChainExecutor.EffectCastStarted -> the card's own CardDataSO.EffectSound (09/12: every Buff and Defense card,
-//                                   sfx_player_buff), the moment the card is cast - not at its effect frame
-// Each sound is a SoundFeedback (clip + volume + random pitch) on a child of "PlayerSFX"; they play through
-// AudioManager's pool (CanvasInAllScene), so nothing plays without an AudioManager in the scene.
-// Tools > Project D > 5. Add Temp SFX To Open Scene builds and wires all of it.
 public class PlayerSFXController : MonoBehaviour
 {
     // One card animation -> the sound of each of its hits, in order. More hits than sounds: the last sound repeats.
@@ -153,8 +141,6 @@ public class PlayerSFXController : MonoBehaviour
 
     // ---------- Defense / Buff cards ----------
 
-    // 09/12: the sound comes with the card (CardDataSO.EffectSound), so a new card only needs its asset, no scene change.
-    // It starts with the cast animation (developer: "phát ngay khi thi triển bài"), not when the effect lands.
     private void HandleEffectCastStarted(ChainAction action)
     {
         CardDataSO data = action != null ? action.Data : null;

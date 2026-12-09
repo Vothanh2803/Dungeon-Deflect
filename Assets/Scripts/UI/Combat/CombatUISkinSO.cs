@@ -26,6 +26,13 @@ public class CombatUISkinSO : ScriptableObject
     public Sprite btnPurple;
     public Sprite btnPurplePressed;
     public Sprite btnDisabled;
+    [Tooltip("The icon-blue button (PLAY, START), btn_blue / btn_blue_pressed.")]
+    public Sprite btnBlue;
+    public Sprite btnBluePressed;
+    [Tooltip("The stage select SELECT STAGE banner in the icon's blue (panel_banner_blue).")]
+    public Sprite panelBannerBlue;
+    [Tooltip("The sword on the blue START button (icon_sword_blue: ice blade, matches the blue frame).")]
+    public Sprite iconSwordBlue;
 
     [Header("Health / Momentum")]
     public Sprite hpbarFrame;
@@ -36,7 +43,7 @@ public class CombatUISkinSO : ScriptableObject
     public Sprite orbFill;
     public Sprite orbFrame;
 
-    [Header("Enemy Posture (18/10)")]
+    [Header("Enemy Posture")]
     public Sprite postureFrame;
     public Sprite postureFrameFull;
     public Sprite postureFill;
@@ -45,14 +52,14 @@ public class CombatUISkinSO : ScriptableObject
     public Sprite postureFillLost;
     public Sprite postureBack;
 
-    [Header("Enemy Shield (18/10)")]
+    [Header("Enemy Shield")]
     public Sprite hpbarFrameGuard;
     public Sprite hpbarFrameGuardFlash;
     public Sprite hpbarGuardRing;
     public Sprite iconEnemyShield;
-    public Sprite iconIntentLight;    // enemy intent (27/10): next combo only Light
+    public Sprite iconIntentLight;
     public Sprite iconIntentHeavy;    // next combo has a Heavy
-    public Sprite tabCompile;         // compile attack callout (27/10): iron tab, 9-slice, 2-card compile
+    public Sprite tabCompile;
     public Sprite tabCompileGold;     // 3-card compile (gold line + rivets)
 
     [Header("Cards")]
@@ -64,7 +71,7 @@ public class CombatUISkinSO : ScriptableObject
     public Sprite cardDraw;
     public Sprite cardAtkCompile;
     public Sprite cardDefCompile;
-    public Sprite iconCrown;          // 3-card compile (31/10): on the top border, sticking out above it (CardView)
+    public Sprite iconCrown;
     public Sprite cardBack;
     public Sprite cardSelect;
 
@@ -123,7 +130,7 @@ public class CombatUISkinSO : ScriptableObject
     public Sprite iconClose;
     public Sprite iconQuestion;
 
-    [Header("Sounds (09/12, set by tool 2)")]
+    [Header("Sounds (set by tool 2)")]
     [Tooltip("UpgradePickView: TAKE of one of the 3 upgrades after a fight (sfx_ui_upgrade_take).")]
     public AudioClip upgradeTakeSound;
     [Range(0f, 1f)] public float upgradeTakeVolume = 0.8f;
@@ -165,11 +172,13 @@ public class CombatUISkinSO : ScriptableObject
     public Color momentumLight = Hex(0xb783ff);
     public Color heal = Hex(0x8ee05f);
 
-    [Header("Button text (21/11: softer than torchLight / text, on the flat button frames)")]
+    [Header("Button text (softer than torchLight / text, on the flat button frames)")]
     [Tooltip("Text on torch buttons (PLAY, START, ADD TO CHAIN...) and on the title banners.")]
     public Color buttonTextTorch = Hex(0xd9a84e);
     [Tooltip("Text on stone / purple buttons (SETTINGS, BACK...).")]
     public Color buttonText = Hex(0xaab3c5);
+    [Tooltip("Text on the icon-blue buttons (PLAY, START).")]
+    public Color buttonTextBlue = Hex(0xc9f4ff);
 
     public static Color Hex(int rgb) => new Color(((rgb >> 16) & 255) / 255f, ((rgb >> 8) & 255) / 255f, (rgb & 255) / 255f, 1f);
 
@@ -236,7 +245,7 @@ public class CombatUISkinSO : ScriptableObject
     public Color GetTypeColor(CardDataSO card)
     {
         if (card == null) return text;
-        if (card.CardType == CardType.Attack) return dangerLight;   // 31/10: attacks red, the attack buffs orange
+        if (card.CardType == CardType.Attack) return dangerLight;
         if (card.CardType == CardType.Defense) return defenseLight;
         switch (card.BuffKind)
         {

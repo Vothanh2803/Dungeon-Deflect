@@ -1,13 +1,6 @@
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-// Skip cheat (09/12, developer: "làm tool để skip màn chơi nhanh"), for testing:
-//   Keyboard: F8 = win this fight (the enemy takes its whole HP: death, CHOOSE AN UPGRADE, the next enemy - the normal
-//             flow), F9 = win the whole stage at once (cleared + the win screen / the tutorial's completion panel).
-//   Phone:    on the stage progress box at the top centre ("0-1"): 3 quick taps, a pause, then 5 quick taps = win
-//             this fight; hold it 5 s = win the stage (09/12: was 3 taps / 1.5 s - too easy to hit by accident).
-// Works in the Player and Enemy turns. In a tutorial the Master never dies (MinHP 1): "win this fight" wins the stage.
-// Added by StageManager.Awake (no scene change). Console: [Skip] ...
 public class StageSkipCheat : MonoBehaviour
 {
     private const float TapGap = 0.5f;       // max real seconds between two taps of one group

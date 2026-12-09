@@ -2,12 +2,6 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 
-// Tools > Project D > 9. Add Hand Pips To Open Scene (10/10), without rebuilding the scene (tool 3 builds the same):
-//   1. the hand panel gets 4 art px taller (HandView.PanelHeight) - only the first time, the cards / deck / discard
-//      keep their place (they are anchored to the bottom);
-//   2. the hand-size tab (HandPipsView) is (re)built centred on the panel's top edge;
-//   3. if the chain bar's lowest part (the slot costs "10 15") is now closer than ChainGap to the tab, the chain bar
-//      moves up just enough. Everything else of the scene is left as it is. Save the scene afterwards.
 public static class HandPipsTool
 {
     private const float ChainGap = 10f;   // canvas units = 2.5 art px between the tab and the slot costs

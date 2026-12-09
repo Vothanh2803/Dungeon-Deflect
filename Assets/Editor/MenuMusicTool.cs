@@ -5,15 +5,6 @@ using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Tools > Project D > Advanced > 24 (09/12, developer): main menu title + music + the menu button sound.
-//   - title: the "Dungeon Deflect" logo (title_logo.png, 95 x 41 art px, medieval letters, x6) above the buttons, in the
-//     buttons' group (it hides with them when the stage select opens); PLAY / SETTINGS / QUIT moved down and smaller;
-//   - button press (main menu, stage select, settings): sfx_ui_button (the last click of click_button.mp3, one beat);
-//   - title (PLAY / SETTINGS / QUIT): bgm_menu_title_dungeon_piano or bgm_menu_title_echoes_stone, picked at random;
-//   - stage select: bgm_menu_stage_select (montogoronto, fade-out at the end for the loop), over and over.
-// Sets the 3 clips' import (Streaming, Vorbis 0.7, no preload - like the other BGM) and fills MainMenuView's Title Music
-// / Stage Select Music in Assets/Scenes/MainMenu.unity. Nothing else in the scene is touched (only the title and the 3
-// buttons' place / size); the scene that was open is opened again after.
 public static class MenuMusicTool
 {
     private const string Folder = "Assets/GameAssets/Audio/BGM";
@@ -23,7 +14,6 @@ public static class MenuMusicTool
     private const string TitlePath = "Assets/GameAssets/UI/title_logo.png";
     private const int TitleScale = 6;                                   // canvas units per art px
     private static readonly Vector2 TitlePosition = new Vector2(0f, 250f);
-    // PLAY / SETTINGS / QUIT (09/12: lower and ~15 % smaller; were 0,100 440x112 / 0,-40 / 0,-156 440x88)
     private static readonly Vector2 PlayPosition = new Vector2(0f, -30f), PlaySize = new Vector2(376f, 96f);
     private static readonly Vector2 SettingsPosition = new Vector2(0f, -150f), QuitPosition = new Vector2(0f, -250f);
     private static readonly Vector2 SmallSize = new Vector2(376f, 76f);
@@ -38,7 +28,6 @@ public static class MenuMusicTool
         EditorUtility.DisplayDialog("Project D - Main Menu Music", report, "OK");
     }
 
-    // Also the last step of Setup Everything (09/12). The open scene must be saved before.
     public static string Apply()
     {
         StringBuilder report = new StringBuilder();

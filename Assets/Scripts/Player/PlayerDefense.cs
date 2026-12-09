@@ -73,8 +73,6 @@ public class PlayerDefense : MonoBehaviour
             Deflected?.Invoke(enemyAttackData);
             ChargedDeflected?.Invoke(enemyAttackData);
             // Counter only on Heavy steps ticked "Can Counter" in the ComboData, and only when the enemy's Posture is full
-            // (18/10). EnemyPosture adds this deflect's Posture in its Deflected handler above, so the deflect that fills
-            // the bar opens the Counter.
             if (enemyAttackData.AttackType == AttackType.Heavy && step.CanCounter && IsEnemyPostureFull())
                 CounterTriggered?.Invoke(enemyAttackData);
         }
@@ -86,7 +84,7 @@ public class PlayerDefense : MonoBehaviour
             {
                 float damage = GetDamageTaken(GetComboDamage(enemyAttackData.Damage), modifiers);
                 PlayerShield shield = playerController.PlayerShield;
-                if (shield != null) damage = shield.Absorb(damage);   // 27/10: Shield first, the rest to the HP
+                if (shield != null) damage = shield.Absorb(damage);
                 playerController.PlayerHealth.TakeDamage(damage);      // 0: nothing happens
             }
             HitTaken?.Invoke(enemyAttackData);
@@ -101,7 +99,6 @@ public class PlayerDefense : MonoBehaviour
         return posture == null || posture.IsFull;
     }
 
-    // The combo's Damage Scale (ComboDataSO, 27/10: Cursed Knight's 18-hit combo), rounded, at least 1.
     private float GetComboDamage(float damage)
     {
         EnemyController enemy = enemyTurnManager != null ? enemyTurnManager.CurrentEnemy : null;
@@ -109,7 +106,6 @@ public class PlayerDefense : MonoBehaviour
         return Mathf.Approximately(scale, 1f) ? damage : Mathf.Max(1f, Mathf.Round(damage * scale));
     }
 
-    // Defense cards: x (1 - reduction); Loop curse (27/10): x (1 + damage taken bonus). Rounded, at least 1.
     private static float GetDamageTaken(float damage, PlayerCombatModifiers modifiers)
     {
         float reduction = modifiers != null ? modifiers.DamageReduction : 0f;

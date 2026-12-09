@@ -3,14 +3,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Enemy HP bar while the enemy's shield is up (EnemyShield, Gate Warden; sketch: claude/enemy_shield_bar.py).
-// Sits on the enemy PixelHealthBarView object (Tools > Project D > Advanced > 12, or Setup Everything):
-//   shield up  : steel ring behind the bar (2 art px around it), the iron frame turns to polished steel, a tower shield
-//                is pinned over the LEFT cap;
-//   raised     : the shield drops in from 6 art px above and bounces, the frame flashes white for one frame;
-//   broken     : the icon becomes fx_shield_break (flash, crack, split, shards fall), frame + ring back to normal from F2;
-//   count      : the shields stacked (EnemyShield.Charges, 27/10: max 1 for now), 32 pt white, left of the icon.
-// 12 fps, unscaled time (plays during hitstop / slow motion). Follows the stage's next enemy (EnemyTurnManager.EnemyChanged).
 public class EnemyShieldView : MonoBehaviour
 {
     private const float FrameTime = 1f / 12f;

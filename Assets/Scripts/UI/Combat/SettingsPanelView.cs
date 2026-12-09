@@ -3,15 +3,6 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// SETTINGS screen of the pause menu: MUSIC and SFX volume sliders (0-100%), MAX FPS (30 / 60 / 120) + SHOW FPS: ON/OFF
-// + BACK. 27/10: made at runtime, so no scene has to be rebuilt: the FPS counter button is a copy of BACK (bottom-left,
-// BACK bottom-right); the MAX FPS row is a copy of the SFX row with 3 stops, the numbers under the stops (the panel
-// grows 80, MUSIC / SFX move up). MAX FPS applies at once (FrameRateSettings, saved).
-// Dragging changes AudioManager's volume live (music: the playing track at once; SFX: a short preview click while
-// dragging); PlayerPrefs are written once, when the panel closes. Real time (works while paused).
-// 09/12 (developer): BOTH volume sliders click while they move (the card click, MenuClickSounds.Play), and the main
-// menu's buttons use the same clip (ClickClip).
-// Built by PauseMenuView.BuildDefaultLayout (tool 3) or Tools > Project D > 6. Add Settings Panel To Open Scene.
 [RequireComponent(typeof(CanvasGroup))]
 public class SettingsPanelView : MonoBehaviour
 {

@@ -1,20 +1,10 @@
 using System;
 using UnityEngine;
 
-// Enemy shield (Gate Warden "Raise Shield", claude/WARDEN_CONCEPT.md §7, 18/10).
-// A combo step whose AttackData has "Raises Shield" puts it up at the step's Hit Time (EnemyAttackController).
-// While it is up:
-//   - the player's NEXT attack HIT deals 0 damage and gives no Momentum; the enemy plays Block instead of Hurt; the shield
-//     breaks on that hit and the rest of the card / compile hits normally (developer 25/10; ChainExecutor);
-//   - a Counter Attack is blocked the same way and breaks it (EnemyTurnManager; the Counter's Momentum is still gained);
-//   - Guard Break cards (Cross Slash...) pierce it: normal damage, the shield breaks on their first hit.
-// No time limit. Stacks up to Max Charges (developer 27/10, 1 for now): each Raise Shield adds one (none at the max), each
-// blocked hit / Guard Break takes one. Defense / Buff cards don't touch it.
-// Views: EnemyShieldView (enemy HP bar), FloatingTextSpawner ("BLOCKED"), the HP preview of the chain (ChainSystem).
 [RequireComponent(typeof(Health))]
 public class EnemyShield : MonoBehaviour
 {
-    [Tooltip("Shields it can stack (27/10: 1 for now). The count shows left of the shield icon on the HP bar.")]
+    [Tooltip("Shields it can stack (1 for now). The count shows left of the shield icon on the HP bar.")]
     [SerializeField, Min(1)] private int maxCharges = 1;
 
     private Health health;

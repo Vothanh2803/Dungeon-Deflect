@@ -7,14 +7,6 @@ using UnityEngine;
 //    Slots 4 / 5 cost Momentum when they get filled;
 //    taking any card out shifts the rest left and refunds the cost of the slot that became empty.
 //    A card only goes back to the hand if the hand is not full (max hand size).
-//    09/12 (developer): a hand card dropped on a FILLED slot replaces the card there (TryReplace, the old one goes back
-//    to the hand); a chain card dragged onto another filled slot swaps with it (TrySwap) or onto DISCARD leaves the
-//    chain without going back to the hand (TryTakeOut).
-//  - Compile = a LINK between two adjacent cards of the same type (Attack-Attack / Defense-Defense /
-//    Buff-Buff for the numbered Buffs: Second Wind 1 + Mending 2 = Renewal, Whetstone 3 + Focus 4 = Fury).
-//    Each link costs CompileLinkCost (2 cards = 1 link = 4★, 3 cards = 2 links = 8★). Unlink = refund.
-//    A linked group must be a known recipe: 2 or 3 different numbers (1+2, 1+3, 2+3, 1+2+3).
-//  - BuildActions() turns the slots into the actions the ChainExecutor runs.
 public class ChainSystem : MonoBehaviour
 {
     public enum LinkState
@@ -116,9 +108,6 @@ public class ChainSystem : MonoBehaviour
         return true;
     }
 
-    // 09/12 (developer): the card takes the place of the one at slotIndex, which goes back to the hand. The slot stays
-    // filled (nothing to pay or refund for it); the links on both sides of that slot are undone and refunded.
-    // Works with a full chain and a full hand (the new card leaves the hand before the old one comes back).
     public bool TryReplace(CardInstance card, int slotIndex)
     {
         if (isLocked || card == null || slotIndex < 0 || slotIndex >= cards.Count || cards.Contains(card)
@@ -135,7 +124,6 @@ public class ChainSystem : MonoBehaviour
         return true;
     }
 
-    // 09/12: two chain cards change places. The links touching either slot are undone and refunded.
     public bool TrySwap(int a, int b)
     {
         if (isLocked || a == b || a < 0 || b < 0 || a >= cards.Count || b >= cards.Count) return false;
@@ -147,8 +135,6 @@ public class ChainSystem : MonoBehaviour
         return true;
     }
 
-    // 09/12: the card leaves the chain WITHOUT going back to the hand (dragged onto DISCARD; the caller puts it on the
-    // pile). Like TryRemove: the rest shifts left, the emptied slot and the card's links are refunded.
     public bool TryTakeOut(CardInstance card)
     {
         if (isLocked) return false;
@@ -293,20 +279,17 @@ public class ChainSystem : MonoBehaviour
         return spent;
     }
 
-    // Damage the chain would deal (27/10: Whetstone / Fury % counted for every Attack of the chain).
-    // isEnemyShielded: the first HIT of the first Attack action is blocked (0 damage, its boost used up) unless the card
-    // breaks guard (EnemyShield, 25/10).
     public int PreviewDamage(out int hitCount, bool isEnemyShielded = false)
     {
         int total = 0;
         List<ChainAction> actions = BuildActions();
-        ChainExecutor.ReadChainBuffs(actions, out float damagePercent, out int _);   // same rule as ChainExecutor
         hitCount = 0;
         foreach (int index in ChainExecutor.BuildOrder(actions))   // Loop: the attacks before it count twice
         {
             ChainAction action = actions[index];
             CardDataSO data = action.Data;
             if (data.CardType != CardType.Attack) continue;
+            ChainExecutor.ReadBuffsBefore(actions, index, out float damagePercent, out int _);   // same rule as ChainExecutor
 
             bool isBlocked = isEnemyShielded && !data.BreaksGuard;   // only its first hit
             isEnemyShielded = false;   // the first Attack action breaks the shield either way

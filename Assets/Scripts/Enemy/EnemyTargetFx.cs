@@ -4,16 +4,6 @@ using UnityEngine;
 // An effect that one enemy attack spawns AT THE PLAYER (rule 26 of the enemy template). Duelist H2 "Dia Kiem":
 // DUELIST_FX_GROUNDBLADE, the cursed sigil opens under the player's feet and the energy blade erupts on the hit.
 // Added to the prefab by Tools > Project D > Setup Everything (EnemySetupTool).
-// 27/10: the attack may be ONE HIT of a combo clip (Combo Hit >= 0, e.g. Duelist C3 hit 4 = Dia Kiem): the runtime hit
-// data the combo sends (AttackDataSO.ComboSource / ComboHitIndex) is matched, and its Hit Time is the lead from the
-// moment it starts (the previous hit) to the hit.
-//   - spawned eruptFrame frames before the hit (12 fps x the enemy's Animation Speed), at the player's sprite position
-//     (the strip's floor row is as far under its pivot as the player's soles: claude/DUELIST_CONCEPT.md);
-//   - the eruption frame is forced on the hit itself (AttackHit), so slow motion / hitstop never pull them apart;
-//   - a deflect of that hit skips straight to crackFrame (the blade cracks on the parry);
-//   - the effect plays once on scaled time and removes itself; the enemy dying removes it too.
-// 10/11: Gate Warden C4 "Nem giao" (hit 1 = the thrown spear): WARDEN_FX_SPEAR, the spear sticks in the floor BEHIND the
-// player (sortingOrder 8 = behind him) and flies back when the Warden calls it; a deflect changes nothing (crack -1).
 public class EnemyTargetFx : MonoBehaviour
 {
     [Tooltip("The attack that spawns the effect (e.g. H2_Duelist).")]
