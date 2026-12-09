@@ -30,6 +30,8 @@ public class MainMenuView : MonoBehaviour
     {
         playButton.onClick.AddListener(OpenStageSelect);
         quitButton.onClick.AddListener(CombatSceneUtility.Quit);
+        // Web: a page can't close itself (QUIT would do nothing), so there is no QUIT button.
+        if (Application.platform == RuntimePlatform.WebGLPlayer) quitButton.gameObject.SetActive(false);
         if (settingsPanel != null) settingsButton.onClick.AddListener(settingsPanel.Open);
         else settingsButton.interactable = false;
         if (stageSelect != null) stageSelect.Closed += ShowButtons;

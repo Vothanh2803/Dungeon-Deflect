@@ -32,7 +32,7 @@ public static class FrameRateSettings
             PlayerPrefs.SetInt(PrefKey, DefaultForScreen());   // first launch: follow the screen
             PlayerPrefs.Save();
         }
-        Application.targetFrameRate = MaxFps;
+        Application.targetFrameRate = ForPlatform(MaxFps);
 #if !UNITY_EDITOR
         Debug.unityLogger.logEnabled = Debug.isDebugBuild;
 #endif
@@ -43,8 +43,12 @@ public static class FrameRateSettings
     {
         PlayerPrefs.SetInt(PrefKey, fps);
         PlayerPrefs.Save();
-        Application.targetFrameRate = fps;
+        Application.targetFrameRate = ForPlatform(fps);
     }
+
+    // Web: 60 or more = -1, the browser's own frame pacing (requestAnimationFrame, smooth at the screen's rate);
+    // a fixed number there runs on timers and stutters. 30 stays 30 (battery saver).
+    private static int ForPlatform(int fps) => Application.platform == RuntimePlatform.WebGLPlayer && fps >= 60 ? -1 : fps;
 
     // Highest stop not above the screen's refresh rate (59.94 Hz counts as 60).
     private static int DefaultForScreen()

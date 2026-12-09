@@ -57,6 +57,19 @@ public class DeflectButtonFeedback : MonoBehaviour, IPointerDownHandler
         restPosition = rect.anchoredPosition;
     }
 
+    // The hint under the button ("TAP = DEFLECT  ·  HOLD = CHARGE"): where the charged deflect is still locked
+    // (Training I, The Village) only its first part shows.
+    private void Start()
+    {
+        StageManager stage = FindAnyObjectByType<StageManager>();
+        if (StageProgress.IsChargeDeflectUnlocked(stage != null ? stage.StageData : null) || transform.parent == null) return;
+        Transform hint = transform.parent.Find("Hint");
+        TMPro.TMP_Text text = hint != null ? hint.GetComponent<TMPro.TMP_Text>() : null;
+        if (text == null) return;
+        int dot = text.text.IndexOf('·');
+        if (dot > 0) text.text = text.text.Substring(0, dot).Trim();
+    }
+
     private void OnEnable()
     {
         PlayerController player = FindAnyObjectByType<PlayerController>();
