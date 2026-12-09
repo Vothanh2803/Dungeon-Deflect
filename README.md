@@ -14,7 +14,7 @@
 
 ---
 
-## 🔁 Core gameplay loop
+## 🔁 Core game loop
 
 ```
 Lượt người chơi  →  Lượt quái  →  Lượt người chơi  → ...
@@ -24,7 +24,6 @@ Lượt người chơi  →  Lượt quái  →  Lượt người chơi  → ...
 
 - **Lượt người chơi:** rút bài, kéo thẻ vào Chain, Compile các thẻ cùng loại rồi bấm **EXECUTE** để nhân vật tung toàn bộ chuỗi đòn.
 - **Lượt quái:** quái tiến lên và tung combo gồm các đòn **Light** và **Heavy**. Bạn phản đòn bằng một nút duy nhất: **Deflect**.
-- Biểu tượng **ý định (Intent)** trên đầu quái báo trước đòn sắp tới và lượng sát thương, để bạn tính Chain cho phù hợp.
   <img width="2547" height="1141" alt="Screenshot 2026-12-09 205205" src="https://github.com/user-attachments/assets/15912380-eca1-4232-8597-c2d68593c5e7" />
 
 
@@ -48,7 +47,7 @@ Mỗi lượt bạn có một bộ bài trên tay (khởi đầu 4 lá) và mộ
 
 ---
 
-## 🔗 Compile: ghép thẻ
+## 🔗 Compile thẻ bài
 
 Các thẻ **cùng loại** (Attack với Attack, Defense với Defense) đứng cạnh nhau trong Chain có thể được **Compile** bằng Momentum để hợp thành **một thẻ mạnh hơn**. Ghép càng nhiều thẻ, thẻ tạo ra càng mạnh.
 
@@ -56,7 +55,7 @@ Compile là cách biến Momentum kiếm được ở lượt quái thành sức
 
 ---
 
-## 🛡️ Deflect: phản đòn theo nhịp
+## 🛡️ Deflect
 
 Toàn bộ lượt quái xoay quanh **một nút duy nhất** (`F` trên bàn phím, nút Deflect trên màn hình cảm ứng):
 
@@ -80,7 +79,7 @@ Mỗi kẻ địch có thanh **Posture** (thế thủ). Thanh này đầy dần 
 1. **Posture đầy**, kẻ địch đã sơ hở.
 2. **Charge Deflect một đòn Heavy** để phá thế (BREAK).
 3. **Counter QTE:** một vòng tròn thu nhỏ dần. **Chạm đúng lúc vòng tròn khớp với vòng trong.**
-4. Trúng: nhân vật lao tới tung đòn Counter (25 + 20% máu tối đa của địch), kèm slow-motion, rung camera và +5 Momentum, đồng thời cắt ngang combo của quái.
+4. Trúng: nhân vật lao tới tung đòn Counter (25 + 20% máu tối đa của địch), +5 Momentum, đồng thời cắt ngang combo của quái.
 
 Vòng lặp **Deflect → Posture → Counter → Momentum → Compile** là xương sống của trò chơi: chơi phòng thủ càng giỏi thì lượt tấn công càng mạnh.
 
