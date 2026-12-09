@@ -71,9 +71,8 @@ Toàn bộ lượt quái xoay quanh **một nút duy nhất** (`F` trên bàn ph
 - **PERFECT!:** chặn sạch cả combo được thưởng thêm +3 Momentum.
 - **Adaptive Assist:** cửa sổ Deflect tự nới hoặc siết nhẹ theo phong độ của người chơi.
 
-<p align="center">
-  <img width="800" src="images/deflect_preview.gif">
-</p>
+<img width="1792" height="764" alt="cards_spritesheet" src="https://github.com/user-attachments/assets/2216f846-334b-4eef-9f22-6264a39dcd05" />
+
 
 ---
 
@@ -94,7 +93,6 @@ Vòng lặp **Deflect → Posture → Counter → Momentum → Compile** là xư
 
 - **2 màn Training** có hướng dẫn theo dạng nhiệm vụ (Task), dạy dần Deflect, Compile, Charge Deflect, Posture và Counter.
 - **Các màn chính** (The Village, The Castle...), mỗi màn gồm nhiều trận với kẻ địch và combo riêng.
-- Nâng cấp sau mỗi trận để xây dựng lối chơi.
 
 ---
 
