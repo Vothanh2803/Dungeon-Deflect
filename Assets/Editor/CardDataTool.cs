@@ -23,6 +23,13 @@ public static class CardDataTool
     public const string UIFolder = "Assets/GameAssets/UI";
     public const string FontFolder = "Assets/GameAssets/UI/Font";
     public const string SkinPath = "Assets/GameAssets/UI/CombatUISkin.asset";
+    // 09/12 (developer): every Buff AND Defense card plays this as it is cast (02_Heal_02 with the silence cut).
+    // Only Buff / Defense cards are set; the sound of Attack cards is left as it is in the Inspector.
+    public const string BuffSoundPath = "Assets/GameAssets/Audio/SFX/Player/sfx_player_buff.wav";
+    // 09/12 (developer): TAKE on the upgrade pick after a fight (take_buff_sfx with the silence cut). UI skin.
+    public const string UpgradeTakeSoundPath = "Assets/GameAssets/Audio/SFX/UI/sfx_ui_upgrade_take.wav";
+    public const string MomentumGainSoundPath = "Assets/GameAssets/Audio/SFX/UI/sfx_ui_momentum_gain.wav";   // 09/12
+    private const float BuffSoundVolume = 0.8f;
 
     private struct CardSpec
     {
@@ -83,13 +90,15 @@ public static class CardDataTool
         Attack("ATK_2", "Twin Slash", new[] { 2 }, "CardAttack2", new[] { 5, 5 }, "Deal 5 damage twice.", 3),
         Attack("ATK_3", "Heavy Cleave", new[] { 3 }, "CardAttack3", new[] { 14 }, "Deal 14 damage.", 3),
         // 25/10 (developer): attacks never give Momentum -> 9x2 +1★/hit became 10x2 (Quick + Twin apart = 14).
-        Attack("ATK_12", "Blade Whirl", new[] { 1, 2 }, "Compile12", new[] { 10, 9 },
-               "Deal 10 + 9 damage."),
-        Attack("ATK_13", "Cross Slash", new[] { 1, 3 }, "Compile13", new[] { 8, 7, 7 },
-               "Deal 8 + 7 + 7 damage.\nGuard Break: pierces the enemy's shield.", guardBreak: true),
-        Attack("ATK_23", "Skyward Slash", new[] { 2, 3 }, "Compile23", new[] { 13, 13 }, "Deal 13 damage twice."),
-        Attack("ATK_123", "Heavenfall", new[] { 1, 2, 3 }, "Compile123", new[] { 27, 11 },
-               "Deal 27 + 11 damage.\nGuard Break: pierces the enemy's shield.", guardBreak: true),
+        // 09/12 (developer): singles unchanged, compiles stronger. Premium over the same cards played apart: 2 cards
+        // +35%, 3 cards +60% (was +12% / +5% / +8% / +23%): 1+2 17 -> 23, 1+3 21 -> 28, 2+3 24 -> 32, 1+2+3 31 -> 50.
+        Attack("ATK_12", "Blade Whirl", new[] { 1, 2 }, "Compile12", new[] { 12, 11 },
+               "Deal 12 + 11 damage."),
+        Attack("ATK_13", "Cross Slash", new[] { 1, 3 }, "Compile13", new[] { 10, 9, 9 },
+               "Deal 10 + 9 + 9 damage.\nGuard Break: pierces the enemy's shield.", guardBreak: true),
+        Attack("ATK_23", "Skyward Slash", new[] { 2, 3 }, "Compile23", new[] { 16, 16 }, "Deal 16 damage twice."),
+        Attack("ATK_123", "Heavenfall", new[] { 1, 2, 3 }, "Compile123", new[] { 36, 14 },
+               "Deal 36 + 14 damage.\nGuard Break: pierces the enemy's shield.", guardBreak: true),
 
         // 18/10 (claude/POSTURE_DESIGN.md): the Counter damage bonus became a Posture gain bonus.
         // 27/10 (developer): Guard Stance (-20% damage next enemy turn) -> Bulwark: Shield takes the damage before your HP
@@ -168,6 +177,8 @@ public static class CardDataTool
         List<CardDataSO> cards = new List<CardDataSO>();
         List<CardDatabaseSO.DeckEntry> deck = new List<CardDatabaseSO.DeckEntry>();
         int missingArt = 0;
+        AudioClip buffSound = AssetDatabase.LoadAssetAtPath<AudioClip>(BuffSoundPath);
+        if (buffSound == null) report.AppendLine($"Buff sound missing: {BuffSoundPath}");
 
         foreach (CardSpec spec in Specs)
         {
@@ -188,6 +199,8 @@ public static class CardDataTool
             Sprite art = AssetDatabase.LoadAssetAtPath<Sprite>($"{CardArtFolder}/CARD_ART_{spec.id}.png");
             if (art == null) missingArt++;
             card.EditorSetArt(art, "");
+            if ((spec.type == CardType.Buff || spec.type == CardType.Defense) && buffSound != null)
+                card.EditorSetEffectSound(buffSound, BuffSoundVolume);
             EditorUtility.SetDirty(card);
 
             cards.Add(card);
@@ -252,6 +265,10 @@ public static class CardDataTool
             report.AppendLine($"Font asset failed ({exception.Message}): using the TMP default font.");
             skin.font = TMP_Settings.defaultFontAsset;
         }
+        skin.upgradeTakeSound = AssetDatabase.LoadAssetAtPath<AudioClip>(UpgradeTakeSoundPath);
+        if (skin.upgradeTakeSound == null) report.AppendLine($"Upgrade TAKE sound missing: {UpgradeTakeSoundPath}");
+        skin.momentumGainSound = AssetDatabase.LoadAssetAtPath<AudioClip>(MomentumGainSoundPath);
+        if (skin.momentumGainSound == null) report.AppendLine($"Momentum gain sound missing: {MomentumGainSoundPath}");
         EditorUtility.SetDirty(skin);
 
         if (missing.Count > 0)

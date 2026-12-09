@@ -16,6 +16,8 @@ public class StageBackgroundView : MonoBehaviour
     private StageManager stage;
     private bool hasReplacedSceneFlames;
 
+    public SpriteRenderer Background => background;   // CombatCameraFx keeps the view inside it (09/12)
+
     private void Start()
     {
         stage = FindAnyObjectByType<StageManager>();

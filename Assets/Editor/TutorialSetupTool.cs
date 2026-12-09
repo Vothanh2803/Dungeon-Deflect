@@ -22,7 +22,8 @@ public static class TutorialSetupTool
     private static readonly Vector2[] GateTorches = { new Vector2(108.5f, 58f), new Vector2(164.5f, 58f) };
 
     private const string Knight = "MasterAtArms";
-    private const string KnightName = "MASTER";   // 08/12 (developer): was MASTER-AT-ARMS - existing stages are renamed too
+    private const string KnightName = "THE MASTER";   // 09/12 (developer: "The Master"): was MASTER-AT-ARMS, then MASTER
+    private static readonly string[] OldKnightNames = { "MASTER-AT-ARMS", "MASTER" };   // renamed in existing stages
     private const string AttackFolder = "Assets/ScriptableObject/Enemy/MasterAtArms/AttackData";
     private const string ComboFolder = "Assets/ScriptableObject/Enemy/MasterAtArms/Tutorial";
     private const string OldGoblinPrefab = "Assets/Prefab/Enemy/Tutorial/Goblin.prefab";
@@ -117,25 +118,46 @@ public static class TutorialSetupTool
         return result;
     }
 
-    // 08/12 (developer: "đổi tên kỵ sĩ thành Master"): the HP bar name and the stage select line of an existing stage.
-    private static void Rename(StageDataSO stage)
+    // 08/12 (developer: "đổi tên kỵ sĩ thành Master") + 09/12 ("The Master"): the HP bar name (also the result / upgrade
+    // screens: StageManager.CurrentDisplayName) and the stage select line of an existing stage. True when it changed.
+    private static bool Rename(StageDataSO stage)
     {
+        if (stage == null) return false;
+        bool changed = false;
         StageDataSO.Encounter fight = stage.Get(0);
-        if (fight != null && fight.DisplayName == "MASTER-AT-ARMS") fight.EditorSetName(KnightName);
-        string[] lines = stage.DescriptionLines;
-        if (lines != null)
+        if (fight != null && System.Array.IndexOf(OldKnightNames, fight.DisplayName) >= 0)
         {
-            bool changed = false;
-            for (int i = 0; i < lines.Length; i++)
-                if (lines[i] != null && lines[i].Contains("The Master-at-Arms"))
-                {
-                    lines[i] = lines[i].Replace("The Master-at-Arms", "The Master");
-                    changed = true;
-                }
-            if (changed) stage.EditorSetSelect(stage.StageId, stage.DisplayName, stage.NumberLabel, stage.Preview, lines,
-                                               stage.LockedUntilCleared, true);
+            fight.EditorSetName(KnightName);
+            changed = true;
         }
-        EditorUtility.SetDirty(stage);
+        string[] lines = stage.DescriptionLines;
+        bool linesChanged = false;
+        for (int i = 0; i < lines.Length; i++)
+            if (lines[i] != null && lines[i].Contains("The Master-at-Arms"))
+            {
+                lines[i] = lines[i].Replace("The Master-at-Arms", "The Master");
+                linesChanged = true;
+            }
+        if (linesChanged) stage.EditorSetSelect(stage.StageId, stage.DisplayName, stage.NumberLabel, stage.Preview, lines,
+                                                stage.LockedUntilCleared, true);
+        if (changed || linesChanged) EditorUtility.SetDirty(stage);
+        return changed || linesChanged;
+    }
+
+    // 09/12: only the two training stages' names (Advanced > 23: no scene is opened or saved).
+    public static string RenameTrainingStages()
+    {
+        StringBuilder report = new StringBuilder();
+        foreach (string path in new[] { StagePath, Stage2Path })
+        {
+            StageDataSO stage = AssetDatabase.LoadAssetAtPath<StageDataSO>(path);
+            if (stage == null) continue;
+            bool changed = Rename(stage);
+            StageDataSO.Encounter fight = stage.Get(0);
+            report.AppendLine($"{stage.name}: {(changed ? "renamed" : "kept")} - HP bar name \"{(fight != null ? fight.DisplayName : "-")}\"");
+        }
+        AssetDatabase.SaveAssets();
+        return report.Length > 0 ? report.ToString() : "No training stage yet (run Setup Everything / Advanced > 13 first).";
     }
 
     // TRAINING II at the outer gate, after The Village.

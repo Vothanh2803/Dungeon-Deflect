@@ -18,8 +18,18 @@ using UnityEngine.UI;
 // Drives the CinemachineCamera's lens / position (the brain would override the Camera itself); without Cinemachine it
 // drives Camera.main. The lens distortion lives on its own global Volume made at runtime (any scene Volume stays as it
 // is). Added next to the SlowMotionController by Setup Everything (it also adds itself there when missing).
+// 09/12 (developer: "dời camera ra xa hơn"): the fight's camera size is View Size (the scene's lens stays 5), the same
+// on every phone - the camera keeps its HEIGHT, so a wider screen only shows more of the background on the sides. A
+// screen so wide that the view would leave the background (21:9) gets a slightly closer view instead.
 public class CombatCameraFx : MonoBehaviour
 {
+    [Header("View (09/12)")]
+    [Tooltip("Camera size of the fight (half the view's height, world units): the scene was framed at 5, more = further " +
+             "away. 0 = the CinemachineCamera's lens. Capped so the view stays inside the stage background.")]
+    [SerializeField, Min(0f)] private float viewSize = 5.4f;
+    [Tooltip("World units of background kept outside the view on every side (room for the shakes).")]
+    [SerializeField, Min(0f)] private float backgroundMargin = 0.1f;
+
     [Header("Counter QTE")]
     [Tooltip("Camera size while the QTE is open (0.9 = 10% closer).")]
     [SerializeField, Range(0.5f, 1f)] private float qteZoom = 0.9f;
@@ -101,6 +111,9 @@ public class CombatCameraFx : MonoBehaviour
         }
         baseSize = virtualCamera != null ? virtualCamera.Lens.OrthographicSize : mainCamera.orthographicSize;
         basePosition = virtualCamera != null ? virtualCamera.transform.position : mainCamera.transform.position;
+        if (viewSize > 0f) baseSize = viewSize;
+        baseSize = FitInsideBackground(baseSize);
+        Apply();
 
         BuildVolume();
         slowMotion = FindAnyObjectByType<SlowMotionController>();
@@ -301,6 +314,20 @@ public class CombatCameraFx : MonoBehaviour
     }
 
     // ---------- Camera ----------
+
+    // The biggest size <= wanted whose view (this screen's aspect) stays inside the stage background, minus the margin.
+    private float FitInsideBackground(float wanted)
+    {
+        StageBackgroundView arena = FindAnyObjectByType<StageBackgroundView>();
+        SpriteRenderer background = arena != null ? arena.Background : null;
+        Camera view = mainCamera != null ? mainCamera : Camera.main;
+        if (background == null || background.sprite == null || view == null || view.aspect <= 0f) return wanted;
+        Bounds area = background.bounds;
+        float halfWidth = Mathf.Min(basePosition.x - area.min.x, area.max.x - basePosition.x) - backgroundMargin;
+        float halfHeight = Mathf.Min(basePosition.y - area.min.y, area.max.y - basePosition.y) - backgroundMargin;
+        if (halfWidth <= 0f || halfHeight <= 0f) return wanted;
+        return Mathf.Min(wanted, halfHeight, halfWidth / view.aspect);
+    }
 
     private void ZoomTo(float target, Vector2 targetOffset, float duration, Ease ease)
     {

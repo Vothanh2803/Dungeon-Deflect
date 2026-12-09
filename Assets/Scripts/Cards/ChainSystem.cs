@@ -7,6 +7,9 @@ using UnityEngine;
 //    Slots 4 / 5 cost Momentum when they get filled;
 //    taking any card out shifts the rest left and refunds the cost of the slot that became empty.
 //    A card only goes back to the hand if the hand is not full (max hand size).
+//    09/12 (developer): a hand card dropped on a FILLED slot replaces the card there (TryReplace, the old one goes back
+//    to the hand); a chain card dragged onto another filled slot swaps with it (TrySwap) or onto DISCARD leaves the
+//    chain without going back to the hand (TryTakeOut).
 //  - Compile = a LINK between two adjacent cards of the same type (Attack-Attack / Defense-Defense /
 //    Buff-Buff for the numbered Buffs: Second Wind 1 + Mending 2 = Renewal, Whetstone 3 + Focus 4 = Fury).
 //    Each link costs CompileLinkCost (2 cards = 1 link = 4★, 3 cards = 2 links = 8★). Unlink = refund.
@@ -111,6 +114,71 @@ public class ChainSystem : MonoBehaviour
         deck.ReturnToHand(card);
         ChainChanged?.Invoke();
         return true;
+    }
+
+    // 09/12 (developer): the card takes the place of the one at slotIndex, which goes back to the hand. The slot stays
+    // filled (nothing to pay or refund for it); the links on both sides of that slot are undone and refunded.
+    // Works with a full chain and a full hand (the new card leaves the hand before the old one comes back).
+    public bool TryReplace(CardInstance card, int slotIndex)
+    {
+        if (isLocked || card == null || slotIndex < 0 || slotIndex >= cards.Count || cards.Contains(card)
+            || !deck.HandContains(card)) return false;
+
+        CardInstance old = cards[slotIndex];
+        int refund = UnlinkAround(slotIndex);
+        // Into the chain BEFORE leaving the hand: HandChanged listeners check Contains() to fly the card to the chain.
+        cards[slotIndex] = card;
+        deck.TakeFromHand(card);
+        deck.ReturnToHand(old);
+        momentum.Add(refund);
+        ChainChanged?.Invoke();
+        return true;
+    }
+
+    // 09/12: two chain cards change places. The links touching either slot are undone and refunded.
+    public bool TrySwap(int a, int b)
+    {
+        if (isLocked || a == b || a < 0 || b < 0 || a >= cards.Count || b >= cards.Count) return false;
+
+        int refund = UnlinkAround(a) + UnlinkAround(b);
+        (cards[a], cards[b]) = (cards[b], cards[a]);
+        momentum.Add(refund);
+        ChainChanged?.Invoke();
+        return true;
+    }
+
+    // 09/12: the card leaves the chain WITHOUT going back to the hand (dragged onto DISCARD; the caller puts it on the
+    // pile). Like TryRemove: the rest shifts left, the emptied slot and the card's links are refunded.
+    public bool TryTakeOut(CardInstance card)
+    {
+        if (isLocked) return false;
+        int index = cards.IndexOf(card);
+        if (index < 0) return false;
+
+        int refund = GetSlotCost(cards.Count - 1) + UnlinkAround(index);   // the last slot becomes empty
+        cards.RemoveAt(index);
+        linkedToNext.RemoveAt(index);
+        if (linkedToNext.Count > 0) linkedToNext[linkedToNext.Count - 1] = false;
+        momentum.Add(refund);
+        ChainChanged?.Invoke();
+        return true;
+    }
+
+    // Undoes the links on both sides of a slot; returns the Momentum to give back.
+    private int UnlinkAround(int index)
+    {
+        int refund = 0;
+        if (index > 0 && linkedToNext[index - 1])
+        {
+            linkedToNext[index - 1] = false;
+            refund += LinkCost;
+        }
+        if (index < linkedToNext.Count && linkedToNext[index])
+        {
+            linkedToNext[index] = false;
+            refund += LinkCost;
+        }
+        return refund;
     }
 
     // ---------- Compile links (between slot i and i+1) ----------

@@ -19,14 +19,14 @@ MonoBehaviour:
   descriptionLines:
   - 1 fight - the forest gate
   - 'Learn: Chain, Compile, Deflect'
-  - <color=#ff7a52>The Master-at-Arms</color>
+  - <color=#ff7a52>The Master</color>
   lockedUntilCleared: 
   isTutorial: 1
   tutorialPart: 1
   floor: 0
   encounters:
   - enemyPrefab: {fileID: 4699082188640355128, guid: 51b9f0100603f7149aa3bc52c2d60ae2, type: 3}
-    displayName: MASTER-AT-ARMS
+    displayName: THE MASTER
     kind: 0
     maxHPOverride: 60
     background: {fileID: 0}

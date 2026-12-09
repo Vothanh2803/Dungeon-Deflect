@@ -8,7 +8,8 @@ using UnityEngine.InputSystem;
 // when a COMPILE link is toggled on or off, and when EXECUTE starts the chain.
 // 08/12 (developer): the card click plays the moment a card (hand, chain) is PRESSED (finger / left
 // button down), not when it goes into / out of the chain (a tap only counts on release - that sounded late). Going in
-// and out of the chain is silent now. The cards dealt into the hand play the same click, a step higher per card.
+// and out of the chain is silent now. The cards dealt into the hand play the same click, a step higher per card;
+// 09/12: so do the card backs flying from the discard pile back into the deck (reshuffle).
 // Listens to PlayerTurnController, so every way of doing it plays the sound once.
 // Tools > Project D > 5. Add Temp SFX + BGM To Open Scene builds and wires it (child "UISFX" of PlayerTurnController).
 public class CombatUISFXController : MonoBehaviour
@@ -51,6 +52,7 @@ public class CombatUISFXController : MonoBehaviour
         {
             hand.CardDenied += HandleCardDenied;
             hand.CardDealt += HandleCardDealt;
+            hand.CardReshuffled += HandleCardDealt;   // 09/12: discard -> deck, like a deal
         }
     }
 
@@ -60,6 +62,7 @@ public class CombatUISFXController : MonoBehaviour
         {
             hand.CardDenied -= HandleCardDenied;
             hand.CardDealt -= HandleCardDealt;
+            hand.CardReshuffled -= HandleCardDealt;
         }
         if (turnController == null) return;
         turnController.CardChained -= HandleCardChained;

@@ -33,6 +33,17 @@ public class MomentumOrbView : MonoBehaviour
     [SerializeField, Min(1f)] private float flaskBounceScale = 1.25f;
     [SerializeField, Min(1f)] private float valueBounceScale = 1.5f;
 
+    [Header("Star sound (09/12: UI skin Momentum Gain Sound, set by tool 2)")]
+    [Tooltip("Each next star within Streak Time plays this many semitones higher.")]
+    [SerializeField, Range(0f, 4f)] private float starSemitoneStep = 1.5f;
+    [Tooltip("Highest step (later stars play like it).")]
+    [SerializeField, Min(0)] private int starMaxSteps = 8;
+    [Tooltip("Real seconds without a star after which the pitch starts low again.")]
+    [SerializeField, Min(0.05f)] private float starStreakTime = 0.7f;
+
+    private CombatUISkinSO skin;
+    private int starStreak;
+    private float lastStarTime = -999f;
     private MomentumSystem momentum;
     private MomentumGainFxView gainFx;
     private int gainInFlight;   // gained, but its star has not reached the flask yet
@@ -122,6 +133,22 @@ public class MomentumOrbView : MonoBehaviour
         gainInFlight = Mathf.Max(0, gainInFlight - amount);
         Show(DisplayedValue, true);
         Bounce();
+        PlayStarSound();
+    }
+
+    // 09/12 (developer): one soft "tink" per star that lands, a step higher for each next one of a run of gains.
+    private void PlayStarSound()
+    {
+        if (skin == null)
+        {
+            HandView hand = FindAnyObjectByType<HandView>();
+            skin = hand != null ? hand.Skin : null;
+        }
+        if (skin == null || skin.momentumGainSound == null || AudioManager.Instance == null) return;
+        starStreak = Time.unscaledTime - lastStarTime <= starStreakTime ? starStreak + 1 : 0;
+        lastStarTime = Time.unscaledTime;
+        float pitch = Mathf.Pow(2f, Mathf.Min(starStreak, starMaxSteps) * starSemitoneStep / 12f);
+        AudioManager.Instance.PlaySFX(skin.momentumGainSound, skin.momentumGainVolume, pitch);
     }
 
     private void Bounce()

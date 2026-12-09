@@ -26,7 +26,7 @@ MonoBehaviour:
   floor: 0
   encounters:
   - enemyPrefab: {fileID: 4699082188640355128, guid: 51b9f0100603f7149aa3bc52c2d60ae2, type: 3}
-    displayName: MASTER-AT-ARMS
+    displayName: THE MASTER
     kind: 0
     maxHPOverride: 90
     background: {fileID: 0}

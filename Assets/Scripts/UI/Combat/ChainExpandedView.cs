@@ -2,10 +2,15 @@ using System.Collections.Generic;
 using DG.Tweening;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 // Expanded chain (C2, "sword path"): a dotted curve from the player's sword to the enemy, the 5 slots along it.
 //   - tap a card on the path      -> back to the hand (refunds slot / link Momentum; not when the hand is full)
+//   - drag a card off the path    -> (09/12) onto DISCARD = thrown away; onto another filled slot = the two swap;
+//                                    dropped anywhere else it flies back to its slot. A copy follows the finger over
+//                                    every panel, the slot looks empty meanwhile.
+//   - drop a hand card on a FILLED slot -> (09/12) it replaces that card, which goes back to the hand
 //   - purple link between 2 cards -> compile (costs ★, tap again to undo); hold it (or right click) = compile details
 //   - drop a hand card on a slot  -> the card goes there (ChainDropTarget); anywhere else on the arena = at the end
 //   - preview: striped part on the enemy HP bar, summary (actions · -HP · ★ before > after)
@@ -77,6 +82,13 @@ public class ChainExpandedView : MonoBehaviour
     private readonly Vector2[] linkHome = new Vector2[SlotCount - 1];
     private readonly ChainSystem.LinkState[] linkStates = new ChainSystem.LinkState[SlotCount - 1];
 
+    // 09/12: a chain card being dragged out of its slot.
+    private CardView dragGhost;        // the copy under the finger (on the root canvas, over the hand panel)
+    private CardView dragSource;       // its slot card, hidden meanwhile
+    private CardInstance draggedCard;
+    private Vector3 dragGrabOffset;    // world offset between the finger and the card, kept while dragging
+    private Vector3 dragGhostScale;    // the copy's scale on the root canvas = the slot card's size on screen
+
     public bool IsOpen => isOpen;
     public event System.Action<bool> OpenChanged;   // opened (true) / closed (false): ChainBarView hides meanwhile
     public event System.Action<int> CompileDetailsShown;   // a link was held: the details of its compile card opened
@@ -119,6 +131,9 @@ public class ChainExpandedView : MonoBehaviour
         {
             slotCards[i].Tapped += HandleSlotCardTapped;
             slotCards[i].LongPressed += HandleSlotCardLongPressed;
+            slotCards[i].DragStarted += HandleSlotCardDragStarted;
+            slotCards[i].Dragged += HandleSlotCardDragged;
+            slotCards[i].DragEnded += HandleSlotCardDragEnded;
         }
         for (int i = 0; i < linkButtons.Length; i++)
         {
@@ -141,6 +156,14 @@ public class ChainExpandedView : MonoBehaviour
             turn.PlanningEnded -= Close;
             turn.PlanningStarted -= Open;
         }
+        foreach (CardView slotCard in slotCards)
+        {
+            if (slotCard == null) continue;
+            slotCard.DragStarted -= HandleSlotCardDragStarted;
+            slotCard.Dragged -= HandleSlotCardDragged;
+            slotCard.DragEnded -= HandleSlotCardDragEnded;
+        }
+        if (dragGhost != null) Destroy(dragGhost.gameObject);   // lives on the root canvas, not under this view
     }
 
     public void Open()
@@ -158,6 +181,7 @@ public class ChainExpandedView : MonoBehaviour
 
     public void Close()
     {
+        EndChainDrag(false);
         if (!isOpen) return;
         isOpen = false;
         if (enemyHealthBar != null) enemyHealthBar.ShowPreviewLoss(0f);
@@ -186,6 +210,103 @@ public class ChainExpandedView : MonoBehaviour
     {
         CardDetailView details = FindAnyObjectByType<CardDetailView>();
         if (details != null && view.Card != null) details.Open(view.Card, false);
+    }
+
+    // ---------- Drag a card out of the chain (09/12) ----------
+
+    private void HandleSlotCardDragStarted(CardView view, PointerEventData eventData)
+    {
+        int index = view.Card != null ? chain.IndexOf(view.Card) : -1;
+        if (dragGhost != null || index < 0 || !turn.IsPlanning || chain.IsLocked || !turn.Allows(TurnAction.RemoveCard, view.Card, index))
+        {
+            eventData.pointerDrag = null;   // only while planning, one card at a time
+            return;
+        }
+
+        Canvas canvas = GetComponentInParent<Canvas>();
+        Transform layer = canvas != null ? canvas.rootCanvas.transform : transform;
+        dragSource = view;
+        draggedCard = view.Card;
+        dragGhost = Instantiate(view, view.transform.parent);
+        dragGhost.name = "DraggedChainCard";
+        dragGhost.transform.SetParent(layer, true);   // same size on screen, drawn over the hand panel (DISCARD)
+        dragGhost.transform.SetAsLastSibling();
+        dragGhost.IsDraggable = false;
+        dragGhost.Group.alpha = 1f;
+        dragGhost.Group.blocksRaycasts = false;      // the slot / pile under the finger receives OnDrop
+        dragGhostScale = dragGhost.Rect.localScale;
+        dragGhost.Rect.DOScale(dragGhostScale * 1.1f, 0.1f).SetUpdate(true).SetLink(dragGhost.gameObject);
+        dragGrabOffset = ToWorld(eventData, out Vector3 finger) ? dragGhost.transform.position - finger : Vector3.zero;
+
+        view.Group.alpha = 0f;                       // the slot looks empty while its card is away
+        view.Group.blocksRaycasts = false;
+    }
+
+    private void HandleSlotCardDragged(CardView view, PointerEventData eventData)
+    {
+        if (view != dragSource || dragGhost == null || !ToWorld(eventData, out Vector3 finger)) return;
+        dragGhost.transform.position = finger + dragGrabOffset;
+    }
+
+    // Runs after OnDrop (DiscardDropTarget / ChainDropTarget have already moved the card).
+    private void HandleSlotCardDragEnded(CardView view, PointerEventData eventData)
+    {
+        if (view == dragSource) EndChainDrag(true);
+    }
+
+    // The copy flies to the card's slot (still in the chain: put back, or swapped) or shrinks away (thrown on DISCARD),
+    // then the slot card shows again. Safe to call twice (Refresh calls it when the card left the chain: its slot card
+    // may be switched off, and then it gets no DragEnded).
+    private void EndChainDrag(bool animate)
+    {
+        CardView ghost = dragGhost;
+        CardView source = dragSource;
+        int index = draggedCard != null && chain != null ? chain.IndexOf(draggedCard) : -1;
+        dragGhost = null;
+        dragSource = null;
+        draggedCard = null;
+
+        if (source != null)
+        {
+            source.Group.alpha = 1f;
+            source.Group.blocksRaycasts = true;
+        }
+        if (ghost == null) return;
+
+        ghost.Rect.DOKill();
+        if (!animate)
+        {
+            Destroy(ghost.gameObject);
+            return;
+        }
+
+        Sequence sequence = DOTween.Sequence().SetUpdate(true).SetLink(ghost.gameObject);
+        if (index >= 0 && index < slotCards.Length)
+        {
+            // Back on the path: the slot card stays hidden until the copy lands on it.
+            CardView landing = slotCards[index];
+            landing.Group.alpha = 0f;
+            sequence.Append(ghost.Rect.DOMove(landing.Rect.position, 0.14f).SetEase(Ease.OutCubic));
+            sequence.Join(ghost.Rect.DOScale(dragGhostScale, 0.14f));
+            sequence.OnComplete(() =>
+            {
+                if (landing != null && landing != dragSource) landing.Group.alpha = 1f;
+                Destroy(ghost.gameObject);
+            });
+        }
+        else
+        {
+            sequence.Append(ghost.Rect.DOScale(dragGhostScale * 0.5f, 0.15f).SetEase(Ease.InCubic));   // into the pile
+            sequence.Join(ghost.Group.DOFade(0f, 0.15f));
+            sequence.OnComplete(() => Destroy(ghost.gameObject));
+        }
+    }
+
+    private bool ToWorld(PointerEventData eventData, out Vector3 world)
+    {
+        world = Vector3.zero;
+        RectTransform space = dragGhost != null ? (RectTransform)dragGhost.transform.parent : (RectTransform)transform;
+        return RectTransformUtility.ScreenPointToWorldPointInRectangle(space, eventData.position, eventData.pressEventCamera, out world);
     }
 
     private void HandleLinkClicked(int index)
@@ -297,6 +418,7 @@ public class ChainExpandedView : MonoBehaviour
     private void Refresh()
     {
         if (!isOpen || chain == null) return;
+        if (dragGhost != null && !chain.Contains(draggedCard)) EndChainDrag(true);   // 09/12: thrown on DISCARD
 
         int count = chain.Count;
         for (int i = 0; i < SlotCount; i++)
@@ -308,6 +430,7 @@ public class ChainExpandedView : MonoBehaviour
             if (isFilled)
             {
                 slotCards[i].Show(chain.Cards[i]);
+                slotCards[i].IsDraggable = turn.IsPlanning;   // 09/12: can be dragged out (DISCARD / swap)
                 chain.GetGroup(i, out int start, out int length);
                 slotCards[i].SetHighlighted(length > 1);
                 continue;

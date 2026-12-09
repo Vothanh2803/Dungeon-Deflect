@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: ATK_23
   displayName: Skyward Slash
-  description: Deal 13 damage twice.
+  description: Deal 16 damage twice.
   cardType: 0
   components: 0200000003000000i
   art: {fileID: 21300000, guid: 3e5a2c6ada89da0469654383f35c05f6, type: 3}
   valueLabel: 
   animationState: Compile23
-  hitDamages: 0d0000000d000000i
+  hitDamages: 1000000010000000i
   momentumPerHit: 0
   breaksGuard: 0
   shieldAmount: 0
@@ -36,3 +36,5 @@ MonoBehaviour:
   boostPercent: 0
   lastingSharpen: 0
   posturePerHit: 0
+  effectSound: {fileID: 0}
+  effectSoundVolume: 1

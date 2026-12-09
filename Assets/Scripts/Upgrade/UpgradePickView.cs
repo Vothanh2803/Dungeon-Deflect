@@ -127,6 +127,9 @@ public class UpgradePickView : MonoBehaviour
         Action<UpgradeKind> callback = onPicked;
         onPicked = null;
         Hide();
+        // 09/12 (developer): the upgrade is taken - its sound (UI skin, set by tool 2)
+        if (skin != null && skin.upgradeTakeSound != null && AudioManager.Instance != null)
+            AudioManager.Instance.PlaySFX(skin.upgradeTakeSound, skin.upgradeTakeVolume, 1f);
         callback?.Invoke(kind);
     }
 

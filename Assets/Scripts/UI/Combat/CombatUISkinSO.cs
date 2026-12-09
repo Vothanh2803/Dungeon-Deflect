@@ -123,6 +123,14 @@ public class CombatUISkinSO : ScriptableObject
     public Sprite iconClose;
     public Sprite iconQuestion;
 
+    [Header("Sounds (09/12, set by tool 2)")]
+    [Tooltip("UpgradePickView: TAKE of one of the 3 upgrades after a fight (sfx_ui_upgrade_take).")]
+    public AudioClip upgradeTakeSound;
+    [Range(0f, 1f)] public float upgradeTakeVolume = 0.8f;
+    [Tooltip("MomentumOrbView: each Momentum star landing in the flask (sfx_ui_momentum_gain), higher for each next one.")]
+    public AudioClip momentumGainSound;
+    [Range(0f, 1f)] public float momentumGainVolume = 0.6f;
+
     [Header("Colors (ART_BIBLE §4)")]
     public Color shadow = Hex(0x131313);
     public Color stoneDark = Hex(0x2a2f4e);

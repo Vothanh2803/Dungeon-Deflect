@@ -99,10 +99,14 @@ public class HandView : MonoBehaviour
     // 08/12: a card leaves the deck into the hand - the turn-start deal (index 0, 1, 2... within that deal) or DRAW 1 (0).
     // CombatUISFXController plays the card tap sound, one step higher per card.
     public event System.Action<int> CardDealt;
+    // 09/12 (developer): a card back leaves the discard pile in a reshuffle (index 0, 1, 2... within that reshuffle) -
+    // CombatUISFXController plays it like a dealt card (the tap sound, one step higher per card).
+    public event System.Action<int> CardReshuffled;
     private int dealIndex;
 
     public void SetChainTarget(RectTransform target) => chainTarget = target;
     public RectTransform DiscardRect => discardAnchor;
+    public CombatUISkinSO Skin => skin;   // 09/12: MomentumOrbView takes its star sound from it
     public RectTransform DrawButtonRect => drawButton != null ? (RectTransform)drawButton.transform : null;
 
     // The view of a hand card (tutorial arrows). Null when it is not in the hand.
@@ -411,6 +415,7 @@ public class HandView : MonoBehaviour
 
             float delay = lead + i * reshuffleInterval;
             float half = reshuffleFlyTime * 0.5f;
+            int flightIndex = i;   // the loop's i is one variable for every callback
             Sequence flight = DOTween.Sequence().SetUpdate(true).SetLink(back.gameObject);
             flight.AppendInterval(delay);
             flight.AppendCallback(() =>
@@ -418,6 +423,7 @@ public class HandView : MonoBehaviour
                 back.gameObject.SetActive(true);
                 shownDiscardCount -= carried;
                 ShowCounts();
+                CardReshuffled?.Invoke(flightIndex);
             });
             flight.Append(rect.DOLocalMoveX(to.x, reshuffleFlyTime).SetEase(Ease.InOutSine));
             flight.Join(rect.DOSizeDelta(toSize, reshuffleFlyTime).SetEase(Ease.InQuad));

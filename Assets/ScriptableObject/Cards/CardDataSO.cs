@@ -62,6 +62,12 @@ public class CardDataSO : ScriptableObject
     [Tooltip("Sharpen (chain buff, 27/10): + enemy Posture for every Attack hit of the chain (Focus 3, Fury 4).")]
     [SerializeField, Min(0)] private int posturePerHit;
 
+    [Header("Sound")]
+    [Tooltip("09/12: played by PlayerSFXController when this card's Defense / Buff effect lands (ChainExecutor.EffectApplied). "
+             + "Tools > Project D > Advanced > 2 gives every Buff card sfx_player_buff.wav. Empty = no sound.")]
+    [SerializeField] private AudioClip effectSound;
+    [SerializeField, Range(0f, 1f)] private float effectSoundVolume = 1f;
+
     public string CardId => cardId;
     public string DisplayName => displayName;
     public string Description => description;
@@ -85,6 +91,8 @@ public class CardDataSO : ScriptableObject
     public int BoostPercent => boostPercent;
     public int LastingSharpen => lastingSharpen;
     public int PosturePerHit => posturePerHit;
+    public AudioClip EffectSound => effectSound;
+    public float EffectSoundVolume => effectSoundVolume;
     public int TotalHeal => buffValue + regenPerTurn * regenTurns;   // Heal / Regen
 
     public bool IsCompile => components != null && components.Length > 1;
@@ -242,6 +250,12 @@ public class CardDataSO : ScriptableObject
     {
         art = sprite;
         valueLabel = label;
+    }
+
+    public void EditorSetEffectSound(AudioClip clip, float volume)
+    {
+        effectSound = clip;
+        effectSoundVolume = volume;
     }
 #endif
 }

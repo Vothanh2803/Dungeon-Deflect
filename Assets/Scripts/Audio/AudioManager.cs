@@ -7,6 +7,10 @@ using UnityEngine.SceneManagement;
 // (DontDestroyOnLoad): the copy in the next scene destroys itself, this one keeps playing.
 //   Music: on every scene load it looks for a SceneBGM in the new scene and plays its tracks in random order
 //          (never the same track twice in a row), each track once, real time. No SceneBGM = silence.
+//          09/12: PlayMusic(tracks) plays a list chosen by code (main menu: title / stage select), same rules; a
+//          scene without SceneBGM keeps the music its own code started.
+//          09/12 (developer): every music change is smooth - the playing track fades out, a short silence, the next
+//          one fades in (also each new track of a list, and the loop of a one-track list).
 //   SFX  : PlaySFX(clip, volume, pitch) plays on a pooled 2D AudioSource (no Instantiate / Destroy per sound).
 //          Usually called through a SoundFeedback component.
 // Volumes (0-1) are saved in PlayerPrefs. AudioSource pitch is NOT tied to Time.timeScale: slow motion doesn't slow
@@ -25,6 +29,11 @@ public class AudioManager : MonoBehaviour
     [Tooltip("Optional. Created on this object when empty.")]
     [SerializeField] private AudioSource musicSource;
 
+    [Header("Music change (09/12, real seconds)")]
+    [SerializeField, Min(0f)] private float musicFadeOut = 1.2f;
+    [SerializeField, Min(0f)] private float musicSilence = 0.6f;
+    [SerializeField, Min(0f)] private float musicFadeIn = 1.5f;
+
     [Header("SFX pool")]
     [Tooltip("AudioSources created at start for sound effects.")]
     [SerializeField, Min(1)] private int initialSfxSources = 8;
@@ -42,6 +51,7 @@ public class AudioManager : MonoBehaviour
     private Coroutine playlistRoutine;
 
     private float musicDuck = 1f;   // kill blow (CombatCameraFx): music ducked for a moment
+    private Scene codeMusicScene;                 // the scene whose code called PlayMusic (default: none)
 
     public float MusicVolume => musicVolume;
     public float SfxVolume => sfxVolume;
@@ -92,15 +102,46 @@ public class AudioManager : MonoBehaviour
         SceneBGM sceneBgm = FindAnyObjectByType<SceneBGM>();
         if (sceneBgm == null || sceneBgm.Tracks == null || sceneBgm.Tracks.Length == 0)
         {
-            StopMusic();
+            // 09/12: the main menu starts its music by code (MainMenuView) - maybe before this runs on the first launch
+            if (codeMusicScene != SceneManager.GetActiveScene()) FadeOutMusic();
             return;
         }
 
-        playlist = sceneBgm.Tracks;
-        lastTrackIndex = -1;
-        if (playlistRoutine != null) StopCoroutine(playlistRoutine);
-        playlistRoutine = StartCoroutine(PlayPlaylist());
+        codeMusicScene = default;
+        SwitchTo(sceneBgm.Tracks);
     }
+
+    // Fade out what plays, a short silence, then the list (each track fades in).
+    private void SwitchTo(SceneBGM.BGMTrack[] tracks)
+    {
+        if (playlistRoutine != null) StopCoroutine(playlistRoutine);
+        playlist = tracks;
+        lastTrackIndex = -1;
+        playlistRoutine = StartCoroutine(FadeOutThenPlay());
+    }
+
+    private void FadeOutMusic()
+    {
+        if (playlistRoutine != null) StopCoroutine(playlistRoutine);
+        playlist = null;
+        playlistRoutine = StartCoroutine(FadeOut());
+    }
+
+    private IEnumerator FadeOut()
+    {
+        if (musicSource.isPlaying && musicFadeOut > 0f)
+        {
+            float start = musicSource.volume;
+            for (float t = 0f; t < musicFadeOut; t += Time.unscaledDeltaTime)
+            {
+                musicSource.volume = start * (1f - t / musicFadeOut);
+                yield return null;
+            }
+        }
+        musicSource.Stop();
+    }
+
+    private float TrackVolume(SceneBGM.BGMTrack track) => track.baseVolume * musicVolume * musicDuck;
 
     private IEnumerator PlayPlaylist()
     {
@@ -116,9 +157,16 @@ public class AudioManager : MonoBehaviour
             }
 
             musicSource.clip = track.clip;
-            musicSource.volume = track.baseVolume * musicVolume * musicDuck;
+            musicSource.volume = musicFadeIn > 0f ? 0f : TrackVolume(track);
             musicSource.Play();
-            yield return new WaitForSecondsRealtime(track.clip.length);
+            float fadeIn = Mathf.Min(musicFadeIn, track.clip.length);
+            for (float t = 0f; t < fadeIn; t += Time.unscaledDeltaTime)
+            {
+                musicSource.volume = TrackVolume(track) * (t / fadeIn);   // follows the volume slider / duck meanwhile
+                yield return null;
+            }
+            musicSource.volume = TrackVolume(track);
+            yield return new WaitForSecondsRealtime(Mathf.Max(0f, track.clip.length - fadeIn));
         }
     }
 
@@ -128,6 +176,29 @@ public class AudioManager : MonoBehaviour
         if (lastTrackIndex < 0) return Random.Range(0, playlist.Length);
         int index = Random.Range(0, playlist.Length - 1);   // skip the track that just played
         return index >= lastTrackIndex ? index + 1 : index;
+    }
+
+    // 09/12: a list chosen by code. The same list again while it plays: nothing changes (no restart).
+    public void PlayMusic(SceneBGM.BGMTrack[] tracks)
+    {
+        codeMusicScene = SceneManager.GetActiveScene();
+        if (tracks == null || tracks.Length == 0)
+        {
+            StopMusic();
+            return;
+        }
+        if (tracks == playlist && playlistRoutine != null) return;
+        SwitchTo(tracks);
+    }
+
+    private IEnumerator FadeOutThenPlay()
+    {
+        if (musicSource.isPlaying)
+        {
+            yield return FadeOut();
+            if (musicSilence > 0f) yield return new WaitForSecondsRealtime(musicSilence);
+        }
+        yield return PlayPlaylist();
     }
 
     public void StopMusic()

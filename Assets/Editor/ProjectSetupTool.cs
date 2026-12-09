@@ -16,6 +16,9 @@ using UnityEngine;
 //      + UpgradeDirector (CHOOSE AN UPGRADE after every fight but the last, UpgradeSetupTool: art + UpgradeCatalog);
 //   4. saves it, then builds Assets/Scenes/MainMenu.unity once (PLAY / SETTINGS / QUIT + stage select; later runs only
 //      refresh its stage list) and puts it first in the Build Settings (MenuSetupTool).
+//   5. 09/12: main menu music + button sound in MainMenu.unity (MenuMusicTool, Advanced > 24). The rest of the 09/12
+//      changes already run inside the steps above: THE MASTER name (TutorialSetupTool), enemy heads (IntentSetupTool,
+//      KnownHeads), compile damage + Buff / Defense / upgrade TAKE sounds (CardDataTool).
 // Change the fights: Assets/ScriptableObject/Stage/Stage1.asset. Rebuild the scene from zero: Tools > Project D > Rebuild Combat
 // Demo Scene. Single steps: Tools > Project D > Advanced. Report: Logs/ProjectD_Build.log.
 public static class ProjectSetupTool
@@ -70,6 +73,7 @@ public static class ProjectSetupTool
             EditorSceneManager.SaveScene(EditorSceneManager.GetActiveScene());
             report.AppendLine("CombatDemo saved.");
             report.AppendLine(MenuSetupTool.BuildOrUpdateMainMenu());
+            report.AppendLine("MENU MUSIC\n" + MenuMusicTool.Apply());   // 09/12
             report.AppendLine("Press Play in MainMenu (PLAY > TUTORIAL / THE VILLAGE / THE CASTLE), or in CombatDemo for The Castle directly.");
         }
         catch (System.Exception exception)

@@ -16,9 +16,13 @@ using UnityEngine.UI;
 //         Momentum flask into it (again every few seconds, and at once when EXECUTE is pressed too early). DISCARD is
 //         blocked in that turn (a discarded card could never be compiled). Same nudges for the cards and EXECUTE.
 //     E2  LIGHT x2 (one beat) until BOTH are deflected in the same try ("Same beat. Again!").
-//     then free play: LIGHT / LIGHT x2 / LIGHT x3.
+//     then free play: LIGHT / LIGHT x2 / LIGHT x3. Its first turn (turn 3, 09/12) deals Whetstone, Twin Slash, Heavy
+//         Cleave (left to right); after its chain, before he steps in, the game stops on the intent: gold frame + "Next
+//         enemy attack: LIGHT, 12 damage." until a tap.
 //   PART 2 - TRAINING II: THE HEAVY BLOW (StageTraining2, outer gate, after The Village)
-//     P1  normal hand.  E1  his HEAVY until one is charge-deflected (HOLD F... RELEASE on the strike!). His Posture is
+//     P1  normal hand; after its chain the game stops on the intent (09/12): "This icon means a HEAVY attack is coming:
+//         40 damage." until a tap.
+//         E1  his HEAVY until one is charge-deflected (HOLD F... RELEASE on the strike!). His Posture is
 //         kept empty, so no Counter yet. Tapping a Heavy -> "A heavy blow breaks a tap - HOLD F!".
 //     P2  the Posture bar blinks (gold frame).  E2  LIGHT, LIGHT, HEAVY: deflecting both Lights FILLS his Posture
 //         (08/12, developer); the moment it is full the game freezes once: gold frame on the Posture bar + "POSTURE FULL!
@@ -27,6 +31,9 @@ using UnityEngine.UI;
 //     then free play: LIGHT-HEAVY / LIGHT-LIGHT-HEAVY / HEAVY.
 // He never dies (developer 08/12): his HP can't drop below 1. In free play, reaching 1 HP = the tutorial is won (Win:
 // the stage is saved as cleared), and he simply stays in IDLE.
+// 09/12 (developer): won only when he is at 1 HP AND no lesson step is left to show (the intent lesson of Training I
+// turn 3 - a Whetstone + compile chain can take him to 1 HP before it). Down to 1 HP with a step left: he stays at 1 HP,
+// the step shows at the end of that chain, the attack it announced plays once, then the tutorial is won.
 // Lessons are easier: wider tap / charged windows, a wider QTE, no damage from lesson hits. The player can't drop below
 // 1 HP. Adaptive Assist (AdaptiveAssist) keeps measuring through all of it; the lesson windows win while a lesson runs.
 public class TutorialDirector : MonoBehaviour
@@ -47,6 +54,8 @@ public class TutorialDirector : MonoBehaviour
     [Tooltip("P1 draws 1 card, P2 draws 2 (Quick Slash + Twin Slash: they compile).")]
     [SerializeField] private string[] scriptedDraws = { "ATK_1", "ATK_1", "ATK_2" };
     [SerializeField] private int[] scriptedHandSizes = { 1, 2 };
+    [Tooltip("Turn 3 (free play starts, 09/12): exactly these cards are dealt, left to right; then the shuffled deck.")]
+    [SerializeField] private string[] turnThreeHand = { "BUF_SHARPEN", "ATK_2", "ATK_3" };
 
     [Header("Master-at-Arms combos (Tools > Project D > Setup Everything makes them)")]
     [SerializeField] private ComboDataSO lightCombo;         // LIGHT
@@ -93,6 +102,8 @@ public class TutorialDirector : MonoBehaviour
     private EnemyTurnManager enemyTurns;
     private EnemyController enemy;
     private ResultView result;
+    private EnemyIntentView intent;      // optional: the intent lesson is skipped without it
+    private ChainExecutor executor;
     private RectTransform deflectButton, qteRect, postureRect;
     private Button executeButton;
 
@@ -110,6 +121,7 @@ public class TutorialDirector : MonoBehaviour
     private bool heavyChargedThisTurn;
     private int lightDeflectsThisCombo;  // Training II, Break lesson: the 2nd deflected Light fills the Posture
     private bool isPostureExplained;     // the "POSTURE FULL" pause is shown once
+    private bool isIntentLessonDue;      // 09/12: the next chain's end stops on the intent (Training I turn 3, II P1)
     private bool isHeavyStep;        // the running step of the enemy combo is a Heavy
     private bool chargeReady;
     private float lastTapTime = -999f;
@@ -168,6 +180,8 @@ public class TutorialDirector : MonoBehaviour
         enemyTurns = FindAnyObjectByType<EnemyTurnManager>();
         enemy = enemyTurns != null ? enemyTurns.CurrentEnemy : null;
         result = FindAnyObjectByType<ResultView>();
+        intent = FindAnyObjectByType<EnemyIntentView>();
+        executor = FindAnyObjectByType<ChainExecutor>();
 
         DeflectButtonFeedback deflect = FindAnyObjectByType<DeflectButtonFeedback>();
         deflectButton = deflect != null ? (RectTransform)deflect.transform : null;
@@ -186,14 +200,12 @@ public class TutorialDirector : MonoBehaviour
         if (part == 1)
         {
             List<CardDataSO> order = new List<CardDataSO>();
-            foreach (string id in scriptedDraws)
-            {
-                CardDataSO card = FindCard(id);
-                if (card != null) order.Add(card);
-                else Debug.LogWarning($"TutorialDirector: no card '{id}' in the Card Database", this);
-            }
+            AddCards(order, scriptedDraws);
+            int scriptedTurns = scriptedHandSizes.Length;
+            int thirdHand = AddCards(order, turnThreeHand);   // drawn right after the P1 / P2 cards
             deck.SetDrawOrder(order, true);
-            turn.DrawCountOverride = turnIndex => turnIndex < scriptedHandSizes.Length ? scriptedHandSizes[turnIndex] : -1;
+            turn.DrawCountOverride = turnIndex => turnIndex < scriptedTurns ? scriptedHandSizes[turnIndex]
+                                                : turnIndex == scriptedTurns && thirdHand > 0 ? thirdHand : -1;
             if (startingMomentum > 0) player.MomentumSystem.Add(startingMomentum);
         }
 
@@ -203,6 +215,24 @@ public class TutorialDirector : MonoBehaviour
         enemy.EnemyAttackController.RepeatRest = restBetweenAttempts;
         if (result != null) result.IsSuppressed = true;
         overlay.HideWhen = () => details != null && details.IsOpen;
+    }
+
+    // Adds the cards with these ids to the draw order; returns how many were found.
+    private int AddCards(List<CardDataSO> order, string[] ids)
+    {
+        int added = 0;
+        if (ids == null) return 0;
+        foreach (string id in ids)
+        {
+            CardDataSO card = FindCard(id);
+            if (card != null)
+            {
+                order.Add(card);
+                added++;
+            }
+            else Debug.LogWarning($"TutorialDirector: no card '{id}' in the Card Database", this);
+        }
+        return added;
     }
 
     private CardDataSO FindCard(string id)
@@ -234,6 +264,7 @@ public class TutorialDirector : MonoBehaviour
         if (enemy.EnemyPosture != null) enemy.EnemyPosture.PostureChanged += HandlePostureChanged;
         gameState.StateChanged += HandleStateChanged;
         if (executeButton != null) executeButton.onClick.AddListener(HandleExecutePressed);
+        if (executor != null) executor.ChainFinished += HandleChainFinished;
     }
 
     private void Unsubscribe()
@@ -260,6 +291,7 @@ public class TutorialDirector : MonoBehaviour
         if (enemyTurns != null) enemyTurns.EnemyAttackStarted -= HandleEnemyAttackStarted;
         if (gameState != null) gameState.StateChanged -= HandleStateChanged;
         if (executeButton != null) executeButton.onClick.RemoveListener(HandleExecutePressed);
+        if (executor != null) executor.ChainFinished -= HandleChainFinished;
         if (enemy != null)
         {
             enemy.EnemyHealth.HealthChanged -= HandleEnemyHealthChanged;
@@ -314,8 +346,11 @@ public class TutorialDirector : MonoBehaviour
     // Free play: the tutorial is won the moment he is down to his last HP (he never dies).
     private void HandleEnemyHealthChanged()
     {
-        if (isFreePlay && !isFinished && IsEnemyBeaten()) gameState.SetWin();
+        if (isFreePlay && !isFinished && IsEnemyBeaten() && !HasStepsLeft) gameState.SetWin();
     }
+
+    // Lesson steps that must still be shown before the tutorial can be won.
+    private bool HasStepsLeft => isIntentLessonDue;
 
     private bool IsEnemyBeaten() => enemy.EnemyHealth.CurrentHP <= enemy.EnemyHealth.MinHP + 0.001f;
 
@@ -352,11 +387,13 @@ public class TutorialDirector : MonoBehaviour
         yield return WaitForEnemyTurnEnd();                                    // E1: tap deflect
         yield return PlayerTurn(lightTwiceCombo, Lesson.Rhythm, true, false, true);   // P2: 2 cards, compile them
         yield return WaitForEnemyTurnEnd();                                    // E2: both hits of one beat
+        isIntentLessonDue = intent != null;                                    // turn 3: Whetstone, Twin Slash, Heavy Cleave
         yield return FreePlay(lightCombo, lightTwiceCombo, lightThriceCombo);
     }
 
     private IEnumerator PartTwo()
     {
+        isIntentLessonDue = intent != null;                                    // P1's chain ends on the HEAVY intent
         yield return PlayerTurn(heavyCombo, Lesson.Charge, false, false);      // P1 -> E1: charged deflect
         yield return WaitForEnemyTurnEnd();
         yield return PlayerTurn(breakCombo, Lesson.Break, false, true);        // P2 (Posture bar blinks) -> E2: break + QTE
@@ -403,7 +440,7 @@ public class TutorialDirector : MonoBehaviour
         foreach (ComboDataSO combo in combos) if (combo != null) list.Add(combo);
         freeCombos = list.ToArray();
         isFreePlay = true;
-        if (IsEnemyBeaten())   // already down to 1 HP during the lessons
+        if (IsEnemyBeaten() && !HasStepsLeft)   // already down to 1 HP during the lessons
         {
             gameState.SetWin();
             yield break;
@@ -636,6 +673,69 @@ public class TutorialDirector : MonoBehaviour
     }
 
     private void HandleCounterResolved() => overlay.Hide();   // hit or miss: the game goes on
+
+    // ---------- Intent (09/12) ----------
+
+    // The chain is over and the player is home; PlayerTurnController ends the turn 0.2 (game) s later - frozen first.
+    private void HandleChainFinished()
+    {
+        if (!isIntentLessonDue || isFinished || gameState.CurrentState != GameState.Player) return;
+        if (intent == null || !intent.IsShown)   // nothing to point at (should not happen): never block the win on it
+        {
+            Debug.LogWarning("TutorialDirector: the enemy intent is not shown at the chain's end - intent lesson skipped", this);
+            CompleteStep();
+            return;
+        }
+        StartCoroutine(ExplainIntent());
+    }
+
+    // Game frozen (he has not stepped in yet), gold frame on the intent, one line on what it says; a tap goes on.
+    private IEnumerator ExplainIntent()
+    {
+        SlowMotionController.SetGameFrozen(true);
+        yield return overlay.Tap(IntentHint(), intent.ContentRect);
+        Pointer pointer = Pointer.current;
+        while (pointer != null && pointer.press.isPressed) yield return null;   // the dismissing tap is not a deflect
+        SlowMotionController.SetGameFrozen(false);
+        CompleteStep();
+    }
+
+    // A required step was shown. Already down to 1 HP: the attack the intent announced plays once, then he is beaten.
+    private void CompleteStep()
+    {
+        isIntentLessonDue = false;
+        if (isFreePlay && !isFinished && IsEnemyBeaten() && !HasStepsLeft) StartCoroutine(WinAfterEnemyTurn());
+    }
+
+    private IEnumerator WinAfterEnemyTurn()
+    {
+        int seen = enemyTurnCount;
+        while (!isFinished && enemyTurnCount == seen) yield return null;                      // his turn starts...
+        while (!isFinished && gameState.CurrentState == GameState.Enemy) yield return null;   // ...and ends
+        if (!isFinished && gameState.CurrentState == GameState.Player) gameState.SetWin();
+    }
+
+    private string IntentHint()
+    {
+        if (intent.IsHeavy) return $"This icon means a <color=#FF7A52>HEAVY</color> attack is coming: {intent.Damage} damage.";
+        int hits = CountHits(enemy.EnemyAttackController.PlannedCombo);
+        return hits > 1 ? $"Next enemy attack: {hits} LIGHT hits, {intent.Damage} damage."
+                        : $"Next enemy attack: LIGHT, {intent.Damage} damage.";
+    }
+
+    // Hits of a combo (as the intent counts them: Raise Shield steps don't hit).
+    private static int CountHits(ComboDataSO combo)
+    {
+        int hits = 0;
+        if (combo == null || combo.ComboSteps == null) return 0;
+        foreach (ComboStep step in combo.ComboSteps)
+        {
+            AttackDataSO attack = step != null ? step.AttackData : null;
+            if (attack == null || attack.RaisesShield) continue;
+            hits += attack.IsComboClip ? attack.ComboHitCount : attack.HitCount;
+        }
+        return hits;
+    }
 
     // Training II, Break lesson: the first time his Posture is full, the game stops and says what it is for.
     private void HandlePostureChanged(int oldValue, int newValue)

@@ -17,6 +17,9 @@ using UnityEngine.Rendering.Universal;
 // Not touched: company / product name (changing the company moves PlayerPrefs on PC), scripting backend (IL2CPP),
 // ARM64, stripping level, texture compression, graphics APIs.
 //   5. (08/12) Android IL2CPP: code generation Optimize Size, compiler configuration Release (the build ran out of memory).
+//      09/12 (developer): REMOVED - the release build keeps Master + LTO Thin + Optimize for runtime speed, chosen by
+//      hand in Player Settings. The tool no longer touches IL2CPP; if a build dies with "LLVM ERROR: out of memory",
+//      go back by hand to Release + Optimize for code size and build time + LTO None.
 public static class PlayerSettingsTool
 {
     [MenuItem("Tools/Project D/Advanced/16. Optimize Player Settings", priority = 116)]
@@ -44,13 +47,9 @@ public static class PlayerSettingsTool
         PlayerSettings.vulkanEnablePreTransform = true;
         report.AppendLine("Android: no drawing under the notch, Optimized Frame Pacing on, blit Auto, Vulkan pre-transform on.");
 
-        // 08/12: the Android IL2CPP build of 21/11 died with "LLVM ERROR: out of memory" in the C++ compiler. Smaller
-        // generated C++ (Optimize Size) + the Release compiler configuration (not Master) need much less memory.
-        UnityEditor.Build.NamedBuildTarget android = UnityEditor.Build.NamedBuildTarget.Android;
-        PlayerSettings.SetIl2CppCodeGeneration(android, UnityEditor.Build.Il2CppCodeGeneration.OptimizeSize);
-        if (PlayerSettings.GetIl2CppCompilerConfiguration(android) == Il2CppCompilerConfiguration.Master)
-            PlayerSettings.SetIl2CppCompilerConfiguration(android, Il2CppCompilerConfiguration.Release);
-        report.AppendLine("Android IL2CPP: code generation Optimize Size (faster, smaller builds), compiler Release.");
+        // 09/12 (developer): IL2CPP code generation / compiler configuration / LTO are left as set by hand (Master + Thin
+        // for the release build). 08/12 this step forced Optimize Size + Release after the out-of-memory build of 21/11.
+        report.AppendLine("Android IL2CPP: not touched (kept as set in Player Settings).");
 
         int hdrOff = 0;
         for (int i = -1; i < QualitySettings.names.Length; i++)

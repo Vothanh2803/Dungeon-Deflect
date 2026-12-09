@@ -14,13 +14,13 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: ATK_12
   displayName: Blade Whirl
-  description: Deal 10 + 9 damage.
+  description: Deal 12 + 11 damage.
   cardType: 0
   components: 0100000002000000i
   art: {fileID: 21300000, guid: af52a3006acec9341a8c9308106cb4e9, type: 3}
   valueLabel: 
   animationState: Compile12
-  hitDamages: 0a00000009000000i
+  hitDamages: 0c0000000b000000i
   momentumPerHit: 0
   breaksGuard: 0
   shieldAmount: 0
@@ -36,3 +36,5 @@ MonoBehaviour:
   boostPercent: 0
   lastingSharpen: 0
   posturePerHit: 0
+  effectSound: {fileID: 0}
+  effectSoundVolume: 1

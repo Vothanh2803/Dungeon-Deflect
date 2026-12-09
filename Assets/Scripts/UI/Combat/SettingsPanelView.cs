@@ -9,6 +9,8 @@ using UnityEngine.UI;
 // grows 80, MUSIC / SFX move up). MAX FPS applies at once (FrameRateSettings, saved).
 // Dragging changes AudioManager's volume live (music: the playing track at once; SFX: a short preview click while
 // dragging); PlayerPrefs are written once, when the panel closes. Real time (works while paused).
+// 09/12 (developer): BOTH volume sliders click while they move (the card click, MenuClickSounds.Play), and the main
+// menu's buttons use the same clip (ClickClip).
 // Built by PauseMenuView.BuildDefaultLayout (tool 3) or Tools > Project D > 6. Add Settings Panel To Open Scene.
 [RequireComponent(typeof(CanvasGroup))]
 public class SettingsPanelView : MonoBehaviour
@@ -40,6 +42,7 @@ public class SettingsPanelView : MonoBehaviour
     private float lastPreviewTime = -999f;
 
     public bool IsOpen => isOpen;
+    public AudioClip ClickClip => previewClip;   // sfx_ui_click (MainMenuView -> MenuClickSounds)
 
     private void Awake()
     {
@@ -222,20 +225,24 @@ public class SettingsPanelView : MonoBehaviour
         if (AudioManager.Instance == null) return;
         AudioManager.Instance.ApplyMusicVolume(value);
         isDirty = true;
+        PlayPreview();
     }
 
     private void HandleSfxChanged(float value)
     {
         ShowValue(sfxValue, value);
         if (AudioManager.Instance == null) return;
-        AudioManager.Instance.ApplySfxVolume(value);
+        AudioManager.Instance.ApplySfxVolume(value);   // the click below already plays at the new volume
         isDirty = true;
+        PlayPreview();
+    }
 
-        if (previewClip != null && Time.unscaledTime - lastPreviewTime >= previewInterval)
-        {
-            lastPreviewTime = Time.unscaledTime;
-            AudioManager.Instance.PlaySFX(previewClip, 0.8f, 1f);
-        }
+    // At most one click per Preview Interval while a slider is dragged.
+    private void PlayPreview()
+    {
+        if (previewClip == null || Time.unscaledTime - lastPreviewTime < previewInterval) return;
+        lastPreviewTime = Time.unscaledTime;
+        MenuClickSounds.Play(previewClip);
     }
 
     private void SaveIfDirty()

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::CardDataSO
   cardId: ATK_123
   displayName: Heavenfall
-  description: 'Deal 27 + 11 damage.
+  description: 'Deal 36 + 14 damage.
 
     Guard Break: pierces the enemy''s shield.'
   cardType: 0
@@ -22,7 +22,7 @@ MonoBehaviour:
   art: {fileID: 21300000, guid: e80aea11290d5f14f920c36ba3d82276, type: 3}
   valueLabel: 
   animationState: Compile123
-  hitDamages: 1b0000000b000000i
+  hitDamages: 240000000e000000i
   momentumPerHit: 0
   breaksGuard: 1
   shieldAmount: 0
@@ -38,3 +38,5 @@ MonoBehaviour:
   boostPercent: 0
   lastingSharpen: 0
   posturePerHit: 0
+  effectSound: {fileID: 0}
+  effectSoundVolume: 1

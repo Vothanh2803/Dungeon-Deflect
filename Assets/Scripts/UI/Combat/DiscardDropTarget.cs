@@ -3,11 +3,28 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 
 // Drop a hand card on the discard pile to throw it away (planning only; gives CardDatabaseSO.DiscardMomentum ★).
+// 09/12 (developer): a chain card dragged out of its slot can be thrown away here too (its slot / links are refunded).
 // The pile grows a little while a card is dragged over it. Needs a raycast target on this object.
+// 09/12 (developer): while the hand is FULL in the planning phase (and DISCARD is allowed), the pile shakes a little,
+// swells and settles every couple of real seconds - throw a card away for room. It stops the moment the hand is no
+// longer full (a card went into the chain or was thrown away), when the planning ends, or while a card hovers it.
 public class DiscardDropTarget : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] private PlayerTurnController turn;
     [SerializeField, Min(1f)] private float hoverScale = 1.12f;
+
+    [Header("Hand full: nudge")]
+    [Tooltip("Real seconds between two nudges (the first one comes this long after the hand got full).")]
+    [SerializeField, Min(0.5f)] private float fullNudgeInterval = 2f;
+    [SerializeField, Min(1f)] private float fullNudgeScale = 1.08f;
+    [Tooltip("Canvas units of the side-to-side shake (4 = 1 art px).")]
+    [SerializeField, Min(0f)] private float fullNudgeShake = 4f;
+
+    private bool isHovered;
+    private bool wasFull;
+    private float nextNudgeAt;
+    private Sequence nudge;
+    private Vector2 nudgeHome;   // anchored position before the shake (the pile was placed by hand in the scene)
 
     public void Setup(PlayerTurnController turnController) => turn = turnController;
 
@@ -18,8 +35,54 @@ public class DiscardDropTarget : MonoBehaviour, IDropHandler, IPointerEnterHandl
 
     private void OnDisable()
     {
+        StopNudge();
         transform.DOKill();
         transform.localScale = Vector3.one;
+    }
+
+    private void Update()
+    {
+        bool isFull = turn != null && turn.IsPlanning && turn.Deck != null && turn.Deck.IsHandFull
+                      && turn.Allows(TurnAction.DiscardCard) && !isHovered;
+        if (!isFull)
+        {
+            if (wasFull) StopNudge();
+            wasFull = false;
+            return;
+        }
+        if (!wasFull)
+        {
+            wasFull = true;
+            nextNudgeAt = Time.unscaledTime + fullNudgeInterval;
+            return;
+        }
+        if (Time.unscaledTime < nextNudgeAt) return;
+        nextNudgeAt = Time.unscaledTime + fullNudgeInterval;
+        PlayNudge();
+    }
+
+    // Swell + a short side-to-side shake, back to the exact place and size.
+    private void PlayNudge()
+    {
+        StopNudge();
+        RectTransform rect = (RectTransform)transform;
+        nudgeHome = rect.anchoredPosition;
+        nudge = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
+        nudge.Append(transform.DOScale(fullNudgeScale, 0.12f).SetEase(Ease.OutQuad));
+        nudge.Join(rect.DOPunchAnchorPos(new Vector2(fullNudgeShake, 0f), 0.4f, 8, 0.5f, true));
+        nudge.Insert(0.28f, transform.DOScale(1f, 0.22f).SetEase(Ease.InOutQuad));
+        nudge.OnKill(() =>
+        {
+            if (rect == null) return;
+            rect.anchoredPosition = nudgeHome;
+            if (!isHovered) rect.localScale = Vector3.one;
+        });
+    }
+
+    private void StopNudge()
+    {
+        if (nudge != null && nudge.IsActive()) nudge.Kill();
+        nudge = null;
     }
 
     public void OnPointerEnter(PointerEventData eventData)
@@ -35,19 +98,22 @@ public class DiscardDropTarget : MonoBehaviour, IDropHandler, IPointerEnterHandl
         CardView view = GetDraggedCard(eventData);
         if (turn == null || view == null) return;
         MomentumGainFxView.SetNextSource((RectTransform)transform);   // the "+1 ★" rises from the pile
-        if (!turn.TryDiscardFromHand(view.Card)) view.Shake();
+        bool isDiscarded = turn.Chain.Contains(view.Card) ? turn.TryDiscardFromChain(view.Card) : turn.TryDiscardFromHand(view.Card);
+        if (!isDiscarded) view.Shake();
     }
 
-    // Only hand cards are draggable (CardView.IsDraggable).
+    // Hand cards and (09/12) chain cards are draggable (CardView.IsDraggable).
     private static CardView GetDraggedCard(PointerEventData eventData)
     {
         CardView view = eventData.pointerDrag != null ? eventData.pointerDrag.GetComponent<CardView>() : null;
         return view != null && view.IsDraggable && view.Card != null ? view : null;
     }
 
-    private void SetHovered(bool isHovered)
+    private void SetHovered(bool hovered)
     {
+        isHovered = hovered;
+        StopNudge();   // the hover owns the size now
         transform.DOKill();
-        transform.DOScale(isHovered ? hoverScale : 1f, 0.1f).SetUpdate(true).SetLink(gameObject);
+        transform.DOScale(hovered ? hoverScale : 1f, 0.1f).SetUpdate(true).SetLink(gameObject);
     }
 }

@@ -176,7 +176,7 @@ MonoBehaviour:
   enemyPosture: {fileID: 1726995157910537727}
   enemyShield: {fileID: 0}
   attackOffsetX: 0.3
-  headOffset: {x: 0, y: 0}
+  headOffset: {x: -0.005, y: 0.56}
 --- !u!114 &1726995157910537727
 MonoBehaviour:
   m_ObjectHideFlags: 0

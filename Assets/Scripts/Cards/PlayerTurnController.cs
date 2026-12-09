@@ -8,6 +8,8 @@ using UnityEngine;
 //        · the hand holds max 8 -> planning
 //        (numbers: CardDatabaseSO)
 //   planning: tap or drag cards into the Chain, drag cards onto DISCARD (+2 Momentum), link compiles, DRAW 1 (Momentum), EXECUTE
+//             09/12: drop a hand card on a filled slot = replace that card; drag a chain card onto another filled slot =
+//             swap, onto DISCARD = thrown away (+2 Momentum, its slot / links refunded); tap a chain card = back to the hand
 //   EXECUTE -> chain locked -> ChainExecutor runs it -> chain cards discarded (the hand is KEPT) -> EndPlayerTurn()
 // UI calls the Try... methods; they do nothing outside the planning phase, or when the action filter (tutorial) says no.
 public class PlayerTurnController : MonoBehaviour
@@ -169,6 +171,38 @@ public class PlayerTurnController : MonoBehaviour
     {
         if (!isPlanning || !Allows(TurnAction.DiscardCard, card) || !deck.DiscardFromHand(card)) return false;
         if (momentum != null) momentum.Add(deck.Database.DiscardMomentum);
+        return true;
+    }
+
+    // 09/12 (developer): a hand card dropped on a filled slot takes its place; the old card goes back to the hand.
+    public bool TryReplaceInChain(CardInstance card, int slotIndex)
+    {
+        if (!isPlanning || slotIndex < 0 || slotIndex >= chain.Count) return false;
+        CardInstance old = chain.Cards[slotIndex];
+        if (!Allows(TurnAction.AddCard, card, slotIndex) || !Allows(TurnAction.RemoveCard, old, slotIndex)
+            || !chain.TryReplace(card, slotIndex)) return false;
+        CardUnchained?.Invoke(old);
+        CardChained?.Invoke(card);
+        return true;
+    }
+
+    // 09/12: a chain card dragged onto another filled slot: the two change places.
+    public bool TrySwapInChain(CardInstance card, int slotIndex)
+    {
+        int from = chain.IndexOf(card);
+        return isPlanning && from >= 0 && Allows(TurnAction.RemoveCard, card, from) && chain.TrySwap(from, slotIndex);
+    }
+
+    // 09/12 (developer): a chain card dragged onto DISCARD: out of the chain (its slot / links refunded), onto the
+    // discard pile, + DiscardMomentum ★ like a hand card.
+    public bool TryDiscardFromChain(CardInstance card)
+    {
+        int index = chain.IndexOf(card);
+        if (!isPlanning || index < 0 || !Allows(TurnAction.RemoveCard, card, index) || !Allows(TurnAction.DiscardCard, card)
+            || !chain.TryTakeOut(card)) return false;
+        deck.Discard(card);
+        if (momentum != null) momentum.Add(deck.Database.DiscardMomentum);
+        CardUnchained?.Invoke(card);
         return true;
     }
 

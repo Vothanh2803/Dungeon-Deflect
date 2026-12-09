@@ -8,6 +8,8 @@ using UnityEngine;
 //   ChainExecutor.HitLanded      -> one sound per card hit, from cardAttackSounds (by animation state + hit number)
 //   ChainExecutor.HitBlocked     -> blockedHitSound (card hit on the enemy's shield)
 //   CounterAttack hit frame      -> counterHitSound
+//   ChainExecutor.EffectCastStarted -> the card's own CardDataSO.EffectSound (09/12: every Buff and Defense card,
+//                                   sfx_player_buff), the moment the card is cast - not at its effect frame
 // Each sound is a SoundFeedback (clip + volume + random pitch) on a child of "PlayerSFX"; they play through
 // AudioManager's pool (CanvasInAllScene), so nothing plays without an AudioManager in the scene.
 // Tools > Project D > 5. Add Temp SFX To Open Scene builds and wires all of it.
@@ -54,6 +56,8 @@ public class PlayerSFXController : MonoBehaviour
     private PlayerDefense defense;
     private PlayerAnimationController playerAnimation;
     private int hitIndex;   // hits already landed by the current chain action
+    private const float EffectPitchMin = 0.97f;   // card effect sounds: a small random pitch, like the other SFX
+    private const float EffectPitchMax = 1.03f;
     private int deflectStreak;
     private GameStateManager gameState;
 
@@ -85,6 +89,7 @@ public class PlayerSFXController : MonoBehaviour
             chainExecutor.ActionStarted += HandleActionStarted;
             chainExecutor.HitLanded += HandleHitLanded;
             chainExecutor.HitBlocked += HandleHitBlocked;
+            chainExecutor.EffectCastStarted += HandleEffectCastStarted;
         }
     }
 
@@ -102,6 +107,7 @@ public class PlayerSFXController : MonoBehaviour
             chainExecutor.ActionStarted -= HandleActionStarted;
             chainExecutor.HitLanded -= HandleHitLanded;
             chainExecutor.HitBlocked -= HandleHitBlocked;
+            chainExecutor.EffectCastStarted -= HandleEffectCastStarted;
         }
     }
 
@@ -144,6 +150,17 @@ public class PlayerSFXController : MonoBehaviour
     }
 
     private void HandleCounterHitFrame() => Play(counterHitSound);
+
+    // ---------- Defense / Buff cards ----------
+
+    // 09/12: the sound comes with the card (CardDataSO.EffectSound), so a new card only needs its asset, no scene change.
+    // It starts with the cast animation (developer: "phát ngay khi thi triển bài"), not when the effect lands.
+    private void HandleEffectCastStarted(ChainAction action)
+    {
+        CardDataSO data = action != null ? action.Data : null;
+        if (data == null || data.EffectSound == null || AudioManager.Instance == null) return;
+        AudioManager.Instance.PlaySFX(data.EffectSound, data.EffectSoundVolume, UnityEngine.Random.Range(EffectPitchMin, EffectPitchMax));
+    }
 
     private SoundFeedback GetHitSound(ChainAction action, int index)
     {

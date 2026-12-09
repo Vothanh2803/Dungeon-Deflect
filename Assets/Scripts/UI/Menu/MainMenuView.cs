@@ -8,6 +8,7 @@ using UnityEngine.UI;
 //   QUIT     -> quits (stops Play mode in the Editor).
 // After the tutorial's CONTINUE (StageSession.OpenStageSelectOn) the menu opens straight on the stage select.
 // Esc closes the settings, then the stage select.
+// 09/12 (developer): every button pressed here (menu, stage select, settings) plays the card click (MenuClickSounds).
 public class MainMenuView : MonoBehaviour
 {
     [Header("Parts (Build Default Layout fills these)")]
@@ -18,6 +19,14 @@ public class MainMenuView : MonoBehaviour
     [SerializeField] private StageSelectView stageSelect;
     [SerializeField] private SettingsPanelView settingsPanel;
 
+    [Header("Music (09/12; Tools > Project D > Advanced > 24 fills it)")]
+    [Tooltip("Main menu buttons: one of these, picked at random (then the other, and so on).")]
+    [SerializeField] private SceneBGM.BGMTrack[] titleMusic = new SceneBGM.BGMTrack[0];
+    [Tooltip("Stage select: played over and over while it is open.")]
+    [SerializeField] private SceneBGM.BGMTrack[] stageSelectMusic = new SceneBGM.BGMTrack[0];
+    [Tooltip("09/12: the button press sound (sfx_ui_button, tool 24). Empty = the card click of the settings panel.")]
+    [SerializeField] private AudioClip buttonSound;
+
     private void Start()
     {
         playButton.onClick.AddListener(OpenStageSelect);
@@ -25,6 +34,9 @@ public class MainMenuView : MonoBehaviour
         if (settingsPanel != null) settingsButton.onClick.AddListener(settingsPanel.Open);
         else settingsButton.interactable = false;
         if (stageSelect != null) stageSelect.Closed += ShowButtons;
+        if (GetComponent<MenuClickSounds>() == null)
+            gameObject.AddComponent<MenuClickSounds>().Setup(buttonSound != null ? buttonSound
+                                                             : settingsPanel != null ? settingsPanel.ClickClip : null);
 
         if (!string.IsNullOrEmpty(StageSession.OpenStageSelectOn)) OpenStageSelect();
         else ShowButtons();
@@ -47,9 +59,20 @@ public class MainMenuView : MonoBehaviour
         if (stageSelect == null) return;
         SetButtonsVisible(false);
         stageSelect.Open();
+        PlayMenuMusic(stageSelectMusic);
     }
 
-    private void ShowButtons() => SetButtonsVisible(true);
+    private void ShowButtons()
+    {
+        SetButtonsVisible(true);
+        PlayMenuMusic(titleMusic);
+    }
+
+    // An empty list keeps whatever plays.
+    private static void PlayMenuMusic(SceneBGM.BGMTrack[] tracks)
+    {
+        if (AudioManager.Instance != null && tracks != null && tracks.Length > 0) AudioManager.Instance.PlayMusic(tracks);
+    }
 
     private void SetButtonsVisible(bool visible)
     {
@@ -72,12 +95,13 @@ public class MainMenuView : MonoBehaviour
         RectTransform buttons = UIFactory.CreateRect("Buttons", transform);
         UIFactory.Stretch(buttons);
         buttonsGroup = buttons.gameObject.AddComponent<CanvasGroup>();
-        playButton = UIFactory.CreateButton("PlayButton", buttons, skin, skin.btnTorch, skin.btnTorchPressed, "PLAY", 56f, skin.torchLight, out _);   // 8 px font x 7
-        UIFactory.Place((RectTransform)playButton.transform, UIFactory.Center, new Vector2(0f, 100f), new Vector2(440f, 112f));
+        // 09/12: lower and smaller - the "Dungeon Deflect" title sits above them (MenuMusicTool, Advanced > 24)
+        playButton = UIFactory.CreateButton("PlayButton", buttons, skin, skin.btnTorch, skin.btnTorchPressed, "PLAY", 48f, skin.torchLight, out _);   // 8 px font x 6
+        UIFactory.Place((RectTransform)playButton.transform, UIFactory.Center, new Vector2(0f, -30f), new Vector2(376f, 96f));
         settingsButton = UIFactory.CreateButton("SettingsButton", buttons, skin, skin.btnStone, skin.btnStonePressed, "SETTINGS", skin.fontMedium, skin.text, out _);
-        UIFactory.Place((RectTransform)settingsButton.transform, UIFactory.Center, new Vector2(0f, -40f), new Vector2(440f, 88f));
+        UIFactory.Place((RectTransform)settingsButton.transform, UIFactory.Center, new Vector2(0f, -150f), new Vector2(376f, 76f));
         quitButton = UIFactory.CreateButton("QuitButton", buttons, skin, skin.btnStone, skin.btnStonePressed, "QUIT", skin.fontMedium, skin.text, out _);
-        UIFactory.Place((RectTransform)quitButton.transform, UIFactory.Center, new Vector2(0f, -156f), new Vector2(440f, 88f));
+        UIFactory.Place((RectTransform)quitButton.transform, UIFactory.Center, new Vector2(0f, -250f), new Vector2(376f, 76f));
 
         RectTransform selectRect = UIFactory.CreateRect("StageSelect", transform);
         stageSelect = selectRect.gameObject.AddComponent<StageSelectView>();

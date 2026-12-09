@@ -233,7 +233,7 @@ public static class EnemySetupTool
         // waster's point) vs the Dark Knight's 31.
         new Enemy
         {
-            name = "MasterAtArms", prefix = "MASTER_AT_ARMS", displayName = "MASTER",   // 08/12 (developer): renamed
+            name = "MasterAtArms", prefix = "MASTER_AT_ARMS", displayName = "THE MASTER",   // 09/12 (developer): "The Master"
             cellW = 160, cellH = 112,
             pivotX = 0.5f, pivotY = 8f / 112f, maxHP = 60f, maxPosture = 40, attackOffsetX = -0.7f,   // 08/12: art 0.52 (Apprentice size); stands with its front foot at the forest tree, the cut lands on the player's body
             attacks = new Attack[0],

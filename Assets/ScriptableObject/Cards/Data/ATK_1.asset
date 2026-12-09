@@ -36,3 +36,5 @@ MonoBehaviour:
   boostPercent: 0
   lastingSharpen: 0
   posturePerHit: 0
+  effectSound: {fileID: 0}
+  effectSoundVolume: 1

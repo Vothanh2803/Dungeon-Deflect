@@ -217,6 +217,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   musicSource: {fileID: 197761216279755619}
+  musicFadeOut: 1.2
+  musicSilence: 0.3
+  musicFadeIn: 1.5
   initialSfxSources: 8
   maxSfxSources: 24
 --- !u!114 &9048910669740274621

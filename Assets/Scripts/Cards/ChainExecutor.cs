@@ -66,6 +66,7 @@ public class ChainExecutor : MonoBehaviour
     public event Action<ChainAction, int> HitLanded;     // damage of one hit
     public event Action<ChainAction> HitBlocked;         // one hit stopped by the enemy's shield (no damage)
     public event Action<ChainAction> EffectApplied;      // Defense / Buff effect applied
+    public event Action<ChainAction> EffectCastStarted;  // 09/12: a Defense / Buff card's cast animation starts (its sound)
     public event Action GuardBroken;                     // a Guard Break card pierced a raised shield
     public event Action ChainFinished;
     public event Action<ChainAction, float> CompileAttackStarting;   // the dash to it begins (seconds): camera zooms in
@@ -258,6 +259,7 @@ public class ChainExecutor : MonoBehaviour
     {
         if (stage != null) yield return stage.MovePlayerHome();
 
+        EffectCastStarted?.Invoke(action);   // 09/12 (developer): the card's sound plays as it is cast, not at its effect frame
         if (playerAnimation.PlayAction(action.Data.AnimationState)) yield return WaitForAction();
         else yield return new WaitForSeconds(fallbackInterval);
 
