@@ -9,9 +9,8 @@
 [![Play on Itch.io](https://img.shields.io/badge/Ch%C6%A1i_tr%C3%AAn-Itch.io-fa5c5c?style=for-the-badge&logo=itchdotio&logoColor=white)](https://vpthanh.itch.io/dungedon-deflect)
 [![Download for Android](https://img.shields.io/badge/Tải_về-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](#)
 
-<p align="center">
-  <img width="800" src="images/gameplay_preview.png">
-</p>
+<img width="892" height="586" alt="Screenshot 2026-12-09 203725" src="https://github.com/user-attachments/assets/3318554b-10cd-48b8-8ff2-191a35471350" />
+
 
 ---
 
