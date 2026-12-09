@@ -6,9 +6,7 @@
 
 ![Platform](https://img.shields.io/badge/Platform-Android%20%7C%20Web-orange?style=for-the-badge)
 ![Engine](https://img.shields.io/badge/Engine-Unity%206-blue?style=for-the-badge&logo=unity)
-![DOTween](https://img.shields.io/badge/Tween-DOTween-6cc644?style=for-the-badge)
-<!-- Thay link bên dưới khi đã có trang itch.io / bản build -->
-[![Play on Itch.io](https://img.shields.io/badge/Chơi_trên-Itch.io-fa5c5c?style=for-the-badge&logo=itch.io)](#)
+[![Play on Itch.io]([https://img.shields.io/badge/Chơi_trên-Itch.io-fa5c5c?style=for-the-badge&logo=itch.io](https://vpthanh.itch.io/dungedon-deflect))](#)
 [![Download for Android](https://img.shields.io/badge/Tải_về-Android-3DDC84?style=for-the-badge&logo=android&logoColor=white)](#)
 
 <p align="center">
@@ -17,7 +15,7 @@
 
 ---
 
-## 🔁 Vòng lặp chiến đấu
+## 🔁 Core gameplay loop
 
 ```
 Lượt người chơi  →  Lượt quái  →  Lượt người chơi  → ...
