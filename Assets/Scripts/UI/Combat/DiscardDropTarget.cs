@@ -6,8 +6,10 @@ using UnityEngine.EventSystems;
 // 09/12 (developer): a chain card dragged out of its slot can be thrown away here too (its slot / links are refunded).
 // The pile grows a little while a card is dragged over it. Needs a raycast target on this object.
 // 09/12 (developer): while the hand is FULL in the planning phase (and DISCARD is allowed), the pile shakes a little,
-// swells and settles every couple of real seconds - throw a card away for room. It stops the moment the hand is no
+// swells and settles every couple of real seconds - throw a card away for room. 09/12 (developer): the shake TILTS left /
+// right around the pile's pivot (rotation), it doesn't slide sideways any more. It stops the moment the hand is no
 // longer full (a card went into the chain or was thrown away), when the planning ends, or while a card hovers it.
+// 09/12 (developer): a card actually thrown away plays CombatUISkinSO.discardSound (skin read from HandView, tool 2).
 public class DiscardDropTarget : MonoBehaviour, IDropHandler, IPointerEnterHandler, IPointerExitHandler
 {
     [SerializeField] private PlayerTurnController turn;
@@ -17,14 +19,14 @@ public class DiscardDropTarget : MonoBehaviour, IDropHandler, IPointerEnterHandl
     [Tooltip("Real seconds between two nudges (the first one comes this long after the hand got full).")]
     [SerializeField, Min(0.5f)] private float fullNudgeInterval = 2f;
     [SerializeField, Min(1f)] private float fullNudgeScale = 1.08f;
-    [Tooltip("Canvas units of the side-to-side shake (4 = 1 art px).")]
-    [SerializeField, Min(0f)] private float fullNudgeShake = 4f;
+    [Tooltip("Degrees of the left / right tilt of the shake.")]
+    [SerializeField, Min(0f)] private float fullNudgeTilt = 8f;
 
     private bool isHovered;
     private bool wasFull;
     private float nextNudgeAt;
     private Sequence nudge;
-    private Vector2 nudgeHome;   // anchored position before the shake (the pile was placed by hand in the scene)
+    private CombatUISkinSO soundSkin;
 
     public void Setup(PlayerTurnController turnController) => turn = turnController;
 
@@ -38,6 +40,7 @@ public class DiscardDropTarget : MonoBehaviour, IDropHandler, IPointerEnterHandl
         StopNudge();
         transform.DOKill();
         transform.localScale = Vector3.one;
+        transform.localRotation = Quaternion.identity;
     }
 
     private void Update()
@@ -61,21 +64,21 @@ public class DiscardDropTarget : MonoBehaviour, IDropHandler, IPointerEnterHandl
         PlayNudge();
     }
 
-    // Swell + a short side-to-side shake, back to the exact place and size.
+    // Swell + a short left / right tilt, back to the exact size and upright. The position is never touched.
     private void PlayNudge()
     {
         StopNudge();
-        RectTransform rect = (RectTransform)transform;
-        nudgeHome = rect.anchoredPosition;
+        Transform pile = transform;
+        pile.localRotation = Quaternion.identity;
         nudge = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
-        nudge.Append(transform.DOScale(fullNudgeScale, 0.12f).SetEase(Ease.OutQuad));
-        nudge.Join(rect.DOPunchAnchorPos(new Vector2(fullNudgeShake, 0f), 0.4f, 8, 0.5f, true));
-        nudge.Insert(0.28f, transform.DOScale(1f, 0.22f).SetEase(Ease.InOutQuad));
+        nudge.Append(pile.DOScale(fullNudgeScale, 0.12f).SetEase(Ease.OutQuad));
+        nudge.Join(pile.DOPunchRotation(new Vector3(0f, 0f, fullNudgeTilt), 0.4f, 8, 0.5f));
+        nudge.Insert(0.28f, pile.DOScale(1f, 0.22f).SetEase(Ease.InOutQuad));
         nudge.OnKill(() =>
         {
-            if (rect == null) return;
-            rect.anchoredPosition = nudgeHome;
-            if (!isHovered) rect.localScale = Vector3.one;
+            if (pile == null) return;
+            pile.localRotation = Quaternion.identity;
+            if (!isHovered) pile.localScale = Vector3.one;
         });
     }
 
@@ -100,6 +103,18 @@ public class DiscardDropTarget : MonoBehaviour, IDropHandler, IPointerEnterHandl
         MomentumGainFxView.SetNextSource((RectTransform)transform);   // the "+1 ★" rises from the pile
         bool isDiscarded = turn.Chain.Contains(view.Card) ? turn.TryDiscardFromChain(view.Card) : turn.TryDiscardFromHand(view.Card);
         if (!isDiscarded) view.Shake();
+        else PlayDiscardSound();
+    }
+
+    private void PlayDiscardSound()
+    {
+        if (soundSkin == null)
+        {
+            HandView hand = FindAnyObjectByType<HandView>();
+            soundSkin = hand != null ? hand.Skin : null;
+        }
+        if (soundSkin == null || soundSkin.discardSound == null || AudioManager.Instance == null) return;
+        AudioManager.Instance.PlaySFX(soundSkin.discardSound, soundSkin.discardVolume, 1f);
     }
 
     // Hand cards and (09/12) chain cards are draggable (CardView.IsDraggable).

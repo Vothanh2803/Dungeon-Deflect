@@ -89,7 +89,8 @@ public class ChainPlaybackView : MonoBehaviour
     private CardView template;
     private RectTransform discard;
     private ContextPanel panel;
-    private ChainBarView chainBar;
+    private ChainBarView chainBar;   // 09/12: removed from the scene (developer); kept as an optional source
+    private ChainExpandedView expandedView;
     private StatusEffectsView statusView;
     private PlayerController player;
     private RectTransform playerBar;
@@ -117,6 +118,7 @@ public class ChainPlaybackView : MonoBehaviour
         }
 
         chainBar = FindAnyObjectByType<ChainBarView>();
+        expandedView = FindAnyObjectByType<ChainExpandedView>(FindObjectsInactive.Include);
         statusView = FindAnyObjectByType<StatusEffectsView>(FindObjectsInactive.Include);
         player = FindAnyObjectByType<PlayerController>();
         BuildFxLayer();
@@ -196,7 +198,9 @@ public class ChainPlaybackView : MonoBehaviour
             for (int j = 0; j < count; j++)
             {
                 Card card = CreateCard(action.Cards[j], null);
+                // Unfolds from the card's chain slot: the compact bar's chip, else (09/12, bar removed) the chain path slot.
                 RectTransform chip = chainBar != null ? chainBar.GetChip(action.SlotStart + j) : null;
+                if (chip == null && expandedView != null) chip = expandedView.GetSlotRect(action.SlotStart + j);
                 if (chip != null) card.view.Rect.position = chip.position;
                 card.view.Rect.localScale = Vector3.one * 0.33f;
 

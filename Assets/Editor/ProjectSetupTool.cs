@@ -50,6 +50,7 @@ public static class ProjectSetupTool
             report.AppendLine("CARDS\n" + CardDataTool.CreateAll());
             report.AppendLine("UPGRADES\n" + UpgradeSetupTool.ImportAndEnsure());
             report.AppendLine("PLAYER SETTINGS\n" + PlayerSettingsTool.Optimize());
+            report.AppendLine("ANDROID ICONS\n" + AndroidIconTool.Apply());   // 09/12
             report.AppendLine("PERFORMANCE\n" + PerformanceSetupTool.EnsureSpriteAtlases());   // 08/12
 
             if (System.IO.File.Exists(CombatDemoSceneBuilder.ScenePath))

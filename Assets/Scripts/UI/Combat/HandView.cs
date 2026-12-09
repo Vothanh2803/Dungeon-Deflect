@@ -37,7 +37,8 @@ public class HandView : MonoBehaviour
     [SerializeField] private Button drawButton;
     [SerializeField] private TMP_Text drawCostText;
     [SerializeField] private Image drawStar;
-    [Tooltip("Where cards fly when they join the Chain (the chain bar).")]
+    [Tooltip("Where cards fly when they join the Chain when the chain path (ChainExpandedView) is not open. Optional: " +
+             "09/12 the compact chain bar was removed; while the path is open the card flies to its own slot.")]
     [SerializeField] private RectTransform chainTarget;
 
     [Header("Layout")]
@@ -188,7 +189,7 @@ public class HandView : MonoBehaviour
             dealQueue.Remove(view);
             bool toChain = turn.Chain.Contains(card);
             if (toChain) cardsInChain.Add(card);
-            FlyAwayAndDestroy(view, toChain ? chainTarget : discardAnchor, toChain);
+            FlyAwayAndDestroy(view, toChain ? GetChainSlot(turn.Chain.IndexOf(card)) : discardAnchor, toChain);
         }
 
         // 2. New cards: fly in from the deck (or from the chain when a card is taken back).
@@ -197,7 +198,7 @@ public class HandView : MonoBehaviour
         {
             if (views.ContainsKey(hand[i])) continue;
             bool isReturning = cardsInChain.Remove(hand[i]);
-            CardView view = CreateView(hand[i], isReturning ? chainTarget : deckAnchor);
+            CardView view = CreateView(hand[i], isReturning ? GetChainSlot(turn.Chain.Count) : deckAnchor);
             views[hand[i]] = view;
             if (!isReturning && !turn.IsPlanning) QueueDeal(view);   // turn start: dealt once the panel is in
             else if (!isReturning && !IsReshuffling) CardDealt?.Invoke(0);   // DRAW 1
@@ -205,6 +206,15 @@ public class HandView : MonoBehaviour
 
         LayOutHand();
         RefreshDimming();
+    }
+
+    // 09/12: the chain path's slot while it is open (the card flies into its own slot; a card taken back comes from the
+    // end of the chain), else Chain Target (null when the old compact bar was deleted: the card just drops and fades).
+    private RectTransform GetChainSlot(int slot)
+    {
+        RectTransform slotRect = expandedView != null && expandedView.IsOpen
+            ? expandedView.GetSlotRect(Mathf.Clamp(slot, 0, turn.Chain.SlotCount - 1)) : null;
+        return slotRect != null ? slotRect : chainTarget;
     }
 
     // Tutorial: cards that may not go into the chain right now are dimmed.

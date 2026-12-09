@@ -49,6 +49,9 @@ public class MomentumGainFxView : MonoBehaviour
     [SerializeField, Min(0.1f)] private float starSpacing = 0.8f;
     [Tooltip("The stars leave one after another, this many real seconds apart.")]
     [SerializeField, Min(0f)] private float starInterval = 0.08f;
+    [Tooltip("09/12 (developer): a spend into a COMPILE link sends its stars this many real seconds apart, so each star's "
+             + "landing sound is heard on its own (at 0.08 s 4 stars sounded like 2).")]
+    [SerializeField, Min(0f)] private float spendStarInterval = 0.15f;
     [Tooltip("More than this: the last star carries the rest (the text still shows the full amount).")]
     [SerializeField, Min(1)] private int maxStars = 10;
 
@@ -166,7 +169,7 @@ public class MomentumGainFxView : MonoBehaviour
 
     // Momentum spent on target (a compile link): amount stars (at most maxStars) fly from the flask into it, one after
     // another, leaving sideways and diving in. Only a show - the Momentum is already spent (the flask drops at once).
-    // landed runs when the last star arrives.
+    // landed runs one Spend Star Interval after the last star arrives (09/12: the 5th beat).
     public static void PlaySpend(RectTransform target, int amount, Action landed = null)
     {
         if (instance != null && instance.isActiveAndEnabled) instance.Spend(target, amount, landed);
@@ -203,8 +206,9 @@ public class MomentumGainFxView : MonoBehaviour
             star.localRotation = Quaternion.identity;
             star.gameObject.SetActive(false);
 
-            float flyStart = starInterval * i;
+            float flyStart = spendStarInterval * i;
             bool isLast = i == starCount - 1;
+            int starIndex = i;
             sequence.InsertCallback(flyStart, () => star.gameObject.SetActive(true));
             sequence.Insert(flyStart, star.DOLocalMoveX(landingInGain.x, flyTime).SetEase(Ease.OutQuad));
             sequence.Insert(flyStart, star.DOLocalMoveY(landingInGain.y, flyTime).SetEase(Ease.InQuad));
@@ -213,14 +217,55 @@ public class MomentumGainFxView : MonoBehaviour
             sequence.InsertCallback(flyStart + flyTime, () =>
             {
                 star.gameObject.SetActive(false);
-                if (isLast) landed?.Invoke();
+                PlaySpendSound(starIndex);
             });
         }
+        // 09/12 (developer): the stars' sounds 1..N one after another, then the 5th beat (one more Spend Star Interval
+        // after the last star) closes it: the "level up" run + the link's bounce (landed), not on top of the last star.
+        sequence.AppendInterval(spendStarInterval);
+        sequence.AppendCallback(() =>
+        {
+            PlayLandedSound();
+            landed?.Invoke();
+        });
         sequence.OnComplete(() =>
         {
             gain.root.gameObject.SetActive(false);
             pool.Push(gain);
         });
+    }
+
+    // 09/12 (developer): each star that lands on the COMPILE link plays the SAME sound as a star landing in the Momentum
+    // flask (UI skin Momentum Gain Sound, MomentumOrbView), 1.5 semitones higher for each next star (max 8 steps).
+    // (The crystal Compile Star Sound is no longer used.)
+    private const float SpendSemitoneStep = 1.5f;
+    private const int SpendMaxSteps = 8;
+    private CombatUISkinSO soundSkin;
+
+    private void PlaySpendSound(int starIndex)
+    {
+        if (soundSkin == null)
+        {
+            HandView hand = FindAnyObjectByType<HandView>();
+            soundSkin = hand != null ? hand.Skin : null;
+        }
+        if (soundSkin == null || soundSkin.momentumGainSound == null || AudioManager.Instance == null) return;
+        AudioManager.Instance.PlaySFX(soundSkin.momentumGainSound, soundSkin.momentumGainVolume,
+                                      Mathf.Pow(2f, Mathf.Min(starIndex, SpendMaxSteps) * SpendSemitoneStep / 12f));
+    }
+
+    // 09/12 (developer): all the stars are in (+ one beat) - the COMPILE link bounces (ChainExpandedView's landed callback) and the
+    // short "level up" run plays with it (UI skin Compile Link Sound, set by tool 2; its last note lands ~70 ms in, on
+    // the top of the bounce).
+    private void PlayLandedSound()
+    {
+        if (soundSkin == null)
+        {
+            HandView hand = FindAnyObjectByType<HandView>();
+            soundSkin = hand != null ? hand.Skin : null;
+        }
+        if (soundSkin == null || soundSkin.compileLinkSound == null || AudioManager.Instance == null) return;
+        AudioManager.Instance.PlaySFX(soundSkin.compileLinkSound, soundSkin.compileLinkVolume, 1f);
     }
 
     // Enough star copies for this gain, only the first starCount shown.

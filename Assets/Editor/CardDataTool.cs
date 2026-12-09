@@ -29,6 +29,12 @@ public static class CardDataTool
     // 09/12 (developer): TAKE on the upgrade pick after a fight (take_buff_sfx with the silence cut). UI skin.
     public const string UpgradeTakeSoundPath = "Assets/GameAssets/Audio/SFX/UI/sfx_ui_upgrade_take.wav";
     public const string MomentumGainSoundPath = "Assets/GameAssets/Audio/SFX/UI/sfx_ui_momentum_gain.wav";   // 09/12
+    public const string UIButtonSoundPath = "Assets/GameAssets/Audio/SFX/UI/sfx_ui_button.wav";                 // 09/12
+    public const string CompileStarSoundPath = "Assets/GameAssets/Audio/SFX/UI/sfx_ui_compile_star.wav";        // 09/12
+    public const string DiscardSoundPath = "Assets/GameAssets/Audio/SFX/UI/sfx_ui_discard.wav";                 // 09/12
+    public const string CompileLinkSoundPath = "Assets/GameAssets/Audio/SFX/UI/sfx_ui_compile_link.wav";        // 09/12
+    public const string HeavyBeatSoundPath = "Assets/GameAssets/Audio/SFX/Enemy/sfx_enemy_heavy_beat.wav";      // 09/12
+    public const string SwingWhooshPath = "Assets/GameAssets/Audio/SFX/Enemy/sfx_enemy_swing_whoosh.wav";      // 09/12
     private const float BuffSoundVolume = 0.8f;
 
     private struct CardSpec
@@ -269,6 +275,18 @@ public static class CardDataTool
         if (skin.upgradeTakeSound == null) report.AppendLine($"Upgrade TAKE sound missing: {UpgradeTakeSoundPath}");
         skin.momentumGainSound = AssetDatabase.LoadAssetAtPath<AudioClip>(MomentumGainSoundPath);
         if (skin.momentumGainSound == null) report.AppendLine($"Momentum gain sound missing: {MomentumGainSoundPath}");
+        skin.uiButtonSound = AssetDatabase.LoadAssetAtPath<AudioClip>(UIButtonSoundPath);
+        if (skin.uiButtonSound == null) report.AppendLine($"UI button sound missing: {UIButtonSoundPath}");
+        skin.compileStarSound = AssetDatabase.LoadAssetAtPath<AudioClip>(CompileStarSoundPath);
+        if (skin.compileStarSound == null) report.AppendLine($"Compile star sound missing: {CompileStarSoundPath}");
+        skin.discardSound = AssetDatabase.LoadAssetAtPath<AudioClip>(DiscardSoundPath);
+        if (skin.discardSound == null) report.AppendLine($"Discard sound missing: {DiscardSoundPath}");
+        skin.compileLinkSound = AssetDatabase.LoadAssetAtPath<AudioClip>(CompileLinkSoundPath);
+        if (skin.compileLinkSound == null) report.AppendLine($"Compile link sound missing: {CompileLinkSoundPath}");
+        skin.heavyBeatSound = AssetDatabase.LoadAssetAtPath<AudioClip>(HeavyBeatSoundPath);
+        if (skin.heavyBeatSound == null) report.AppendLine($"Heavy beat sound missing: {HeavyBeatSoundPath}");
+        skin.enemySwingWhoosh = AssetDatabase.LoadAssetAtPath<AudioClip>(SwingWhooshPath);
+        if (skin.enemySwingWhoosh == null) report.AppendLine($"Enemy swing whoosh missing: {SwingWhooshPath}");
         EditorUtility.SetDirty(skin);
 
         if (missing.Count > 0)

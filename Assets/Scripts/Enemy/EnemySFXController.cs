@@ -12,6 +12,8 @@ using UnityEngine;
 // Deflected (tap or charged): the swing is cut with a short fade, so only the deflect sound is heard from the hit on.
 // The part before the hit (the lead) has already played: that is the audio cue.
 // Tools > Project D > 5. Add Temp SFX To Open Scene builds and wires it (child "EnemySFX" of EnemyTurnManager).
+// 09/12 (developer): + a short air "vụt" (CombatUISkinSO.enemySwingWhoosh, tool 2) once per hit, as the weapon comes
+// forward: it starts Whoosh Lead before the hit (09/12: a little before the swing itself), then the hit sounds.
 public class EnemySFXController : MonoBehaviour
 {
     // One enemy attack -> its swing sound and how early it starts.
@@ -43,6 +45,14 @@ public class EnemySFXController : MonoBehaviour
     [Tooltip("Heavy swing: loud from ~0.09 s into the clip.")]
     [SerializeField, Min(0f)] private float heavyLead = 0.1f;
 
+    [Header("Swing whoosh (09/12)")]
+    [Tooltip("Scaled seconds before each hit when the whoosh starts. The whoosh lasts 0.13 s (loudest ~0.045 s in); the "
+             + "forward swing is about the last frame before the hit (~0.08 s at 12 fps). 0.12 = during the swing; "
+             + "0.25 (09/12 developer) = a little BEFORE the swing, over ~0.04 s before the blade moves.")]
+    [SerializeField, Min(0f)] private float whooshLead = 0.25f;
+    [Tooltip("09/12 (developer): Heavy attacks have no whoosh (they have the blood mark beats). Tick to give them one.")]
+    [SerializeField] private bool whooshOnHeavy;
+
     [Header("Deflect")]
     [Tooltip("Fade used to cut the swing when the player deflects (real seconds).")]
     [SerializeField, Min(0f)] private float deflectFadeTime = 0.03f;
@@ -52,6 +62,7 @@ public class EnemySFXController : MonoBehaviour
     private AudioClip swingClip;
     private int attackSerial;   // bumped by every attack start / turn end: an older pending sound is dropped
     private float deflectedUpTo = -999f;   // pending swings of hits up to this time were deflected: dropped
+    private CombatUISkinSO soundSkin;
 
     private void Start()
     {
@@ -110,6 +121,14 @@ public class EnemySFXController : MonoBehaviour
         }
 
         attackSerial++;   // also drops an older pending sound when this attack has none
+        if (!attack.RaisesShield && (whooshOnHeavy || attack.AttackType != AttackType.Heavy))
+        {
+            for (int hit = 0; hit < attack.HitCount; hit++)   // one whoosh per swing (= per hit)
+            {
+                float hitTime = attack.GetHitTime(hit) / GetEnemySpeed();
+                StartCoroutine(PlayWhooshLater(Mathf.Max(0f, hitTime - whooshLead), Time.time + hitTime, attackSerial));
+            }
+        }
         if (sound == null) return;
         // One swing per hit (multi-hit attacks: AttackDataSO.extraHitTimes).
         for (int hit = 0; hit < attack.HitCount; hit++)
@@ -125,6 +144,19 @@ public class EnemySFXController : MonoBehaviour
         if (serial != attackSerial || hitMoment <= deflectedUpTo || IsEnemyDead()) yield break;
         swingClip = sound.AudioFile;
         swingSource = sound.PlayAndGetSource();
+    }
+
+    private IEnumerator PlayWhooshLater(float delay, float hitMoment, int serial)
+    {
+        if (delay > 0f) yield return new WaitForSeconds(delay);
+        if (serial != attackSerial || hitMoment <= deflectedUpTo || IsEnemyDead()) yield break;
+        if (soundSkin == null)
+        {
+            HandView hand = FindAnyObjectByType<HandView>();
+            soundSkin = hand != null ? hand.Skin : null;
+        }
+        if (soundSkin == null || soundSkin.enemySwingWhoosh == null || AudioManager.Instance == null) yield break;
+        AudioManager.Instance.PlaySFX(soundSkin.enemySwingWhoosh, soundSkin.enemySwingWhooshVolume, 1f);
     }
 
     private AttackSound FindEntry(AttackDataSO attack)

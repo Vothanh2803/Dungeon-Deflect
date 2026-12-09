@@ -149,7 +149,7 @@ PlayerSettings:
   loadStoreDebugModeEnabled: 0
   visionOSBundleVersion: 1.0
   tvOSBundleVersion: 1.0
-  bundleVersion: 1.4
+  bundleVersion: 1.5
   preloadedAssets:
   - {fileID: -944628639613478452, guid: 2bcd2660ca9b64942af0de543d8d7100, type: 3}
   metroInputSource: 0
@@ -312,33 +312,43 @@ PlayerSettings:
   - m_BuildTarget: Android
     m_Icons:
     - m_Textures:
-      - {fileID: 2800000, guid: 24199f4cdb7e38649a96070af33af2ea, type: 3}
-      - {fileID: 2800000, guid: 24199f4cdb7e38649a96070af33af2ea, type: 3}
+      - {fileID: 2800000, guid: 238343f481161e34e840932a86f947f6, type: 3}
+      - {fileID: 2800000, guid: f2dda487162a3e34fb185042b1af348d, type: 3}
       m_Width: 432
       m_Height: 432
       m_Kind: 2
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 6aecc034d3ad67c48a9f75a6fc27350a, type: 3}
+      - {fileID: 2800000, guid: 2d2eca53dc512954cb4d8af06a4eded2, type: 3}
       m_Width: 324
       m_Height: 324
       m_Kind: 2
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: f1a8b2239b0cc2d40b47063830446907, type: 3}
+      - {fileID: 2800000, guid: eb78e660734026c46bd912c10430409c, type: 3}
       m_Width: 216
       m_Height: 216
       m_Kind: 2
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: cb2e333d8c3610c44b871598a92390dc, type: 3}
+      - {fileID: 2800000, guid: c55f19874567a344c9915606221a3e1c, type: 3}
       m_Width: 162
       m_Height: 162
       m_Kind: 2
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: 2ae8294088b80a441b5a00799c63b1de, type: 3}
+      - {fileID: 2800000, guid: 8fc00e84475f0f744ab0205773bf32c5, type: 3}
       m_Width: 108
       m_Height: 108
       m_Kind: 2
       m_SubKind: 
-    - m_Textures: []
+    - m_Textures:
+      - {fileID: 2800000, guid: b894e8b57e936684caeb4bd71813be24, type: 3}
+      - {fileID: 2800000, guid: 2d32e394769ee0e45ae18519d86489f6, type: 3}
       m_Width: 81
       m_Height: 81
       m_Kind: 2

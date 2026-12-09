@@ -179,6 +179,9 @@ public class UpgradePickView : MonoBehaviour
         TextMeshProUGUI hint = UIFactory.CreateText("Hint", root, skin, "Pick a card, then TAKE.", skin.fontSmall, skin.textDim);
         UIFactory.Place(hint.rectTransform, UIFactory.Top, new Vector2(0f, CardTop - CardH - 52f - 96f - 18f), new Vector2(900f, 32f));
 
+        // 09/12 (developer): tapping a card plays the menu button sound (TAKE keeps its own sound)
+        if (skin.uiButtonSound != null)
+            gameObject.AddComponent<MenuClickSounds>().Setup(skin.uiButtonSound, new Transform[] { root }, new Transform[] { takeButton.transform });
         Hide();
     }
 

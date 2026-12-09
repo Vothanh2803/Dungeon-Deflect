@@ -58,6 +58,7 @@ public class StageManager : MonoBehaviour
 
     private void Awake()
     {
+        if (GetComponent<StageSkipCheat>() == null) gameObject.AddComponent<StageSkipCheat>();   // 09/12: F8 / F9, tap / hold the progress box
         if (StageSession.Selected != null) stageData = StageSession.Selected;
         if (stageData == null || stageData.Count == 0 || stageData.Get(0).EnemyPrefab == null)
         {

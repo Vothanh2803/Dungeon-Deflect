@@ -17,6 +17,9 @@ using UnityEngine;
 // (<SHEET>_<index>, ArtImportTool slicing), so it stays right at any speed, in slow motion and when the clip changes.
 // Sprites: BLOOD_MARK strip (cell 24 x 28, pivot on the anchor pixel's top-left corner): appear frames, then a hold loop.
 // Set up by Tools > Project D > Advanced > 15 (HeavyMarkSetupTool), also run by Setup Everything.
+// 09/12 (developer): a low thump (CombatUISkinSO.heavyBeatSound, tool 2) plays when the mark appears and each time a
+// blink turns it on again, all at the same pitch. It follows the blink clock, not the sprite (a frame without an anchor
+// doesn't drop a beat); with the CombatDemo numbers that is 7 beats: -1.10, -0.92, -0.75 ... -0.08 s before the strike.
 public class HeavyMarkView : MonoBehaviour
 {
     [Serializable]
@@ -65,6 +68,8 @@ public class HeavyMarkView : MonoBehaviour
     private bool isActive;
     private float showTime = -999f;    // Time.time when the mark appears
     private float hitTime = -999f;     // Time.time of the strike (safety: hide a little after it)
+    private bool wasBlinkOn;           // the beat plays on each off -> on
+    private CombatUISkinSO soundSkin;
 
     // Seconds before the strike when the mark shows.
     public float Lead => deflectInput != null
@@ -136,6 +141,7 @@ public class HeavyMarkView : MonoBehaviour
             Debug.LogWarning($"HeavyMarkView: {attack.name} hits {hitDelay:0.00} s after it starts, less than the mark lead " +
                              $"{lead:0.00} s: the mark shows late (on the first frame).", attack);
         isActive = true;
+        wasBlinkOn = false;
         showTime = Time.time + Mathf.Max(0f, hitDelay - lead);
         hitTime = Time.time + hitDelay;
     }
@@ -179,15 +185,37 @@ public class HeavyMarkView : MonoBehaviour
             HideMark();
             return;
         }
-        if (Time.time < showTime || !TryGetAnchor(body.sprite, out int anchorX, out int anchorY))
+        if (Time.time < showTime)
         {
-            mark.enabled = false;   // not yet, or this enemy frame has no mark (hidden body, another clip)
+            mark.enabled = false;   // not yet
+            return;
+        }
+
+        float elapsed = Time.time - showTime;
+        bool isBlinkOn = IsBlinkOn(elapsed);
+        if (isBlinkOn && !wasBlinkOn) PlayBeat();
+        wasBlinkOn = isBlinkOn;
+
+        if (!TryGetAnchor(body.sprite, out int anchorX, out int anchorY))
+        {
+            mark.enabled = false;   // this enemy frame has no mark (hidden body, another clip)
             return;
         }
 
         PlaceMark(anchorX, anchorY);
-        mark.sprite = FrameAt(Time.time - showTime);
-        mark.enabled = mark.sprite != null && IsBlinkOn(Time.time - showTime);
+        mark.sprite = FrameAt(elapsed);
+        mark.enabled = mark.sprite != null && isBlinkOn;
+    }
+
+    private void PlayBeat()
+    {
+        if (soundSkin == null)
+        {
+            HandView hand = FindAnyObjectByType<HandView>();
+            soundSkin = hand != null ? hand.Skin : null;
+        }
+        if (soundSkin == null || soundSkin.heavyBeatSound == null || AudioManager.Instance == null) return;
+        AudioManager.Instance.PlaySFX(soundSkin.heavyBeatSound, soundSkin.heavyBeatVolume, 1f);
     }
 
     // <SHEET>_<index> -> anchor pixel of that frame (from the cell's top-left), false when it has none.

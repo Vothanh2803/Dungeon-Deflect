@@ -19,10 +19,13 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
 
-    private const string MusicVolumeKey = "BGM_Volume_Save";   // same key as the jam game
+    // 09/12: new key - the default became 100 % (the combat BGM files were made 4x quieter, see MENU_MUSIC / BGM_LEVELS):
+    // a volume saved under the old key (25 % default) is not read any more, everyone starts at 100 % once.
+    // 09/12 (later): v3 - the default became 50 %; a volume saved under v2 (100 % default) is not read any more.
+    private const string MusicVolumeKey = "BGM_Volume_Save_v3";
     private const string SfxVolumeKey = "SFX_Volume_Save";
     private const float VolumeStep = 0.1f;
-    public const float DefaultMusicVolume = 0.25f;   // first launch (nothing saved yet), developer 22/10
+    public const float DefaultMusicVolume = 0.5f;    // first launch (nothing saved yet); 09/12 developer: 50 % (was 100 %, 25 % before)
     public const float DefaultSfxVolume = 0.5f;      // first launch: BGM 25 %, SFX 50 % (developer 08/12)
 
     [Header("Music")]

@@ -54,6 +54,15 @@ public class PauseMenuView : MonoBehaviour
         if (settingsPanel != null) settingsButton.onClick.AddListener(settingsPanel.Open);
         else settingsButton.interactable = false;   // no settings panel in this scene (tool 6 adds it)
         if (turn != null) turn.PlanningEnded += Close;
+
+        // 09/12 (developer): the main menu's button press sound on the pause button, this menu and its settings panel.
+        HandView hand = FindAnyObjectByType<HandView>();
+        AudioClip click = hand != null && hand.Skin != null ? hand.Skin.uiButtonSound : null;
+        if (click != null && GetComponent<MenuClickSounds>() == null)
+            gameObject.AddComponent<MenuClickSounds>().Setup(click, new[]
+            {
+                transform, pauseButton != null ? pauseButton.transform : null, settingsPanel != null ? settingsPanel.transform : null,
+            });
     }
 
     private void OnDestroy()

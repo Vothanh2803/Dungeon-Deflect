@@ -130,6 +130,23 @@ public class CombatUISkinSO : ScriptableObject
     [Tooltip("MomentumOrbView: each Momentum star landing in the flask (sfx_ui_momentum_gain), higher for each next one.")]
     public AudioClip momentumGainSound;
     [Range(0f, 1f)] public float momentumGainVolume = 0.6f;
+    [Tooltip("MomentumGainFxView: each Momentum star that lands on a COMPILE link (sfx_ui_compile_star), higher for each next one.")]
+    public AudioClip compileStarSound;
+    [Range(0f, 1f)] public float compileStarVolume = 0.6f;
+    [Tooltip("MomentumGainFxView: the last star of a spend has landed and the COMPILE link bounces (sfx_ui_compile_link).")]
+    public AudioClip compileLinkSound;
+    [Range(0f, 1f)] public float compileLinkVolume = 0.7f;
+    [Tooltip("HeavyMarkView: one low thump each time the heavy blood mark appears / blinks on (sfx_enemy_heavy_beat).")]
+    public AudioClip heavyBeatSound;
+    [Range(0f, 1f)] public float heavyBeatVolume = 0.8f;
+    [Tooltip("EnemySFXController: a short air swish once per enemy swing, just before the hit (sfx_enemy_swing_whoosh).")]
+    public AudioClip enemySwingWhoosh;
+    [Range(0f, 1f)] public float enemySwingWhooshVolume = 0.7f;
+    [Tooltip("DiscardDropTarget: a card thrown away on the discard pile (sfx_ui_discard).")]
+    public AudioClip discardSound;
+    [Range(0f, 1f)] public float discardVolume = 0.8f;
+    [Tooltip("Button press in the fight's menus: pause menu, upgrade cards (sfx_ui_button, like the main menu).")]
+    public AudioClip uiButtonSound;
 
     [Header("Colors (ART_BIBLE §4)")]
     public Color shadow = Hex(0x131313);

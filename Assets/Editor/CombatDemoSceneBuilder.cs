@@ -358,7 +358,7 @@ public static class CombatDemoSceneBuilder
 
         // Sibling order = draw order (later = on top).
         RectTransform hud = Stretched("HUD", root);
-        ChainBarView chainBar = CreateView<ChainBarView>("ChainBar", root);
+        // 09/12 (developer): no compact ChainBar any more - the chain path (ChainExpandedView) is the only chain view.
         CounterQTEView qte = CreateView<CounterQTEView>("CounterQTE", root);
         ChainExpandedView chainExpanded = CreateView<ChainExpandedView>("ChainExpanded", root);
         HandView hand = CreateView<HandView>("HandPanel", root);
@@ -415,13 +415,8 @@ public static class CombatDemoSceneBuilder
         totalDamage.BuildDefaultLayout(skin);
         UIFactory.Place((RectTransform)totalDamage.transform, UIFactory.TopRight, new Vector2(-71f, -177f), ((RectTransform)totalDamage.transform).sizeDelta);
 
-        // Chain (compact bar under the fighters + expanded sword path)
+        // Chain (the sword path)
         chainExpanded.BuildDefaultLayout(skin, turn, enemyBar);
-        chainBar.BuildDefaultLayout(skin, turn, chainExpanded);
-        // 272 -> 300 (10/10): the hand panel is 16 higher and its hand-size tab needs ~2.5 art px below the slot costs.
-        // Developer's scene edit (10/10): y 293.88, size 709.18 x 82.12 (the chips keep their own positions).
-        UIFactory.Place((RectTransform)chainBar.transform, UIFactory.Bottom, new Vector2(0f, 293.88f), new Vector2(709.1787f, 82.1154f));
-        chainBar.gameObject.AddComponent<ContextPanel>().Configure(true, false, false, false, new Vector2(0f, -140f));
 
         // Counter QTE (existing view): between the fighters, above their heads.
         RectTransform qteRect = (RectTransform)qte.transform;
@@ -439,7 +434,6 @@ public static class CombatDemoSceneBuilder
         // Hand panel (zone A)
         details.BuildDefaultLayout(skin, turn);
         hand.BuildDefaultLayout(skin, turn, details, chainExpanded);
-        hand.SetChainTarget(chainBar.ChipsCenter);
         hand.gameObject.AddComponent<ContextPanel>().Configure(true, true, false, false, new Vector2(0f, -300f));
 
         BuildDeflectPanel(skin, deflectPanel);
