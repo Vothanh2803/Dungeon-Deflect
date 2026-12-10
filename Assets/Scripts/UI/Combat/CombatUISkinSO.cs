@@ -95,6 +95,25 @@ public class CombatUISkinSO : ScriptableObject
     public Sprite deflectDiscDisabled;
     public Sprite deflectIcon;
 
+    [Header("Counter QTE (pixel art: all set -> CounterQTEView drops its vector circles)")]
+    public Sprite counterDisc;        // gold rim, flat colours
+    public Sprite counterDiscLit;     // window open: bright rim + 1 px glow ring
+    public Sprite counterDiscFail;    // red rim
+    public Sprite counterDiscHit;     // success: green rim + glow ring
+    public Sprite counterGlyph;       // sword in the middle
+    public Sprite counterGlyphFail;
+    public Sprite counterCrack;
+    public Sprite counterBurst0;      // success rays, 3 frames
+    public Sprite counterBurst1;
+    public Sprite counterBurst2;
+
+    [Header("Deflect sparks (player, 64x64 at PPU 100, 12 fps)")]
+    public Sprite fxDeflectSpark0;
+    public Sprite fxDeflectSpark1;
+    public Sprite fxDeflectSpark2;
+    public Sprite fxDeflectSpark3;
+    public Sprite fxDeflectSpark4;
+
     [Header("Stage progress")]
     public Sprite nodeDone;
     public Sprite nodeCurrent;

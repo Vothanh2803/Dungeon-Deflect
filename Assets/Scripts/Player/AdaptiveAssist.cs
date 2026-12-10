@@ -18,17 +18,22 @@ public class AdaptiveAssist : MonoBehaviour
     [SerializeField, Range(0.5f, 0.95f)] private float targetRate = 0.75f;
     [Tooltip("No change while the recent rate is between these.")]
     [SerializeField] private Vector2 deadZone = new Vector2(0.68f, 0.85f);
-    [Tooltip("Weight of one new sample (0.08 = remembers about the last 12 hits).")]
-    [SerializeField, Range(0.01f, 0.5f)] private float smoothing = 0.08f;
+    [Tooltip("Weight of one new sample (0.05 = remembers about the last 20 hits).")]
+    [SerializeField, Range(0.01f, 0.5f)] private float smoothing = 0.05f;
     [SerializeField, Min(0f)] private float gain = 0.15f;
-    [SerializeField, Min(0f)] private float maxStepPerTurn = 0.05f;
+    [Tooltip("Largest change per Enemy turn (0.02 = 2% of the base window: about 5 ms on the 0.24 tap window).")]
+    [SerializeField, Min(0f)] private float maxStepPerTurn = 0.02f;
+    [Tooltip("New samples needed before a skill is adjusted (fewer wait for the next Enemy turns).")]
+    [SerializeField, Min(1)] private int minSamplesPerStep = 4;
 
     [Header("Tap")]
     [SerializeField, Min(0.01f)] private float hardestTapWindow = 0.20f;
-    [SerializeField, Min(0.01f)] private float easiestTapWindow = 0.49f;
+    [SerializeField, Min(0.01f)] private float easiestTapWindow = 0.45f;
 
     [Header("Charge")]
-    [SerializeField] private Vector2 chargedWindowScale = new Vector2(0.75f, 1.5f);
+    [Tooltip("Charged window limits (seconds), in the game and in the tutorial lessons.")]
+    [SerializeField, Min(0.01f)] private float hardestChargedWindow = 0.20f;
+    [SerializeField, Min(0.01f)] private float easiestChargedWindow = 0.40f;
 
     [Header("Counter")]
     [SerializeField, Min(0f)] private float maxCounterBonus = 0.06f;
@@ -68,9 +73,7 @@ public class AdaptiveAssist : MonoBehaviour
     public int GetSamples(Skill skill) => tracks[(int)skill].samples;
 
     // The tap window the adaptive setting gives right now (no spam penalty, no lesson / card bonus).
-    public float ReferenceTapWindow => deflectInput != null
-        ? Mathf.Clamp(deflectInput.BaseTapWindow * (1f + (isOn ? tracks[(int)Skill.Tap].assist : 0f)), 0.01f, 10f)
-        : 0.35f;
+    public float ReferenceTapWindow => deflectInput != null ? deflectInput.AdaptiveTapWindow : 0.35f;
 
     private void Awake()
     {
@@ -217,7 +220,7 @@ public class AdaptiveAssist : MonoBehaviour
         for (int i = 0; i < tracks.Length; i++)
         {
             Track track = tracks[i];
-            if (track.pending == 0) continue;
+            if (track.pending < minSamplesPerStep) continue;   // kept: they add up over the next turns
             track.pending = 0;
             if (track.rate >= deadZone.x && track.rate <= deadZone.y) continue;
             float step = Mathf.Clamp(gain * (targetRate - track.rate), -maxStepPerTurn, maxStepPerTurn);
@@ -243,8 +246,10 @@ public class AdaptiveAssist : MonoBehaviour
                 max = easiestTapWindow / baseWindow - 1f;
                 break;
             case Skill.Charge:
-                min = chargedWindowScale.x - 1f;
-                max = chargedWindowScale.y - 1f;
+                // The charged base starts at the hardest limit (0.18 in the Inspector -> 0.20): range 0 ... easiest / hardest - 1.
+                float baseCharged = Mathf.Max(deflectInput != null ? deflectInput.BaseChargedWindow : 0f, hardestChargedWindow);
+                min = hardestChargedWindow / baseCharged - 1f;
+                max = easiestChargedWindow / baseCharged - 1f;
                 break;
             default:
                 min = 0f;
@@ -264,6 +269,9 @@ public class AdaptiveAssist : MonoBehaviour
             deflectInput.TapWindowScale = 1f + tap;
             deflectInput.ChargedWindowScale = 1f + charge;
             deflectInput.ChargeToleranceScale = 1f + charge * 0.5f;
+            // Absolute limits: the lessons' wider bases are scaled too, but never leave these.
+            deflectInput.TapWindowLimits = isOn ? new Vector2(hardestTapWindow, easiestTapWindow) : new Vector2(0f, float.MaxValue);
+            deflectInput.ChargedWindowLimits = isOn ? new Vector2(hardestChargedWindow, easiestChargedWindow) : new Vector2(0f, float.MaxValue);
         }
         if (counter != null) counter.AdaptiveWindow = qte * counterBonusPerAssist;
     }

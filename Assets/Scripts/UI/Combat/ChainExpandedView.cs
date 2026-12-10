@@ -98,6 +98,10 @@ public class ChainExpandedView : MonoBehaviour
     public RectTransform GetLinkRect(int index) =>
         index >= 0 && index < linkButtons.Length && linkButtons[index] != null ? (RectTransform)linkButtons[index].transform : null;
 
+    // The cost ("4") / LINKED label of a link button.
+    public RectTransform GetLinkCostRect(int index) =>
+        index >= 0 && index < linkCosts.Length && linkCosts[index] != null ? linkCosts[index].rectTransform : null;
+
     private void Awake()
     {
         group = GetComponent<CanvasGroup>();
@@ -245,10 +249,30 @@ public class ChainExpandedView : MonoBehaviour
         dragGhost.transform.position = finger + dragGrabOffset;
     }
 
-    // Runs after OnDrop (DiscardDropTarget / ChainDropTarget have already moved the card).
+    // Runs after OnDrop (DiscardDropTarget / ChainDropTarget have already moved the card). Dropped over the hand
+    // (and not on DISCARD, which has taken it already): the card goes back to the hand, like a tap on it.
     private void HandleSlotCardDragEnded(CardView view, PointerEventData eventData)
     {
-        if (view == dragSource) EndChainDrag(true);
+        if (view != dragSource) return;
+        CardInstance card = draggedCard;
+        if (card == null || !chain.Contains(card) || !IsOverHand(eventData))
+        {
+            EndChainDrag(true);
+            return;
+        }
+        EndChainDrag(false);   // the hand card flies from the chain on its own
+        if (turn.TryRemoveFromChain(card)) return;
+        view.Shake();
+        if (turn.Deck.IsHandFull) FloatingTextSpawner.Toast($"Your hand is full ({turn.Deck.MaxHandSize} cards)");
+    }
+
+    private HandView handView;
+
+    private bool IsOverHand(PointerEventData eventData)
+    {
+        if (handView == null) handView = FindAnyObjectByType<HandView>();
+        return handView != null && RectTransformUtility.RectangleContainsScreenPoint((RectTransform)handView.transform,
+                                                                                  eventData.position, eventData.pressEventCamera);
     }
 
     // The copy flies to the card's slot (still in the chain: put back, or swapped) or shrinks away (thrown on DISCARD),
@@ -465,10 +489,10 @@ public class ChainExpandedView : MonoBehaviour
         if (!isOpen || chain == null) return;
         if (dragGhost != null && !chain.Contains(draggedCard)) EndChainDrag(true);
 
-        int count = chain.Count;
+        int firstEmpty = chain.FirstEmptySlot;   // where a tap puts the next card
         for (int i = 0; i < SlotCount; i++)
         {
-            bool isFilled = i < count;
+            bool isFilled = i < chain.Cards.Count && chain.Cards[i] != null;
             slotCards[i].gameObject.SetActive(isFilled);
             placeholders[i].gameObject.SetActive(!isFilled);
 
@@ -482,7 +506,7 @@ public class ChainExpandedView : MonoBehaviour
             }
 
             int cost = chain.GetSlotCost(i);
-            bool isNext = i == count;
+            bool isNext = i == firstEmpty;
             placeholders[i].sprite = cost >= 15 ? skin.slotLock15 : (cost > 0 ? skin.slotLock10 : skin.slotEmpty);
             placeholders[i].color = isNext ? Color.white : new Color(1f, 1f, 1f, 0.45f);
             placeholderTexts[i].text = cost > 0 ? $"{cost}" : (isNext ? "+" : "");
@@ -517,7 +541,8 @@ public class ChainExpandedView : MonoBehaviour
 
         // Dots: lit up to the last card. Each stretch takes the colour of the card at its end:
         //   sword -> card 1 = card 1's colour, card 1 -> card 2 = card 2's colour ...
-        float litUntil = count > 0 ? SlotT[count - 1] : 0f;
+        int lastFilled = chain.LastFilledSlot;
+        float litUntil = lastFilled >= 0 ? SlotT[lastFilled] : 0f;
         for (int i = 0; i < dots.Count; i++)
         {
             bool isLit = dotT[i] <= litUntil + 0.001f;
@@ -594,7 +619,7 @@ public class ChainExpandedView : MonoBehaviour
 
     private Color GetDotColor(int slotIndex)
     {
-        if (slotIndex >= chain.Count) return skin.torch;
+        if (slotIndex < 0 || slotIndex >= chain.Cards.Count || chain.Cards[slotIndex] == null) return skin.torch;
         Color.RGBToHSV(skin.GetTypeColor(chain.Cards[slotIndex].Data), out float hue, out float saturation, out float value);
         return Color.HSVToRGB(hue, saturation, Mathf.Clamp01(value * dotBrightness));
     }

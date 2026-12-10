@@ -151,7 +151,7 @@ public class PlayerTurnController : MonoBehaviour
     // ---------- Player actions (UI) ----------
 
     public bool TryAddToChain(CardInstance card) =>
-        ReportChained(card, isPlanning && Allows(TurnAction.AddCard, card, chain.Count) && chain.TryAdd(card));
+        ReportChained(card, isPlanning && Allows(TurnAction.AddCard, card, chain.FirstEmptySlot) && chain.TryAdd(card));
     public bool TryInsertToChain(CardInstance card, int slotIndex) =>
         ReportChained(card, isPlanning && Allows(TurnAction.AddCard, card, slotIndex) && chain.TryInsert(card, slotIndex));
 
@@ -171,7 +171,7 @@ public class PlayerTurnController : MonoBehaviour
 
     public bool TryReplaceInChain(CardInstance card, int slotIndex)
     {
-        if (!isPlanning || slotIndex < 0 || slotIndex >= chain.Count) return false;
+        if (!isPlanning || slotIndex < 0 || slotIndex >= chain.SlotCount || chain.Cards[slotIndex] == null) return false;
         CardInstance old = chain.Cards[slotIndex];
         if (!Allows(TurnAction.AddCard, card, slotIndex) || !Allows(TurnAction.RemoveCard, old, slotIndex)
             || !chain.TryReplace(card, slotIndex)) return false;
@@ -211,11 +211,14 @@ public class PlayerTurnController : MonoBehaviour
     }
 
     // Why a card can't go into the chain right now (null = it can, or it is not the planning phase).
-    public string GetAddFailMessage()
+    // slot: the empty slot it was dropped on (-1 = a tap: the lowest empty slot).
+    public string GetAddFailMessage(int slot = -1)
     {
         if (!isPlanning) return null;
         if (chain.IsFull) return "The chain is full";
-        if (momentum != null && !momentum.CanAfford(chain.NextSlotCost)) return $"Slot {chain.Count + 1} needs {chain.NextSlotCost} Momentum";
+        if (slot < 0) slot = chain.FirstEmptySlot;
+        int cost = chain.GetSlotCost(slot);
+        if (momentum != null && !momentum.CanAfford(cost)) return $"Slot {slot + 1} needs {cost} Momentum";
         return null;
     }
 

@@ -13,8 +13,9 @@ public class TutorialDirector : MonoBehaviour
     private const string Hold = "<color=#FFCC33>HOLD</color>";
     private const string TapHint = "TAP F as it strikes!";
     private const string RhythmHint = "Same beat. Again!";
-    private const string HoldHint = Hold + " F...";
-    private const string ReleaseHint = "...RELEASE on the strike!";
+    // HOLD and RELEASE share one box (the text does not swap when the charge is ready).
+    private const string HoldHint = Hold + " F...\n...RELEASE on the strike!";
+    private const string ReleaseHint = HoldHint;
     private const string HeavyTapHint = "A heavy blow breaks a tap - " + Hold + " F!";
     private const string QteHint = "TAP when the ring meets the circle!";
     private const string PostureFullHint = "POSTURE FULL!\nDeflect the HEAVY (" + Hold + " F) to BREAK him!";
@@ -45,10 +46,6 @@ public class TutorialDirector : MonoBehaviour
 
     [Header("Lessons")]
     [SerializeField, Min(0)] private int startingMomentum = 1;
-    [Tooltip("Tap window in the tap lessons (seconds before the hit; the game uses 0.35, Adaptive Assist 0.20 - 0.49).")]
-    [SerializeField, Min(0.05f)] private float lessonTapWindow = 0.4f;
-    [Tooltip("Charged window in the charge lessons (seconds after the release; the game uses 0.18).")]
-    [SerializeField, Min(0.05f)] private float lessonChargedWindow = 0.35f;
     [Tooltip("Extra seconds on both sides of the QTE's touch.")]
     [SerializeField, Min(0f)] private float lessonQteBonus = 0.25f;
     [Tooltip("Extra rest (seconds, x enemy speed) before he tries a lesson attack again.")]
@@ -255,6 +252,7 @@ public class TutorialDirector : MonoBehaviour
         gameState.StateChanged += HandleStateChanged;
         if (executeButton != null) executeButton.onClick.AddListener(HandleExecutePressed);
         if (executor != null) executor.ChainFinished += HandleChainFinished;
+        if (details != null) details.Opened += HandleDetailsOpened;
     }
 
     private void Unsubscribe()
@@ -265,6 +263,7 @@ public class TutorialDirector : MonoBehaviour
             turn.ChainExecuted -= HandleChainExecuted;
         }
         if (chain != null) chain.ChainChanged -= HandleChainChanged;
+        if (details != null) details.Opened -= HandleDetailsOpened;
         if (player != null)
         {
             player.PlayerDefense.Deflected -= HandleDeflected;
@@ -401,7 +400,8 @@ public class TutorialDirector : MonoBehaviour
         // P2: 2 different Defense cards -> COMPILE them (gold frame on the link) -> EXECUTE.  E2: both hits of one beat.
         yield return TaskTurn(lightTwiceCombo, Lesson.Rhythm, false, true,
             AddTask($"Drag 2 {Coloured("DEFENSE", Skin.defenseLight)} cards into the CHAIN", 2, IsType(CardType.Defense)),
-            CompileTask($"Press {Coloured("COMPILE", Skin.momentumLight)} to link the 2 cards", IsType(CardType.Defense)),
+            CompileTask($"Press {Coloured("COMPILE", Skin.momentumLight)} to link the 2 cards", IsType(CardType.Defense),
+                        SameColourNote(Skin.defenseLight)),
             ExecuteTask());
         ComboDataSO[] free = { lightCombo, lightTwiceCombo, lightThriceCombo };
         ComboDataSO third = free[UnityEngine.Random.Range(0, free.Length)];
@@ -412,22 +412,33 @@ public class TutorialDirector : MonoBehaviour
         isIntentLessonDue = intent != null;
         string buffId = turnThreeHand != null && turnThreeHand.Length > 0 ? turnThreeHand[0] : "BUF_SHARPEN";
         yield return TaskTurn(third, Lesson.None, true, true,
+            HoverTask($"{HoverWord} {CardName(buffId)} to see its details",
+                      (card, data) => card != null && data != null && data.CardId == buffId && !chain.Contains(card),
+                      () => new[] { hand.GetCardRect(FindHandCard(buffId)) }),
             AddTask($"Drag {CardName(buffId)} into the CHAIN", 1, IsCard(buffId)),
             AddTask($"Drag 2 {Coloured("ATTACK", Skin.dangerLight)} cards into the CHAIN", 2, IsType(CardType.Attack)),
-            CompileTask($"{Coloured("COMPILE", Skin.momentumLight)} the 2 {Coloured("attack", Skin.dangerLight)} cards", IsType(CardType.Attack)),
+            HoverTask($"{HoverWord} the {Coloured("COMPILE", Skin.momentumLight)} button to see its details",
+                      (card, data) => card == null && data != null,   // OpenData: a link's compile card
+                      () => new[] { expanded.GetLinkRect(CompileLinkIndex(IsType(CardType.Attack))) }),
+            CompileTask($"{Coloured("COMPILE", Skin.momentumLight)} the 2 {Coloured("attack", Skin.dangerLight)} cards", IsType(CardType.Attack),
+                        SameColourNote(Skin.dangerLight)),
             ExecuteTask());
         PrepareFree(free);
         yield return FreePlay();
     }
 
-    private enum TaskKind { AddCards, Compile, Execute }
+    private enum TaskKind { AddCards, Compile, Execute, Hover }
 
     private class TutorialTask
     {
         public string Text;
+        public string Note;                                // small line under the task, in ( ) - may be null
         public int Total;
         public TaskKind Kind;
-        public Func<CardDataSO, bool> Cards;   // AddCards / Compile: the cards it is about
+        public Func<CardDataSO, bool> Cards;               // AddCards / Compile: the cards it is about
+        public Func<CardInstance, CardDataSO, bool> Viewed;   // Hover: whose details count (instance null = card data)
+        public Func<RectTransform[]> Frames;               // Hover: what gets the gold frame
+        public bool IsDone;                                // Hover: the details were opened
     }
 
     private TutorialTaskView tasks;
@@ -435,8 +446,25 @@ public class TutorialDirector : MonoBehaviour
 
     private static TutorialTask AddTask(string text, int count, Func<CardDataSO, bool> cards) =>
         new TutorialTask { Text = text, Total = count, Kind = TaskKind.AddCards, Cards = cards };
-    private static TutorialTask CompileTask(string text, Func<CardDataSO, bool> cards) =>
-        new TutorialTask { Text = text, Total = 1, Kind = TaskKind.Compile, Cards = cards };
+    private static TutorialTask CompileTask(string text, Func<CardDataSO, bool> cards, string note = null) =>
+        new TutorialTask { Text = text, Note = note, Total = 1, Kind = TaskKind.Compile, Cards = cards };
+    private static TutorialTask HoverTask(string text, Func<CardInstance, CardDataSO, bool> viewed, Func<RectTransform[]> frames) =>
+        new TutorialTask { Text = text, Total = 1, Kind = TaskKind.Hover, Viewed = viewed, Frames = frames };
+
+    private string HoverWord => Coloured("HOLD", Skin.torchLight);   // hold a card = its details
+    private static string SameColourNote(Color colour) => $"(2 cards of the {Coloured("SAME COLOR", colour)} can be compiled)";
+
+    private CardInstance FindHandCard(string id)
+    {
+        foreach (CardInstance card in deck.Hand) if (card != null && card.Data != null && card.Data.CardId == id) return card;
+        return null;
+    }
+
+    private void HandleDetailsOpened(CardInstance card, CardDataSO data)
+    {
+        TutorialTask task = currentTask;
+        if (task != null && task.Kind == TaskKind.Hover && task.Viewed(card, data)) task.IsDone = true;
+    }
     private TutorialTask ExecuteTask() =>
         new TutorialTask { Text = $"Press {Coloured("EXECUTE", Skin.torchLight)}", Total = 1, Kind = TaskKind.Execute };
 
@@ -469,15 +497,17 @@ public class TutorialDirector : MonoBehaviour
         {
             currentTask = task;
             if (restrict) turn.SetActionFilter(TaskFilter);   // re-dims the hand and EXECUTE for this task
-            tasks.Show(task.Text, TaskProgress(task), task.Total);
+            tasks.Show(task.Text, TaskProgress(task), task.Total, task.Note);
             int framed = -1;
+            bool isHighlighted = false;
             while (!isFinished && TaskProgress(task) < task.Total && !(hasExecuted && !restrict))
             {
                 tasks.SetProgress(TaskProgress(task));
                 if (task.Kind == TaskKind.Compile) framed = FrameCompileLink(task, framed);
+                if (task.Kind == TaskKind.Hover && !isHighlighted) isHighlighted = HighlightAny(task.Frames());
                 yield return null;
             }
-            if (framed >= 0) overlay.Hide();
+            if (framed >= 0 || isHighlighted) overlay.Hide();
             currentTask = null;
             if (restrict) turn.SetActionFilter(TaskFilter);
             tasks.Complete();
@@ -496,11 +526,13 @@ public class TutorialDirector : MonoBehaviour
         {
             case TurnAction.AddCard:
                 return task != null && task.Kind == TaskKind.AddCards && card != null && task.Cards(card.Data)
-                       && (slot < 0 || slot >= chain.Count);
+                       && (slot < 0 || slot == chain.FirstEmptySlot);   // no gaps: the cards stay side by side
             case TurnAction.ToggleLink:
                 return task != null && task.Kind == TaskKind.Compile && slot == CompileLinkIndex(task);
             case TurnAction.Execute:
                 return task != null && task.Kind == TaskKind.Execute;
+            case TurnAction.ViewDetails:   // keeps the card to hold lit in the dimmed hand
+                return task != null && task.Kind == TaskKind.Hover && card != null && task.Viewed(card, card.Data);
             case TurnAction.RemoveCard:
             case TurnAction.DiscardCard:
             case TurnAction.DrawOne:
@@ -516,21 +548,35 @@ public class TutorialDirector : MonoBehaviour
         {
             case TaskKind.AddCards:
                 int count = 0;
-                for (int i = 0; i < chain.Count; i++) if (task.Cards(chain.Cards[i].Data)) count++;
+                foreach (CardInstance slotCard in chain.Cards) if (slotCard != null && task.Cards(slotCard.Data)) count++;
                 return count;
             case TaskKind.Compile:
                 int link = CompileLinkIndex(task);
                 return link >= 0 && chain.IsLinked(link) ? 1 : 0;
+            case TaskKind.Hover:
+                return task.IsDone ? 1 : 0;
             default:
                 return hasExecuted ? 1 : 0;
         }
     }
 
-    // The link between the first two neighbouring chain cards the task is about (-1 = none).
-    private int CompileLinkIndex(TutorialTask task)
+    // Gold frame (no text) once the rects exist - a hand card's view can appear a frame after the task starts.
+    private bool HighlightAny(RectTransform[] rects)
     {
-        for (int i = 0; i < chain.Count - 1; i++)
-            if (task.Cards(chain.Cards[i].Data) && task.Cards(chain.Cards[i + 1].Data)) return i;
+        if (rects == null) return false;
+        foreach (RectTransform rect in rects)
+            if (rect != null) { overlay.Highlight(rects); return true; }
+        return false;
+    }
+
+    // The link between the first two neighbouring chain cards the task is about (-1 = none).
+    private int CompileLinkIndex(TutorialTask task) => CompileLinkIndex(task.Cards);
+
+    private int CompileLinkIndex(Func<CardDataSO, bool> cards)
+    {
+        for (int i = 0; i < chain.Cards.Count - 1; i++)
+            if (chain.Cards[i] != null && chain.Cards[i + 1] != null
+                && cards(chain.Cards[i].Data) && cards(chain.Cards[i + 1].Data)) return i;
         return -1;
     }
 
@@ -545,7 +591,11 @@ public class TutorialDirector : MonoBehaviour
             momentum.Add(chain.LinkCost - momentum.Current);
         }
         if (link == framed || chain.GetLinkState(link) != ChainSystem.LinkState.Available) return framed;
-        overlay.Highlight(expanded.GetLinkRect(link));
+        // Gold frames on the link (with its cost under it) and on the Momentum orb; the hint right under the orb.
+        RectTransform orbRect = orb != null ? orb.HighlightRects[0] : null;
+        string hint = $"{Coloured("COMPILE", Skin.momentumLight)} needs {chain.LinkCost} {Coloured("MOMENTUM", Skin.momentumLight)}";
+        overlay.ShowFrames(hint, orbRect, new[] { expanded.GetLinkRect(link), expanded.GetLinkCostRect(link) },
+                           orbRect != null ? new[] { orbRect } : null);
         return link;
     }
 
@@ -554,7 +604,7 @@ public class TutorialDirector : MonoBehaviour
     {
         tasks.SetLow(true);
         int total = isRhythm ? 2 : 1;
-        string deflect = Coloured("Deflect", Skin.defenseLight);   // the deflect button's blue
+        string deflect = Coloured("DEFLECT", Skin.defenseLight);   // the deflect button's blue
         tasks.Show(isRhythm ? $"{deflect} BOTH hits of the combo" : $"{deflect} the enemy's attack", 0, total);
         bool isDone = false;
         while (!isFinished && gameState.CurrentState == GameState.Enemy)
@@ -587,7 +637,7 @@ public class TutorialDirector : MonoBehaviour
     }
 
     private string Heavy => Coloured("HEAVY", Skin.dangerLight);
-    private string Deflect => Coloured("Deflect", Skin.defenseLight);
+    private string Deflect => Coloured("DEFLECT", Skin.defenseLight);
     private static string Counter => "<color=#FFB31A>COUNTER</color>";   // the QTE ring's gold
 
     // Training II, E1: charge-deflect his Heavy (he tries again until it is done).
@@ -777,7 +827,7 @@ public class TutorialDirector : MonoBehaviour
 
     private bool HasCompile()
     {
-        for (int i = 0; i < chain.Count - 1; i++)
+        for (int i = 0; i < chain.Cards.Count - 1; i++)
             if (chain.IsLinked(i)) return true;
         return false;
     }
@@ -786,7 +836,7 @@ public class TutorialDirector : MonoBehaviour
     // only thing missing is Momentum (DRAW 1 may have spent it).
     private RectTransform CompilableLink()
     {
-        for (int i = 0; i < chain.Count - 1; i++)
+        for (int i = 0; i < chain.Cards.Count - 1; i++)
         {
             ChainSystem.LinkState state = chain.GetLinkState(i);
             if (state == ChainSystem.LinkState.Unaffordable)
@@ -848,14 +898,10 @@ public class TutorialDirector : MonoBehaviour
         if (enemy.EnemyPosture != null && enemy.EnemyPosture.Current > 0) enemy.EnemyPosture.SetValue(0);
     }
 
-    // Lesson windows: wider while a lesson runs, back to normal after.
+    // Lessons use the game's deflect windows (Adaptive Assist learns from the first lesson on); only the QTE gets a bonus.
     private void SetAssist(Lesson active)
     {
         if (player == null) return;
-        bool isTap = active == Lesson.Tap || active == Lesson.Rhythm;
-        bool isCharge = active == Lesson.Charge || active == Lesson.Break;
-        player.PlayerDeflectInput.AssistTapWindow = isTap ? lessonTapWindow : 0f;
-        player.PlayerDeflectInput.AssistChargedWindow = isCharge ? lessonChargedWindow : 0f;
         player.PlayerCounterSystem.AssistWindow = active == Lesson.Break ? lessonQteBonus : 0f;
         player.PlayerDefense.IsDamageIgnored = active != Lesson.None;   // lesson hits never cost HP
     }
@@ -984,9 +1030,7 @@ public class TutorialDirector : MonoBehaviour
     private string IntentHint()
     {
         if (intent.IsHeavy) return $"This icon means a <color=#FF7A52>HEAVY</color> attack is coming: {intent.Damage} damage.";
-        int hits = CountHits(enemy.EnemyAttackController.PlannedCombo);
-        return hits > 1 ? $"Next enemy attack: {hits} LIGHT hits, {intent.Damage} damage."
-                        : $"Next enemy attack: LIGHT, {intent.Damage} damage.";
+        return $"Next enemy attack: LIGHT attack, {intent.Damage} damage.";
     }
 
     // Hits of a combo (as the intent counts them: Raise Shield steps don't hit).

@@ -148,7 +148,7 @@ public class ChainBarView : MonoBehaviour
             icon.color = Color.white;
             chipCosts[i].gameObject.SetActive(false);
 
-            if (i < chain.Count)
+            if (i < chain.Cards.Count && chain.Cards[i] != null)
             {
                 CardDataSO data = chain.Cards[i].Data;
                 chain.GetGroup(i, out int groupStart, out int groupLength);
@@ -178,7 +178,7 @@ public class ChainBarView : MonoBehaviour
                 {
                     chipCosts[i].gameObject.SetActive(true);
                     chipCosts[i].text = chain.GetSlotCost(i).ToString();
-                    chipCosts[i].color = chain.Momentum != null && chain.Momentum.CanAfford(chain.GetSlotCost(i)) && i == chain.Count
+                    chipCosts[i].color = chain.Momentum != null && chain.Momentum.CanAfford(chain.GetSlotCost(i)) && i == chain.FirstEmptySlot
                         ? skin.momentumLight : skin.textDim;
                 }
             }
@@ -189,7 +189,7 @@ public class ChainBarView : MonoBehaviour
             bool isLinked = chain.IsLinked(i);
             links[i].sprite = isLinked ? skin.iconLink : skin.nodeLine;
             // Plain line = the border colour of the card it leads to, a little darker (like the sword path dots).
-            links[i].color = isLinked ? skin.momentumLight : (i + 1 < chain.Count ? GetLeadColor(i + 1) : skin.stone);
+            links[i].color = isLinked ? skin.momentumLight : (i + 1 < chain.Cards.Count && chain.Cards[i + 1] != null ? GetLeadColor(i + 1) : skin.stone);
             links[i].rectTransform.sizeDelta = isLinked ? UIFactory.ArtSize(skin, skin.iconLink, new Vector2(8, 8)) * 0.75f : new Vector2(20f, skin.artScale);
         }
     }

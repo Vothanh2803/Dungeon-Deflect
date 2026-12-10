@@ -1,6 +1,7 @@
 using System;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 // Hold (or right click) a UI element -> LongPressed.
 // On a Button: the click that ends a long press must do nothing -> check ConsumeLongPress() in the click handler.
@@ -11,6 +12,7 @@ public class LongPressTrigger : MonoBehaviour, IPointerDownHandler, IPointerUpHa
     private bool isPressed;
     private bool wasLongPressed;
     private float pressTime;
+    private HoldFillOverlay holdFill;   // a light white layer with this graphic's shape fills it while it is held
 
     public event Action LongPressed;
 
@@ -40,13 +42,29 @@ public class LongPressTrigger : MonoBehaviour, IPointerDownHandler, IPointerUpHa
 
     public void OnPointerExit(PointerEventData eventData) => isPressed = false;
 
-    private void OnDisable() => isPressed = false;
+    private void OnDisable()
+    {
+        isPressed = false;
+        holdFill?.Set(0f);
+    }
 
     private void Update()
     {
-        if (!isPressed || Time.unscaledTime - pressTime < holdTime) return;
+        float held = Time.unscaledTime - pressTime;
+        if (isPressed && LongPressed != null)
+        {
+            if (holdFill == null)
+            {
+                Image image = GetComponent<Image>();
+                if (image != null) holdFill = new HoldFillOverlay((RectTransform)transform, image, 4f);
+            }
+            holdFill?.SetHeld(held, holdTime);
+        }
+        else holdFill?.Set(0f);
+        if (!isPressed || held < holdTime) return;
 
         isPressed = false;
+        holdFill?.Set(0f);
         wasLongPressed = true;
         LongPressed?.Invoke();
     }

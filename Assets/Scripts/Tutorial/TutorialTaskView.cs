@@ -11,6 +11,9 @@ public class TutorialTaskView : MonoBehaviour
     private const float PadX = 28f;
     private const float Height = 56f;
     private const float CheckGap = 16f;
+    private const float NoteHeight = 34f;   // the small "(...)" line under the task (the box grows by this)
+    private const float PadY = 8f;          // with a note: space above the task and under the note
+    private const float NoteRow = 30f;
 
     private static readonly Color TextColor = Color.white;
     private static readonly Color DoneColor = new Color(0.62f, 0.65f, 0.71f, 0.75f);   // grey, a little faded
@@ -20,8 +23,10 @@ public class TutorialTaskView : MonoBehaviour
     private CanvasGroup group;
     private Image back;
     private TMP_Text label;
+    private TMP_Text noteLabel;
     private Image check;
     private string text = "";
+    private string note = "";
     private int total = 1;
     private int done;
     private bool isComplete;
@@ -46,19 +51,23 @@ public class TutorialTaskView : MonoBehaviour
         UIFactory.Stretch(back.rectTransform);
         label = UIFactory.CreateText("Text", root, skin, "", skin != null ? skin.fontMedium : 32f, TextColor, TextAlignmentOptions.Left);
         label.textWrappingMode = TextWrappingModes.NoWrap;
+        noteLabel = UIFactory.CreateText("Note", root, skin, "", skin != null ? skin.fontSmall : 24f, TextColor, TextAlignmentOptions.Center);
+        noteLabel.textWrappingMode = TextWrappingModes.NoWrap;
         check = UIFactory.CreateImage("Check", root, skin != null ? skin.iconCheck : null, skin != null ? skin.heal : Color.green);
         check.preserveAspect = true;
         SetVisible(false, true);
     }
 
-    // A new task: white, "0/N", no tick.
-    public void Show(string taskText, int doneCount, int totalCount)
+    // A new task: white, "0/N", no tick. taskNote: a smaller "(...)" line under it (null / empty = none).
+    public void Show(string taskText, int doneCount, int totalCount, string taskNote = null)
     {
         text = taskText;
+        note = string.IsNullOrEmpty(taskNote) ? "" : taskNote;
         total = Mathf.Max(1, totalCount);
         done = Mathf.Clamp(doneCount, 0, total);
         isComplete = false;
         label.color = TextColor;
+        noteLabel.color = TextColor;
         check.gameObject.SetActive(false);
         Layout();
         SetVisible(true, false);
@@ -88,6 +97,7 @@ public class TutorialTaskView : MonoBehaviour
         isComplete = true;   // the coloured words go grey too
         Layout();
         label.color = DoneColor;
+        noteLabel.color = DoneColor;
         check.gameObject.SetActive(true);
         RectTransform tick = check.rectTransform;
         tick.DOKill(true);
@@ -108,13 +118,26 @@ public class TutorialTaskView : MonoBehaviour
     {
         string shown = isComplete ? Regex.Replace(text, "</?color[^>]*>", "") : text;
         label.text = $"{shown}  {done}/{total}";
+        bool hasNote = note.Length > 0;
+        noteLabel.gameObject.SetActive(hasNote);
+        noteLabel.text = isComplete ? Regex.Replace(note, "</?color[^>]*>", "") : note;
         float textWidth = label.GetPreferredValues(label.text).x;
+        float noteWidth = hasNote ? noteLabel.GetPreferredValues(noteLabel.text).x : 0f;
         float checkSize = skin != null ? UIFactory.ArtSize(skin, skin.iconCheck, new Vector2(9, 9)).y : 36f;
-        float width = PadX + textWidth + CheckGap + checkSize + PadX;
-        root.sizeDelta = new Vector2(width, Height);
-        UIFactory.Place(label.rectTransform, UIFactory.Left, UIFactory.Left, new Vector2(PadX, 0f), new Vector2(textWidth + 4f, Height));
-        UIFactory.Place(check.rectTransform, UIFactory.Left, UIFactory.Left, new Vector2(PadX + textWidth + CheckGap, 0f),
+        // The box keeps one width (room for the tick); every line is centred in it, the task line with its tick once done.
+        float width = PadX + Mathf.Max(textWidth + CheckGap + checkSize, noteWidth) + PadX;
+        float height = Height + (hasNote ? NoteHeight : 0f);   // the box grows upward (bottom pivot)
+        root.sizeDelta = new Vector2(width, height);
+        float taskRow = hasNote ? height - PadY * 2f - NoteRow : Height;
+        float taskY = -(hasNote ? PadY : 0f) - taskRow * 0.5f;
+        float lineWidth = textWidth + (isComplete ? CheckGap + checkSize : 0f);
+        float lineLeft = -lineWidth * 0.5f;
+        UIFactory.Place(label.rectTransform, UIFactory.Top, UIFactory.Left, new Vector2(lineLeft, taskY), new Vector2(textWidth + 4f, taskRow));
+        UIFactory.Place(check.rectTransform, UIFactory.Top, UIFactory.Left, new Vector2(lineLeft + textWidth + CheckGap, taskY),
                         new Vector2(checkSize, checkSize));
+        if (hasNote)
+            UIFactory.Place(noteLabel.rectTransform, UIFactory.Top, UIFactory.Center,
+                            new Vector2(0f, -height + PadY + NoteRow * 0.5f), new Vector2(noteWidth + 4f, NoteRow));
     }
 
     private void SetVisible(bool visible, bool instant)

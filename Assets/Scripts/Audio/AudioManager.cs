@@ -7,11 +7,11 @@ public class AudioManager : MonoBehaviour
 {
     public static AudioManager Instance { get; private set; }
 
-    private const string MusicVolumeKey = "BGM_Volume_Save_v3";
-    private const string SfxVolumeKey = "SFX_Volume_Save";
+    private const string MusicVolumeKey = "BGM_Volume_Save_v4";   // new keys: everyone starts at the new 100% default
+    private const string SfxVolumeKey = "SFX_Volume_Save_v2";
     private const float VolumeStep = 0.1f;
-    public const float DefaultMusicVolume = 0.5f;
-    public const float DefaultSfxVolume = 0.5f;
+    public const float DefaultMusicVolume = 1f;
+    public const float DefaultSfxVolume = 1f;
 
     [Header("Music")]
     [Tooltip("Optional. Created on this object when empty.")]

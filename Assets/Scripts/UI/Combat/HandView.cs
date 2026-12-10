@@ -178,7 +178,7 @@ public class HandView : MonoBehaviour
         {
             if (views.ContainsKey(hand[i])) continue;
             bool isReturning = cardsInChain.Remove(hand[i]);
-            CardView view = CreateView(hand[i], isReturning ? GetChainSlot(turn.Chain.Count) : deckAnchor);
+            CardView view = CreateView(hand[i], isReturning ? GetChainSlot(turn.Chain.LastVacatedSlot) : deckAnchor);
             views[hand[i]] = view;
             if (!isReturning && !turn.IsPlanning) QueueDeal(view);   // turn start: dealt once the panel is in
             else if (!isReturning && !IsReshuffling) CardDealt?.Invoke(0);   // DRAW 1
@@ -200,7 +200,8 @@ public class HandView : MonoBehaviour
     {
         foreach (KeyValuePair<CardInstance, CardView> pair in views)
             pair.Value.SetDimmed(turn.ActionFilter != null && !turn.Allows(TurnAction.AddCard, pair.Key)
-                                 && !turn.Allows(TurnAction.DiscardCard, pair.Key));   // the tutorial's card to throw away stays lit
+                                 && !turn.Allows(TurnAction.DiscardCard, pair.Key)     // the tutorial's card to throw away stays lit
+                                 && !turn.Allows(TurnAction.ViewDetails, pair.Key));   // ... and the one to hold for details
     }
 
     // Hand order with a slight fan. A dragged card stays under the finger, on top.

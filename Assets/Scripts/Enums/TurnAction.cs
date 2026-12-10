@@ -8,5 +8,6 @@ public enum TurnAction
     DrawOne,      // DRAW 1
     Execute,      // EXECUTE the chain
     OpenChain,    // open the chain details (sword path)
-    CloseChain    // close them (dim / collapse button)
+    CloseChain,   // close them (dim / collapse button)
+    ViewDetails   // only asked by the hand's dimming: the tutorial's card to hold for its details stays lit
 }

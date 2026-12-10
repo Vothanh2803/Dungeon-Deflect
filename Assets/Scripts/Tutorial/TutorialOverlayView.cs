@@ -48,6 +48,7 @@ public class TutorialOverlayView : MonoBehaviour
     private readonly List<Image[]> extraSides = new List<Image[]>();
     private readonly List<RectTransform> single = new List<RectTransform>(1);
     private RectTransform panelUnder;   // TapEach: the box sits right under this target
+    private readonly List<RectTransform[]> frameGroups = new List<RectTransform[]>();   // ShowFrames: one frame each
     private bool wasTapped;
     private float hideAt = -1f;
     private Action endContinue;
@@ -101,6 +102,18 @@ public class TutorialOverlayView : MonoBehaviour
         return TapRoutine(text, true, pointAt);
     }
 
+    // A hint box that waits for nothing and blocks nothing, with one gold frame around each group of rects (a group's
+    // rects share one frame); the box sits right under 'under'.
+    public void ShowFrames(string text, RectTransform under, params RectTransform[][] groups)
+    {
+        hideAt = -1f;
+        SetHint(text, false, null, true);
+        panelUnder = under;
+        if (groups != null)
+            foreach (RectTransform[] group in groups) if (group != null && group.Length > 0) frameGroups.Add(group);
+        LateUpdate();
+    }
+
     private IEnumerator TapRoutine(string text, bool separate, RectTransform[] pointAt)
     {
         hideAt = -1f;
@@ -123,6 +136,7 @@ public class TutorialOverlayView : MonoBehaviour
         isSeparate = false;
         panelUnder = null;
         targets.Clear();
+        frameGroups.Clear();
         hideAt = -1f;
         if (hintPanel != null) hintPanel.gameObject.SetActive(false);
         if (frame != null) frame.gameObject.SetActive(false);
@@ -137,6 +151,7 @@ public class TutorialOverlayView : MonoBehaviour
         isFrameOnly = false;
         isSeparate = separate;
         targets.Clear();
+        frameGroups.Clear();
         if (pointAt != null)
             foreach (RectTransform target in pointAt) if (target != null) targets.Add(target);
 
@@ -222,10 +237,12 @@ public class TutorialOverlayView : MonoBehaviour
     {
         arrow.gameObject.SetActive(false);
         int shown = 0;
-        foreach (RectTransform target in targets)
+        int count = frameGroups.Count > 0 ? frameGroups.Count : targets.Count;
+        for (int g = 0; g < count; g++)
         {
             single.Clear();
-            single.Add(target);
+            if (frameGroups.Count > 0) { foreach (RectTransform part in frameGroups[g]) if (part != null) single.Add(part); }
+            else single.Add(targets[g]);
             if (!TryGetBounds(single, out Rect area)) continue;
             area.xMin -= FramePadding; area.xMax += FramePadding;
             area.yMin -= FramePadding; area.yMax += FramePadding;

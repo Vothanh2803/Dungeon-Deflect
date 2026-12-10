@@ -8,9 +8,11 @@ public class PlayerDeflectInput : MonoBehaviour
     [SerializeField] private PlayerController playerController;
 
     [Header("Deflect Setting")]
-    [SerializeField, Min(0f)] private float baseTapWindow = 0.35f;
+    [SerializeField, Min(0f)] private float baseTapWindow = 0.24f;
     [Tooltip("The tap window never shrinks below this (30 ms).")]
     [SerializeField, Min(0f)] private float minTapWindow = 0.03f;
+    [Tooltip("The tap window never grows above this, whatever adds to it (Adaptive Assist, Calm Mind and other cards, lessons).")]
+    [SerializeField, Min(0.01f)] private float maxTapWindow = 0.45f;
     [Tooltip("Taps within Spam Reset Time of the previous one that bring the window from Base down to Min, in even steps "
              + "(2 -> 0.28, 0.155, 0.03).")]
     [SerializeField, Min(1)] private int spamTapsToMin = 2;
@@ -19,6 +21,7 @@ public class PlayerDeflectInput : MonoBehaviour
     [Header("Charge Setting")]
     [SerializeField, Min(0f)] private float chargeTime = 0.4f;
     [SerializeField, Min(0f)] private float chargeTolerance = 0.15f;
+    [Tooltip("With Adaptive Assist on, the charged window never goes below its hardest limit (0.20) - that is the start.")]
     [SerializeField, Min(0f)] private float chargedWindow = 0.18f;
 
     private float pressTime = -999f;
@@ -37,8 +40,12 @@ public class PlayerDeflectInput : MonoBehaviour
 
     public float ChargeTime => chargeTime;
     public float ChargeTolerance => chargeTolerance * ChargeToleranceScale;   // HeavyMarkView: when the blood mark shows
-    public float ChargedWindow => AssistChargedWindow > 0f ? AssistChargedWindow : chargedWindow * ChargedWindowScale;
+    // Base x Adaptive Assist scale, kept inside Adaptive Assist's limits (the charged base starts at the hardest limit).
+    public float ChargedWindow => Mathf.Clamp(BaseChargedWindow * ChargedWindowScale, ChargedWindowLimits.x, ChargedWindowLimits.y);
+    // The tap window before the spam penalty and the card bonus (same rule).
+    public float AdaptiveTapWindow => Mathf.Clamp(baseTapWindow * TapWindowScale, TapWindowLimits.x, TapWindowLimits.y);
     public float BaseTapWindow => baseTapWindow;
+    public float BaseChargedWindow => Mathf.Max(chargedWindow, ChargedWindowLimits.x);
     public float SpamResetTime => spamResetTime;
 
     public float TapWindowScale { get; set; } = 1f;
@@ -47,8 +54,9 @@ public class PlayerDeflectInput : MonoBehaviour
 
     public bool IsChargeUnlocked { get; set; } = true;
 
-    public float AssistTapWindow { get; set; }
-    public float AssistChargedWindow { get; set; }
+    // Adaptive Assist's limits (x = hardest, y = easiest); no limit while it is off.
+    public Vector2 TapWindowLimits { get; set; } = new Vector2(0f, float.MaxValue);
+    public Vector2 ChargedWindowLimits { get; set; } = new Vector2(0f, float.MaxValue);
 
     // Defense cards (Calm Mind...) widen both windows during the Enemy turn.
     private float WindowBonus
@@ -117,8 +125,10 @@ public class PlayerDeflectInput : MonoBehaviour
         pressTime = Time.time;
         spamPressTime = pressTime;
         isPressed = true;
-        float window = AssistTapWindow > 0f ? AssistTapWindow : Mathf.Max(minTapWindow, currentTapWindow * TapWindowScale);
-        DeflectTapped?.Invoke(pressTime, window + WindowBonus);
+        // Spam shrinks the window by the same ratio as the base (down to Min, below the adaptive limit).
+        float spam = baseTapWindow > 0f ? currentTapWindow / baseTapWindow : 1f;
+        float window = Mathf.Max(minTapWindow, AdaptiveTapWindow * spam);
+        DeflectTapped?.Invoke(pressTime, Mathf.Min(window + WindowBonus, maxTapWindow));
 
         if (!IsChargeUnlocked)   // locked: the hold does nothing, the press is over
         {

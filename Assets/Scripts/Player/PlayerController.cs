@@ -37,5 +37,6 @@ public class PlayerController : MonoBehaviour
     {
         if (GetComponent<PlayerShield>() == null) gameObject.AddComponent<PlayerShield>();
         if (GetComponent<AdaptiveAssist>() == null) gameObject.AddComponent<AdaptiveAssist>();
+        if (GetComponent<DeflectSparkFx>() == null) gameObject.AddComponent<DeflectSparkFx>();
     }
 }

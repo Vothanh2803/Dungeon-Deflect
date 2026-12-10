@@ -51,6 +51,9 @@ public class CardDetailView : MonoBehaviour
 
     public bool IsOpen => isOpen;
 
+    // A card's details were opened (instance: a hand / chain card, null for card data such as a compile card).
+    public event System.Action<CardInstance, CardDataSO> Opened;
+
     private void Awake()
     {
         group = GetComponent<CanvasGroup>();
@@ -85,6 +88,7 @@ public class CardDetailView : MonoBehaviour
         history.Clear();
         ShowEntry(new Entry { instance = cardInstance, data = cardInstance.Data, canAdd = canAdd });
         OpenPanel();
+        Opened?.Invoke(cardInstance, cardInstance.Data);
     }
 
     // Any card data, e.g. a compile card (no ADD TO CHAIN).
@@ -94,6 +98,7 @@ public class CardDetailView : MonoBehaviour
         history.Clear();
         ShowEntry(new Entry { data = data });
         OpenPanel();
+        Opened?.Invoke(null, data);
     }
 
     public void Close()

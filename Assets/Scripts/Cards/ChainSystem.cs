@@ -3,10 +3,12 @@ using System.Collections.Generic;
 using UnityEngine;
 
 // The Chain built during the Player turn (rules: PROJECT_CONTEXT §2 + claude/CARD_DESIGN.md).
-//  - Up to 5 slots, always filled from slot 1 (no gaps). A card can be dropped between others (TryInsert).
-//    Slots 4 / 5 cost Momentum when they get filled;
-//    taking any card out shifts the rest left and refunds the cost of the slot that became empty.
-//    A card only goes back to the hand if the hand is not full (max hand size).
+//  - Up to 5 slots. A card stays in the slot it was put in: a tap puts it in the lowest empty slot, a drag in the
+//    slot it is dropped on (empty slots may stay between cards; the chain runs left to right and skips them).
+//  - Slots 4 / 5 cost Momentum while a card sits in them; moving a card to a cheaper / dearer slot refunds / costs
+//    the difference, taking it out refunds its slot.
+//  - Compile links join two cards in neighbouring slots only.
+//  - A card only goes back to the hand if the hand is not full (max hand size).
 public class ChainSystem : MonoBehaviour
 {
     public enum LinkState
@@ -21,17 +23,46 @@ public class ChainSystem : MonoBehaviour
     [SerializeField] private DeckSystem deck;
     [SerializeField] private MomentumSystem momentum;
 
-    private readonly List<CardInstance> cards = new List<CardInstance>();
-    private readonly List<bool> linkedToNext = new List<bool>();   // same length as cards; last entry always false
+    private readonly List<CardInstance> slots = new List<CardInstance>();   // SlotCount entries, null = empty slot
+    private readonly List<bool> linkedToNext = new List<bool>();           // slot i linked to slot i + 1
     private bool isLocked;
 
-    public IReadOnlyList<CardInstance> Cards => cards;
-    public int Count => cards.Count;
+    // One entry per slot (null = empty), index = slot.
+    public IReadOnlyList<CardInstance> Cards { get { EnsureSlots(); return slots; } }
+    // Cards in the chain (filled slots).
+    public int Count
+    {
+        get
+        {
+            int count = 0;
+            foreach (CardInstance card in slots) if (card != null) count++;
+            return count;
+        }
+    }
     public int SlotCount => Database != null ? Database.SlotCount : 5;
-    public bool IsFull => cards.Count >= SlotCount;
+    public int FirstEmptySlot
+    {
+        get
+        {
+            EnsureSlots();
+            for (int i = 0; i < slots.Count; i++) if (slots[i] == null) return i;
+            return -1;
+        }
+    }
+    public int LastFilledSlot
+    {
+        get
+        {
+            EnsureSlots();
+            for (int i = slots.Count - 1; i >= 0; i--) if (slots[i] != null) return i;
+            return -1;
+        }
+    }
+    public int LastVacatedSlot { get; private set; } = -1;   // the slot the last card taken back to the hand left
+    public bool IsFull => FirstEmptySlot < 0;
     public bool IsLocked => isLocked;
     public int LinkCost => Database != null ? RunUpgrades.LinkCost(Database.CompileLinkCost) : 0;   // MOMENTUM II upgrade
-    public int NextSlotCost => IsFull ? 0 : GetSlotCost(cards.Count);
+    public int NextSlotCost => IsFull ? 0 : GetSlotCost(FirstEmptySlot);
     public MomentumSystem Momentum => momentum;
 
     private CardDatabaseSO Database => deck != null ? deck.Database : null;
@@ -45,41 +76,46 @@ public class ChainSystem : MonoBehaviour
         if (momentum == null) Debug.LogError("ChainSystem can't find MomentumSystem", this);
     }
 
+    private void EnsureSlots()
+    {
+        int size = SlotCount;
+        while (slots.Count < size) slots.Add(null);
+        while (linkedToNext.Count < size) linkedToNext.Add(false);
+    }
+
     public int GetSlotCost(int slotIndex) => Database != null ? RunUpgrades.SlotCost(slotIndex, Database.GetSlotCost(slotIndex)) : 0;   // MOMENTUM III
-    public bool Contains(CardInstance card) => cards.Contains(card);
-    public int IndexOf(CardInstance card) => cards.IndexOf(card);
+    public bool Contains(CardInstance card) => card != null && slots.Contains(card);
+    public int IndexOf(CardInstance card) => card != null ? slots.IndexOf(card) : -1;
+    public bool IsEmptySlot(int slotIndex)
+    {
+        EnsureSlots();
+        return slotIndex >= 0 && slotIndex < slots.Count && slots[slotIndex] == null;
+    }
 
     // ---------- Add / remove ----------
 
-    public bool CanAdd(CardInstance card)
+    public bool CanAdd(CardInstance card) => CanPlace(card, FirstEmptySlot);
+
+    public bool CanPlace(CardInstance card, int slotIndex)
     {
-        return !isLocked && card != null && !IsFull && !cards.Contains(card)
-               && deck.HandContains(card) && momentum.CanAfford(NextSlotCost);
+        return !isLocked && card != null && IsEmptySlot(slotIndex) && !Contains(card)
+               && deck.HandContains(card) && momentum.CanAfford(GetSlotCost(slotIndex));
     }
 
-    public bool TryAdd(CardInstance card) => TryInsert(card, cards.Count);
+    // Tap: the lowest empty slot.
+    public bool TryAdd(CardInstance card) => TryInsert(card, FirstEmptySlot);
 
-    // Puts the card at slotIndex (cards after it move one slot right; past the last card = at the end).
-    // The newly filled slot is paid like any new card (slots 4 / 5). Dropping a card between two linked
-    // cards breaks that link and refunds it.
+    // Puts the card in this empty slot (-1 = the lowest empty one), paying the slot (4 / 5).
     public bool TryInsert(CardInstance card, int slotIndex)
     {
-        if (!CanAdd(card)) return false;
-        if (!momentum.TrySpend(NextSlotCost)) return false;
-
-        int index = Mathf.Clamp(slotIndex, 0, cards.Count);
-        int refund = 0;
-        if (index > 0 && index < cards.Count && linkedToNext[index - 1])
-        {
-            linkedToNext[index - 1] = false;
-            refund = LinkCost;
-        }
+        if (slotIndex < 0) slotIndex = FirstEmptySlot;
+        if (!CanPlace(card, slotIndex)) return false;
+        if (!momentum.TrySpend(GetSlotCost(slotIndex))) return false;
 
         // Into the chain BEFORE leaving the hand: HandChanged listeners check Contains() to fly the card to the chain.
-        cards.Insert(index, card);
-        linkedToNext.Insert(index, false);
+        slots[slotIndex] = card;
+        linkedToNext[slotIndex] = false;
         deck.TakeFromHand(card);
-        momentum.Add(refund);
         ChainChanged?.Invoke();
         return true;
     }
@@ -87,21 +123,12 @@ public class ChainSystem : MonoBehaviour
     public bool TryRemove(CardInstance card)
     {
         if (isLocked) return false;
-        int index = cards.IndexOf(card);
+        int index = IndexOf(card);
         if (index < 0 || deck.IsHandFull) return false;
 
-        int refund = GetSlotCost(cards.Count - 1);   // the last slot becomes empty
-        if (index > 0 && linkedToNext[index - 1])
-        {
-            linkedToNext[index - 1] = false;
-            refund += LinkCost;
-        }
-        if (linkedToNext[index]) refund += LinkCost;
-
-        cards.RemoveAt(index);
-        linkedToNext.RemoveAt(index);
-        if (linkedToNext.Count > 0) linkedToNext[linkedToNext.Count - 1] = false;
-
+        int refund = GetSlotCost(index) + UnlinkAround(index);
+        slots[index] = null;
+        LastVacatedSlot = index;
         momentum.Add(refund);
         deck.ReturnToHand(card);
         ChainChanged?.Invoke();
@@ -110,13 +137,15 @@ public class ChainSystem : MonoBehaviour
 
     public bool TryReplace(CardInstance card, int slotIndex)
     {
-        if (isLocked || card == null || slotIndex < 0 || slotIndex >= cards.Count || cards.Contains(card)
+        EnsureSlots();
+        if (isLocked || card == null || slotIndex < 0 || slotIndex >= slots.Count || slots[slotIndex] == null || Contains(card)
             || !deck.HandContains(card)) return false;
 
-        CardInstance old = cards[slotIndex];
+        CardInstance old = slots[slotIndex];
         int refund = UnlinkAround(slotIndex);
         // Into the chain BEFORE leaving the hand: HandChanged listeners check Contains() to fly the card to the chain.
-        cards[slotIndex] = card;
+        slots[slotIndex] = card;
+        LastVacatedSlot = slotIndex;
         deck.TakeFromHand(card);
         deck.ReturnToHand(old);
         momentum.Add(refund);
@@ -124,27 +153,42 @@ public class ChainSystem : MonoBehaviour
         return true;
     }
 
+    // Chain card from slot a onto slot b: a filled b = the two swap; an empty b = the card moves there (paying /
+    // getting back the difference of the two slots' costs).
     public bool TrySwap(int a, int b)
     {
-        if (isLocked || a == b || a < 0 || b < 0 || a >= cards.Count || b >= cards.Count) return false;
+        EnsureSlots();
+        if (isLocked || a == b || a < 0 || b < 0 || a >= slots.Count || b >= slots.Count || slots[a] == null) return false;
+
+        if (slots[b] == null)
+        {
+            int extra = GetSlotCost(b) - GetSlotCost(a);
+            if (extra > 0 && !momentum.TrySpend(extra)) return false;
+            int moveRefund = UnlinkAround(a) + (extra < 0 ? -extra : 0);
+            slots[b] = slots[a];
+            slots[a] = null;
+            linkedToNext[b] = false;
+            momentum.Add(moveRefund);
+            ChainChanged?.Invoke();
+            return true;
+        }
 
         int refund = UnlinkAround(a) + UnlinkAround(b);
-        (cards[a], cards[b]) = (cards[b], cards[a]);
+        (slots[a], slots[b]) = (slots[b], slots[a]);
         momentum.Add(refund);
         ChainChanged?.Invoke();
         return true;
     }
 
+    // Out of the chain without going back to the hand (thrown on DISCARD by the caller).
     public bool TryTakeOut(CardInstance card)
     {
         if (isLocked) return false;
-        int index = cards.IndexOf(card);
+        int index = IndexOf(card);
         if (index < 0) return false;
 
-        int refund = GetSlotCost(cards.Count - 1) + UnlinkAround(index);   // the last slot becomes empty
-        cards.RemoveAt(index);
-        linkedToNext.RemoveAt(index);
-        if (linkedToNext.Count > 0) linkedToNext[linkedToNext.Count - 1] = false;
+        int refund = GetSlotCost(index) + UnlinkAround(index);
+        slots[index] = null;
         momentum.Add(refund);
         ChainChanged?.Invoke();
         return true;
@@ -153,6 +197,7 @@ public class ChainSystem : MonoBehaviour
     // Undoes the links on both sides of a slot; returns the Momentum to give back.
     private int UnlinkAround(int index)
     {
+        EnsureSlots();
         int refund = 0;
         if (index > 0 && linkedToNext[index - 1])
         {
@@ -169,15 +214,20 @@ public class ChainSystem : MonoBehaviour
 
     // ---------- Compile links (between slot i and i+1) ----------
 
-    public bool IsLinked(int index) => index >= 0 && index < linkedToNext.Count - 1 && linkedToNext[index];
+    public bool IsLinked(int index)
+    {
+        EnsureSlots();
+        return index >= 0 && index < slots.Count - 1 && linkedToNext[index];
+    }
 
     public LinkState GetLinkState(int index)
     {
-        if (index < 0 || index >= cards.Count - 1) return LinkState.None;
+        EnsureSlots();
+        if (index < 0 || index >= slots.Count - 1 || slots[index] == null || slots[index + 1] == null) return LinkState.None;
         if (linkedToNext[index]) return LinkState.Linked;
 
-        CardDataSO left = cards[index].Data;
-        CardDataSO right = cards[index + 1].Data;
+        CardDataSO left = slots[index].Data;
+        CardDataSO right = slots[index + 1].Data;
         if (!left.CanCompile || !right.CanCompile || left.CardType != right.CardType) return LinkState.None;
 
         if (FindMergedCompile(index) == null) return LinkState.Invalid;
@@ -206,6 +256,8 @@ public class ChainSystem : MonoBehaviour
     // The compile card the group would become if slot index and index+1 were linked (null = not a recipe).
     public CardDataSO FindMergedCompile(int index)
     {
+        EnsureSlots();
+        if (index < 0 || index >= slots.Count - 1 || slots[index] == null || slots[index + 1] == null) return null;
         GetGroup(index, out int leftStart, out int leftLength);
         GetGroup(index + 1, out int rightStart, out int rightLength);
         return FindCompile(leftStart, leftLength + rightLength);
@@ -214,31 +266,36 @@ public class ChainSystem : MonoBehaviour
     // Compile card of the linked group that contains slot index (null = the card is not linked).
     public CardDataSO GetGroupCompile(int index)
     {
-        if (index < 0 || index >= cards.Count) return null;
+        EnsureSlots();
+        if (index < 0 || index >= slots.Count || slots[index] == null) return null;
         GetGroup(index, out int start, out int length);
         return FindCompile(start, length);
     }
 
-    // Group = run of linked cards that contains slot index.
+    // Group = run of linked cards that contains slot index (links only join two filled neighbouring slots).
     public void GetGroup(int index, out int start, out int length)
     {
+        EnsureSlots();
         start = index;
         while (start > 0 && linkedToNext[start - 1]) start--;
 
         int end = index;
-        while (end < cards.Count - 1 && linkedToNext[end]) end++;
+        while (end < slots.Count - 1 && linkedToNext[end]) end++;
         length = end - start + 1;
     }
 
     private CardDataSO FindCompile(int start, int length)
     {
-        if (length < 2 || length > 3 || Database == null) return null;
+        if (length < 2 || length > 3 || Database == null || start < 0 || start + length > slots.Count) return null;
 
-        CardType type = cards[start].Data.CardType;
+        CardInstance first = slots[start];
+        if (first == null) return null;
+        CardType type = first.Data.CardType;
         List<int> numbers = new List<int>(length);
         for (int i = start; i < start + length; i++)
         {
-            CardDataSO data = cards[i].Data;
+            if (slots[i] == null) return null;
+            CardDataSO data = slots[i].Data;
             if (!data.CanCompile || data.CardType != type || numbers.Contains(data.BaseNumber)) return null;
             numbers.Add(data.BaseNumber);
         }
@@ -247,33 +304,41 @@ public class ChainSystem : MonoBehaviour
 
     // ---------- Running ----------
 
+    // Left to right, empty slots skipped; a linked group = one action (its compile card).
     public List<ChainAction> BuildActions()
     {
+        EnsureSlots();
         List<ChainAction> actions = new List<ChainAction>();
         int index = 0;
-        while (index < cards.Count)
+        while (index < slots.Count)
         {
+            if (slots[index] == null)
+            {
+                index++;
+                continue;
+            }
             GetGroup(index, out int start, out int length);
-            CardDataSO data = length == 1 ? cards[start].Data : FindCompile(start, length);
+            CardDataSO data = length == 1 ? slots[start].Data : FindCompile(start, length);
             if (data == null)   // should not happen (links are validated); fall back to single cards
             {
                 for (int i = start; i < start + length; i++)
-                    actions.Add(new ChainAction(cards[i].Data, cards.GetRange(i, 1), i));
+                    if (slots[i] != null) actions.Add(new ChainAction(slots[i].Data, slots.GetRange(i, 1), i));
             }
-            else actions.Add(new ChainAction(data, cards.GetRange(start, length), start));
+            else actions.Add(new ChainAction(data, slots.GetRange(start, length), start));
 
             index = start + length;
         }
         return actions;
     }
 
-    // Momentum already paid for this chain (slots 4/5 + links). Shown as "★ before -> after".
+    // Momentum already paid for this chain (filled slots 4/5 + links). Shown as "★ before -> after".
     public int GetSpentMomentum()
     {
+        EnsureSlots();
         int spent = 0;
-        for (int i = 0; i < cards.Count; i++)
+        for (int i = 0; i < slots.Count; i++)
         {
-            spent += GetSlotCost(i);
+            if (slots[i] != null) spent += GetSlotCost(i);
             if (linkedToNext[i]) spent += LinkCost;
         }
         return spent;
@@ -313,9 +378,13 @@ public class ChainSystem : MonoBehaviour
     // After the chain ran: every card goes to the discard pile. Momentum is NOT refunded.
     public void ClearAfterExecution()
     {
-        foreach (CardInstance card in cards) deck.Discard(card);
-        cards.Clear();
-        linkedToNext.Clear();
+        EnsureSlots();
+        for (int i = 0; i < slots.Count; i++)
+        {
+            if (slots[i] != null) deck.Discard(slots[i]);
+            slots[i] = null;
+            linkedToNext[i] = false;
+        }
         isLocked = false;
         ChainChanged?.Invoke();
     }

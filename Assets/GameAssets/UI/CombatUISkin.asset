@@ -81,6 +81,21 @@ MonoBehaviour:
   deflectDiscPressed: {fileID: 21300000, guid: 503df490b13dd2345967af3def58e885, type: 3}
   deflectDiscDisabled: {fileID: 21300000, guid: 0f447a583f2363648bdde3c50c9858f2, type: 3}
   deflectIcon: {fileID: 21300000, guid: 805834a648bdbf348bf46a11c9cb8689, type: 3}
+  counterDisc: {fileID: 21300000, guid: 732bf554e2b94e5398ac43185c18c60c, type: 3}
+  counterDiscLit: {fileID: 21300000, guid: aa897db6d56140c1bf27623db4df28b2, type: 3}
+  counterDiscFail: {fileID: 21300000, guid: 7fa21bd13e6945469af4b3b566701d6a, type: 3}
+  counterDiscHit: {fileID: 21300000, guid: 3bf0e8f9f8a0447d9ace8337e7f0b2c6, type: 3}
+  counterGlyph: {fileID: 21300000, guid: e60e2bd1316343d099ef06bc96f118f3, type: 3}
+  counterGlyphFail: {fileID: 21300000, guid: 9991928c6df64c47bf91b023f0a12364, type: 3}
+  counterCrack: {fileID: 21300000, guid: 13715d9ff99d4af8883d88159c4b3b37, type: 3}
+  counterBurst0: {fileID: 21300000, guid: 958fc66b65fa4b64ab5107a121dbaec5, type: 3}
+  counterBurst1: {fileID: 21300000, guid: 4a16ffbfebb74234819b4c6fa32ed4d3, type: 3}
+  counterBurst2: {fileID: 21300000, guid: cc49163186ea437c9c0d67ff4577b8a8, type: 3}
+  fxDeflectSpark0: {fileID: 21300000, guid: e6cf1b6f0cac48318a9943cdc42fc06b, type: 3}
+  fxDeflectSpark1: {fileID: 21300000, guid: 98732012ec9946689f1a27fe5d1244bc, type: 3}
+  fxDeflectSpark2: {fileID: 21300000, guid: 709c2860d5274102b5c8e18cfaa4e8ef, type: 3}
+  fxDeflectSpark3: {fileID: 21300000, guid: 2927f992e6624673817131f9b63ff199, type: 3}
+  fxDeflectSpark4: {fileID: 21300000, guid: 26b7da2df5044f4d80bd55f56e763bed, type: 3}
   nodeDone: {fileID: 21300000, guid: 1dc7416ce3b2f7b409971e352f22a2c5, type: 3}
   nodeCurrent: {fileID: 21300000, guid: 19b1dda19173bbf43915342ba5998a7b, type: 3}
   nodeFuture: {fileID: 21300000, guid: a78eed5f56abd164697e6bc229390d60, type: 3}

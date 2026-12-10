@@ -57,6 +57,7 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
     private float pressTime;
     private Tween shakeTween;
     private bool isFaceLaidOut;
+    private HoldFillOverlay holdFill;   // hold-to-see-details layer (made on the first hold)
 
     public CardInstance Card => card;
     public CardDataSO Data => data;
@@ -235,6 +236,7 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
     {
         isPressed = false;
         shakeTween?.Kill(true);
+        SetHoldRing(0f);
     }
 
     // ---------- Input ----------
@@ -267,11 +269,27 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
 
     private void Update()
     {
-        if (!isPressed || longPressFired || Time.unscaledTime - pressTime < longPressTime) return;
+        bool isHolding = isPressed && !longPressFired && LongPressed != null;
+        float held = Time.unscaledTime - pressTime;
+        SetHoldRing(isHolding ? HoldFillOverlay.Progress(held, longPressTime) : 0f);
+        if (!isPressed || longPressFired || held < longPressTime) return;
 
         longPressFired = true;
         isPressed = false;
+        SetHoldRing(0f);
         LongPressed?.Invoke(this);
+    }
+
+    // Holding a card: a light white layer with the card's own shape fills it from the bottom up (HoldFillOverlay) and
+    // the details open when it is full, so the player sees that holding does something. progress <= 0 hides it.
+    private void SetHoldRing(float progress)
+    {
+        if (progress <= 0f && holdFill == null) return;
+        // On the frame's parent: in the hand that is CardFeel's "Visual", which lifts / tilts / scales the card face.
+        RectTransform face = frame != null && frame.transform.parent is RectTransform parent ? parent : Rect;
+        // The frame's art window is see-through (the art image fills it): covered as a plain rectangle.
+        if (holdFill == null) holdFill = new HoldFillOverlay(face, frame, skin != null ? skin.artScale : 4f, art != null ? art.rectTransform : null);
+        holdFill.Set(progress);
     }
 
     // ---------- Drag ----------
@@ -286,6 +304,7 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
         }
 
         isPressed = false;   // a drag is not a tap
+        SetHoldRing(0f);
         DragStarted?.Invoke(this, eventData);
     }
 
