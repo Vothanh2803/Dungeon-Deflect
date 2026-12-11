@@ -74,6 +74,7 @@ public class CombatUISkinSO : ScriptableObject
     public Sprite iconCrown;
     public Sprite cardBack;
     public Sprite cardSelect;
+    public Sprite cardSelectMomentum;   // the same border in Momentum purple (chain: cards being compiled)
 
     [Header("Chain")]
     public Sprite slotEmpty;

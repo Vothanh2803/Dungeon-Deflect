@@ -18,6 +18,17 @@ public sealed class HoldFillOverlay
     private RectTransform fill;
     private readonly RectTransform[] solidAreas;   // see-through holes of the shape that must be covered too
     private RectTransform[] patches;
+    private Color color = FillColor;
+    private Image fillImage;
+    private Image[] patchImages;
+
+    // Another colour (CardView.SetFlash: a flat white / purple silhouette of the card).
+    public void SetColor(Color newColor)
+    {
+        color = newColor;
+        if (fillImage != null) fillImage.color = color;
+        if (patchImages != null) foreach (Image patch in patchImages) if (patch != null) patch.color = color;
+    }
 
     // host: the rect it covers (the overlay is stretched over it); shape: the Image whose sprite gives the outline;
     // solidAreas: rects (children of host) where the sprite is see-through but the layer must still cover (the card
@@ -103,12 +114,13 @@ public sealed class HoldFillOverlay
         fill.anchorMax = new Vector2(1f, 0f);
         fill.pivot = new Vector2(0.5f, 0f);
         fill.anchoredPosition = Vector2.zero;
-        Image fillImage = fillObject.GetComponent<Image>();
-        fillImage.color = FillColor;
+        fillImage = fillObject.GetComponent<Image>();
+        fillImage.color = color;
         fillImage.raycastTarget = false;
         root.gameObject.SetActive(false);
 
         patches = new RectTransform[solidAreas.Length];
+        patchImages = new Image[solidAreas.Length];
         for (int i = 0; i < patches.Length; i++)
         {
             GameObject patchObject = new GameObject("HoldFillPatch", typeof(RectTransform), typeof(Image));
@@ -117,7 +129,8 @@ public sealed class HoldFillOverlay
             patch.SetParent(host, false);
             patch.anchorMin = patch.anchorMax = patch.pivot = Vector2.zero;   // placed from the host's bottom-left
             Image patchImage = patchObject.GetComponent<Image>();
-            patchImage.color = FillColor;
+            patchImage.color = color;
+            patchImages[i] = patchImage;
             patchImage.raycastTarget = false;
             patchObject.SetActive(false);
             patches[i] = patch;

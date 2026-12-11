@@ -23,6 +23,7 @@ public class DeckSystem : MonoBehaviour
     public event Action HandChanged;
     public event Action PilesChanged;
     public event Action<int> DeckReshuffled;   // cards moved from the discard pile into the draw pile
+    public bool IsReshuffleHidden { get; set; }   // Training I: the discard goes back without the riffle animation
     public event Action<int> DrawBlocked;   // a draw stopped because the hand is full: how many cards were not drawn
 
     private void Awake()
@@ -74,6 +75,57 @@ public class DeckSystem : MonoBehaviour
             if (order[i] != null) drawPile.Add(new CardInstance(order[i]));
         HandChanged?.Invoke();
         PilesChanged?.Invoke();
+    }
+
+    // Tutorial: the whole deck is exactly these cards (one each, shuffled); hand and piles emptied.
+    public void SetDeck(IList<CardDataSO> cards)
+    {
+        drawPile.Clear();
+        hand.Clear();
+        discardPile.Clear();
+        foreach (CardDataSO card in cards) if (card != null) drawPile.Add(new CardInstance(card));
+        Shuffle(drawPile);
+        HandChanged?.Invoke();
+        PilesChanged?.Invoke();
+    }
+
+    // Tutorial: takes every card like this out of the deck (draw pile, discard pile and hand). Returns how many.
+    public int RemoveAll(Predicate<CardDataSO> match)
+    {
+        int removed = drawPile.RemoveAll(card => match(card.Data)) + discardPile.RemoveAll(card => match(card.Data))
+                      + hand.RemoveAll(card => match(card.Data));
+        if (removed == 0) return 0;
+        HandChanged?.Invoke();
+        PilesChanged?.Invoke();
+        return removed;
+    }
+
+    // Tutorial: the next draws are these cards, in this order. Each is taken from the draw pile or the discard pile
+    // (a card of the deck already used comes back); a card the deck does not have is made.
+    public void StackNext(IList<CardDataSO> cards)
+    {
+        var picked = new List<CardInstance>();
+        foreach (CardDataSO data in cards)
+        {
+            if (data == null) continue;
+            CardInstance found = TakeFirst(drawPile, data) ?? TakeFirst(discardPile, data);
+            picked.Add(found ?? new CardInstance(data));
+        }
+        // Draw() takes the LAST card of the pile: the first card of the order goes last.
+        for (int i = picked.Count - 1; i >= 0; i--) drawPile.Add(picked[i]);
+        PilesChanged?.Invoke();
+    }
+
+    private static CardInstance TakeFirst(List<CardInstance> pile, CardDataSO data)
+    {
+        for (int i = 0; i < pile.Count; i++)
+        {
+            if (pile[i].Data != data) continue;
+            CardInstance card = pile[i];
+            pile.RemoveAt(i);
+            return card;
+        }
+        return null;
     }
 
     // Returns how many cards were actually drawn (less than asked when the hand is full or both piles run out).
@@ -151,7 +203,7 @@ public class DeckSystem : MonoBehaviour
         drawPile.AddRange(discardPile);
         discardPile.Clear();
         Shuffle(drawPile);
-        DeckReshuffled?.Invoke(count);
+        if (!IsReshuffleHidden) DeckReshuffled?.Invoke(count);   // the hand's riffle animation + sound
         return true;
     }
 

@@ -22,13 +22,16 @@ public class TutorialDirector : MonoBehaviour
     private const string PostureGainHint = "Deflects fill his POSTURE.\nFull POSTURE + charged deflect = COUNTER!";
 
     [Header("Training I: scripted draws (CardDataSO ids, drawn in this order; then the shuffled starter deck)")]
-    [Tooltip("Not used (see Task Draws).")]
-    [SerializeField] private string[] scriptedDraws = { "ATK_1", "ATK_1", "ATK_2" };
-    [Tooltip("P1 draws 1 Attack, P2 draws 2 DIFFERENT Defense cards (they compile: Thorn Shield).")]
-    [SerializeField] private string[] taskDraws = { "ATK_1", "DEF_1", "DEF_2" };
-    [SerializeField] private int[] scriptedHandSizes = { 1, 2 };
-    [Tooltip("Turn 3 (free play starts): exactly these cards are dealt, left to right; then the shuffled deck.")]
-    [SerializeField] private string[] turnThreeHand = { "BUF_SHARPEN", "ATK_2", "ATK_3" };
+    [Tooltip("Training I: the whole deck (one of each). The scripted turns below take their cards from it (a used card "
+             + "comes back from the discard pile).")]
+    [SerializeField] private string[] tutorialDeck = { "BUF_SHARPEN", "ATK_1", "ATK_2", "ATK_3", "DEF_1", "DEF_2", "DEF_3" };
+    [Tooltip("Turn 1: exactly these cards are dealt (Attack 1, 2, 3); the task adds all 3 to the chain.")]
+    [SerializeField] private string[] turnOneCards = { "ATK_1", "ATK_2", "ATK_3" };
+    [Tooltip("Turn 2: 2 DIFFERENT Defense cards (they compile: Thorn Shield).")]
+    [SerializeField] private string[] turnTwoCards = { "DEF_1", "DEF_2" };
+    [Tooltip("Turn 3: exactly these cards are dealt, left to right (the buff, then Attack 1, 2, 3 for a 3-card "
+             + "compile); then the shuffled deck.")]
+    [SerializeField] private string[] turnThreeCards = { "BUF_SHARPEN", "ATK_1", "ATK_2", "ATK_3" };
 
     [Header("Master-at-Arms combos (Tools > Project D > Setup Everything makes them)")]
     [SerializeField] private ComboDataSO lightCombo;         // LIGHT
@@ -46,6 +49,9 @@ public class TutorialDirector : MonoBehaviour
 
     [Header("Lessons")]
     [SerializeField, Min(0)] private int startingMomentum = 1;
+    // The tutorial enemy's max HP (full at the start), whatever its prefab / stage says. A constant, not an Inspector
+    // field: a value saved in the scene can't hide a change made here.
+    private const float TutorialEnemyMaxHP = 120f;
     [Tooltip("Extra seconds on both sides of the QTE's touch.")]
     [SerializeField, Min(0f)] private float lessonQteBonus = 0.25f;
     [Tooltip("Extra rest (seconds, x enemy speed) before he tries a lesson attack again.")]
@@ -175,12 +181,20 @@ public class TutorialDirector : MonoBehaviour
         if (part == 1)
         {
             List<CardDataSO> order = new List<CardDataSO>();
-            AddCards(order, taskDraws);
-            int scriptedTurns = scriptedHandSizes.Length;
-            int thirdHand = AddCards(order, turnThreeHand);   // drawn right after the P1 / P2 cards
-            deck.SetDrawOrder(order, true);
-            turn.DrawCountOverride = turnIndex => turnIndex < scriptedTurns ? scriptedHandSizes[turnIndex]
-                                                : turnIndex == scriptedTurns && thirdHand > 0 ? thirdHand : -1;
+            // The deck is only the tutorial's cards; turns 1-3 draw exactly their cards (put on top of the draw pile
+            // right before the draw), then the deck is drawn as usual.
+            AddCards(order, tutorialDeck);
+            deck.SetDeck(order);
+            deck.IsReshuffleHidden = true;   // no riffle animation in Training I
+            string[][] scripted = { turnOneCards, turnTwoCards, turnThreeCards };
+            turn.DrawCountOverride = turnIndex =>
+            {
+                if (turnIndex >= scripted.Length) return -1;
+                var next = new List<CardDataSO>();
+                if (AddCards(next, scripted[turnIndex]) <= 0) return -1;
+                deck.StackNext(next);
+                return next.Count;
+            };
             if (startingMomentum > 0) player.MomentumSystem.Add(startingMomentum);
             // The first Momentum won by a deflect stops on its "+1" (MomentumGainFxView holds it): ExplainMomentum.
             if (orb != null)
@@ -189,10 +203,13 @@ public class TutorialDirector : MonoBehaviour
             if (hand.DrawButtonRect != null) hand.DrawButtonRect.gameObject.SetActive(false);
             if (hand.DiscardRect != null) hand.DiscardRect.gameObject.SetActive(false);
         }
+        else   // Training II: no Loop card (a looped chain could kill him before the lessons are done)
+            deck.RemoveAll(data => data != null && data.CardType == CardType.Buff && data.BuffKind == BuffKind.Loop);
         Transform layer = overlay.transform.parent != null ? overlay.transform.parent : hand.transform.parent;
         tasks = TutorialTaskView.Create(layer, hand.Skin);
         if (overlay.transform.parent == layer) tasks.transform.SetSiblingIndex(overlay.transform.GetSiblingIndex());
 
+        enemy.EnemyHealth.ResetMaxHP(TutorialEnemyMaxHP);
         player.PlayerHealth.MinHP = 1f;   // the tutorial can't be lost
         enemy.EnemyHealth.MinHP = 1f;     // ... and he never dies: 1 HP in free play = the tutorial is won
         enemy.EnemyAttackController.NextComboInTurn = DecideRepeat;
@@ -257,6 +274,8 @@ public class TutorialDirector : MonoBehaviour
 
     private void Unsubscribe()
     {
+        if (expanded != null) expanded.AreLinksHidden = false;
+        if (deck != null) deck.IsReshuffleHidden = false;
         if (turn != null)
         {
             turn.PlanningStarted -= HandlePlanningStarted;
@@ -363,6 +382,7 @@ public class TutorialDirector : MonoBehaviour
             hitsThisCombo = 0;
             heavyChargedThisTurn = false;
             chargeReady = false;
+            isHeavyStep = false;   // last turn's Heavy: E2's task would open on its Heavy step until the first attack
             lightDeflectsThisCombo = 0;
             if (lesson == Lesson.Charge || lesson == Lesson.Break) EmptyPosture();   // Break: the lesson fills it
             SetAssist(lesson);
@@ -390,38 +410,37 @@ public class TutorialDirector : MonoBehaviour
 
     private IEnumerator PartOne()
     {
-        // P1: 1 Attack -> EXECUTE.  E1: tap deflect.
+        // P1: the 3 Attacks -> EXECUTE (no compile buttons yet: compiling is turn 2).  E1: tap deflect.
         upcomingCombo = lightCombo;
+        expanded.AreLinksHidden = true;
         yield return TaskTurn(lightCombo, Lesson.Tap, false, true,
-            AddTask($"Drag {CardName(TaskDrawId(0))} into the CHAIN", 1, IsCard(TaskDrawId(0))),
+            AddTask($"Drag 3 {Coloured("ATTACK", Skin.dangerLight)} cards into the CHAIN", 3, IsType(CardType.Attack)),
             ExecuteTask());
+        expanded.AreLinksHidden = false;
         upcomingCombo = lightTwiceCombo;
         yield return WaitForEnemyTurnEnd();
         // P2: 2 different Defense cards -> COMPILE them (gold frame on the link) -> EXECUTE.  E2: both hits of one beat.
         yield return TaskTurn(lightTwiceCombo, Lesson.Rhythm, false, true,
             AddTask($"Drag 2 {Coloured("DEFENSE", Skin.defenseLight)} cards into the CHAIN", 2, IsType(CardType.Defense)),
             CompileTask($"Press {Coloured("COMPILE", Skin.momentumLight)} to link the 2 cards", IsType(CardType.Defense),
-                        SameColourNote(Skin.defenseLight)),
+                        SameColourNote(Skin.defenseLight), 2),
             ExecuteTask());
         ComboDataSO[] free = { lightCombo, lightTwiceCombo, lightThriceCombo };
         ComboDataSO third = free[UnityEngine.Random.Range(0, free.Length)];
         upcomingCombo = third;
         yield return WaitForEnemyTurnEnd();
-        // Turn 3: the Attack buff first (the Attacks wait, dimmed), then the 2 Attacks, COMPILE them, EXECUTE; its chain
-        // ends on the intent lesson. Then free play.
+        // Turn 3: hold the buff for its details, the buff into the chain (the Attacks wait, dimmed), then the 3 Attacks,
+        // COMPILE them into one card (2 links), EXECUTE; its chain ends on the intent lesson. Then free play.
         isIntentLessonDue = intent != null;
-        string buffId = turnThreeHand != null && turnThreeHand.Length > 0 ? turnThreeHand[0] : "BUF_SHARPEN";
+        string buffId = turnThreeCards != null && turnThreeCards.Length > 0 ? turnThreeCards[0] : "BUF_SHARPEN";
         yield return TaskTurn(third, Lesson.None, true, true,
             HoverTask($"{HoverWord} {CardName(buffId)} to see its details",
                       (card, data) => card != null && data != null && data.CardId == buffId && !chain.Contains(card),
                       () => new[] { hand.GetCardRect(FindHandCard(buffId)) }),
             AddTask($"Drag {CardName(buffId)} into the CHAIN", 1, IsCard(buffId)),
-            AddTask($"Drag 2 {Coloured("ATTACK", Skin.dangerLight)} cards into the CHAIN", 2, IsType(CardType.Attack)),
-            HoverTask($"{HoverWord} the {Coloured("COMPILE", Skin.momentumLight)} button to see its details",
-                      (card, data) => card == null && data != null,   // OpenData: a link's compile card
-                      () => new[] { expanded.GetLinkRect(CompileLinkIndex(IsType(CardType.Attack))) }),
-            CompileTask($"{Coloured("COMPILE", Skin.momentumLight)} the 2 {Coloured("attack", Skin.dangerLight)} cards", IsType(CardType.Attack),
-                        SameColourNote(Skin.dangerLight)),
+            AddTask($"Drag 3 {Coloured("ATTACK", Skin.dangerLight)} cards into the CHAIN", 3, IsType(CardType.Attack)),
+            CompileTask($"{Coloured("COMPILE", Skin.momentumLight)} the 3 {Coloured("attack", Skin.dangerLight)} cards", IsType(CardType.Attack),
+                        SameColourNote(Skin.dangerLight), 3),
             ExecuteTask());
         PrepareFree(free);
         yield return FreePlay();
@@ -446,8 +465,9 @@ public class TutorialDirector : MonoBehaviour
 
     private static TutorialTask AddTask(string text, int count, Func<CardDataSO, bool> cards) =>
         new TutorialTask { Text = text, Total = count, Kind = TaskKind.AddCards, Cards = cards };
-    private static TutorialTask CompileTask(string text, Func<CardDataSO, bool> cards, string note = null) =>
-        new TutorialTask { Text = text, Note = note, Total = 1, Kind = TaskKind.Compile, Cards = cards };
+    // count: how many cards go into the compile card ("0/3" -> "2/3" after the first link -> "3/3").
+    private static TutorialTask CompileTask(string text, Func<CardDataSO, bool> cards, string note = null, int count = 2) =>
+        new TutorialTask { Text = text, Note = note, Total = count, Kind = TaskKind.Compile, Cards = cards };
     private static TutorialTask HoverTask(string text, Func<CardInstance, CardDataSO, bool> viewed, Func<RectTransform[]> frames) =>
         new TutorialTask { Text = text, Total = 1, Kind = TaskKind.Hover, Viewed = viewed, Frames = frames };
 
@@ -473,7 +493,6 @@ public class TutorialDirector : MonoBehaviour
 
     private static Func<CardDataSO, bool> IsCard(string id) => data => data != null && data.CardId == id;
     private static Func<CardDataSO, bool> IsType(CardType type) => data => data != null && data.CardType == type;
-    private string TaskDrawId(int index) => taskDraws != null && index < taskDraws.Length ? taskDraws[index] : "";
 
     private string CardName(string id)
     {
@@ -500,10 +519,12 @@ public class TutorialDirector : MonoBehaviour
             tasks.Show(task.Text, TaskProgress(task), task.Total, task.Note);
             int framed = -1;
             bool isHighlighted = false;
+            if (task.Kind == TaskKind.Compile) TopUpCompile(task);   // all the links' Momentum at once (3 cards: 8)
             while (!isFinished && TaskProgress(task) < task.Total && !(hasExecuted && !restrict))
             {
                 tasks.SetProgress(TaskProgress(task));
                 if (task.Kind == TaskKind.Compile) framed = FrameCompileLink(task, framed);
+                if (task.Kind == TaskKind.AddCards) TopUpSlotCost();
                 if (task.Kind == TaskKind.Hover && !isHighlighted) isHighlighted = HighlightAny(task.Frames());
                 yield return null;
             }
@@ -551,8 +572,7 @@ public class TutorialDirector : MonoBehaviour
                 foreach (CardInstance slotCard in chain.Cards) if (slotCard != null && task.Cards(slotCard.Data)) count++;
                 return count;
             case TaskKind.Compile:
-                int link = CompileLinkIndex(task);
-                return link >= 0 && chain.IsLinked(link) ? 1 : 0;
+                return CompiledCardCount(task.Cards);
             case TaskKind.Hover:
                 return task.IsDone ? 1 : 0;
             default:
@@ -569,15 +589,50 @@ public class TutorialDirector : MonoBehaviour
         return false;
     }
 
-    // The link between the first two neighbouring chain cards the task is about (-1 = none).
+    // The first link between two neighbouring chain cards the task is about that is not compiled yet (-1 = none).
     private int CompileLinkIndex(TutorialTask task) => CompileLinkIndex(task.Cards);
 
     private int CompileLinkIndex(Func<CardDataSO, bool> cards)
     {
         for (int i = 0; i < chain.Cards.Count - 1; i++)
-            if (chain.Cards[i] != null && chain.Cards[i + 1] != null
-                && cards(chain.Cards[i].Data) && cards(chain.Cards[i + 1].Data)) return i;
+            if (IsTaskPair(cards, i) && !chain.IsLinked(i)) return i;
         return -1;
+    }
+
+    // Cards the task is about that are already compiled with a neighbour (2 after the first link, 3 after the second).
+    private int CompiledCardCount(Func<CardDataSO, bool> cards)
+    {
+        int count = 0;
+        for (int i = 0; i < chain.Cards.Count; i++)
+        {
+            bool linkedLeft = i > 0 && IsTaskPair(cards, i - 1) && chain.IsLinked(i - 1);
+            bool linkedRight = i < chain.Cards.Count - 1 && IsTaskPair(cards, i) && chain.IsLinked(i);
+            if (linkedLeft || linkedRight) count++;
+        }
+        return count;
+    }
+
+    private bool IsTaskPair(Func<CardDataSO, bool> cards, int i) =>
+        chain.Cards[i] != null && chain.Cards[i + 1] != null && cards(chain.Cards[i].Data) && cards(chain.Cards[i + 1].Data);
+
+    // A compile task starts with the Momentum for all its links (Total cards = Total - 1 links), given in one go.
+    private void TopUpCompile(TutorialTask task)
+    {
+        int linked = 0;
+        for (int i = 0; i < chain.Cards.Count - 1; i++) if (IsTaskPair(task.Cards, i) && chain.IsLinked(i)) linked++;
+        int links = Mathf.Max(0, task.Total - 1 - linked);
+        MomentumSystem momentum = player.MomentumSystem;
+        int missing = links * chain.LinkCost - momentum.Current;
+        if (missing > 0) momentum.Add(missing);
+    }
+
+    // Turn 3's third Attack goes into a slot that costs Momentum (slot 4): the tutorial gives what is missing.
+    private void TopUpSlotCost()
+    {
+        if (chain.IsFull) return;
+        MomentumSystem momentum = player.MomentumSystem;
+        int missing = chain.NextSlotCost - momentum.Current;
+        if (missing > 0) momentum.Add(missing);
     }
 
     // Gold frame on the link to compile (Momentum topped up when it is the only thing missing). Returns the framed link.

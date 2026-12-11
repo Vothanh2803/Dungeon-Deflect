@@ -284,6 +284,10 @@ public class ChainSystem : MonoBehaviour
         length = end - start + 1;
     }
 
+    // The compile card of these slots as one group (null = not a recipe): the chain view shows a group before all of
+    // its links have landed.
+    public CardDataSO FindCompileFor(int start, int length) => FindCompile(start, length);
+
     private CardDataSO FindCompile(int start, int length)
     {
         if (length < 2 || length > 3 || Database == null || start < 0 || start + length > slots.Count) return null;

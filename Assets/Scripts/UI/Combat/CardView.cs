@@ -58,6 +58,7 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
     private Tween shakeTween;
     private bool isFaceLaidOut;
     private HoldFillOverlay holdFill;   // hold-to-see-details layer (made on the first hold)
+    private HoldFillOverlay flashFill;  // SetFlash: a flat colour over the whole card shape
 
     public CardInstance Card => card;
     public CardDataSO Data => data;
@@ -211,6 +212,13 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
         if (highlight != null) highlight.gameObject.SetActive(isHighlighted);
     }
 
+    // Another border sprite + colour (the chain's compile: card_select_momentum).
+    public void SetHighlighted(bool isHighlighted, Sprite sprite, Color color)
+    {
+        if (highlight != null && sprite != null) highlight.sprite = sprite;
+        SetHighlighted(isHighlighted, color);
+    }
+
     // Glow in a colour (ChainPlaybackView: the running card glows in its type colour).
     public void SetHighlighted(bool isHighlighted, Color color)
     {
@@ -224,6 +232,16 @@ public class CardView : MonoBehaviour, IPointerDownHandler, IPointerUpHandler, I
         frame.color = frame.sprite != null ? tint : frame.color;
         art.color = tint;
         if (crown != null) crown.color = tint;
+    }
+
+    // A flat colour over the whole card shape (alpha 0 = off): the chain's compile merge / split flashes.
+    public void SetFlash(Color color)
+    {
+        if (color.a <= 0f && flashFill == null) return;
+        RectTransform face = frame != null && frame.transform.parent is RectTransform parent ? parent : Rect;
+        if (flashFill == null) flashFill = new HoldFillOverlay(face, frame, skin != null ? skin.artScale : 4f, art != null ? art.rectTransform : null);
+        flashFill.SetColor(color);
+        flashFill.Set(color.a > 0f ? 1f : 0f);
     }
 
     public void Shake()

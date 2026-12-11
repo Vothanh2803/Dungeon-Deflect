@@ -10,7 +10,6 @@ public class ChainExpandedView : MonoBehaviour
 {
     private const int SlotCount = 5;
     private const float CostY = -26f;
-    private const float LinkLift = 64f;        // link button over the path, when no card is under it
     private const float LinkMargin = 4f;       // link button / "LINKED" clear of the cards' top edges by this much
     private const float LandingTimeout = 3f;   // real s: a compile whose stars never land still shows as linked
     private static readonly float[] SlotT = { 0.14f, 0.32f, 0.5f, 0.68f, 0.86f };
@@ -42,10 +41,13 @@ public class ChainExpandedView : MonoBehaviour
     [SerializeField, Min(0f)] private float linkFloatHeight = 4f;
 
     [Header("Compile link placement (per link: 1-2, 2-3, 3-4, 4-5)")]
-    [Tooltip("Extra offset of each link button (and its LINKED), canvas units, in its own tilted frame: x right, y up.")]
-    [SerializeField] private Vector2[] linkOffsets = { new Vector2(-10f, -8f), new Vector2(-10f, -8f), Vector2.zero, Vector2.zero };
-    [Tooltip("Extra tilt of each link button, degrees, added to the mean angle of its two cards (+ = counter-clockwise).")]
-    [SerializeField] private float[] linkExtraTilt = { 6f, 6f, 0f, 0f };
+    [Tooltip("Extra offset of one link button, canvas units, in its own tilted frame: x right, y up (0 = the common rule).")]
+    [SerializeField] private Vector2[] linkNudge = { Vector2.zero, Vector2.zero, Vector2.zero, Vector2.zero };
+    [Tooltip("Extra tilt of one link button, degrees, added to the mean angle of its two cards (+ = counter-clockwise).")]
+    [SerializeField] private float[] linkNudgeTilt = { 0f, 0f, 0f, 0f };
+    [Tooltip("Every link button: its bottom this far above the middle of its two cards' top edges (canvas units, 4 = 1 art "
+             + "px; minus = lower, into the gap between the cards).")]
+    [SerializeField] private float linkHeight = -12f;
 
     [Header("Parts (Build Default Layout fills these)")]
     [SerializeField] private Button dimButton;
@@ -75,10 +77,41 @@ public class ChainExpandedView : MonoBehaviour
     private Vector2 pathStart, pathControl, pathEnd;
     private readonly Vector2[] linkHome = new Vector2[SlotCount - 1];
     private readonly Vector2[] linkUp = new Vector2[SlotCount - 1];        // the link's own "up" (tilted like its cards)
-    private readonly float[] linkLabelY = new float[SlotCount - 1];        // bottom of "LINKED" from the button's centre
     private readonly float[] slotAngles = new float[SlotCount];
     private readonly Dictionary<int, float> linkLanding = new Dictionary<int, float>();   // compiled, stars still flying
     private readonly ChainSystem.LinkState[] linkStates = new ChainSystem.LinkState[SlotCount - 1];
+    private readonly Vector2[] linkShown = new Vector2[SlotCount - 1];   // where the button is drawn (slides to linkHome)
+    private readonly float[] linkAngle = new float[SlotCount - 1];
+    private readonly float[] linkShownAngle = new float[SlotCount - 1];
+    private bool snapLinks;
+    private const float LinkSlideSpeed = 12f;   // the button slides to a new centre (a compile next to it): ~0.25 s
+    private const float ChargeStep = 3f;        // each Momentum star that lands pulls the two cards 1 art px together
+
+    // Compiled groups: one bigger card (4 units per art px, the slot cards are 3) in the middle of its slots, the
+    // "LINKED" badge on its top (tap = un-compile); hold the card for its details. Made at runtime under the path.
+    private const int MaxGroups = 2;
+    private const float GroupCardScale = 1f;
+    private const float MergeTime = 0.2f;
+    private RectTransform[] groupRoots;
+    private CardView[] groupCards;
+    private Button[] groupBadges;
+    private readonly int[] groupStart = new int[MaxGroups];
+    private readonly int[] groupLength = new int[MaxGroups];
+    private int shownGroups;
+    private readonly int[] slotGroup = new int[SlotCount];                            // group drawn over the slot, -1 = none
+    private readonly HashSet<int> revealPending = new HashSet<int>();                 // group starts hidden by their merge FX
+    private readonly HashSet<int> splitting = new HashSet<int>();                     // slots whose cards fly back (hidden)
+    private readonly Dictionary<int, int> linkCharge = new Dictionary<int, int>();    // landing link -> stars landed
+    private readonly HashSet<CardView> chargedViews = new HashSet<CardView>();
+    private TMP_Text[] slotNumbers;
+    private Image[] slotCostIcons;
+
+    private struct Pose
+    {
+        public Vector2 position;
+        public float angle;
+        public Vector2 half;
+    }
 
     private CardView dragGhost;        // the copy under the finger (on the root canvas, over the hand panel)
     private CardView dragSource;       // its slot card, hidden meanwhile
@@ -87,8 +120,20 @@ public class ChainExpandedView : MonoBehaviour
     private Vector3 dragGhostScale;    // the copy's scale on the root canvas = the slot card's size on screen
 
     public bool IsOpen => isOpen;
+
+    // The tutorial's first turn: no compile buttons at all (compiling is taught on turn 2).
+    public bool AreLinksHidden
+    {
+        get => areLinksHidden;
+        set
+        {
+            if (areLinksHidden == value) return;
+            areLinksHidden = value;
+            Refresh();
+        }
+    }
+    private bool areLinksHidden;
     public event System.Action<bool> OpenChanged;   // opened (true) / closed (false): ChainBarView hides meanwhile
-    public event System.Action<int> CompileDetailsShown;   // a link was held: the details of its compile card opened
 
     // Parts the tutorial points at.
     public RectTransform ExecuteButtonRect => executeButton != null ? (RectTransform)executeButton.transform : null;
@@ -141,9 +186,12 @@ public class ChainExpandedView : MonoBehaviour
         {
             int linkIndex = i;
             linkButtons[i].onClick.AddListener(() => HandleLinkClicked(linkIndex));
+            // Holding the compile icon no longer shows details (hold the compiled card): no hold layer on it.
             LongPressTrigger press = i < linkPresses.Length ? linkPresses[i] : null;
-            if (press != null) press.LongPressed += () => ShowCompileDetails(linkIndex);
+            if (press != null) press.enabled = false;
         }
+        BuildRuntimeParts();
+        if (isOpen) Refresh();
     }
 
     private void OnDestroy()
@@ -173,6 +221,7 @@ public class ChainExpandedView : MonoBehaviour
     {
         if (isOpen || turn == null || !turn.IsPlanning || !turn.Allows(TurnAction.OpenChain)) return;
         isOpen = true;
+        snapLinks = true;
         BuildPath();
         Refresh();
         SetVisible(true, false);
@@ -187,6 +236,9 @@ public class ChainExpandedView : MonoBehaviour
         if (!isOpen) return;
         isOpen = false;
         linkLanding.Clear();
+        linkCharge.Clear();
+        revealPending.Clear();
+        splitting.Clear();
         if (enemyHealthBar != null) enemyHealthBar.ShowPreviewLoss(0f);
         SetVisible(false, false);
         OpenChanged?.Invoke(false);
@@ -330,26 +382,24 @@ public class ChainExpandedView : MonoBehaviour
         return RectTransformUtility.ScreenPointToWorldPointInRectangle(space, eventData.position, eventData.pressEventCamera, out world);
     }
 
+    // A link button only compiles (a compiled group's LINKED badge un-compiles). The Momentum stars fly into it one by
+    // one, each pulling the two cards a little closer; when the last is in, the cards merge into the compile card.
     private void HandleLinkClicked(int index)
     {
-        if (index < linkPresses.Length && linkPresses[index] != null && linkPresses[index].ConsumeLongPress()) return;   // was a hold
+        if (linkLanding.ContainsKey(index)) return;   // its stars are still flying in
         RectTransform link = GetLinkRect(index);
-        bool wasLinked = chain.IsLinked(index);
-        if (wasLinked) MomentumGainFxView.SetNextSource(link);   // unlink: the refunded stars fly back from the link
         if (turn.TryToggleLink(index))
         {
-            if (!wasLinked && link != null)
+            linkLanding[index] = Time.unscaledTime;
+            linkCharge[index] = 0;
+            Refresh();
+            bool flies = link != null && MomentumGainFxView.PlaySpend(link, chain.LinkCost, () => FinishMerge(index), landed =>
             {
-                // The icon turns "linked" on the bounce, once all the stars are in (Refresh shows it open until then).
-                linkLanding[index] = Time.unscaledTime;
+                if (!linkLanding.ContainsKey(index)) return;
+                linkCharge[index] = landed;
                 Refresh();
-                MomentumGainFxView.PlaySpend(link, chain.LinkCost, () =>
-                {
-                    linkLanding.Remove(index);
-                    Refresh();
-                    UITween.Bounce(link, 1.25f);
-                });
-            }
+            });
+            if (!flies) FinishMerge(index);
             return;
         }
         if (chain.GetLinkState(index) != ChainSystem.LinkState.Unaffordable) return;
@@ -357,17 +407,371 @@ public class ChainExpandedView : MonoBehaviour
         MomentumOrbView.FlashLackingInScene();
     }
 
-    // Hold a link: details of the compile card it makes (or is part of, once linked).
-    private void ShowCompileDetails(int index)
+    // ---------- Compiled groups ----------
+
+    private void BuildRuntimeParts()
     {
-        if (chain == null) return;
-        CardDataSO compile = chain.IsLinked(index) ? chain.GetGroupCompile(index) : chain.FindMergedCompile(index);
-        CardDetailView details = FindAnyObjectByType<CardDetailView>();
-        if (compile != null && details != null)
+        if (groupRoots != null || pathRoot == null || skin == null) return;
+        int s = skin.artScale;
+        int linkSibling = linkButtons.Length > 0 && linkButtons[0] != null ? linkButtons[0].transform.GetSiblingIndex() : pathRoot.childCount;
+        Vector2 cardSize = new Vector2(CardView.FacePixels.x, CardView.FacePixels.y) * s * GroupCardScale;
+        Vector2 badgeSize = UIFactory.ArtSize(skin, skin.iconLink, new Vector2(12, 12)) * 1.25f;
+        groupRoots = new RectTransform[MaxGroups];
+        groupCards = new CardView[MaxGroups];
+        groupBadges = new Button[MaxGroups];
+        for (int g = 0; g < MaxGroups; g++)
         {
-            details.OpenData(compile);
-            CompileDetailsShown?.Invoke(index);
+            int index = g;
+            RectTransform root = UIFactory.CreateRect($"Compiled{g + 1}", pathRoot);
+            root.sizeDelta = cardSize;
+            root.SetSiblingIndex(linkSibling + g);   // over the slots, under the link buttons
+            groupRoots[g] = root;
+
+            GameObject cardObject = new GameObject("Card", typeof(RectTransform));
+            cardObject.layer = gameObject.layer;
+            cardObject.transform.SetParent(root, false);
+            CardView view = cardObject.AddComponent<CardView>();
+            view.BuildDefaultLayout(skin);
+            view.Rect.localScale = Vector3.one * GroupCardScale;
+            view.IsDraggable = false;
+            view.LongPressed += _ => ShowGroupDetails(index);
+            view.Tapped += tapped => tapped.Shake();
+            groupCards[g] = view;
+
+            Button badge = UIFactory.CreateButton("Linked", root, skin, skin.iconLink, null, null, 0f, skin.text, out _);
+            UIFactory.Place((RectTransform)badge.transform, UIFactory.Center, Vector2.zero, badgeSize);
+            ((Image)badge.targetGraphic).color = skin.momentumLight;
+            badge.onClick.AddListener(() => HandleBadgeClicked(index));
+            TMP_Text label = UIFactory.CreateText("Text", badge.transform, skin, "LINKED", skin.fontSmall, skin.momentumLight);
+            UIFactory.Place(label.rectTransform, UIFactory.Top, new Vector2(0.5f, 0f), new Vector2(0f, LinkMargin), new Vector2(160f, 30f));
+            label.raycastTarget = false;
+            groupBadges[g] = badge;
+            root.gameObject.SetActive(false);
         }
+
+        slotNumbers = new TMP_Text[SlotCount];
+        slotCostIcons = new Image[SlotCount];
+        Vector2 starSize = UIFactory.ArtSize(skin, skin.iconStar, new Vector2(12, 12)) * 0.75f;   // 3 units per art px
+        for (int i = 0; i < SlotCount; i++)
+        {
+            Transform number = slots[i].Find("Number");
+            slotNumbers[i] = number != null ? number.GetComponent<TMP_Text>() : null;
+            if (placeholders[i] == null || skin.iconStar == null) continue;
+            // A locked slot's price ("10", "15"): the Momentum star under the number.
+            Image star = UIFactory.CreateImage("Momentum", placeholders[i].transform, skin.iconStar, Color.white);
+            star.raycastTarget = false;
+            UIFactory.Place(star.rectTransform, UIFactory.Center, new Vector2(0f, -30f), starSize);
+            star.gameObject.SetActive(false);
+            slotCostIcons[i] = star;
+        }
+    }
+
+    private void ShowGroupDetails(int g)
+    {
+        if (g >= shownGroups) return;
+        CardDataSO compile = chain.FindCompileFor(groupStart[g], groupLength[g]);
+        CardDetailView details = FindAnyObjectByType<CardDetailView>();
+        if (compile != null && details != null) details.OpenData(compile);
+    }
+
+    // Groups as drawn: runs of linked cards, a link still landing (its stars flying) counts as not linked yet.
+    private void ComputeGroups()
+    {
+        shownGroups = 0;
+        for (int i = 0; i < SlotCount; i++) slotGroup[i] = -1;
+        int count = Mathf.Min(SlotCount, chain.Cards.Count);
+        for (int i = 0; i < count; i++)
+        {
+            if (chain.Cards[i] == null || (i > 0 && IsDrawnLinked(i - 1))) continue;
+            int length = 1;
+            while (i + length < count && IsDrawnLinked(i + length - 1)) length++;
+            if (length < 2 || shownGroups >= MaxGroups || chain.FindCompileFor(i, length) == null) continue;
+            groupStart[shownGroups] = i;
+            groupLength[shownGroups] = length;
+            for (int k = i; k < i + length; k++) slotGroup[k] = shownGroups;
+            shownGroups++;
+        }
+    }
+
+    private bool IsDrawnLinked(int link) => chain.IsLinked(link) && !linkLanding.ContainsKey(link);
+
+    private int FindGroup(int start)
+    {
+        for (int g = 0; g < shownGroups; g++) if (groupStart[g] == start) return g;
+        return -1;
+    }
+
+    private void GetUnit(int slot, out int start, out int length)
+    {
+        int g = slot >= 0 && slot < SlotCount ? slotGroup[slot] : -1;
+        start = g >= 0 ? groupStart[g] : slot;
+        length = g >= 0 ? groupLength[g] : 1;
+    }
+
+    private CardView GetUnitView(int slot)
+    {
+        int g = slot >= 0 && slot < SlotCount ? slotGroup[slot] : -1;
+        return g >= 0 ? groupCards[g] : (slot >= 0 && slot < SlotCount ? slotCards[slot] : null);
+    }
+
+    private Pose SlotPose(int i) => new Pose { position = slots[i].anchoredPosition, angle = slotAngles[i], half = slots[i].rect.size * 0.5f };
+
+    // A group: on the curve at the mean of its slots, tilted like a card there, bigger.
+    private Pose GroupPose(int start, int length)
+    {
+        float t = 0f;
+        for (int k = start; k < start + length; k++) t += SlotT[k];
+        t /= length;
+        Vector2 tangent = BezierTangent(t);
+        Vector2 size = new Vector2(CardView.FacePixels.x, CardView.FacePixels.y) * skin.artScale * GroupCardScale;
+        return new Pose { position = Bezier(t), angle = Mathf.Atan2(tangent.y, tangent.x) * Mathf.Rad2Deg * cardTilt, half = size * 0.5f };
+    }
+
+    private Pose UnitPose(int slot)
+    {
+        GetUnit(slot, out int start, out int length);
+        return length > 1 ? GroupPose(start, length) : SlotPose(slot);
+    }
+
+    // The stars landed: the two units' copies fly together, flash, and the compile card pops out in the middle.
+    private void FinishMerge(int link)
+    {
+        if (!linkLanding.ContainsKey(link)) return;   // undone meanwhile (a card taken out)
+        var ghosts = new List<CardView>();
+        AddGhost(GetUnitView(link), ghosts);
+        AddGhost(GetUnitView(link + 1), ghosts);
+        GetUnit(link, out int start, out _);
+        GetUnit(link + 1, out int rightStart, out int rightLength);
+        int length = rightStart + rightLength - start;
+        linkLanding.Remove(link);
+        linkCharge.Remove(link);
+        revealPending.Add(start);
+        Refresh();
+        if (!isOpen)
+        {
+            foreach (CardView ghost in ghosts) Destroy(ghost.gameObject);
+            revealPending.Remove(start);
+            return;
+        }
+
+        Pose target = GroupPose(start, length);
+        Vector3 targetWorld = pathRoot.TransformPoint(target.position);
+        Sequence sequence = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
+        foreach (CardView ghost in ghosts)
+        {
+            Glow(ghost, true);
+            sequence.Insert(0f, ghost.Rect.DOMove(targetWorld, MergeTime).SetEase(Ease.InCubic));
+            sequence.Insert(0f, ghost.Rect.DORotate(new Vector3(0f, 0f, pathRoot.eulerAngles.z + target.angle), MergeTime).SetEase(Ease.InCubic));
+        }
+        sequence.InsertCallback(MergeTime, () =>
+        {
+            DestroyGhosts(ghosts);
+            Reveal(start);
+            SpawnBurst(targetWorld);
+        });
+        sequence.OnKill(() => DestroyGhosts(ghosts));
+    }
+
+    // White, then purple, then the card with a fading white layer and a small hop; the badge pops last.
+    private void Reveal(int start)
+    {
+        revealPending.Remove(start);
+        Refresh();
+        int g = FindGroup(start);
+        if (g < 0) return;
+        CardView card = groupCards[g];
+        Transform badge = groupBadges[g].transform;
+        card.Rect.DOKill();
+        badge.DOKill();
+        badge.localScale = Vector3.zero;
+        card.Rect.anchoredPosition = new Vector2(0f, 12f);
+        card.SetFlash(Color.white);
+        Sequence sequence = DOTween.Sequence().SetUpdate(true).SetLink(card.gameObject);
+        sequence.InsertCallback(0.066f, () => card.SetFlash(skin.momentumLight));
+        sequence.Insert(0.133f, DOVirtual.Float(0.8f, 0f, 0.15f, alpha => card.SetFlash(new Color(1f, 1f, 1f, alpha))));
+        sequence.Insert(0.133f, card.Rect.DOAnchorPosY(0f, 0.18f).SetEase(Ease.OutQuad));
+        sequence.InsertCallback(0.2f, () =>
+        {
+            badge.localScale = Vector3.one;
+            UITween.Bounce(badge, 1.25f);
+        });
+        sequence.OnKill(() =>
+        {
+            if (card != null) card.SetFlash(Color.clear);
+            if (badge != null) badge.localScale = Vector3.one;
+        });
+    }
+
+    // Tap LINKED: the compile card cracks and its cards fly back to their slots; the Momentum flies back to the orb.
+    private void HandleBadgeClicked(int g)
+    {
+        if (g >= shownGroups || turn == null || !turn.IsPlanning || chain.IsLocked) return;
+        int start = groupStart[g];
+        int length = groupLength[g];
+        CardView source = groupCards[g];
+        if (!turn.Allows(TurnAction.ToggleLink, null, start + length - 2))
+        {
+            source.Shake();
+            return;
+        }
+        RectTransform badge = (RectTransform)groupBadges[g].transform;
+        CardView ghost = MakeGhost(source);
+        for (int s = start; s < start + length; s++) splitting.Add(s);
+        bool isSplit = false;
+        for (int link = start + length - 2; link >= start; link--)
+        {
+            if (!chain.IsLinked(link)) continue;
+            MomentumGainFxView.SetNextSource(badge);   // the refund flies from the badge
+            isSplit |= turn.TryToggleLink(link);
+        }
+        if (!isSplit)
+        {
+            for (int s = start; s < start + length; s++) splitting.Remove(s);
+            Destroy(ghost.gameObject);
+            return;
+        }
+        Refresh();
+
+        Sequence sequence = DOTween.Sequence().SetUpdate(true).SetLink(gameObject);
+        sequence.Append(ghost.Rect.DOShakeAnchorPos(0.1f, new Vector2(8f, 0f), 20, 0f, true, true));
+        sequence.AppendCallback(() => ghost.SetFlash(Color.white));
+        sequence.AppendInterval(0.066f);
+        sequence.AppendCallback(() => ghost.SetFlash(skin.momentumLight));
+        sequence.AppendInterval(0.066f);
+        sequence.AppendCallback(() =>
+        {
+            Vector3 from = ghost.Rect.position;
+            Quaternion fromRotation = ghost.Rect.rotation;
+            SpawnChips(from);
+            Destroy(ghost.gameObject);
+            for (int s = start; s < start + length; s++) FlyBack(s, from, fromRotation);
+        });
+        sequence.OnKill(() =>
+        {
+            if (ghost != null) Destroy(ghost.gameObject);
+        });
+    }
+
+    private void FlyBack(int slot, Vector3 from, Quaternion fromRotation)
+    {
+        CardView landing = slotCards[slot];
+        if (landing == null || !landing.gameObject.activeInHierarchy)
+        {
+            splitting.Remove(slot);
+            return;
+        }
+        CardView fly = MakeGhost(landing);
+        fly.Rect.position = from;
+        fly.Rect.rotation = fromRotation;
+        Glow(fly, true);
+        Sequence sequence = DOTween.Sequence().SetUpdate(true).SetLink(fly.gameObject);
+        sequence.Append(fly.Rect.DOMove(landing.Rect.position, 0.3f).SetEase(Ease.OutQuad));
+        sequence.Join(fly.Rect.DORotateQuaternion(landing.Rect.rotation, 0.3f).SetEase(Ease.OutQuad));
+        sequence.InsertCallback(0.2f, () => Glow(fly, false));
+        sequence.OnComplete(() =>
+        {
+            splitting.Remove(slot);
+            if (landing != null) landing.Group.alpha = 1f;
+        });
+        sequence.OnKill(() =>
+        {
+            splitting.Remove(slot);
+            if (landing != null) landing.Group.alpha = 1f;
+            if (fly != null) Destroy(fly.gameObject);
+        });
+    }
+
+    // A copy of a card on the path, drawn over everything, that ignores the pointer.
+    private CardView MakeGhost(CardView view)
+    {
+        CardView ghost = Instantiate(view, view.transform.parent);
+        ghost.name = "CompileFx";
+        ghost.transform.SetParent(pathRoot, true);
+        ghost.transform.SetAsLastSibling();
+        ghost.IsDraggable = false;
+        ghost.Group.alpha = 1f;
+        ghost.Group.blocksRaycasts = false;
+        ghost.SetFlash(Color.clear);
+        return ghost;
+    }
+
+    private void AddGhost(CardView view, List<CardView> ghosts)
+    {
+        if (view != null && view.gameObject.activeInHierarchy) ghosts.Add(MakeGhost(view));
+    }
+
+    private static void DestroyGhosts(List<CardView> ghosts)
+    {
+        foreach (CardView ghost in ghosts) if (ghost != null) Destroy(ghost.gameObject);
+        ghosts.Clear();
+    }
+
+    // Momentum stars bursting out of a new compile card.
+    private void SpawnBurst(Vector3 world)
+    {
+        if (skin.iconStar == null) return;
+        Vector2 big = UIFactory.ArtSize(skin, skin.iconStar, new Vector2(12, 12)) * 0.75f;
+        for (int k = 0; k < 12; k++)
+        {
+            Image star = UIFactory.CreateImage("CompileStar", pathRoot, skin.iconStar, Color.white);
+            star.raycastTarget = false;
+            UIFactory.Place(star.rectTransform, UIFactory.Center, Vector2.zero, k % 3 == 0 ? big : big * 0.67f);
+            star.rectTransform.position = world;
+            Vector2 start = star.rectTransform.anchoredPosition;
+            float angle = (k * 30f + Random.Range(-10f, 10f)) * Mathf.Deg2Rad;
+            Vector2 end = start + new Vector2(Mathf.Cos(angle) * 1.25f, Mathf.Sin(angle)) * Random.Range(110f, 190f);
+            Sequence sequence = DOTween.Sequence().SetUpdate(true).SetLink(star.gameObject);
+            sequence.Append(star.rectTransform.DOAnchorPos(end, 0.45f).SetEase(Ease.OutCubic));
+            sequence.Insert(0.25f, star.DOFade(0f, 0.2f));
+            sequence.OnComplete(() => Destroy(star.gameObject));
+        }
+    }
+
+    // Small flat chips off a cracked compile card.
+    private void SpawnChips(Vector3 world)
+    {
+        for (int k = 0; k < 10; k++)
+        {
+            Image chip = UIFactory.CreateImage("CompileChip", pathRoot, null, k % 3 == 0 ? Color.white : skin.momentumLight);
+            chip.raycastTarget = false;
+            UIFactory.Place(chip.rectTransform, UIFactory.Center, Vector2.zero, Vector2.one * skin.artScale * 2f);
+            chip.rectTransform.position = world;
+            Vector2 start = chip.rectTransform.anchoredPosition;
+            float angle = Random.Range(0f, Mathf.PI * 2f);
+            Vector2 end = start + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * Random.Range(60f, 140f);
+            Sequence sequence = DOTween.Sequence().SetUpdate(true).SetLink(chip.gameObject);
+            sequence.Append(chip.rectTransform.DOAnchorPos(end, 0.3f).SetEase(Ease.OutQuad));
+            sequence.Insert(0.15f, chip.DOFade(0f, 0.15f));
+            sequence.OnComplete(() => Destroy(chip.gameObject));
+        }
+    }
+
+    // Stars landed on a compile still flying in: its two units lean toward each other (and glow from the 2nd star).
+    private void ApplyCharge(CardView view, int slotStart, int slotLength)
+    {
+        if (view == null) return;
+        int charge = 0;
+        float side = 0f;
+        if (linkCharge.TryGetValue(slotStart + slotLength - 1, out int right) && right > 0) { charge = right; side = 1f; }
+        else if (linkCharge.TryGetValue(slotStart - 1, out int left) && left > 0) { charge = left; side = -1f; }
+        if (charge > 0)
+        {
+            view.Rect.anchoredPosition = new Vector2(side * charge * ChargeStep, 0f);
+            Glow(view, charge >= 2);
+            chargedViews.Add(view);
+        }
+        else if (chargedViews.Remove(view))
+        {
+            view.Rect.anchoredPosition = Vector2.zero;
+            Glow(view, false);
+        }
+    }
+
+    // The card's selection border in Momentum purple (card_select_momentum; the orange one tinted when it is missing).
+    private void Glow(CardView view, bool on)
+    {
+        if (skin.cardSelectMomentum != null) view.SetHighlighted(on, skin.cardSelectMomentum, Color.white);
+        else view.SetHighlighted(on, skin.momentumLight);
     }
 
     // ---------- Path ----------
@@ -394,30 +798,6 @@ public class ChainExpandedView : MonoBehaviour
             slots[i].localRotation = Quaternion.Euler(0f, 0f, angle);
             slotAngles[i] = angle;
         }
-        // Each link: centred between its two cards, tilted like them (their mean angle), as low as it can be without
-        // covering them; "LINKED" just over it, also clear of the cards (it is wider than the button).
-        for (int i = 0; i < linkButtons.Length; i++)
-        {
-            RectTransform link = (RectTransform)linkButtons[i].transform;
-            Quaternion rotation = Quaternion.Euler(0f, 0f, (slotAngles[i] + slotAngles[i + 1]) * 0.5f);
-            Vector2 middle = (slots[i].anchoredPosition + slots[i + 1].anchoredPosition) * 0.5f;
-            Vector2 size = link.rect.size;
-            float iconTop = CardTopUnder(middle, rotation, i, size.x * 0.5f);
-            float lift = float.IsNegativeInfinity(iconTop) ? LinkLift : Mathf.Max(LinkLift, iconTop + size.y * 0.5f + LinkMargin);
-            Quaternion tilted = rotation * Quaternion.Euler(0f, 0f, linkExtraTilt != null && i < linkExtraTilt.Length ? linkExtraTilt[i] : 0f);
-            Vector2 offset = linkOffsets != null && i < linkOffsets.Length ? linkOffsets[i] : Vector2.zero;
-            linkUp[i] = tilted * Vector2.up;
-            linkHome[i] = middle + (Vector2)(rotation * Vector2.up) * lift + (Vector2)(tilted * offset);
-            link.localRotation = tilted;
-            link.anchoredPosition = linkHome[i];
-
-            float labelHalf = linkCosts[i].GetPreferredValues("LINKED").x * 0.5f + LinkMargin;
-            float labelTop = CardTopUnder(middle, rotation, i, labelHalf);
-            float bottom = size.y * 0.5f + LinkMargin;
-            if (!float.IsNegativeInfinity(labelTop)) bottom = Mathf.Max(bottom, labelTop + LinkMargin - lift);
-            linkLabelY[i] = bottom;
-        }
-
         reticle.rectTransform.anchoredPosition = pathEnd;
 
         // Dots along the curve (rebuilt each time: the fighters may have moved), under everything else of the path.
@@ -454,23 +834,28 @@ public class ChainExpandedView : MonoBehaviour
         return u * u * pathStart + 2f * u * t * pathControl + t * t * pathEnd;
     }
 
-    // Highest point of the top edges of cards index and index + 1 within [-halfWidth, halfWidth] of the frame placed at
-    // origin with this rotation (the frame's own up); -infinity when neither card reaches into that width.
-    private float CardTopUnder(Vector2 origin, Quaternion rotation, int index, float halfWidth)
+    // Each link: centred between its two units (cards or compiled groups), tilted like them (their mean angle), as low
+    // as it can be without covering them. A link next to a new compile card gets a new centre (the button slides there).
+    private void PlaceLink(int i)
     {
-        Quaternion inverse = Quaternion.Inverse(rotation);
-        float top = float.NegativeInfinity;
-        for (int c = index; c <= index + 1; c++)
-        {
-            Vector2 half = slots[c].rect.size * 0.5f;
-            for (int k = 0; k <= 12; k++)
-            {
-                Vector2 edge = new Vector2(Mathf.Lerp(-half.x, half.x, k / 12f), half.y);
-                Vector2 point = inverse * ((Vector2)(slots[c].localRotation * edge) + slots[c].anchoredPosition - origin);
-                if (Mathf.Abs(point.x) <= halfWidth && point.y > top) top = point.y;
-            }
-        }
-        return top;
+        RectTransform link = (RectTransform)linkButtons[i].transform;
+        Pose a = UnitPose(i);
+        Pose b = UnitPose(i + 1);
+        float mean = (a.angle + b.angle) * 0.5f;
+        Quaternion rotation = Quaternion.Euler(0f, 0f, mean);
+        // The same rule for every link (it follows the slope of the curve): the middle of the two cards' top edges,
+        // then the button's half height + the margin + linkHeight above it.
+        Vector2 topA = a.position + (Vector2)(Quaternion.Euler(0f, 0f, a.angle) * Vector2.up) * a.half.y;
+        Vector2 topB = b.position + (Vector2)(Quaternion.Euler(0f, 0f, b.angle) * Vector2.up) * b.half.y;
+        Vector2 middle = (topA + topB) * 0.5f;
+        Vector2 size = link.rect.size;
+        float lift = size.y * 0.5f + LinkMargin + linkHeight;
+        float extra = linkNudgeTilt != null && i < linkNudgeTilt.Length ? linkNudgeTilt[i] : 0f;
+        Quaternion tilted = rotation * Quaternion.Euler(0f, 0f, extra);
+        Vector2 offset = linkNudge != null && i < linkNudge.Length ? linkNudge[i] : Vector2.zero;
+        linkUp[i] = tilted * Vector2.up;
+        linkHome[i] = middle + (Vector2)(rotation * Vector2.up) * lift + (Vector2)(tilted * offset);
+        linkAngle[i] = mean + extra;
     }
 
     private Vector2 BezierTangent(float t) => 2f * (1f - t) * (pathControl - pathStart) + 2f * t * (pathEnd - pathControl);
@@ -487,21 +872,29 @@ public class ChainExpandedView : MonoBehaviour
     private void Refresh()
     {
         if (!isOpen || chain == null) return;
-        if (dragGhost != null && !chain.Contains(draggedCard)) EndChainDrag(true);
+        // The dragged card left the chain, or moved to another slot (dropped on an empty slot: its old slot card is
+        // switched off below and never gets DragEnded): the copy lands now.
+        if (dragGhost != null && (!chain.Contains(draggedCard) || chain.IndexOf(draggedCard) != System.Array.IndexOf(slotCards, dragSource)))
+            EndChainDrag(true);
 
+        BuildRuntimeParts();
+        ComputeGroups();
         int firstEmpty = chain.FirstEmptySlot;   // where a tap puts the next card
         for (int i = 0; i < SlotCount; i++)
         {
             bool isFilled = i < chain.Cards.Count && chain.Cards[i] != null;
-            slotCards[i].gameObject.SetActive(isFilled);
+            bool isGrouped = slotGroup[i] >= 0;   // drawn as part of a compile card
+            slotCards[i].gameObject.SetActive(isFilled && !isGrouped);
             placeholders[i].gameObject.SetActive(!isFilled);
+            if (slotNumbers != null && slotNumbers[i] != null) slotNumbers[i].gameObject.SetActive(!isGrouped);
 
             if (isFilled)
             {
+                if (isGrouped) continue;
                 slotCards[i].Show(chain.Cards[i]);
                 slotCards[i].IsDraggable = turn.IsPlanning;
-                chain.GetGroup(i, out int start, out int length);
-                slotCards[i].SetHighlighted(length > 1);
+                ApplyCharge(slotCards[i], i, 1);
+                if (splitting.Contains(i)) slotCards[i].Group.alpha = 0f;   // its copy is flying back here
                 continue;
             }
 
@@ -511,33 +904,76 @@ public class ChainExpandedView : MonoBehaviour
             placeholders[i].color = isNext ? Color.white : new Color(1f, 1f, 1f, 0.45f);
             placeholderTexts[i].text = cost > 0 ? $"{cost}" : (isNext ? "+" : "");
             placeholderTexts[i].color = cost > 0 ? skin.momentumLight : skin.torchLight;
+            placeholderTexts[i].rectTransform.anchoredPosition = new Vector2(0f, cost > 0 && slotCostIcons != null && slotCostIcons[i] != null ? 14f : 0f);
+            if (slotCostIcons != null && slotCostIcons[i] != null)
+            {
+                slotCostIcons[i].gameObject.SetActive(cost > 0);
+                slotCostIcons[i].color = placeholders[i].color;
+            }
             PixelBob bob = placeholders[i].GetComponent<PixelBob>();
             if (bob != null) bob.enabled = isNext;
         }
 
+        // Compile cards: in the middle of their slots, LINKED on top (clear of a 3-card compile's crown).
+        for (int g = 0; groupRoots != null && g < MaxGroups; g++)
+        {
+            bool isShown = g < shownGroups;
+            groupRoots[g].gameObject.SetActive(isShown);
+            if (!isShown) continue;
+            int start = groupStart[g];
+            int length = groupLength[g];
+            Pose pose = GroupPose(start, length);
+            groupRoots[g].anchoredPosition = pose.position;
+            groupRoots[g].localRotation = Quaternion.Euler(0f, 0f, pose.angle);
+            CardDataSO compile = chain.FindCompileFor(start, length);
+            groupCards[g].Show(compile);
+            bool isHidden = revealPending.Contains(start);
+            groupCards[g].Group.alpha = isHidden ? 0f : 1f;
+            groupCards[g].Group.blocksRaycasts = !isHidden;
+            groupBadges[g].gameObject.SetActive(!isHidden);
+            RectTransform badge = (RectTransform)groupBadges[g].transform;
+            float top = pose.half.y + (CombatUISkinSO.IsCompile3(compile) ? 3f * skin.artScale : 0f);
+            badge.anchoredPosition = new Vector2(0f, top + LinkMargin + badge.rect.height * 0.5f);
+            ApplyCharge(groupCards[g], start, length);
+        }
+
+        // Link buttons: only links that can be compiled (or whose stars are flying in); a compiled one is the badge.
         for (int i = 0; i < linkButtons.Length; i++)
         {
             ChainSystem.LinkState state = chain.GetLinkState(i);
             linkStates[i] = state;
-            bool isVisible = state == ChainSystem.LinkState.Available || state == ChainSystem.LinkState.Unaffordable || state == ChainSystem.LinkState.Linked;
+            if (state != ChainSystem.LinkState.Linked)
+            {
+                linkLanding.Remove(i);
+                linkCharge.Remove(i);
+            }
+            bool isLanding = linkLanding.ContainsKey(i);   // compiled, its stars still flying in: still open
+            bool isVisible = !areLinksHidden
+                             && (state == ChainSystem.LinkState.Available || state == ChainSystem.LinkState.Unaffordable || isLanding);
+            RectTransform link = (RectTransform)linkButtons[i].transform;
+            bool wasVisible = linkButtons[i].gameObject.activeSelf;
             linkButtons[i].gameObject.SetActive(isVisible);
             if (!isVisible) continue;
 
+            PlaceLink(i);
+            if (!wasVisible || snapLinks)
+            {
+                linkShown[i] = linkHome[i];
+                linkShownAngle[i] = linkAngle[i];
+                link.anchoredPosition = linkHome[i];
+                link.localRotation = Quaternion.Euler(0f, 0f, linkAngle[i]);
+                if (!wasVisible && !snapLinks) UITween.Bounce(link, 1.2f);   // back after an un-compile / a new pair
+            }
             Image image = (Image)linkButtons[i].targetGraphic;
-            if (state != ChainSystem.LinkState.Linked) linkLanding.Remove(i);
-            bool isLanding = linkLanding.ContainsKey(i);   // compiled, but its stars are still flying in: still open
-            bool isLinked = state == ChainSystem.LinkState.Linked && !isLanding;
-            image.sprite = isLinked || skin.iconLinkOpen == null ? skin.iconLink : skin.iconLinkOpen;
-            image.color = isLinked ? skin.momentumLight : (state == ChainSystem.LinkState.Unaffordable ? skin.stone : skin.momentum);
-            linkCosts[i].text = isLinked ? "LINKED" : $"{chain.LinkCost}";
+            image.sprite = skin.iconLinkOpen != null ? skin.iconLinkOpen : skin.iconLink;
+            image.color = isLanding ? skin.momentumLight : (state == ChainSystem.LinkState.Unaffordable ? skin.stone : skin.momentum);
+            linkCosts[i].text = isLanding ? "" : $"{chain.LinkCost}";
             linkCosts[i].color = state == ChainSystem.LinkState.Unaffordable ? skin.danger : skin.momentumLight;
-            // The cost sits under the button; "LINKED" just over it, clear of the cards (the button is tilted with them).
             RectTransform costRect = linkCosts[i].rectTransform;
-            float x = costRect.anchoredPosition.x;
-            if (isLinked) UIFactory.Place(costRect, UIFactory.Center, new Vector2(0.5f, 0f), new Vector2(x, linkLabelY[i]), costRect.sizeDelta);
-            else UIFactory.Place(costRect, UIFactory.Bottom, new Vector2(x, CostY), costRect.sizeDelta);
+            UIFactory.Place(costRect, UIFactory.Bottom, new Vector2(costRect.anchoredPosition.x, CostY), costRect.sizeDelta);
             costRect.localRotation = Quaternion.identity;
         }
+        snapLinks = false;
 
         // Dots: lit up to the last card. Each stretch takes the colour of the card at its end:
         //   sword -> card 1 = card 1's colour, card 1 -> card 2 = card 2's colour ...
@@ -589,21 +1025,24 @@ public class ChainExpandedView : MonoBehaviour
             foreach (KeyValuePair<int, float> landing in linkLanding)
                 if (Time.unscaledTime - landing.Value > LandingTimeout)
                 {
-                    linkLanding.Remove(landing.Key);   // no stars came (no gain FX): show it linked now
-                    Refresh();
+                    FinishMerge(landing.Key);   // the stars never landed: merge now
                     break;
                 }
+        float slide = 1f - Mathf.Exp(-Time.unscaledDeltaTime * LinkSlideSpeed);
         for (int i = 0; i < linkButtons.Length; i++)
         {
             if (linkButtons[i] == null || !linkButtons[i].gameObject.activeSelf) continue;
             RectTransform rect = (RectTransform)linkButtons[i].transform;
-            if (linkStates[i] != ChainSystem.LinkState.Available)
+            linkShown[i] = Vector2.Lerp(linkShown[i], linkHome[i], slide);
+            linkShownAngle[i] = Mathf.LerpAngle(linkShownAngle[i], linkAngle[i], slide);
+            rect.localRotation = Quaternion.Euler(0f, 0f, linkShownAngle[i]);
+            if (linkStates[i] != ChainSystem.LinkState.Available || linkLanding.ContainsKey(i))
             {
-                if (rect.anchoredPosition != linkHome[i]) rect.anchoredPosition = linkHome[i];
+                rect.anchoredPosition = linkShown[i];
                 continue;
             }
             ((Image)linkButtons[i].targetGraphic).color = Color.Lerp(skin.momentum, linkPeakColor, blink);
-            rect.anchoredPosition = linkHome[i] + linkUp[i] * bob;
+            rect.anchoredPosition = linkShown[i] + linkUp[i] * bob;
         }
     }
 

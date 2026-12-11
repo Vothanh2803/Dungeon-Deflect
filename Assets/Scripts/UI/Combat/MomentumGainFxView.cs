@@ -225,15 +225,17 @@ public class MomentumGainFxView : MonoBehaviour
         return gain.highlight;
     }
 
-    public static void PlaySpend(RectTransform target, int amount, Action landed = null)
+    // starLanded(n): the n-th star (1, 2 ...) reached the target. Returns false when nothing flies (no FX in the scene).
+    public static bool PlaySpend(RectTransform target, int amount, Action landed = null, Action<int> starLanded = null)
     {
-        if (instance != null && instance.isActiveAndEnabled) instance.Spend(target, amount, landed);
+        if (instance == null || !instance.isActiveAndEnabled) return false;
+        return instance.Spend(target, amount, landed, starLanded);
     }
 
-    private void Spend(RectTransform target, int amount, Action landed)
+    private bool Spend(RectTransform target, int amount, Action landed, Action<int> starLanded)
     {
         if (orb == null) orb = FindAnyObjectByType<MomentumOrbView>();
-        if (template == null || target == null || orb == null || amount <= 0) return;
+        if (template == null || target == null || orb == null || amount <= 0) return false;
 
         RectTransform root = (RectTransform)transform;
         RectTransform flask = orb.HighlightRects[0];
@@ -273,6 +275,7 @@ public class MomentumGainFxView : MonoBehaviour
             {
                 star.gameObject.SetActive(false);
                 PlaySpendSound(starIndex);
+                starLanded?.Invoke(starIndex + 1);
             });
         }
         sequence.AppendInterval(spendStarInterval);
@@ -286,6 +289,7 @@ public class MomentumGainFxView : MonoBehaviour
             gain.root.gameObject.SetActive(false);
             pool.Push(gain);
         });
+        return true;
     }
 
     private const float SpendSemitoneStep = 1.5f;

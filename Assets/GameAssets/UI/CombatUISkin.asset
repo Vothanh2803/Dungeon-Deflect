@@ -65,6 +65,7 @@ MonoBehaviour:
   iconCrown: {fileID: 21300000, guid: 38d983fdad53c974d958c13fd5c72242, type: 3}
   cardBack: {fileID: 21300000, guid: 0072912e2bb42ab4faccfad13c874ff9, type: 3}
   cardSelect: {fileID: 21300000, guid: 7b792c15b9c8a1a41abc3bc7e4c107fe, type: 3}
+  cardSelectMomentum: {fileID: 21300000, guid: 5c3f94ebd8e6491b8b5d0142b283979c, type: 3}
   slotEmpty: {fileID: 21300000, guid: b30b4ce6d8b75174db0f020fc3df2c54, type: 3}
   slotLock10: {fileID: 21300000, guid: 0d2660f5a0e7fa84c815b12a4e711776, type: 3}
   slotLock15: {fileID: 21300000, guid: f30899fb6ef1e6746bc178a5473e219b, type: 3}
